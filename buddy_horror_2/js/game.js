@@ -16,9 +16,9 @@
   var STAMINA_RECOVER = 30;   // after exhaustion Gleb can move/run again only once he has caught his breath up to this
 
   var CAM_NAMES = [
-    'ЦЕНТР', 'Л·КОРИДОР 1', 'Л·КОРИДОР 2', 'Л·ДВЕРЬ',
-    'П·КОРИДОР 1', 'П·КОРИДОР 2', 'П·ДВЕРЬ',
-    'СКЛАД', 'ВЕНТ', 'ХОЛЛ', 'УГОЛ', 'СЦЕНА'
+    _L('ЦЕНТР'), _L('Л·КОРИДОР 1'), _L('Л·КОРИДОР 2'), _L('Л·ДВЕРЬ'),
+    _L('П·КОРИДОР 1'), _L('П·КОРИДОР 2'), _L('П·ДВЕРЬ'),
+    _L('СКЛАД'), _L('ВЕНТ'), _L('ХОЛЛ'), _L('УГОЛ'), _L('СЦЕНА')
   ];
   // Cameras hang on the ceiling BEHIND the enemy nodes and look toward the office,
   // so an enemy standing on a node is always several meters in front of the lens.
@@ -298,9 +298,9 @@
   var OB_START_HOUR = 2;
   var OB_CAM_DIST = [3.8, 3.2, 3.2, 3.0, 3.2, 3.2, 3.0, 2.6, 3.0, 2.5, 2.6, 3.5];
   var OB_ING = [
-    { n: 'ХЛЕБ', c: '#e0b070' }, { n: 'СЫР', c: '#f8d020' }, { n: 'ВЕТЧИНА', c: '#f08090' }, { n: 'САЛАТ', c: '#50c040' },
-    { n: 'ПОМИДОР', c: '#e03020' }, { n: 'ОГУРЕЦ', c: '#2f8a30' }, { n: 'СОУС', c: '#e8e8d0' }, { n: 'ЯЙЦО', c: '#fff8c0' },
-    { n: 'ЛУК', c: '#d8a8e0' }, { n: 'БЕКОН', c: '#b04030' }
+    { n: _L('ХЛЕБ'), c: '#e0b070' }, { n: _L('СЫР'), c: '#f8d020' }, { n: _L('ВЕТЧИНА'), c: '#f08090' }, { n: _L('САЛАТ'), c: '#50c040' },
+    { n: _L('ПОМИДОР'), c: '#e03020' }, { n: _L('ОГУРЕЦ'), c: '#2f8a30' }, { n: _L('СОУС'), c: '#e8e8d0' }, { n: _L('ЯЙЦО'), c: '#fff8c0' },
+    { n: _L('ЛУК'), c: '#d8a8e0' }, { n: _L('БЕКОН'), c: '#b04030' }
   ];
   var ob = { phase: 'off', cam: 0, moveCd: 0, waitT: 0, chimeT: 0, engaged: false, orderT: 0, timeMax: 1, recipe: [], step: 0, speech: '', talkT: 0, doneT: 0, blockT: 0, sndT: 0, enterT: 0, px: 0, pz: 0, tx: 0, tz: 0, nav: null, ni: 0, navT: 0, _gx: 0, _gz: 0, graceT: 0, killT: 0, bob: 0, _roar: false, _stT: 0, _stD: 0 };
   var obHole = null, obUi = null, obBanner = null, obCssDone = false;
@@ -5128,7 +5128,7 @@ function setCameraSilhouette(root, enabled) {
   function drawMapTitle() {
     var t = document.getElementById('mapTitleCv'); if (!t) return;
     var x = t.getContext('2d'); x.clearRect(0, 0, t.width, t.height);
-    x.drawImage(bmpText('\u041F\u041B\u0410\u041D \u041E\u0411\u042A\u0415\u041A\u0422\u0410', 2, '#f0e4c0'), 2, 1);
+    x.drawImage(bmpText(_L('\u041F\u041B\u0410\u041D \u041E\u0411\u042A\u0415\u041A\u0422\u0410'), 2, '#f0e4c0'), 2, 1);
     if (Math.floor(performance.now() / 500) % 2 === 0) {
       var lv = '\u25CF LIVE'; x.drawImage(bmpText(lv, 2, '#e03040'), t.width - bmpWidth(lv, 2) - 4, 1);
     }
@@ -5167,7 +5167,7 @@ function setCameraSilhouette(root, enabled) {
       R(x + 1, y + 1, rw - 2, 1, hi); R(x + 1, y + 1, 1, rh - 2, hi);
       R(x + 1, y + rh - 2, rw - 2, 1, lo); R(x + rw - 2, y + 1, 1, rh - 2, lo);
     }
-    var mapNames = ['\u0426\u0415\u041D\u0422\u0420', '\u041B-\u041A\u041E\u0420 1', '\u041B-\u041A\u041E\u0420 2', '\u041B-\u0414\u0412\u0415\u0420\u042C', '\u041F-\u041A\u041E\u0420 1', '\u041F-\u041A\u041E\u0420 2', '\u041F-\u0414\u0412\u0415\u0420\u042C', '\u0421\u041A\u041B\u0410\u0414', '\u0412\u0415\u041D\u0422', '\u0425\u041E\u041B\u041B', '\u0423\u0413\u041E\u041B', '\u0421\u0426\u0415\u041D\u0410'];
+    var mapNames = [_L('\u0426\u0415\u041D\u0422\u0420'), _L('\u041B-\u041A\u041E\u0420 1'), _L('\u041B-\u041A\u041E\u0420 2'), _L('\u041B-\u0414\u0412\u0415\u0420\u042C'), _L('\u041F-\u041A\u041E\u0420 1'), _L('\u041F-\u041A\u041E\u0420 2'), _L('\u041F-\u0414\u0412\u0415\u0420\u042C'), _L('\u0421\u041A\u041B\u0410\u0414'), _L('\u0412\u0415\u041D\u0422'), _L('\u0425\u041E\u041B\u041B'), _L('\u0423\u0413\u041E\u041B'), _L('\u0421\u0426\u0415\u041D\u0410')];
     var obBlink = Math.floor(now / 350) % 2 === 0;
     for (var mi = 0; mi < MAP_ROOMS.length; mi++) {
       var mr = MAP_ROOMS[mi], rx = mr[0], ry = mr[1], rw = mr[2], rh = mr[3];
@@ -5192,12 +5192,12 @@ function setCameraSilhouette(root, enabled) {
 
     // office, attached to both door corridors
     bevel(80, 232, 100, 72, '#2a1c22', '#9a7a82', '#1a0a10');
-    ctx.drawImage(bmpText('\u041E\u0424\u0418\u0421', 2, '#f4e0a0'), 130 - (bmpWidth('\u041E\u0424\u0418\u0421', 2) >> 1), 244);
+    ctx.drawImage(bmpText(_L('\u041E\u0424\u0418\u0421'), 2, '#f4e0a0'), 130 - (bmpWidth(_L('\u041E\u0424\u0418\u0421'), 2) >> 1), 244);
     ctx.drawImage(bmpText('SECURITY ROOM', 1, '#9a8890'), 130 - (bmpWidth('SECURITY ROOM', 1) >> 1), 266);
     R(98, 230, 9, 5, state.doorL ? '#38a050' : '#e03040');
     R(153, 230, 9, 5, state.doorR ? '#38a050' : '#e03040');
-    ctx.drawImage(bmpText('\u041B', 1, '#f0e4c0'), 100, 221);
-    ctx.drawImage(bmpText('\u041F', 1, '#f0e4c0'), 155, 221);
+    ctx.drawImage(bmpText(BHL.en ? 'L' : '\u041B', 1, '#f0e4c0'), 100, 221);
+    ctx.drawImage(bmpText(BHL.en ? 'R' : '\u041F', 1, '#f0e4c0'), 155, 221);
     // player marker
     var arrow = ['...#...', '..###..', '.#####.', '#######', '.##.##.'];
     for (var ay = 0; ay < arrow.length; ay++) for (var ax = 0; ax < 7; ax++)
@@ -5235,12 +5235,12 @@ function setCameraSilhouette(root, enabled) {
 
   function promptFor(type, side) {
     if (type.indexOf('apt') === 0) return aptPromptText(type);
-    if (type === 'door') return 'ЛКМ — ' + (side === 'L' ? 'ЛЕВАЯ' : 'ПРАВАЯ') + ' ДВЕРЬ';
-    if (type === 'monitor') return 'ЛКМ — ОТКРЫТЬ КАМЕРЫ';
-    if (type === 'charger') return 'УДЕРЖИВАЙ ЛКМ — ЗАРЯДКА';
-    if (type === 'hide') return state.hiding ? 'ЛКМ — ВЫЛЕЗТИ' : 'ЛКМ — СПРЯТАТЬСЯ ПОД СТОЛ';
-    if (type === 'phone') return intro.phase === 'call' ? 'ЛКМ — ТЕЛЕФОН' : 'ЛКМ — ТЕЛЕФОН ЗВОНИТ';
-    return 'ЛКМ';
+    if (type === 'door') return _L('ЛКМ — ') + (side === 'L' ? _L('ЛЕВАЯ') : _L('ПРАВАЯ')) + _L(' ДВЕРЬ');
+    if (type === 'monitor') return _L('ЛКМ — ОТКРЫТЬ КАМЕРЫ');
+    if (type === 'charger') return _L('УДЕРЖИВАЙ ЛКМ — ЗАРЯДКА');
+    if (type === 'hide') return state.hiding ? _L('ЛКМ — ВЫЛЕЗТИ') : _L('ЛКМ — СПРЯТАТЬСЯ ПОД СТОЛ');
+    if (type === 'phone') return intro.phase === 'call' ? _L('ЛКМ — ТЕЛЕФОН') : _L('ЛКМ — ТЕЛЕФОН ЗВОНИТ');
+    return _L('ЛКМ');
   }
 
   function doInteract(h) {
@@ -5252,7 +5252,7 @@ function setCameraSilhouette(root, enabled) {
     else if (h.type === 'charger') {
       // hold LMB only — handled in mousedown/mouseup
     } else if (h.type === 'hide') {
-      if (owlActive() && !state.hiding) { if (owl.phase === 'stalk') owlViolate('полез под стол при Сове'); else { showStatus('ПРЯТАТЬСЯ НЕЛЬЗЯ', 1.2, true); sfx.deny(); } return; }
+      if (owlActive() && !state.hiding) { if (owl.phase === 'stalk') owlViolate(_L('полез под стол при Сове')); else { showStatus(_L('ПРЯТАТЬСЯ НЕЛЬЗЯ'), 1.2, true); sfx.deny(); } return; }
       if (!state.hiding && state.hideLock > 0) { sfx.deny(); return; }
       if (performance.now() - (state._hideT || 0) < 600) return;   // нельзя спамить столом
       state._hideT = performance.now();
@@ -5408,8 +5408,8 @@ function setCameraSilhouette(root, enabled) {
   }
   function toggleDoor(side) {
     if (state.camFly) return;
-    if (state.hiding) { showStatus('СНАЧАЛА ВЫЛЕЗЬ ИЗ-ПОД СТОЛА', 1.2, true); sfx.deny(); return; }
-    if (state.power <= 0) { showStatus('НЕТ ЭНЕРГИИ', 1.4, true); sfx.deny(); return; }
+    if (state.hiding) { showStatus(_L('СНАЧАЛА ВЫЛЕЗЬ ИЗ-ПОД СТОЛА'), 1.2, true); sfx.deny(); return; }
+    if (state.power <= 0) { showStatus(_L('НЕТ ЭНЕРГИИ'), 1.4, true); sfx.deny(); return; }
     var _nd = performance.now(); state._doorCd = state._doorCd || {};
     if (_nd - (state._doorCd[side] || 0) < 350) return;   // нельзя спамить дверью
     state._doorCd[side] = _nd;
@@ -5421,7 +5421,7 @@ function setCameraSilhouette(root, enabled) {
     if (phantom.phase === 'possess') return;
     if (state.monitorOpen || state.charging || state.hiding || state.camFly || worm.stuckT > 0) return;
     if (state.power <= 0) { sfx.deny(); return; }   // блэкаут: фонарик не включается совсем (раньше пробел давал мигать им и сливать батарею)
-    if (!state.flashOn && state.batt <= 1) { showStatus('РАЗРЯЖЕН — ЗАРЯДКА У СТОЛА', 2, true); sfx.deny(); return; }
+    if (!state.flashOn && state.batt <= 1) { showStatus(_L('РАЗРЯЖЕН — ЗАРЯДКА У СТОЛА'), 2, true); sfx.deny(); return; }
     var nowF = performance.now(); if (nowF - (state._flashT || 0) < 320) return;   // нельзя спамить пробелом
     state._flashT = nowF;
     state.flashOn = !state.flashOn;
@@ -5433,8 +5433,8 @@ function setCameraSilhouette(root, enabled) {
     ob.forcedClose = false;
     if (phantom.phase === 'possess') { sfx.deny(); return; }
     if (state.camFly) return;
-    if (state.hiding) { showStatus('СНАЧАЛА ВЫЛЕЗЬ ИЗ-ПОД СТОЛА', 1.4, true); sfx.deny(); return; }
-    if (state.power <= 0) { showStatus('НЕТ ЭНЕРГИИ', 1.5, true); sfx.deny(); return; }
+    if (state.hiding) { showStatus(_L('СНАЧАЛА ВЫЛЕЗЬ ИЗ-ПОД СТОЛА'), 1.4, true); sfx.deny(); return; }
+    if (state.power <= 0) { showStatus(_L('НЕТ ЭНЕРГИИ'), 1.5, true); sfx.deny(); return; }
     if (ob.phase === 'blocked' || ob.phase === 'enter' || ob.phase === 'chase') { sfx.deny(); return; }
     if (performance.now() - (state._monT || 0) < 600) return;   // нельзя спамить планшетом
     state._monT = performance.now();
@@ -5557,7 +5557,7 @@ function setCameraSilhouette(root, enabled) {
         // more aggression = less time to hide
         var killT = Math.max(5.0, 6.0 - kakashka.aggression * 0.12);
         if (blackout()) killT = Math.min(killT, 3.4);   // без энергии прятаться и защищаться нечем
-        if (kakashka._officeT > killT) gameOver(state.hiding ? 'без питания стол не защитил' : '', 'MIND2.exe');
+        if (kakashka._officeT > killT) gameOver(state.hiding ? _L('без питания стол не защитил') : '', 'MIND2.exe');
       }
       return;
     }
@@ -5925,7 +5925,7 @@ function setCameraSilhouette(root, enabled) {
         return;
       }
       if (minder.standT <= 0) { minder.phase = 'office'; minder.retT = 0; }
-      if (minder.killT >= Math.max(5.0, 8.0 - state.hour * 0.35)) gameOver('не отпугнул фонариком', 'MINDER');
+      if (minder.killT >= Math.max(5.0, 8.0 - state.hour * 0.35)) gameOver(_L('не отпугнул фонариком'), 'MINDER');
       return;
     }
 
@@ -6079,7 +6079,7 @@ function setCameraSilhouette(root, enabled) {
       else if (state.flashOn) pressure = 0.55;
       if (blackout()) pressure = Math.max(pressure * 1.6, 2.0);   // фонарика нет: отпугнуть нечем
       minder.killT += dt * pressure;
-      if (minder.killT >= limit) gameOver('не отпугнул фонариком', 'MINDER');
+      if (minder.killT >= limit) gameOver(_L('не отпугнул фонариком'), 'MINDER');
     }
   }
 
@@ -6281,7 +6281,7 @@ function setCameraSilhouette(root, enabled) {
     voke.hits++;
     voke.strikeCd = 2.4; voke.stabAnim = 1;
     vokeImpact(3); sfx.stab();
-    if (voke.hits >= (blackout() ? 1 : 2)) { gameOver(blackout() ? 'нож в темноте' : 'второй удар ножом', 'Воук'); return; }
+    if (voke.hits >= (blackout() ? 1 : 2)) { gameOver(blackout() ? _L('нож в темноте') : _L('второй удар ножом'), _L('Воук')); return; }
     sfx.glebHurt();   // первый удар: Глеб кряхтит
     // first stab: all stamina and all flashlight charge are gone
     state.stamina = 0; state.exhausted = true; voke.drainT = 3.5; // stamina is pinned at 0 for a few seconds (otherwise it regenerates at once while you stand still)
@@ -7281,7 +7281,7 @@ function setCameraSilhouette(root, enabled) {
         k = ((ph % 3 === 1) || (ph % 7 === 4)) ? 0.08 : Math.max(0, 1 - BO.t / 1.7 * 0.85);
         if (BO.t > 1.55) k = 0;
       } else k = 0;
-      if (!BO.said) { BO.said = true; showStatus('ПИТАНИЕ ОТКЛЮЧЕНО — СТОЛ БОЛЬШЕ НЕ ЗАЩИТИТ', 3.2, true); }
+      if (!BO.said) { BO.said = true; showStatus(_L('ПИТАНИЕ ОТКЛЮЧЕНО — СТОЛ БОЛЬШЕ НЕ ЗАЩИТИТ'), 3.2, true); }
       if (BO.t >= 1.7) {   // изредка короткий «всполох» умирающих ламп: на миг видно комнату (и тут же снова темнота)
         BO.glT -= dt;
         if (BO.glT <= 0) { BO.glT = 7 + Math.random() * 12; BO.glow = 0.42; sfxDist(2); sfx.blackoutTick(Math.random() * 2 - 1, 1); }
@@ -7348,7 +7348,7 @@ function setCameraSilhouette(root, enabled) {
       if (!introActive()) state.batt -= FLASH_DRAIN * dt;
       if (state.batt <= 0) {
         state.batt = 0; state.flashOn = false;
-        showStatus('ФОНАРИК СЕЛ — ЗАРЯДКА СПРАВА ОТ СТОЛА', 2.2, true); sfx.flashDead();
+        showStatus(_L('ФОНАРИК СЕЛ — ЗАРЯДКА СПРАВА ОТ СТОЛА'), 2.2, true); sfx.flashDead();
       }
     }
     if (state.power <= 0) {
@@ -7470,10 +7470,11 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   if (!BMP_FONT['\u00ab']) BMP_FONT['\u00ab'] = ['00000', '00101', '01010', '10100', '01010', '00101', '00000'];   // «  (раньше рисовались пробелом: «Бой с Бадихоррором» в диалоге)
   if (!BMP_FONT['\u00bb']) BMP_FONT['\u00bb'] = ['00000', '10100', '01010', '00101', '01010', '10100', '00000'];   // »
   if (!BMP_FONT['"']) BMP_FONT['"'] = ['01010', '01010', '00000', '00000', '00000', '00000', '00000'];
+  if (BHL.en) (function (g) { for (var k in g) if (!BMP_FONT[k]) BMP_FONT[k] = g[k]; })({"'":["00100","00100","01000","00000","00000","00000","00000"],";":["00000","00100","00000","00000","00100","00100","01000"],"#":["01010","01010","11111","01010","11111","01010","01010"],"~":["00000","00000","01000","10101","00010","00000","00000"],"&":["01100","10010","10100","01000","10101","10010","01101"],"=":["00000","00000","11111","00000","11111","00000","00000"],"−":["00000","00000","00000","11111","00000","00000","00000"],"–":["00000","00000","00000","11110","00000","00000","00000"],"<":["00010","00100","01000","10000","01000","00100","00010"],">":["01000","00100","00010","00001","00010","00100","01000"],"…":["00000","00000","00000","00000","00000","00000","10101"],"*":["00000","10101","01110","11111","01110","10101","00000"],"[":["01110","01000","01000","01000","01000","01000","01110"],"]":["01110","00010","00010","00010","00010","00010","01110"],"|":["00100","00100","00100","00100","00100","00100","00100"],"’":["00100","00100","01000","00000","00000","00000","00000"],"”":["01010","01010","00000","00000","00000","00000","00000"],"“":["01010","01010","00000","00000","00000","00000","00000"]});
   window.__bhFont = { F: BMP_FONT, A: BMP_ALIAS };   // шрифт для мини-игры js/bhfight.js (тот же 5x7)
   var bmpCache = {};
   // 5x7 bitmap font, drawn as real square pixels (scale = HUD pixels per font pixel)
-  function bmpText(str, scale, color) {
+  function bmpText(str, scale, color) { if (BHL.en) str = BHL.T(str);
     var key = str + '|' + scale + '|' + color;
     if (bmpCache[key]) return bmpCache[key];
     var cw = 6 * scale, w = str.length * cw - scale + scale, h = 7 * scale + scale;
@@ -7492,7 +7493,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     bmpCache[key] = c;
     return c;
   }
-  function bmpWidth(str, scale) { return str.length * 6 * scale - scale; }
+  function bmpWidth(str, scale) { if (BHL.en) str = BHL.T(str); return str.length * 6 * scale - scale; }
   function hudBar(x, y, label, frac, pct, col, hi, cx, bw0) { cx = cx || hudCtx;
     var W = bw0 || 150, H = 44;
     hudBox(x, y, W, H, cx);
@@ -7516,16 +7517,16 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     hudCtx.clearRect(0, 0, hudCv.width, hudCv.height);
     if (n2.on) return;   // ночь 2: интерфейс на своём холсте (n2Draw)
     if (esc.on) return;   // побег: весь интерфейс рисует escDraw на своём холсте 640x360 (одна сетка — ничего не наезжает при любом размере окна)
-    if (state.prologue) { if (prologue.phase === 'tutorial' || prologue.phase === 'quest') hudBar(hudCv.width - 160, 6, 'СТАМИНА', state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870'); return; }   // пролог: только стамина (без времени, энергии и фонарика)
+    if (state.prologue) { if (prologue.phase === 'tutorial' || prologue.phase === 'quest') hudBar(hudCv.width - 160, 6, _L('СТАМИНА'), state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870'); return; }   // пролог: только стамина (без времени, энергии и фонарика)
     var ct = el.clock.textContent;
     hudBox(6, 6, bmpWidth(ct, 3) + 18, 36);
     hudCtx.drawImage(bmpText(ct, 3, '#f4e0a0'), 15, 14);
-    if (state.power <= 0 && Math.floor(performance.now() / 500) % 2 === 0) { var boT = '\u041D\u0415\u0422 \u041F\u0418\u0422\u0410\u041D\u0418\u042F', boW = bmpWidth(boT, 2) + 14; hudBox(6, 46, boW, 24); hudCtx.drawImage(bmpText(boT, 2, '#e03040'), 13, 52); }
+    if (state.power <= 0 && Math.floor(performance.now() / 500) % 2 === 0) { var boT = _L('\u041D\u0415\u0422 \u041F\u0418\u0422\u0410\u041D\u0418\u042F'), boW = bmpWidth(boT, 2) + 14; hudBox(6, 46, boW, 24); hudCtx.drawImage(bmpText(boT, 2, '#e03040'), 13, 52); }
     var x0 = hudCv.width - 10 - (150 * 3 + 12);
-    hudBar(x0, 6, 'ЭНЕРГИЯ', Math.max(0, state.power) / OFFICE_POWER_MAX, Math.round(Math.max(0, state.power)) + '%', '#38a050', '#78d890');
-    hudBar(x0 + 156, 6, state.charging ? 'ЗАРЯДКА' : 'ФОНАРИК', Math.max(0, state.batt) / FLASH_BATT_MAX, Math.round(Math.max(0, state.batt)) + '%', state.charging ? '#38c060' : '#4080d0', state.charging ? '#90f0a8' : '#88b8f0');
+    hudBar(x0, 6, _L('ЭНЕРГИЯ'), Math.max(0, state.power) / OFFICE_POWER_MAX, Math.round(Math.max(0, state.power)) + '%', '#38a050', '#78d890');
+    hudBar(x0 + 156, 6, state.charging ? _L('ЗАРЯДКА') : _L('ФОНАРИК'), Math.max(0, state.batt) / FLASH_BATT_MAX, Math.round(Math.max(0, state.batt)) + '%', state.charging ? '#38c060' : '#4080d0', state.charging ? '#90f0a8' : '#88b8f0');
     sixHud(x0); wormHud(x0); flTutDraw();
-    hudBar(x0 + 312, 6, 'СТАМИНА', state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870');
+    hudBar(x0 + 312, 6, _L('СТАМИНА'), state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870');
   }
 
 
@@ -7546,14 +7547,14 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (Math.floor(now / 550) % 2 === 0) c.drawImage(bmpText('\u25CF REC', 2, '#e03040'), 12, H - 24);
     // power + clock
     var pw = Math.max(0, state.power), x0 = W - 10 - 150;
-    hudBar(x0, 6, '\u042D\u041D\u0415\u0420\u0413\u0418\u042F', pw / OFFICE_POWER_MAX, Math.round(pw) + '%', '#38a050', '#78d890', c);
+    hudBar(x0, 6, _L('\u042D\u041D\u0415\u0420\u0413\u0418\u042F'), pw / OFFICE_POWER_MAX, Math.round(pw) + '%', '#38a050', '#78d890', c);
     var ct = el.clock.textContent, cw = bmpWidth(ct, 3) + 18;
     hudBox(x0 - 6 - cw, 6, cw, 36, c);
     c.drawImage(bmpText(ct, 3, '#f4e0a0'), x0 - cw + 3, 14);
     sixCamHud(c, x0, W, now);
     // Obesity warning on his camera
     if (ob.phase === 'cam' && ob.cam === ci) {
-      var on = Math.floor(now / 350) % 2 === 0, ot = '\u25B2 \u041E\u0411\u0415\u0421\u0418\u0422\u0418', ow = bmpWidth(ot, 2) + 20;
+      var on = Math.floor(now / 350) % 2 === 0, ot = _L('\u25B2 \u041E\u0411\u0415\u0421\u0418\u0422\u0418'), ow = bmpWidth(ot, 2) + 20;
       var owx = 6 + tw + 8;
       hudBox(owx, 6, ow, 26, c);
       c.drawImage(bmpText(ot, 2, on ? '#ffe030' : '#c08a20'), owx + 10, 12);
@@ -7561,14 +7562,14 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     // door status on the door cams
     if (ci === 3 || ci === 6) {
       var closed = ci === 3 ? state.doorL : state.doorR;
-      var dt2 = (ci === 3 ? '\u0414\u0412\u0415\u0420\u042C \u041B: ' : '\u0414\u0412\u0415\u0420\u042C \u041F: ') + (closed ? '\u0417\u0410\u041A\u0420\u042B\u0422\u0410' : '\u041E\u0422\u041A\u0420\u042B\u0422\u0410');
+      var dt2 = (ci === 3 ? _L('\u0414\u0412\u0415\u0420\u042C \u041B: ') : _L('\u0414\u0412\u0415\u0420\u042C \u041F: ')) + (closed ? _L('\u0417\u0410\u041A\u0420\u042B\u0422\u0410') : _L('\u041E\u0422\u041A\u0420\u042B\u0422\u0410'));
       var dw = bmpWidth(dt2, 2) + 20;
       var dx0 = (W - dw) >> 1;
       hudBox(dx0, H - 72, dw, 28, c);
       c.drawImage(bmpText(dt2, 2, closed ? '#60e080' : '#ff5060'), dx0 + 10, H - 65);
     }
     // close button (hit area = invisible DOM button on top)
-    var bt = '\u25BC \u0417\u0410\u041A\u0420\u042B\u0422\u042C \u041F\u041B\u0410\u041D\u0428\u0415\u0422 \u25BC', bw = 250, bh = 28, bx = (W - bw) >> 1, by = H - 34, hv = camUiHover.close;
+    var bt = _L('\u25BC \u0417\u0410\u041A\u0420\u042B\u0422\u042C \u041F\u041B\u0410\u041D\u0428\u0415\u0422 \u25BC'), bw = 250, bh = 28, bx = (W - bw) >> 1, by = H - 34, hv = camUiHover.close;
     c.fillStyle = '#000'; c.fillRect(bx + 3, by + 3, bw, bh);
     c.fillStyle = hv ? '#a82a42' : '#8a1c30'; c.fillRect(bx, by, bw, bh);
     c.fillStyle = '#e08898'; c.fillRect(bx, by, bw, 2); c.fillRect(bx, by, 2, bh);
@@ -8135,7 +8136,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       if (six.sniffT <= 0) { six.phase = 'wander'; sixPickWander(true); }
     } else if (hunt) {
       moving = sixGo(six.tx, six.tz, SIX.HUNT + 0.4 * Math.min(1, six.heard), dt);
-      if (!hiddenSafe() && pd < 0.85 && six.noiseT < 1.2) { gameOver('сделал шум рядом', 'Сикссевен'); return; }
+      if (!hiddenSafe() && pd < 0.85 && six.noiseT < 1.2) { gameOver(_L('сделал шум рядом'), _L('Сикссевен')); return; }
       var arrH = Math.sqrt((six.tx - six.x) * (six.tx - six.x) + (six.tz - six.z) * (six.tz - six.z)) < 1.0;
       if ((arrH && six.noiseT > 0.8) || six.noiseT > 4) { six.phase = 'sniff'; six.sniffT = 3.0; }
     }
@@ -8302,9 +8303,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     return;   // подсказки убраны
 
     var lv = Math.min(1, six.level), hunt = six.phase === 'hunt';
-    hudBar(x0 + 312, 54, 'ШУМ', lv, hunt ? 'ОХОТА' : Math.round(lv * 100) + '%', (lv > 0.7 || hunt) ? '#e03040' : '#d07030', '#ffb070');
+    hudBar(x0 + 312, 54, _L('ШУМ'), lv, hunt ? _L('ОХОТА') : Math.round(lv * 100) + '%', (lv > 0.7 || hunt) ? '#e03040' : '#d07030', '#ffb070');
     if (six.t < 7 && Math.floor(performance.now() / 400) % 2 === 0) {
-      var msg = 'СИКССЕВЕН СЛЫШИТ БЕГ И ДВЕРИ — ХОДИ ТИХО', w = bmpWidth(msg, 2) + 20, bx = (hudCv.width - w) >> 1;
+      var msg = _L('СИКССЕВЕН СЛЫШИТ БЕГ И ДВЕРИ — ХОДИ ТИХО'), w = bmpWidth(msg, 2) + 20, bx = (hudCv.width - w) >> 1;
       hudBox(bx, 300, w, 28); hudCtx.drawImage(bmpText(msg, 2, '#ff5060'), bx + 10, 307);
     }
   }
@@ -8312,9 +8313,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     return;   // подсказки убраны
 
     var lv = Math.min(1, six.level), hunt = six.phase === 'hunt';
-    hudBar(x0, 54, 'ШУМ', lv, hunt ? 'ОХОТА' : Math.round(lv * 100) + '%', (lv > 0.7 || hunt) ? '#e03040' : '#d07030', '#ffb070', c);
+    hudBar(x0, 54, _L('ШУМ'), lv, hunt ? _L('ОХОТА') : Math.round(lv * 100) + '%', (lv > 0.7 || hunt) ? '#e03040' : '#d07030', '#ffb070', c);
     if (hunt && Math.floor(now / 250) % 2 === 0) {
-      var t2 = '\u25B2 СИКССЕВЕН ИДЁТ \u25B2', w2 = bmpWidth(t2, 2) + 20, x2 = (W - w2) >> 1;
+      var t2 = _L('\u25B2 СИКССЕВЕН ИДЁТ \u25B2'), w2 = bmpWidth(t2, 2) + 20, x2 = (W - w2) >> 1;
       hudBox(x2, 66, w2, 28, c); c.drawImage(bmpText(t2, 2, '#ff5060'), x2 + 10, 73);
     }
   }
@@ -8467,7 +8468,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   function wormLeave(at) { sfx.wormLeave(); worm.phase = 'leave'; worm.leaveAt = at; worm.k = 1; worm.litT = 0; worm.darkT = 0; }
   function wormHit() {
     worm.att++;
-    if (worm.att >= 4) { gameOver('облеплен гусеницами', 'Гусеницы'); return; }
+    if (worm.att >= 4) { gameOver(_L('облеплен гусеницами'), _L('Гусеницы')); return; }
     worm.phase = 'stuck'; worm.stuckT = WORM.STUCK;
     if (state.monitorOpen) closeMonitor(true);
     state.flashOn = false; state.charging = false; state._chargeHold = false;
@@ -8645,7 +8646,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     };
     return api;
   }
-  __dv.wormNow = function () { if (!state.running) return 'начни ночь сначала'; worm.cd = 0; worm.heatL = WORM.HEAT_MAX; return 'гусеницы скоро вылезут слева'; };
+  __dv.wormNow = function () { if (!state.running) return _L('начни ночь сначала'); worm.cd = 0; worm.heatL = WORM.HEAT_MAX; return _L('гусеницы скоро вылезут слева'); };
 
   // =====================  ФАНТОМНЫЙ ГЛЕБ (с 1 AM): призрак-клон без ног, никого не убивает, но может вселиться в Глеба  =====================
   // Борьба: посветить на него фонариком (в луче он глючит, шипит, ярко вспыхивает; в рывке замедляется, а продержишь свет LIGHT_T — улетит),
@@ -8803,7 +8804,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   }
   function owlOnOpen() {   // вызывается при каждом открытии планшета
     if (owl.phase === 'arrive' || owl.phase === 'stalk') {
-      owlViolate('открыл планшет при Сове');
+      owlViolate(_L('открыл планшет при Сове'));
     } else if (owl.phase === 'off' && state.hour >= OWL_START_HOUR && owl.cd <= 0) {
       owl.meter = Math.min(100, owl.meter + 34);
       if (owl.meter >= 50) sfx.owlBreath();
@@ -8825,7 +8826,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     owl.phase = 'arrive'; owl.t = 0; owl.alert = 0; owl.still = 0; owl.meter = 100;
     owl.need = 6 + 0.5 * Math.max(0, state.hour - OWL_START_HOUR);
     if (state.hiding) { state.hiding = false; sfx.unhide(); }
-    showStatus('ЗАМРИ. НИЧЕГО НЕ ДЕЛАЙ', 2.4, true);
+    showStatus(_L('ЗАМРИ. НИЧЕГО НЕ ДЕЛАЙ'), 2.4, true);
     sfxDist(Math.hypot(owl.px - state.px, owl.pz - state.pz)); sfx.owlWings(); sfx.owlHoot();   // прилёт: взмах крыльев + уханье
   }
   function updateOwl(dt) {
@@ -8844,18 +8845,18 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     owl.t += dt;
     if (p === 'arrive') { state.charging = false; if (owl.t >= 0.9) { owl.phase = 'stalk'; owl.t = 0; owl.dL = state.doorL; owl.dR = state.doorR; } return; }
     if (p === 'stalk') {
-      if (state.charging) { owlViolate('заряжал фонарик при Сове'); return; }
-      if (state.doorL !== owl.dL || state.doorR !== owl.dR) { owlViolate('тронул дверь при Сове'); return; }
-      if (state.hiding) { owlViolate('полез под стол при Сове'); return; }
+      if (state.charging) { owlViolate(_L('заряжал фонарик при Сове')); return; }
+      if (state.doorL !== owl.dL || state.doorR !== owl.dR) { owlViolate(_L('тронул дверь при Сове')); return; }
+      if (state.hiding) { owlViolate(_L('полез под стол при Сове')); return; }
       if (state.moving) {
         var run = !!(state.keys.ShiftLeft || state.keys.ShiftRight) && state.stamina > 1 && !state.exhausted;
-        owl.alert += (run ? 8 : 4) * dt; owl.why = 'двинулся под её взглядом';
+        owl.alert += (run ? 8 : 4) * dt; owl.why = _L('двинулся под её взглядом');
       } else { owl.alert = Math.max(0, owl.alert - 0.8 * dt); owl.still += dt; }
       if (owl.alert >= 1) { owl.phase = 'strike'; owl.t = 0; sfx.danger(); sfx.owlStrike(); return; }
       if (owl.still >= owl.need) { owl.phase = 'leave'; owl.t = 0; owl.meter = 15; owl.cd = 15; owl.ready = false; sfxDist(Math.hypot(owl.px - state.px, owl.pz - state.pz)); sfx.owlLeave(); }
       return;
     }
-    if (p === 'strike') { if (owl.t >= 0.4) { owl.phase = 'off'; gameOver(owl.why || 'двинулся под её взглядом', 'Сова'); } return; }
+    if (p === 'strike') { if (owl.t >= 0.4) { owl.phase = 'off'; gameOver(owl.why || _L('двинулся под её взглядом'), _L('Сова')); } return; }
     if (p === 'leave') { if (owl.t >= 0.9) { owl.phase = 'off'; if (enemyMeshes.owl) enemyMeshes.owl.visible = false; } }
   }
   function owlLook(m, mode) { if (owl.look === mode) return; owl.look = mode; setEnemyLit(m, mode === 'sil' ? false : 'base'); }
@@ -9448,7 +9449,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     hudBox(L.x, L.y, L.w, L.h, c);
     // header strip
     c.fillStyle = '#000'; c.fillRect(ix - 2, L.hy - 1, iw + 4, 11);
-    c.drawImage(bmpText('\u041E\u0411\u0415\u0421\u0418\u0422\u0418 \u2014 \u0417\u0410\u041A\u0410\u0417', 1, '#f4e0a0'), ix + 2, L.hy + 1);
+    c.drawImage(bmpText(_L('\u041E\u0411\u0415\u0421\u0418\u0422\u0418 \u2014 \u0417\u0410\u041A\u0410\u0417'), 1, '#f4e0a0'), ix + 2, L.hy + 1);
     // typewriter speech
     var lines = obWrap(ob.speech || '', 26), rem = Math.min((ob.speech || '').length, Math.floor(ob.talkT * 60));
     for (i = 0; i < lines.length && i < L.sLines && rem > 0; i++) {
@@ -9494,7 +9495,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var vis = ob.phase === 'cam' && (ob.engaged || ob.doneT > 0) && state.monitorOpen && !state.camFly && !state.camClosing && state.camIndex === ob.cam && !state.dead;
     obUi.vis = vis; obUi.root.style.display = vis ? 'block' : 'none';
     if (!vis) obHov = -1;
-    if (ob.phase === 'blocked') obSetBanner('\u041A\u0410\u041C\u0415\u0420\u042B \u0417\u0410\u0411\u041B\u041E\u041A\u0418\u0420\u041E\u0412\u0410\u041D\u042B');
+    if (ob.phase === 'blocked') obSetBanner(_L('\u041A\u0410\u041C\u0415\u0420\u042B \u0417\u0410\u0411\u041B\u041E\u041A\u0418\u0420\u041E\u0412\u0410\u041D\u042B'));
     else if (ob.phase === 'enter' || ob.phase === 'chase') obSetBanner(null);
     else if (obBanner) obBanner.style.display = 'none';
   }
@@ -9512,10 +9513,10 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     for (var j = pool.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), tmp = pool[j]; pool[j] = pool[r]; pool[r] = tmp; }
     ob.recipe = [0].concat(pool.slice(0, nMid), [0]);
     var names = ob.recipe.slice(1, -1).map(function (q) { return OB_ING[q].n; });
-    var mids = names.slice(0, -1).join(', ') + (names.length > 1 ? ' И ' : '') + names[names.length - 1];
-    var openers = ['ПРИВЕТ! СДЕЛАЙ МНЕ СЭНДВИЧ!', 'ЭЙ, Я ГОЛОДНЫЙ! СДЕЛАЙ СЭНДВИЧ!', 'ХИ-ХИ! ХОЧУ СЭНДВИЧ!'];
-    var closers = ['ЖИВЕЕ, Я ГОЛОДНЫЙ!', 'НЕ ПЕРЕПУТАЙ, А ТО ОБИЖУСЬ!', 'ТОЛЬКО БЫСТРО!'];
-    ob.speech = openers[Math.floor(Math.random() * 3)] + ' СНАЧАЛА ХЛЕБ, ПОТОМ ' + mids + ', И СВЕРХУ ХЛЕБ. ' + closers[Math.floor(Math.random() * 3)];
+    var mids = names.slice(0, -1).join(', ') + (names.length > 1 ? (BHL.en ? ' AND ' : ' И ') : '') + names[names.length - 1];
+    var openers = [_L('ПРИВЕТ! СДЕЛАЙ МНЕ СЭНДВИЧ!'), _L('ЭЙ, Я ГОЛОДНЫЙ! СДЕЛАЙ СЭНДВИЧ!'), _L('ХИ-ХИ! ХОЧУ СЭНДВИЧ!')];
+    var closers = [_L('ЖИВЕЕ, Я ГОЛОДНЫЙ!'), _L('НЕ ПЕРЕПУТАЙ, А ТО ОБИЖУСЬ!'), _L('ТОЛЬКО БЫСТРО!')];
+    ob.speech = openers[Math.floor(Math.random() * 3)] + _L(' СНАЧАЛА ХЛЕБ, ПОТОМ ') + mids + _L(', И СВЕРХУ ХЛЕБ. ') + closers[Math.floor(Math.random() * 3)];
     ob.talkT = 0; ob.step = 0; ob.doneT = 0;
     var late2 = Math.max(0, state.hour - OB_START_HOUR);
     ob.timeMax = ob.orderT = (8 + 3.6 * ob.recipe.length) * (1 - 0.015 * late2); // more time to read, and lateness barely shrinks it
@@ -9528,7 +9529,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     } else obFail();
   }
   function obSuccess() {
-    ob.doneT = 1.5; ob.speech = 'ВКУСНО! СПАСИБО!'; ob.talkT = 0; sfx.obHappy();
+    ob.doneT = 1.5; ob.speech = _L('ВКУСНО! СПАСИБО!'); ob.talkT = 0; sfx.obHappy();
   }
   function obFail() {
     sfx.obFail(); sfx.obBlock();
@@ -9536,7 +9537,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     ob.blockT = 8 + Math.random() * 3; ob.sndT = 1.2;
     if (state.monitorOpen) closeMonitor(true);
     impactFlash(60); shakeT = Math.max(shakeT, 0.3);
-    obHideUI(); obSetBanner('КАМЕРЫ ЗАБЛОКИРОВАНЫ');
+    obHideUI(); obSetBanner(_L('КАМЕРЫ ЗАБЛОКИРОВАНЫ'));
   }
   function obStartEnter() {
     // he claws his way out of the office monitor and drops in front of the desk
@@ -9630,13 +9631,13 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       var spd = (ob.graceT > 0 ? 1.4 : 2.1 + 0.1 * late);
       if (hiddenSafe()) {
         var hx = 0.0 - ob.px, hz = -1.3 - ob.pz, hd = Math.sqrt(hx * hx + hz * hz);
-        if (hd < 1.7) { ob.killT += dt; if (ob.killT > 0.8) { gameOver('не накормил Обесити', 'Обесити'); return; } }
+        if (hd < 1.7) { ob.killT += dt; if (ob.killT > 0.8) { gameOver(_L('не накормил Обесити'), _L('Обесити')); return; } }
         else ob.killT = Math.max(0, ob.killT - dt);
         obGo(0.1, -0.6, spd, dt);
         return;
       }
       ob.killT = 0;
-      if (dist < 1.0 && ob.graceT <= 0) { gameOver('не накормил Обесити', 'Обесити'); return; }
+      if (dist < 1.0 && ob.graceT <= 0) { gameOver(_L('не накормил Обесити'), _L('Обесити')); return; }
       obGo(state.px, state.pz, spd, dt);
     }
   }
@@ -9812,7 +9813,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   var end = { kind: null, cv: null, ctx: null, W: 640, H: 360, t0: 0, last: 0, raf: 0, who: '', reason: '', hour: 0, snd: 0, conf: [], gUntil: 0, noise: document.createElement('canvas'), img: null };
   if (!BMP_FONT['$']) BMP_FONT['$'] = ['00100', '01111', '10100', '01110', '00101', '11110', '00100'];
   var bigCache = {}, bigN = 0;
-  function bigText(str, scale, color) {
+  function bigText(str, scale, color) { if (BHL.en) str = BHL.T(str);
     var key = str + '|' + scale + '|' + color; if (bigCache[key]) return bigCache[key];
     if (++bigN > 300) { bigCache = {}; bigN = 0; }
     var cw = 6 * scale, c = document.createElement('canvas'); c.width = Math.max(1, str.length * cw - scale); c.height = 7 * scale;
@@ -9884,7 +9885,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   }
   // кнопки конца ночи рисуются на холсте так же, как кнопки паузы и телефона (пиксельный шрифт, плоский цвет + фаска + жёсткая тень, ▶ и жёлтый текст при наведении).
   // Настоящие <button> лежат сверху невидимыми зонами клика (CSS .end-btns), их позиции считает endLayout.
-  var END_BTNS = { over: [{ id: 'btnRetry', label: 'ЕЩЁ РАЗ', primary: true }, { id: 'btnMenu', label: 'В МЕНЮ', primary: false }], win: [{ id: 'btnWinMenu', label: 'ДАЛЕЕ', primary: true }] };
+  var END_BTNS = { over: [{ id: 'btnRetry', label: _L('ЕЩЁ РАЗ'), primary: true }, { id: 'btnMenu', label: _L('В МЕНЮ'), primary: false }], win: [{ id: 'btnWinMenu', label: _L('ДАЛЕЕ'), primary: true }] };
   var END_BH = 24, END_BY = 306, END_BGAP = 14;
   function endLayout() {
     var defs = END_BTNS[end.kind], i, ws = [], total = -END_BGAP; end.btns = []; if (!defs) return;
@@ -9929,12 +9930,12 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       cx.fillStyle = 'rgba(200,0,30,0.12)'; cx.fillRect(0, 0, W, H);
     }
     // who caught you (typed out), why, and how far you got
-    if (t > 1.5) { endTxt('ТЕБЯ ПОЙМАЛ:', 2, '#a09098', null, 150); if (!end.st) { end.st = 1; sfx.endStamp(); } }
+    if (t > 1.5) { endTxt(_L('ТЕБЯ ПОЙМАЛ:'), 2, '#a09098', null, 150); if (!end.st) { end.st = 1; sfx.endStamp(); } }
     if (t > 1.8 && end.who) { var n = Math.min(end.who.length, Math.floor((t - 1.8) * 16)); if (n > (end.tn || 0)) { end.tn = n; sfx.endType(); } endTxt(end.who.substr(0, n), 4, '#e83850', null, 172, { ref: end.who, dx: 0 }); }
     var rl = end.reason ? endWrap(end.reason, 2, W - 28) : [], ry = (rl.length - 1) * 18;   /* длинная причина — в несколько строк (раньше уходила за края экрана) */
     if (t > 2.6) rl.forEach(function (ln, k) { endTxt(ln, 2, '#c8b8a0', null, 214 + k * 18); });
     if (t > 2.9 && end.esc) { endTxt(end.esc[0], 2, '#d8a850', null, 240 + ry); if (t > 3.1) endTxt(end.esc[1], 2, '#8a8090', null, 264 + ry); }
-    else if (t > 2.9) endTxt('ДОЖИЛ ДО ' + hourLabel(end.hour), 2, '#d8a850', null, 240 + ry);
+    else if (t > 2.9) endTxt(_L('ДОЖИЛ ДО ') + hourLabel(end.hour), 2, '#d8a850', null, 240 + ry);
     if (Math.random() < 0.06) { cx.fillStyle = 'rgba(0,0,0,0.18)'; cx.fillRect(0, 0, W, H); }
     endScan();
     return t > 3.2;
@@ -9970,7 +9971,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     cx.restore();
     endTxt('AM', S, settled ? gold : '#ffffff', x0 + slot + gap, cy, { so: 6 });
     cx.globalAlpha = 1;
-    if (t > 3.0) { endTxt(n6.win7 ? 'НОЧЬ 6 ПРОЙДЕНА' : n2.on ? (n2.n7 ? 'НОЧЬ 7 ПРОЙДЕНА' : n2.n5 ? 'НОЧЬ 5 ПРОЙДЕНА' : n2.n4 ? 'НОЧЬ 4 ПРОЙДЕНА' : n2.n3 ? 'НОЧЬ 3 ПРОЙДЕНА' : 'НОЧЬ 2 ПРОЙДЕНА') : 'НОЧЬ 1 ПРОЙДЕНА', 3, '#ffffff', null, 228, { sh: '#5a4010' }); if (!end.st) { end.st = 1; sfx.endStamp(); } }
+    if (t > 3.0) { endTxt(n6.win7 ? _L('НОЧЬ 6 ПРОЙДЕНА') : n2.on ? (n2.n7 ? _L('НОЧЬ 7 ПРОЙДЕНА') : n2.n5 ? _L('НОЧЬ 5 ПРОЙДЕНА') : n2.n4 ? _L('НОЧЬ 4 ПРОЙДЕНА') : n2.n3 ? _L('НОЧЬ 3 ПРОЙДЕНА') : _L('НОЧЬ 2 ПРОЙДЕНА')) : _L('НОЧЬ 1 ПРОЙДЕНА'), 3, '#ffffff', null, 228, { sh: '#5a4010' }); if (!end.st) { end.st = 1; sfx.endStamp(); } }
     endScan();
     return t > 4.2;
   }
@@ -9996,7 +9997,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     end.who = who || ''; end.reason = reason || ''; end.hour = state.hour || 0;
     if (kind === 'over' && esc.on) escMusStop(0.4);
     end.esc = kind === 'over' && esc.on ? escOverInfo() : kind === 'over' && n2.on && n2.esc ? n2EscOverInfo() : null;   // смерть в побеге: свои строки и кнопка
-    END_BTNS.over[0].label = end.esc ? 'С ЧЕКПОИНТА' : 'ЕЩЁ РАЗ'; if (el.btnRetry) el.btnRetry.textContent = END_BTNS.over[0].label + ' \u2197'; if (kind === 'over') endLayout();
+    END_BTNS.over[0].label = end.esc ? _L('С ЧЕКПОИНТА') : _L('ЕЩЁ РАЗ'); if (el.btnRetry) el.btnRetry.textContent = END_BTNS.over[0].label + ' \u2197'; if (kind === 'over') endLayout();
     var b = (kind === 'over' ? el.over : el.win).querySelector('.end-btns'); if (b) b.classList.add('hidden');
     if (kind === 'over') sfx.overStatic();
     if (!end.raf) end.raf = requestAnimationFrame(endFrame);
@@ -10023,7 +10024,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     state.dead = true; state.running = false; state.flashOn = false;
     if (state.monitorOpen) closeMonitor(true);
     blackoutOverlayHide(); sfx.fail(); obHideUI(); wormFxHide(); phantomHide();
-    var kind = who === 'Золотой Баддихоррор' ? 'q' : who === 'Гусеницы' ? 'g' : who === 'Сикссевен' ? 's' : who === 'Сова' ? 'w' : who === 'Обесити' ? 'o' : who === 'MIND2.exe' ? 'k' : (who === 'Bill Cipher' ? 'b' : (who === 'MINDER' ? 'm' : (who === 'Воук' ? 'v' : 'buddy')));
+    var kind = who === _L('Золотой Баддихоррор') ? 'q' : who === _L('Гусеницы') ? 'g' : who === _L('Сикссевен') ? 's' : who === _L('Сова') ? 'w' : who === _L('Обесити') ? 'o' : who === 'MIND2.exe' ? 'k' : (who === 'Bill Cipher' ? 'b' : (who === 'MINDER' ? 'm' : (who === _L('Воук') ? 'v' : 'buddy')));
     startScare(kind);
     state.scare.who = who; state.scare.reason = reason;
   }
@@ -10050,41 +10051,41 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   // субтитры: [когда показать, когда убрать (секунды от начала записи), текст]. Короткие фразы, разбитые по реальным паузам в голосе:
   // тайминги получены разметкой записи (паузы речи + слоги), а не на глаз. Если после замены записи съехало — пересними числа здесь.
   var PHONE_SUBS = [
-    [0.00, 1.44, "Привет, Глеб!"],
-    [1.60, 3.47, "Меня зовут Назар Филоненко,"],
-    [3.44, 5.89, "хотя на самом деле моё имя Арсен,"],
-    [5.86, 7.29, "но это не важно!"],
-    [7.26, 10.16, "Я тот, кто сидел тут до тебя."],
-    [10.13, 12.43, "Звоню один раз, слушай."],
-    [12.40, 15.81, "Энергия общая на двери и планшете,"],
-    [15.78, 18.27, "у фонарика своя батарейка:"],
-    [18.37, 20.81, "села, ставь на зарядку."],
-    [20.78, 24.78, "Двери держи открытыми, закрытые кушают энергию."],
-    [24.75, 28.25, "MIND2 проходит даже закрытую дверь."],
-    [28.22, 29.99, "Как только она в офисе,"],
-    [29.96, 32.44, "лезь под стол, пока не убежит."],
-    [32.41, 34.22, "Bill Cipher встаёт в тёмном проходе,"],
-    [34.19, 36.76, "фонарик его покажет."],
-    [36.95, 40.38, "Закрой дверь. Откроешь на шесть секунд, и всё."],
-    [40.35, 43.85, "Buddy Horror сидит на сцене, потом бежит в проход."],
-    [43.82, 46.23, "Закрой дверь, в которую он бежит,"],
-    [46.20, 47.65, "а лучше обе."],
-    [47.96, 50.51, "Миндер вылезает рядом с тобой."],
-    [50.67, 52.70, "Свети в него три раза."],
-    [52.67, 56.71, "Гусеницы не любят долгого света в коридор."],
-    [56.90, 59.05, "Вылезли, отведи фонарь."],
-    [59.22, 61.30, "Призрак вселяется в тебя."],
-    [61.40, 65.68, "Свети на него, а если вселился, жми кнопки ходьбы."],
-    [65.65, 68.52, "Обесити: услышишь звоночек,"],
-    [68.49, 73.07, "открой камеру и собери бутерброд по порядку с планшета."],
-    [73.22, 76.65, "Сова: замри и ничего не делай."],
-    [76.62, 79.15, "Воук: закрой дверь."],
-    [79.12, 81.64, "Если вошёл, лезь под стол."],
-    [81.61, 83.85, "Сикссевен идёт на шум."],
-    [83.82, 86.36, "Не бегай, лезь под стол."],
-    [86.33, 88.48, "Держись до шести. Ой, там..."],
-    [88.45, 91.37, "кто-то в дверь... (открой дверь, сука!)"],
-    [91.34, 92.99, "Ладно, пока!"]
+    [0.00, 1.44, _L("Привет, Глеб!")],
+    [1.60, 3.47, _L("Меня зовут Назар Филоненко,")],
+    [3.44, 5.89, _L("хотя на самом деле моё имя Арсен,")],
+    [5.86, 7.29, _L("но это не важно!")],
+    [7.26, 10.16, _L("Я тот, кто сидел тут до тебя.")],
+    [10.13, 12.43, _L("Звоню один раз, слушай.")],
+    [12.40, 15.81, _L("Энергия общая на двери и планшете,")],
+    [15.78, 18.27, _L("у фонарика своя батарейка:")],
+    [18.37, 20.81, _L("села, ставь на зарядку.")],
+    [20.78, 24.78, _L("Двери держи открытыми, закрытые кушают энергию.")],
+    [24.75, 28.25, _L("MIND2 проходит даже закрытую дверь.")],
+    [28.22, 29.99, _L("Как только она в офисе,")],
+    [29.96, 32.44, _L("лезь под стол, пока не убежит.")],
+    [32.41, 34.22, _L("Bill Cipher встаёт в тёмном проходе,")],
+    [34.19, 36.76, _L("фонарик его покажет.")],
+    [36.95, 40.38, _L("Закрой дверь. Откроешь на шесть секунд, и всё.")],
+    [40.35, 43.85, _L("Buddy Horror сидит на сцене, потом бежит в проход.")],
+    [43.82, 46.23, _L("Закрой дверь, в которую он бежит,")],
+    [46.20, 47.65, _L("а лучше обе.")],
+    [47.96, 50.51, _L("Миндер вылезает рядом с тобой.")],
+    [50.67, 52.70, _L("Свети в него три раза.")],
+    [52.67, 56.71, _L("Гусеницы не любят долгого света в коридор.")],
+    [56.90, 59.05, _L("Вылезли, отведи фонарь.")],
+    [59.22, 61.30, _L("Призрак вселяется в тебя.")],
+    [61.40, 65.68, _L("Свети на него, а если вселился, жми кнопки ходьбы.")],
+    [65.65, 68.52, _L("Обесити: услышишь звоночек,")],
+    [68.49, 73.07, _L("открой камеру и собери бутерброд по порядку с планшета.")],
+    [73.22, 76.65, _L("Сова: замри и ничего не делай.")],
+    [76.62, 79.15, _L("Воук: закрой дверь.")],
+    [79.12, 81.64, _L("Если вошёл, лезь под стол.")],
+    [81.61, 83.85, _L("Сикссевен идёт на шум.")],
+    [83.82, 86.36, _L("Не бегай, лезь под стол.")],
+    [86.33, 88.48, _L("Держись до шести. Ой, там...")],
+    [88.45, 91.37, _L("кто-то в дверь... (открой дверь, сука!)")],
+    [91.34, 92.99, _L("Ладно, пока!")]
   ];
   // phase: 'off' (обычная ночь) | 'ring' (звонит, ждём игрока) | 'call' (идёт разговор)
   var intro = { phase: 'off', ring: null, call: null, callT: 0, sub: -1, menu: false, menuEl: null, subText: '', btns: [], hover: null, subOffT: 0, hangPending: false, _mo: false };
@@ -10209,7 +10210,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       for (i = 0; i < lines.length; i++) c.drawImage(bmpText(lines[i], 2, '#f4ecd0'), px + ((pw - bmpWidth(lines[i], 2)) >> 1), py + 7 + i * lh);
     }
     if (intro.menu) {   // меню телефона: по центру чуть ниже прицела
-      var mx = (W - PM_W) >> 1, my = 140, title = intro.title || (intro.phase === 'ring' ? 'ТЕЛЕФОН ЗВОНИТ' : 'ИДЁТ ЗВОНОК');
+      var mx = (W - PM_W) >> 1, my = 140, title = intro.title || (intro.phase === 'ring' ? _L('ТЕЛЕФОН ЗВОНИТ') : _L('ИДЁТ ЗВОНОК'));
       hudBox(mx, my, PM_W, PM_H, c);
       c.drawImage(bmpText(title, 2, '#ffe890'), mx + ((PM_W - bmpWidth(title, 2)) >> 1), my + 10);
       for (i = 0; i < intro.btns.length; i++) introBtn(c, intro.btns[i]);
@@ -10237,8 +10238,8 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     introUi(); if (!intro.menuEl || !introActive()) return;
     var ring = intro.phase === 'ring', W = 640, H = 360, mx = (W - PM_W) >> 1, my = 140, gap = 12, bx = mx + ((PM_W - (PM_BW * 2 + gap)) >> 1), by = my + PM_H - PM_BH - 12;
     intro.btns = ring
-      ? [{ act: 'take', label: 'ВЗЯТЬ', primary: true }, { act: 'hang', label: 'СБРОСИТЬ', primary: false }]
-      : [{ act: 'hang', label: 'СБРОСИТЬ', primary: true }, { act: 'keep', label: 'СЛУШАТЬ ДАЛЬШЕ', primary: false }];
+      ? [{ act: 'take', label: _L('ВЗЯТЬ'), primary: true }, { act: 'hang', label: _L('СБРОСИТЬ'), primary: false }]
+      : [{ act: 'hang', label: _L('СБРОСИТЬ'), primary: true }, { act: 'keep', label: _L('СЛУШАТЬ ДАЛЬШЕ'), primary: false }];
     Array.prototype.forEach.call(intro.menuEl.querySelectorAll('button[data-act]'), function (btn) { btn.style.display = 'none'; });
     intro.btns.forEach(function (b, i) {
       b.x = bx + i * (PM_BW + gap); b.y = by; b.w = PM_BW; b.h = PM_BH;
@@ -10261,7 +10262,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   function startIntro() {
     intro.phase = 'ring'; intro.callT = 0; intro.sub = -1; intro.ring = null; intro.call = null;
     phone.lift = 0; phoneHandsetPose(0); phoneCordUpdate(); setSub('');
-    showStatus('ЗВОНИТ ТЕЛЕФОН — ПОДОЙДИ К НЕМУ И ЖМИ ЛКМ', 4);
+    showStatus(_L('ЗВОНИТ ТЕЛЕФОН — ПОДОЙДИ К НЕМУ И ЖМИ ЛКМ'), 4);
     callU.value = 1;   // ночь сразу начинается с синим фильтром (без плавного входа и без звука); спадает при сбросе/конце звонка
   }
   function introAbort() {   // тихо снять всё (рестарт, возврат в меню)
@@ -10288,7 +10289,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     sndPlay('callFxOff', 1);   // синий эффект (с первого гудка) начинает спадать
     intro.phase = 'off'; intro.sub = -1; closePhoneMenu(true); setSub('');
     if (phone.light) phone.light.intensity = 0;
-    showStatus('00:00 — СМЕНА НАЧАЛАСЬ', 2.5); sfx.shiftStart();
+    showStatus(_L('00:00 — СМЕНА НАЧАЛАСЬ'), 2.5); sfx.shiftStart();
     flTut.done = 0;   /* обучение фонарику — окном во время звонка (tutBox), см. hudDraw */
   }
   var introTintEl = null;
@@ -10378,7 +10379,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     el.camUI.classList.add('hidden'); el.flash.classList.add('hidden'); el.hud.classList.remove('hidden');
     if (el.tutorial) { el.tutorial.classList.add('hidden'); el.tutorial.style.display='none'; }
     if (el.interactHint) { el.interactHint.classList.add('hidden'); }
-    if (skipIntro) { showStatus('00:00 — СМЕНА НАЧАЛАСЬ', 2.5); sfx.shiftStart(); } else startIntro();   // после смерти звонок пропускается
+    if (skipIntro) { showStatus(_L('00:00 — СМЕНА НАЧАЛАСЬ'), 2.5); sfx.shiftStart(); } else startIntro();   // после смерти звонок пропускается
     updateHud();
   }
 
@@ -10398,7 +10399,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       var h = getHover();
       if (state.hiding && (!h || h.type !== 'hide')) { if (performance.now() - (state._hideT || 0) < 600) return; state._hideT = performance.now(); state.hiding = false; sfx.unhide(); return; } // click anywhere = crawl out
       if (!h) return;
-      if (state.hiding && h.type !== 'hide') { showStatus('СНАЧАЛА ВЫЛЕЗЬ ИЗ-ПОД СТОЛА', 1.2, true); sfx.deny(); return; }
+      if (state.hiding && h.type !== 'hide') { showStatus(_L('СНАЧАЛА ВЫЛЕЗЬ ИЗ-ПОД СТОЛА'), 1.2, true); sfx.deny(); return; }
       if (h.type === 'charger') {
         if (performance.now() - (state._chargeT || 0) < 500) return;   // нельзя спамить зарядкой
         state._chargeT = performance.now();
@@ -10447,7 +10448,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       if (esc.stage && !esc.dlg && (e.code === 'KeyS' || e.code === 'ArrowDown' || e.code === 'Backspace')) { e.preventDefault(); if (!e.repeat) escStageGo(false); return; }
       if (e.code === 'KeyE' || ((e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyZ') && (esc.dlg || esc.done))) { e.preventDefault(); if (!e.repeat) escClick(); return; }
       if (e.code === 'KeyR') { e.preventDefault(); if (!e.repeat) escCharge(); return; }
-      if (e.code === 'Space') { e.preventDefault(); if (!e.repeat && !esc.hide && !esc.vent) { if (state.batt > 0) { state.flashOn = !state.flashOn; if (state.flashOn) sfx.flashOn(); else sfx.flashOff(); } else { sfx.flashDead(); escToast('ФОНАРИК СЕЛ — ИЩИ БАТАРЕЙКИ', 1.8); } } return; }
+      if (e.code === 'Space') { e.preventDefault(); if (!e.repeat && !esc.hide && !esc.vent) { if (state.batt > 0) { state.flashOn = !state.flashOn; if (state.flashOn) sfx.flashOn(); else sfx.flashOff(); } else { sfx.flashDead(); escToast(_L('ФОНАРИК СЕЛ — ИЩИ БАТАРЕЙКИ'), 1.8); } } return; }
     }
     if (!e.repeat && (e.code === 'KeyW' || e.code === 'KeyA' || e.code === 'KeyS' || e.code === 'KeyD')) phantomMash();
     if (e.code === 'Escape' && phoneMenuOpen()) { closePhoneMenu(); return; }
@@ -10495,7 +10496,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     pxGlowDraw(c, PL.pg, Math.round((0.86 + 0.14 * Math.sin(t * 1.7)) * 16) / 16);
     plNoise(c, now, 0.04);   // едва заметный белый снег, как в меню (но без всплесков и без шипения)
     // prologueCkpt — ПРОДОЛЖИТЬ с чекпоинта пролога (раньше писало «НОЧЬ 1»)
-    var tt = PL.kind === 'n6' ? __dv.n6LoadTitle() : PL.kind === 'news' ? 'ПРОЛОГ' : (PL.kind === 'prologue' || PL.kind === 'prologueCkpt') ? 'ВЕЧЕР ПЕРЕД НОЧЬЮ 1' : (PL.kind === 'escape' ? 'НОЧЬ 1: ПОБЕГ' : PL.kind === 'home' ? 'УТРО: ДОМ' : PL.kind === 'day2' ? 'ВЕЧЕР ПЕРЕД НОЧЬЮ 2' : PL.kind === 'escape2' ? 'НОЧЬ 2: ПОБЕГ' : PL.kind === 'home2' ? 'УТРО ПОСЛЕ НОЧИ 2' : PL.kind === 'day3' ? 'ВЕЧЕР ПЕРЕД НОЧЬЮ 3' : PL.kind === 'escape3' ? 'НОЧЬ 3: ПОБЕГ' : PL.kind === 'home3' ? 'УТРО ПОСЛЕ НОЧИ 3' : PL.kind === 'day4' ? 'ВЕЧЕР ПЕРЕД НОЧЬЮ 4' : PL.kind === 'escape4' ? 'НОЧЬ 4: ПОБЕГ' : PL.kind === 'home4' ? 'УТРО ПОСЛЕ НОЧИ 4' : PL.kind === 'day5' ? 'ВЕЧЕР ПЕРЕД НОЧЬЮ 5' : PL.kind === 'escape5' ? 'НОЧЬ 5: ПОБЕГ' : (PL.kind === 'boss5' || PL.kind === 'fin5') ? 'НИЖНИЙ ПАВИЛЬОН' : (PL.kind === 'night5' || PL.kind === 'night5retry') ? 'НОЧЬ 5' : (PL.kind === 'night4' || PL.kind === 'night4retry') ? 'НОЧЬ 4' : (PL.kind === 'night3' || PL.kind === 'night3retry') ? 'НОЧЬ 3' : (PL.kind === 'night2' || PL.kind === 'night2retry') ? 'НОЧЬ 2' : 'НОЧЬ 1'), ts = 3; c.drawImage(bmpText(tt, ts, '#b9b0b3'), (W - bmpWidth(tt, ts)) >> 1, 142);
+    var tt = PL.kind === 'n6' ? __dv.n6LoadTitle() : PL.kind === 'news' ? _L('ПРОЛОГ') : (PL.kind === 'prologue' || PL.kind === 'prologueCkpt') ? _L('ВЕЧЕР ПЕРЕД НОЧЬЮ 1') : (PL.kind === 'escape' ? _L('НОЧЬ 1: ПОБЕГ') : PL.kind === 'home' ? _L('УТРО: ДОМ') : PL.kind === 'day2' ? _L('ВЕЧЕР ПЕРЕД НОЧЬЮ 2') : PL.kind === 'escape2' ? _L('НОЧЬ 2: ПОБЕГ') : PL.kind === 'home2' ? _L('УТРО ПОСЛЕ НОЧИ 2') : PL.kind === 'day3' ? _L('ВЕЧЕР ПЕРЕД НОЧЬЮ 3') : PL.kind === 'escape3' ? _L('НОЧЬ 3: ПОБЕГ') : PL.kind === 'home3' ? _L('УТРО ПОСЛЕ НОЧИ 3') : PL.kind === 'day4' ? _L('ВЕЧЕР ПЕРЕД НОЧЬЮ 4') : PL.kind === 'escape4' ? _L('НОЧЬ 4: ПОБЕГ') : PL.kind === 'home4' ? _L('УТРО ПОСЛЕ НОЧИ 4') : PL.kind === 'day5' ? _L('ВЕЧЕР ПЕРЕД НОЧЬЮ 5') : PL.kind === 'escape5' ? _L('НОЧЬ 5: ПОБЕГ') : (PL.kind === 'boss5' || PL.kind === 'fin5') ? _L('НИЖНИЙ ПАВИЛЬОН') : (PL.kind === 'night5' || PL.kind === 'night5retry') ? _L('НОЧЬ 5') : (PL.kind === 'night4' || PL.kind === 'night4retry') ? _L('НОЧЬ 4') : (PL.kind === 'night3' || PL.kind === 'night3retry') ? _L('НОЧЬ 3') : (PL.kind === 'night2' || PL.kind === 'night2retry') ? _L('НОЧЬ 2') : _L('НОЧЬ 1')), ts = 3; c.drawImage(bmpText(tt, ts, '#b9b0b3'), (W - bmpWidth(tt, ts)) >> 1, 142);
     var bw = 280, bh = 12, bx = (W - bw) >> 1, by = 206;   // полоска: утопленная рамка + косые красные полосы, которые бегут
     c.fillStyle = 'rgba(170,16,26,0.16)'; c.fillRect(bx - 3, by - 3, bw + 6, bh + 6);
     c.fillStyle = '#6a6a6a'; c.fillRect(bx, by, bw, 2); c.fillRect(bx, by, 2, bh);
@@ -10503,8 +10504,8 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     c.fillStyle = '#0c0a0c'; c.fillRect(bx + 2, by + 2, bw - 4, bh - 4);
     var iw = bw - 4, fw = Math.min(iw, Math.round(iw * PL.shown / 4) * 4);
     if (fw > 0) { c.save(); c.beginPath(); c.rect(bx + 2, by + 2, fw, bh - 4); c.clip(); c.translate(-((t * 24) % 16), 0); c.fillStyle = plStripes(); c.fillRect(bx + 2, by + 2, fw + 16, bh - 4); c.restore(); }
-    var dots = '...'.slice(0, Math.floor(t * 2.8) % 4), lt = 'ЗАГРУЗКА...';
-    c.drawImage(bmpText('ЗАГРУЗКА' + dots, 1, '#a39a9c'), (W - bmpWidth(lt, 1)) >> 1, by + 22);
+    var dots = '...'.slice(0, Math.floor(t * 2.8) % 4), lt = _L('ЗАГРУЗКА...');
+    c.drawImage(bmpText(_L('ЗАГРУЗКА') + dots, 1, '#a39a9c'), (W - bmpWidth(lt, 1)) >> 1, by + 22);
     var pt = Math.round(PL.shown * 100) + '%'; c.drawImage(bmpText(pt, 1, '#6f6668'), (W - bmpWidth(pt, 1)) >> 1, by + 36);
     if (PL.label) c.drawImage(bmpText(PL.label, 1, '#4a4244'), (W - bmpWidth(PL.label, 1)) >> 1, by + 52);
     c.fillStyle = 'rgba(255,255,255,0.03)'; c.fillRect(0, (now * 0.05) % (H + 20) - 20, W, 14);   // бегущая полоса ЭЛТ
@@ -10562,7 +10563,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     PL.cv.style.opacity = '1'; PL.cv.classList.remove('hidden'); plDraw(PL.t0); plAmbTry();
     PL.raf = requestAnimationFrame(plLoop);
     var total = 0, k = 0, base = 0; steps.forEach(function (st) { total += st.w; });
-    function fail(err) { console.error(err); plHide(); el.boot.classList.remove('hidden'); alert('Ошибка запуска: ' + (err && err.message ? err.message : err)); }
+    function fail(err) { console.error(err); plHide(); el.boot.classList.remove('hidden'); alert(_L('Ошибка запуска: ') + (err && err.message ? err.message : err)); }
     function finish() {   // все этапы сделаны: ждём, пока полоска дойдёт до 100% (минимальное время), и стартуем ночь
       PL.target = 1;
       (function wait() {
@@ -10599,9 +10600,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (kind !== 'escape') escCleanup();
     aptAmbStop(0.3); try { pcMusic('stop'); pcAmb(null); } catch (e) {}   // никаких звуков пролога в лоадере ночи
     plRun(kind, [
-      { label: 'ЗВУКИ', w: 0.30, wait: function () { return sndPending <= 0; }, prog: function () { return sndTotal ? 1 - sndPending / sndTotal : 1; } },
-      { label: 'СЦЕНА', w: 0.40, fn: function () { if (!renderer) initThree(); } },
-      { label: 'ШЕЙДЕРЫ', w: 0.30, fn: function () {
+      { label: _L('ЗВУКИ'), w: 0.30, wait: function () { return sndPending <= 0; }, prog: function () { return sndTotal ? 1 - sndPending / sndTotal : 1; } },
+      { label: _L('СЦЕНА'), w: 0.40, fn: function () { if (!renderer) initThree(); } },
+      { label: _L('ШЕЙДЕРЫ'), w: 0.30, fn: function () {
         try { if (renderer && scene && camera) renderer.compile(scene, camera); } catch (e) {}
         try { if (camRenderer && scene && camCamera) camRenderer.compile(scene, camCamera); } catch (e) {}
       } }
@@ -10650,22 +10651,22 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
 
   var MN = { on: false, cv: null, ctx: null, W: 640, H: 360, LX: 30, sel: 0, hover: -1, vol: false, items: [], raf: 0, last: 0, t: 0, glTried: false, gl: null, glErr: 0,
     ev: null, nextEv: 1.2, twitch: null, statics: 0, dark: 0, gl2: 0, titleJit: 0, press: -1, noise: document.createElement('canvas'), noiseImg: null };
-  var MN_TITLE = [['ПЯТЬ НОЧЕЙ', 4], ['С БАДИХОРРОРОМ', 4]];
-  var MN_VOLS = [['master', 'ОБЩАЯ'], ['sfx', 'ЗВУКИ'], ['music', 'МУЗЫКА'], ['amb', 'ФОН']];
+  var MN_TITLE = [[_L('ПЯТЬ НОЧЕЙ'), 4], [_L('С БАДИХОРРОРОМ'), 4]];
+  var MN_VOLS = [['master', _L('ОБЩАЯ')], ['sfx', _L('ЗВУКИ')], ['music', _L('МУЗЫКА')], ['amb', _L('ФОН')]];
 
   // ---- строки меню: обычные пункты или панель громкости ----
   function mnRows() {
     var rows = [], i, y, LX = MN.LX;
     if (!MN.vol) {
-      var defs = [['new', 'НОВАЯ ИГРА', false], ['cont', 'ПРОДОЛЖИТЬ', (!save.played || save.stage === 'done') && !save.n6act], ['fs', 'ПОЛНЫЙ ЭКРАН', false], ['vol', 'ГРОМКОСТЬ', false]];
-      if (save.gameDone) defs.splice(2, 0, ['hard', 'СЛОЖНАЯ НОЧЬ', false]);   /* N5-HARD: открывается после титров (пока заглушка) */
+      var defs = [['new', _L('НОВАЯ ИГРА'), false], ['cont', _L('ПРОДОЛЖИТЬ'), (!save.played || save.stage === 'done') && !save.n6act], ['fs', _L('ПОЛНЫЙ ЭКРАН'), false], ['vol', _L('ГРОМКОСТЬ'), false]];
+      if (save.gameDone) defs.splice(2, 0, ['hard', _L('СЛОЖНАЯ НОЧЬ'), false]);   /* N5-HARD: открывается после титров (пока заглушка) */
       for (i = 0; i < defs.length; i++) rows.push({ id: defs[i][0], label: defs[i][1], disabled: defs[i][2], x: LX, y: 184 + i * 32, w: 44 + bmpWidth(defs[i][1], 3) + (defs[i][2] ? 90 : 0), h: 26 });
     } else {
       for (i = 0; i < MN_VOLS.length; i++) {
         y = 182 + i * 27;
         rows.push({ id: 'sl', key: MN_VOLS[i][0], label: MN_VOLS[i][1], disabled: false, x: LX, y: y, w: 44 + 104 + 150 + 60, h: 24, sl: { key: MN_VOLS[i][0], label: MN_VOLS[i][1], lx: LX + 36, x: LX + 36 + 104, y: y + 7, w: 150, px: LX + 36 + 104 + 150 + 8 + bmpWidth('100%', 2) } });
       }
-      rows.push({ id: 'back', label: 'НАЗАД', disabled: false, x: LX, y: 182 + 4 * 27 + 4, w: 44 + bmpWidth('НАЗАД', 3), h: 26 });
+      rows.push({ id: 'back', label: _L('НАЗАД'), disabled: false, x: LX, y: 182 + 4 * 27 + 4, w: 44 + bmpWidth(_L('НАЗАД'), 3), h: 26 });
     }
     return rows;
   }
@@ -11081,8 +11082,8 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       if (r.sl) { pzSlider(c, r.sl); }
       else {
         mnGlow(c, r.label, 3, col, '#a8c060', r.x + 40 + o, r.y + 2 + o, sel && !r.disabled ? 1 : 0);
-        if (r.disabled) c.drawImage(bmpText('(ПУСТО)', 2, '#4a4a40'), r.x + 40 + bmpWidth(r.label, 3) + 10, r.y + 6);
-        if (r.id === 'hard' && MN.hardT > MN.t) c.drawImage(bmpText('СКОРО...', 2, Math.floor(MN.t * 6) % 2 ? '#ff6a5a' : '#c04038'), r.x + 40 + bmpWidth(r.label, 3) + 12, r.y + 6);   /* N5-HARDTXT */ if (MN.conf && MN.conf.id === r.id && MN.conf.t > MN.t) c.drawImage(bmpText('ВЫ УВЕРЕНЫ?', 2, Math.floor(MN.t * 4) % 2 ? '#ff6a5a' : '#c04038'), r.x + 40 + bmpWidth(r.label, 3) + 12, r.y + 6);
+        if (r.disabled) c.drawImage(bmpText(_L('(ПУСТО)'), 2, '#4a4a40'), r.x + 40 + bmpWidth(r.label, 3) + 10, r.y + 6);
+        if (r.id === 'hard' && MN.hardT > MN.t) c.drawImage(bmpText(_L('СКОРО...'), 2, Math.floor(MN.t * 6) % 2 ? '#ff6a5a' : '#c04038'), r.x + 40 + bmpWidth(r.label, 3) + 12, r.y + 6);   /* N5-HARDTXT */ if (MN.conf && MN.conf.id === r.id && MN.conf.t > MN.t) c.drawImage(bmpText(_L('ВЫ УВЕРЕНЫ?'), 2, Math.floor(MN.t * 4) % 2 ? '#ff6a5a' : '#c04038'), r.x + 40 + bmpWidth(r.label, 3) + 12, r.y + 6);
       }
     }
     // подвал, как в FNaF (там «v 1.13» и «©2014 Scott Cawthon»): подписи справа снизу
@@ -11293,7 +11294,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       var k = gold.t / GOLD_KILL_T, P = m.userData.parts, t = gold.t;
       var lit = gold.a > 0.5 && state.flashOn && flashHitsEnemy({ x: gold.x, y: 1, z: gold.z });
       if (state.monitorOpen || state.hiding || lit) { goldDismiss(); return; }
-      if (gold.t >= GOLD_KILL_T) { gameOver('Он просто сидел и ждал.', 'Золотой Баддихоррор'); return; }
+      if (gold.t >= GOLD_KILL_T) { gameOver(_L('Он просто сидел и ждал.'), _L('Золотой Баддихоррор')); return; }
       // плавное появление: мерцающее проявление ~2.4 с, пока голова медленно поднимается из «обморока»
       var ap = Math.min(1, t / 2.4), ease = ap * ap * (3 - 2 * ap);
       goldSetA(ap < 1 ? ease * (Math.random() < 0.12 * (1 - ap) ? 0.35 : 1) : 1);
@@ -11442,10 +11443,10 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     c.clearRect(0, 0, W, H);
     c.fillStyle = 'rgba(0,0,0,0.72)'; c.fillRect(0, 0, W, H);
     hudBox(L.x, L.y, L.w, L.h, c);
-    t = 'ПАУЗА'; c.drawImage(bmpText(t, 4, '#f4e0a0'), L.x + ((L.w - bmpWidth(t, 4)) >> 1), L.y + 12);
+    t = _L('ПАУЗА'); c.drawImage(bmpText(t, 4, '#f4e0a0'), L.x + ((L.w - bmpWidth(t, 4)) >> 1), L.y + 12);
     c.fillStyle = '#000'; c.fillRect((W >> 1) - 7, L.y + 53, 6, 12); c.fillRect((W >> 1) + 3, L.y + 53, 6, 12);   // значок паузы (тень)
     c.fillStyle = '#c03050'; c.fillRect((W >> 1) - 8, L.y + 52, 6, 12); c.fillRect((W >> 1) + 2, L.y + 52, 6, 12);
-    t = 'ИГРА НА ПАУЗЕ'; c.drawImage(bmpText(t, 2, '#9a8890'), L.x + ((L.w - bmpWidth(t, 2)) >> 1), L.y + 70);
+    t = _L('ИГРА НА ПАУЗЕ'); c.drawImage(bmpText(t, 2, '#9a8890'), L.x + ((L.w - bmpWidth(t, 2)) >> 1), L.y + 70);
     if (pz.volOpen && pz.vp) {   // панель громкости: утопленная рамка, как плашка с правилами в меню
       var p = pz.vp;
       c.fillStyle = '#0a0408'; c.fillRect(p.x, p.y, p.w, p.h);
@@ -11454,7 +11455,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     }
     for (i = 0; i < pz.btns.length; i++) pzBtn(c, pz.btns[i]);
     for (i = 0; i < pz.sls.length; i++) if (pz.volOpen) pzSlider(c, pz.sls[i]);
-    if (!pz.volOpen) { t = 'X — ПРОДОЛЖИТЬ'; c.drawImage(bmpText(t, 2, '#7a6878'), (W - bmpWidth(t, 2)) >> 1, H - 15); }
+    if (!pz.volOpen) { t = _L('X — ПРОДОЛЖИТЬ'); c.drawImage(bmpText(t, 2, '#7a6878'), (W - bmpWidth(t, 2)) >> 1, H - 15); }
   }
   function pzLayout() {
     if (!pz.host) return;
@@ -11462,16 +11463,16 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var px = (W - PZ_PW) >> 1, py = (H - ph) >> 1, bx = (W - PZ_BW) >> 1, y = py + 94;
     pz.L = { x: px, y: py, w: PZ_PW, h: ph }; pz.btns = []; pz.sls = []; pz.vp = null;
     function add(act, label, primary) { pz.btns.push({ act: act, label: label, primary: primary, x: bx, y: y, w: PZ_BW, h: BH }); y += BH + GAP; }
-    add('resume', 'ПРОДОЛЖИТЬ', true);
-    add('fs', pzIsFs() ? 'ОКОННЫЙ РЕЖИМ' : 'ПОЛНЫЙ ЭКРАН', false);
-    add('vol', 'ГРОМКОСТЬ', false);
+    add('resume', _L('ПРОДОЛЖИТЬ'), true);
+    add('fs', pzIsFs() ? _L('ОКОННЫЙ РЕЖИМ') : _L('ПОЛНЫЙ ЭКРАН'), false);
+    add('vol', _L('ГРОМКОСТЬ'), false);
     if (pz.volOpen) {
       pz.vp = { x: bx, y: y, w: PZ_BW, h: PZ_VOLH };
-      var rows = [['master', 'ОБЩАЯ'], ['sfx', 'ЗВУКИ'], ['music', 'МУЗЫКА'], ['amb', 'ФОН']], k;
+      var rows = [['master', _L('ОБЩАЯ')], ['sfx', _L('ЗВУКИ')], ['music', _L('МУЗЫКА')], ['amb', _L('ФОН')]], k;
       for (k = 0; k < rows.length; k++) pz.sls.push({ key: rows[k][0], label: rows[k][1], lx: bx + 8, x: bx + 86, y: y + 8 + k * 18, w: 112, px: bx + PZ_BW - 8 });
       y += PZ_VOLH + GAP;
     }
-    add('menu', 'В МЕНЮ', false);
+    add('menu', _L('В МЕНЮ'), false);
     var host = pz.host, i, h;
     host.innerHTML = '';
     function place(el, r) { el.style.left = (r.x / W * 100) + '%'; el.style.top = (r.y / H * 100) + '%'; el.style.width = (r.w / W * 100) + '%'; el.style.height = (r.h / H * 100) + '%'; }
@@ -11569,46 +11570,46 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   //  Чекпоинт: save.stage = 'prologue' до выхода в дверь; пока он стоит, ПРОДОЛЖИТЬ из меню возвращает в пролог.
   // ===================================================================================================
   var aptRoot = null, APT_COLLIDERS = [];
-  var APT_PROMPT = { aptpc: 'ЛКМ — ПОИГРАТЬ НА КОМПЕ', aptdress: 'ЛКМ — ОДЕТЬСЯ', aptphone: 'ЛКМ — ВЗЯТЬ ТЕЛЕФОН', aptkeys: 'ЛКМ — ВЗЯТЬ КЛЮЧИ', aptcoffee: 'ЛКМ — ВЫПИТЬ КОФЕ' };
-  var APT_TASKS = [['curtains', 'ОТКРЫТЬ ШТОРЫ'], ['dress', 'ОДЕТЬСЯ'], ['phone', 'ВЗЯТЬ ТЕЛЕФОН'], ['keys', 'ВЗЯТЬ КЛЮЧИ'], ['coffee', 'ВЫПИТЬ КОФЕ']];
+  var APT_PROMPT = { aptpc: _L('ЛКМ — ПОИГРАТЬ НА КОМПЕ'), aptdress: _L('ЛКМ — ОДЕТЬСЯ'), aptphone: _L('ЛКМ — ВЗЯТЬ ТЕЛЕФОН'), aptkeys: _L('ЛКМ — ВЗЯТЬ КЛЮЧИ'), aptcoffee: _L('ЛКМ — ВЫПИТЬ КОФЕ') };
+  var APT_TASKS = [['curtains', _L('ОТКРЫТЬ ШТОРЫ')], ['dress', _L('ОДЕТЬСЯ')], ['phone', _L('ВЗЯТЬ ТЕЛЕФОН')], ['keys', _L('ВЗЯТЬ КЛЮЧИ')], ['coffee', _L('ВЫПИТЬ КОФЕ')]];
   var APT_WAKE = [   // Глеб ещё лежит в кровати
-    'Бззз... Да встаю я, встаю.',
-    'Сегодня первый день на новой работе. Надо закрывать долги.',
-    'Позвали охранником в какой-то датацентр. Там целый офис, где все вайбкодят. Что это вообще такое?',
-    'Ну, я согласился. В Монетке мне отказали, так что выбор был небогатый.',
-    'А Настенька меня как партнера не любит. С этим пока ничего не поделаешь...',
-    'Работа странная, конечно. Но вдруг получится.',
-    'Все. Подъем, Глеб.'
+    _L('Бззз... Да встаю я, встаю.'),
+    _L('Сегодня первый день на новой работе. Надо закрывать долги.'),
+    _L('Позвали охранником в какой-то датацентр. Там целый офис, где все вайбкодят. Что это вообще такое?'),
+    _L('Ну, я согласился. В Монетке мне отказали, так что выбор был небогатый.'),
+    _L('А Настенька меня как партнера не любит. С этим пока ничего не поделаешь...'),
+    _L('Работа странная, конечно. Но вдруг получится.'),
+    _L('Все. Подъем, Глеб.')
   ];
   var APT_LINES = {
-    curtains: 'Шторы. За окном уже вечереет. Серо, как всегда.',
-    dress: 'Форма. Села нормально. Почти.',
-    phone: 'Телефон. Живой, уже хорошо.',
-    keys: 'Ключи. Без них обратно не попаду.',
-    coffee: 'Кофе. Без него я не человек. С ним тоже не очень.'
+    curtains: _L('Шторы. За окном уже вечереет. Серо, как всегда.'),
+    dress: _L('Форма. Села нормально. Почти.'),
+    phone: _L('Телефон. Живой, уже хорошо.'),
+    keys: _L('Ключи. Без них обратно не попаду.'),
+    coffee: _L('Кофе. Без него я не человек. С ним тоже не очень.')
   };
   // Осмотр в квартире (после обучения): l — первый раз, r — при повторных кликах (по кругу), s — звук, t — подпись «ЛКМ — ...»
   var APT_LOOK = {
-    nphone: { t: 'ОСМОТРЕТЬ ТЕЛЕФОН', s: 'd5NightPhone', l: ['Телефон с поста.'], r: null },   // вечер 5 (реплики — DAY2_LOOK.nphone цикла 4)
-    bed: { t: 'ОСМОТРЕТЬ КРОВАТЬ', s: 'aptLookBed', l: ['Кровать. Ещё тёплая.', 'Пять минут... Нет. Первый день. Нельзя.'], r: [['Не смотри на неё, Глеб. Она тебя заманивает.']] },
-    window: { t: 'ВЫГЛЯНУТЬ В ОКНО', s: 'aptLookCurtain', l: ['За окном серо. Как всегда.', 'Где-то там этот датацентр. Говорят, у них свет не гаснет даже ночью.'], r: [['Голубь на подоконнике смотрит на меня с жалостью.'], ['Небо такое, будто тоже не выспалось.']] },
-    poster: { t: 'ОСМОТРЕТЬ ПОСТЕР', s: 'aptLookPaper', l: ['Постер с концерта, на который я так и не попал.', 'Билет отдал Настеньке. Она сходила. С другим.'], r: [['Хорошая была группа. Наверное.']] },
-    clock: { t: 'ПОСМОТРЕТЬ НА ЧАСЫ', s: 'aptLookClock', l: ['Часы спешат на десять минут. Специально, чтобы не опаздывать.', 'Всё равно опаздываю. Просто с запасом.'], r: [['Тик-так. Долги сами себя не закроют.']] },
-    fridge: { t: 'ОТКРЫТЬ ХОЛОДИЛЬНИК', s: 'aptLookFridge', l: ['В холодильнике: полбатона, горчица и надежда.', 'Первую зарплату - на продукты. И на долги. В основном на долги.'], r: [['Горчица всё ещё там. Надежда - уже не уверен.'], ['Если долго смотреть в холодильник, еда не появится. Я проверял.']] },
-    trash: { t: 'ОСМОТРЕТЬ ВЕДРО', s: 'aptLookTrash', l: ['Мусор. Вынесу вечером.', 'Я это говорю уже неделю.'], r: [['Там письмо из банка. Пусть лежит, где лежит.']] },
-    mugs: { t: 'ОСМОТРЕТЬ ПОЛКУ', s: 'aptLookMugs', l: ['Кружки. Синяя - моя.', 'Красную оставила Настенька. Не выкидываю. Мало ли.'], r: [['Жёлтая - для гостей. Гостей не было с прошлого года.']] },
-    sofa: { t: 'ОСМОТРЕТЬ ДИВАН', s: 'aptLookSofa', l: ['Диван. На нём я листал вакансии.', 'Вакансии заканчивались быстрее, чем деньги. Хотя деньги тоже старались.'], r: [['Под подушкой двадцать рублей. Богатею.'], ['Пружина в середине кусается. Сижу всегда с краю.']] },
-    paper: { t: 'ПОЧИТАТЬ ГАЗЕТУ', s: 'aptLookPaper', l: ['Газета с объявлениями. Обведено одно:', '«ОХРАННИК В ДАТАЦЕНТР. НОЧНЫЕ СМЕНЫ. ОПЫТ НЕ ВАЖЕН. ПЛАТИМ СРАЗУ».', '«Опыт не важен». Вот это и смущает.'], r: [['Ниже мелким шрифтом: «Администрация не несёт ответственности».', 'За что - не написано.']] },
-    floorlamp: { t: 'ТОРШЕР', s: 'aptLampClick', lamp: 'fl' },
-    plant: { t: 'ОСМОТРЕТЬ ФИКУС', s: 'aptLookPlant', l: ['Фикус. Единственный в квартире, кто от меня ничего не хочет.'], r: [['Полил бы, но воды в кружке нет. И кружки чистой нет.']] },
-    plant2: { t: 'ОСМОТРЕТЬ РАСТЕНИЕ', s: 'aptLookPlant', l: ['Это растение мне подарили на новоселье.', 'Не знаю, как оно называется. Оно, похоже, тоже не знает, как зовут меня.'], r: [['Живое. Уже лучше, чем я в семь утра.']] },
-    books: { t: 'ОСМОТРЕТЬ КНИГИ', s: 'aptLookBook', l: ['«Как найти работу за 30 дней». Прочитал за 31.', 'Рядом учебник по программированию. Открывал один раз.', 'Теперь, говорят, все вайбкодят. Видимо, и не надо было.'], r: [['«Охрана объектов. Пособие». Купил вчера. Сегодня прочитаю. Наверное.']] },
-    tablet: { t: 'ПОСМОТРЕТЬ ПЛАНШЕТ', s: 'aptLookTablet', l: ['Вчера искал отзывы про этот датацентр.', 'Отзывов ноль. Был один: «НЕ БЕРИТЕ ТРУБКУ ПОСЛЕ ШЕСТИ». Потом его удалили.', 'Наверное, шутка. Наверное.'], r: [['Батарея 3%. Как и я.']] },
-    shoes: { t: 'ОСМОТРЕТЬ ТАПОЧКИ', s: 'aptLookCloth', l: ['Розовые тапочки Настеньки.', 'Забыла, когда уходила. Или оставила специально. Я не спрашивал.'], r: [['Пусть стоят. Им тут нравится.']] },
-    picture: { t: 'ОСМОТРЕТЬ КАРТИНУ', s: 'aptLookPicture', l: ['Картина с озером. Висела тут ещё до меня.', 'Иногда кажется, что на берегу кто-то стоит.', '...Нет. Это куст. Это просто куст.'], r: [['Куст. Определённо куст.'], ['Сегодня куст стоит чуть ближе к воде. Или мне кажется.']] },
-    note: { t: 'ПРОЧИТАТЬ ЗАПИСКУ', s: 'aptLookPaper', l: ['Стикер на столе. Мой почерк:', '«НАЗАР? АРСЕН? ПЕРЕЗВОНИТЬ».', 'Не помню, когда это писал. И кто это вообще.'], r: [['На обратной стороне: «ДВЕРИ ЕДЯТ ЭНЕРГИЮ». Что?']] },
-    desklamp: { t: 'НАСТОЛЬНАЯ ЛАМПА', s: 'aptLampClick', lamp: 'dl' },
-    sys: { t: 'ОСМОТРЕТЬ СИСТЕМНИК', s: 'aptLookPc', l: ['Системник гудит как самолёт на взлёте.', 'Зато тянет игры. Одну. Какую-то.'], r: [['Внутри пыли больше, чем железа. Зато тепло.']] }
+    nphone: { t: _L('ОСМОТРЕТЬ ТЕЛЕФОН'), s: 'd5NightPhone', l: [_L('Телефон с поста.')], r: null },   // вечер 5 (реплики — DAY2_LOOK.nphone цикла 4)
+    bed: { t: _L('ОСМОТРЕТЬ КРОВАТЬ'), s: 'aptLookBed', l: [_L('Кровать. Ещё тёплая.'), _L('Пять минут... Нет. Первый день. Нельзя.')], r: [[_L('Не смотри на неё, Глеб. Она тебя заманивает.')]] },
+    window: { t: _L('ВЫГЛЯНУТЬ В ОКНО'), s: 'aptLookCurtain', l: [_L('За окном серо. Как всегда.'), _L('Где-то там этот датацентр. Говорят, у них свет не гаснет даже ночью.')], r: [[_L('Голубь на подоконнике смотрит на меня с жалостью.')], [_L('Небо такое, будто тоже не выспалось.')]] },
+    poster: { t: _L('ОСМОТРЕТЬ ПОСТЕР'), s: 'aptLookPaper', l: [_L('Постер с концерта, на который я так и не попал.'), _L('Билет отдал Настеньке. Она сходила. С другим.')], r: [[_L('Хорошая была группа. Наверное.')]] },
+    clock: { t: _L('ПОСМОТРЕТЬ НА ЧАСЫ'), s: 'aptLookClock', l: [_L('Часы спешат на десять минут. Специально, чтобы не опаздывать.'), _L('Всё равно опаздываю. Просто с запасом.')], r: [[_L('Тик-так. Долги сами себя не закроют.')]] },
+    fridge: { t: _L('ОТКРЫТЬ ХОЛОДИЛЬНИК'), s: 'aptLookFridge', l: [_L('В холодильнике: полбатона, горчица и надежда.'), _L('Первую зарплату - на продукты. И на долги. В основном на долги.')], r: [[_L('Горчица всё ещё там. Надежда - уже не уверен.')], [_L('Если долго смотреть в холодильник, еда не появится. Я проверял.')]] },
+    trash: { t: _L('ОСМОТРЕТЬ ВЕДРО'), s: 'aptLookTrash', l: [_L('Мусор. Вынесу вечером.'), _L('Я это говорю уже неделю.')], r: [[_L('Там письмо из банка. Пусть лежит, где лежит.')]] },
+    mugs: { t: _L('ОСМОТРЕТЬ ПОЛКУ'), s: 'aptLookMugs', l: [_L('Кружки. Синяя - моя.'), _L('Красную оставила Настенька. Не выкидываю. Мало ли.')], r: [[_L('Жёлтая - для гостей. Гостей не было с прошлого года.')]] },
+    sofa: { t: _L('ОСМОТРЕТЬ ДИВАН'), s: 'aptLookSofa', l: [_L('Диван. На нём я листал вакансии.'), _L('Вакансии заканчивались быстрее, чем деньги. Хотя деньги тоже старались.')], r: [[_L('Под подушкой двадцать рублей. Богатею.')], [_L('Пружина в середине кусается. Сижу всегда с краю.')]] },
+    paper: { t: _L('ПОЧИТАТЬ ГАЗЕТУ'), s: 'aptLookPaper', l: [_L('Газета с объявлениями. Обведено одно:'), _L('«ОХРАННИК В ДАТАЦЕНТР. НОЧНЫЕ СМЕНЫ. ОПЫТ НЕ ВАЖЕН. ПЛАТИМ СРАЗУ».'), _L('«Опыт не важен». Вот это и смущает.')], r: [[_L('Ниже мелким шрифтом: «Администрация не несёт ответственности».'), _L('За что - не написано.')]] },
+    floorlamp: { t: _L('ТОРШЕР'), s: 'aptLampClick', lamp: 'fl' },
+    plant: { t: _L('ОСМОТРЕТЬ ФИКУС'), s: 'aptLookPlant', l: [_L('Фикус. Единственный в квартире, кто от меня ничего не хочет.')], r: [[_L('Полил бы, но воды в кружке нет. И кружки чистой нет.')]] },
+    plant2: { t: _L('ОСМОТРЕТЬ РАСТЕНИЕ'), s: 'aptLookPlant', l: [_L('Это растение мне подарили на новоселье.'), _L('Не знаю, как оно называется. Оно, похоже, тоже не знает, как зовут меня.')], r: [[_L('Живое. Уже лучше, чем я в семь утра.')]] },
+    books: { t: _L('ОСМОТРЕТЬ КНИГИ'), s: 'aptLookBook', l: [_L('«Как найти работу за 30 дней». Прочитал за 31.'), _L('Рядом учебник по программированию. Открывал один раз.'), _L('Теперь, говорят, все вайбкодят. Видимо, и не надо было.')], r: [[_L('«Охрана объектов. Пособие». Купил вчера. Сегодня прочитаю. Наверное.')]] },
+    tablet: { t: _L('ПОСМОТРЕТЬ ПЛАНШЕТ'), s: 'aptLookTablet', l: [_L('Вчера искал отзывы про этот датацентр.'), _L('Отзывов ноль. Был один: «НЕ БЕРИТЕ ТРУБКУ ПОСЛЕ ШЕСТИ». Потом его удалили.'), _L('Наверное, шутка. Наверное.')], r: [[_L('Батарея 3%. Как и я.')]] },
+    shoes: { t: _L('ОСМОТРЕТЬ ТАПОЧКИ'), s: 'aptLookCloth', l: [_L('Розовые тапочки Настеньки.'), _L('Забыла, когда уходила. Или оставила специально. Я не спрашивал.')], r: [[_L('Пусть стоят. Им тут нравится.')]] },
+    picture: { t: _L('ОСМОТРЕТЬ КАРТИНУ'), s: 'aptLookPicture', l: [_L('Картина с озером. Висела тут ещё до меня.'), _L('Иногда кажется, что на берегу кто-то стоит.'), _L('...Нет. Это куст. Это просто куст.')], r: [[_L('Куст. Определённо куст.')], [_L('Сегодня куст стоит чуть ближе к воде. Или мне кажется.')]] },
+    note: { t: _L('ПРОЧИТАТЬ ЗАПИСКУ'), s: 'aptLookPaper', l: [_L('Стикер на столе. Мой почерк:'), _L('«НАЗАР? АРСЕН? ПЕРЕЗВОНИТЬ».'), _L('Не помню, когда это писал. И кто это вообще.')], r: [[_L('На обратной стороне: «ДВЕРИ ЕДЯТ ЭНЕРГИЮ». Что?')]] },
+    desklamp: { t: _L('НАСТОЛЬНАЯ ЛАМПА'), s: 'aptLampClick', lamp: 'dl' },
+    sys: { t: _L('ОСМОТРЕТЬ СИСТЕМНИК'), s: 'aptLookPc', l: [_L('Системник гудит как самолёт на взлёте.'), _L('Зато тянет игры. Одну. Какую-то.')], r: [[_L('Внутри пыли больше, чем железа. Зато тепло.')]] }
   };
   function aptLook(id) {   // клик по предмету «осмотра»: реплика Глеба (первая — l, дальше по кругу r); лампы переключаются
     var L = APT_LOOK[id], n = prologue.look[id] = (prologue.look[id] || 0) + 1;
@@ -11616,7 +11617,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (L.lamp) {
       var on = !prologue[L.lamp + 'On']; prologue[L.lamp + 'On'] = on; aptLampSet(L.lamp, on);
       aptSnd(L.s, function () { tone(1800, 0.02, 'square', 0.03); noise(0.03, 0.03, 4000); });
-      if (n === 1) dlgOpen(L.lamp === 'fl' ? ['Торшер. Так уютнее.', 'Почти как дома. Хотя это и есть дом.'] : ['Лампа. Глаза уже не болят от монитора. Болят от жизни.']);
+      if (n === 1) dlgOpen(L.lamp === 'fl' ? [_L('Торшер. Так уютнее.'), _L('Почти как дома. Хотя это и есть дом.')] : [_L('Лампа. Глаза уже не болят от монитора. Болят от жизни.')]);
       return;
     }
     aptSnd(id === 'fridge' && sndHas('aptFridgeOpen') ? 'aptFridgeOpen' : L.s, function () { noise(0.15, 0.03, 1500); tone(330, 0.05, 'triangle', 0.03); });
@@ -11628,10 +11629,10 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (sh) sh.material.emissiveIntensity = on ? (k === 'fl' ? 1.1 : 0.9) : 0.08;
   }
   var APT_TUT = [
-    { title: 'ДВИГАЙСЯ', text: 'ПОХОДИ ПО КОМНАТЕ. ГЛЕБ ИДЕТ ТУДА, КУДА ТЫ НАЖМЕШЬ.', keys: 'wasd', goal: 3.0 },
-    { title: 'БЕГ', text: 'ЗАЖМИ SHIFT ВО ВРЕМЯ ХОДЬБЫ. БЕГ ТРАТИТ СТАМИНУ (ПОЛОСКА СПРАВА СВЕРХУ). НА МЕСТЕ ОНА ВОССТАНАВЛИВАЕТСЯ.', keys: 'shift', goal: 1.5 },
-    { title: 'ВЗГЛЯД', text: 'ГЛЕБ СМОТРИТ ТУДА, КУДА НАВЕДЕН КУРСОР. ПОВОДИ МЫШЬЮ.', keys: 'mouse', goal: 1.2 },
-    { title: 'ДЕЙСТВИЕ', text: 'ПОДОЙДИ К ПРЕДМЕТУ И НАЖМИ ЛКМ. ВЫКЛЮЧИ БУДИЛЬНИК НА ТУМБОЧКЕ.', keys: 'lmb', goal: 1 }
+    { title: _L('ДВИГАЙСЯ'), text: _L('ПОХОДИ ПО КОМНАТЕ. ГЛЕБ ИДЕТ ТУДА, КУДА ТЫ НАЖМЕШЬ.'), keys: 'wasd', goal: 3.0 },
+    { title: _L('БЕГ'), text: _L('ЗАЖМИ SHIFT ВО ВРЕМЯ ХОДЬБЫ. БЕГ ТРАТИТ СТАМИНУ (ПОЛОСКА СПРАВА СВЕРХУ). НА МЕСТЕ ОНА ВОССТАНАВЛИВАЕТСЯ.'), keys: 'shift', goal: 1.5 },
+    { title: _L('ВЗГЛЯД'), text: _L('ГЛЕБ СМОТРИТ ТУДА, КУДА НАВЕДЕН КУРСОР. ПОВОДИ МЫШЬЮ.'), keys: 'mouse', goal: 1.2 },
+    { title: _L('ДЕЙСТВИЕ'), text: _L('ПОДОЙДИ К ПРЕДМЕТУ И НАЖМИ ЛКМ. ВЫКЛЮЧИ БУДИЛЬНИК НА ТУМБОЧКЕ.'), keys: 'lmb', goal: 1 }
   ];
   var prologue = { done: {}, dlg: null, fade: 1, leaving: 0, props: {}, saved: null, cv: null, ctx: null, skin: null, t: 0, woke: false, hover: '', doorLamp: null, coffeeLed: null, amb: null,
     phase: 'lie', gu: 0, tut: { step: 0, acc: 0, wait: 0, lastX: 0, lastY: 0 }, alarmOn: false, alarmCd: 0, alarmFace: null, mk: null, blanket: null };
@@ -11850,12 +11851,12 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   function aptPromptText(type) {
     if (n5i.on) { var n5p = n5iPrompt(type); if (n5p) return n5p; }   // N5
     if (prologue.home) { var hp = homePrompt(type); if (hp) return hp; }
-    if (type === 'aptwindow' && !prologue.done.curtains) return 'ЛКМ — ОТКРЫТЬ ШТОРЫ';
-    if (type === 'aptdoor') return aptTasksLeft().length ? 'ЛКМ — ДВЕРЬ' : 'ЛКМ — ВЫЙТИ НА РАБОТУ';
-    if (type === 'aptalarm') return 'ЛКМ — ВЫКЛЮЧИТЬ БУДИЛЬНИК';
-    var lk = APT_LOOK[type.slice(3)], dlk = prologue.day2 && DAY2_LOOK[type.slice(3)]; if (dlk && dlk.t) return 'ЛКМ — ' + dlk.t;   // вечер 4: «осмотреть место у двери» вместо тапочек
-    if (lk) return 'ЛКМ — ' + (lk.lamp ? (prologue[lk.lamp + 'On'] ? 'ВЫКЛЮЧИТЬ ' : 'ВКЛЮЧИТЬ ') + lk.t : lk.t);
-    return (typeof APT_PROMPT !== 'undefined' && APT_PROMPT[type]) || 'ЛКМ';
+    if (type === 'aptwindow' && !prologue.done.curtains) return _L('ЛКМ — ОТКРЫТЬ ШТОРЫ');
+    if (type === 'aptdoor') return aptTasksLeft().length ? _L('ЛКМ — ДВЕРЬ') : _L('ЛКМ — ВЫЙТИ НА РАБОТУ');
+    if (type === 'aptalarm') return _L('ЛКМ — ВЫКЛЮЧИТЬ БУДИЛЬНИК');
+    var lk = APT_LOOK[type.slice(3)], dlk = prologue.day2 && DAY2_LOOK[type.slice(3)]; if (dlk && dlk.t) return _L('ЛКМ — ') + dlk.t;   // вечер 4: «осмотреть место у двери» вместо тапочек
+    if (lk) return _L('ЛКМ — ') + (lk.lamp ? (prologue[lk.lamp + 'On'] ? _L('ВЫКЛЮЧИТЬ ') : _L('ВКЛЮЧИТЬ ')) + lk.t : lk.t);
+    return (typeof APT_PROMPT !== 'undefined' && APT_PROMPT[type]) || _L('ЛКМ');
   }
   function aptSkin(pajamas) {   // true: пижама (шорты, футболка, тапочки), false: форма охранника; фонарик получим только в офисе
     var P = playerRoot && playerRoot.userData.P; if (!P || !P.guardM) return;
@@ -11923,18 +11924,18 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (ty === 'aptalarm' && prologue.day2) {
       prologue.alarmOn = false; prologue.done.alarm = true; aptSnd('aptAlarmOff', function () { tone(900, 0.05, 'square', 0.03); });
       if (prologue.alarmFace) { prologue.alarmFace.material.color.setHex(0x301010); prologue.alarmFace.material.emissive.setHex(0x200808); prologue.alarmFace.material.emissiveIntensity = 1; }
-      updateHud._sig = null; dlgOpen(['Тихо. Так. Шторы, форма, телефон, ключи, кофе. Как вчера.']); return;
+      updateHud._sig = null; dlgOpen([_L('Тихо. Так. Шторы, форма, телефон, ключи, кофе. Как вчера.')]); return;
     }
     if (ty === 'aptalarm') {
       prologue.alarmOn = false; prologue.done.alarm = true; aptSnd('aptAlarmOff', function () { tone(900, 0.05, 'square', 0.03); noise(0.05, 0.03, 2000); });
       if (prologue.alarmFace) { prologue.alarmFace.material.color.setHex(0x301010); prologue.alarmFace.material.emissive.setHex(0x200808); prologue.alarmFace.material.emissiveIntensity = 1; }
       prologue.tut.step = 4; aptChime();
-      dlgOpen(['Наконец-то тишина.', 'Так. Шторы, одеться, телефон, ключи, кофе. И можно идти.'], function () { prologue.phase = 'quest'; updateHud._sig = null; save.ckpt = true; saveWrite();   /* чекпоинт: обучение пройдено */ });
+      dlgOpen([_L('Наконец-то тишина.'), _L('Так. Шторы, одеться, телефон, ключи, кофе. И можно идти.')], function () { prologue.phase = 'quest'; updateHud._sig = null; save.ckpt = true; saveWrite();   /* чекпоинт: обучение пройдено */ });
       return;
     }
     if (ty === 'aptdoor') {
       var left = aptTasksLeft();
-      if (left.length) { aptSnd('aptDoorDeny', function () { sfx.deny(); }); dlgOpen(['Рано. Еще нужно: ' + left.map(function (t) { return t[1].toLowerCase(); }).join(', ') + '.']); return; }
+      if (left.length) { aptSnd('aptDoorDeny', function () { sfx.deny(); }); dlgOpen([_L('Рано. Еще нужно: ') + left.map(function (t) { return t[1].toLowerCase(); }).join(', ') + '.']); return; }
       if (prologue.day2 && aptCycle === 4 && n5iDoor()) return;   // N5: вечер 5 — дверь заперта, звонит телефон (вступление ночи 5)
       aptSnd('aptDoorOpen', function () { sfx.doorOpen(); noise(0.25, 0.03, 500); tone(95, 0.45, 'sawtooth', 0.02, 70); }); prologue.dopen = 0.0001;   // дверь открывается, потом окошко с репликой (см. prologueTick)
       return;
@@ -11953,7 +11954,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     else { var pr0 = prologue.props[id]; if (pr0) aptLater(function () { pr0.visible = false; }, 260); aptSnd(id === 'keys' ? 'aptKeys' : 'aptPickup', function () { tone(660, 0.06, 'triangle', 0.05); setTimeout(function () { tone(880, 0.08, 'triangle', 0.05); }, 70); }); }
     var lines = [(prologue.day2 ? DAY2_LINES : APT_LINES)[id]];
     if (!aptTasksLeft().length) {
-      lines.push(prologue.day2 ? DAY2_LINES.allDone : 'Все. Пора идти. Что там может пойти не так?');
+      lines.push(prologue.day2 ? DAY2_LINES.allDone : _L('Все. Пора идти. Что там может пойти не так?'));
       var dl = prologue.doorLamp; if (dl) { dl.material.color.setHex(0x30ff60); dl.material.emissive.setHex(0x20c050); }
     }
     dlgOpen(lines);
@@ -12064,14 +12065,14 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   }
   function pcOpen() {
     if (prologue.day2) {   // второе утро: на компе другая игра (пока заглушка)
-      dlgOpen(aptCycle === 4 ? (window.BHArena && window.BHArena.stats && window.BHArena.stats().won ? ['«БАДДИ: СМЕРТЕЛЬНАЯ АРЕНА». Я её прошёл.', 'Ещё разок?..'] : ['Новая игра. «БАДДИ: СМЕРТЕЛЬНАЯ АРЕНА».', 'Значок — череп в короне. Десять уровней.', 'И на последнем, конечно, он.']) : aptCycle === 3 ? ['Снова новая игра. «БАДДИ БИТ».', 'Значок — Бадди с микрофоном. Драться учил, теперь петь?'] : aptCycle === 2 ? ['Опять новая игра. «БАДДИ КОМБАТ».', 'Значок — Бадди с кулаками. Он что, драться меня учит?'] : ['На рабочем столе новая игра. Вчера её не было.', 'Ладно. Одну минуту.'], function () {
+      dlgOpen(aptCycle === 4 ? (window.BHArena && window.BHArena.stats && window.BHArena.stats().won ? [_L('«БАДДИ: СМЕРТЕЛЬНАЯ АРЕНА». Я её прошёл.'), _L('Ещё разок?..')] : [_L('Новая игра. «БАДДИ: СМЕРТЕЛЬНАЯ АРЕНА».'), _L('Значок — череп в короне. Десять уровней.'), _L('И на последнем, конечно, он.')]) : aptCycle === 3 ? [_L('Снова новая игра. «БАДДИ БИТ».'), _L('Значок — Бадди с микрофоном. Драться учил, теперь петь?')] : aptCycle === 2 ? [_L('Опять новая игра. «БАДДИ КОМБАТ».'), _L('Значок — Бадди с кулаками. Он что, драться меня учит?')] : [_L('На рабочем столе новая игра. Вчера её не было.'), _L('Ладно. Одну минуту.')], function () {
         aptSnd('aptPcClick', function () { tone(1200, 0.04, 'square', 0.03); }); state.keys = Object.create(null); state.moving = false; prologue.hover = '';
         prologue.fly = aptFlyPose('in'); aptSnd('aptDiveIn', function () { sfx.whoosh(0.45); });
       }); return;
     }
-    if (!window.BHFight) { dlgOpen(['Комп не включается. Ну и ладно.']); return; }
+    if (!window.BHFight) { dlgOpen([_L('Комп не включается. Ну и ладно.')]); return; }
     var st = window.BHFight.stats();
-    var ls = st.won ? ['Опять эта игра. Я же её уже прошел.', 'Ну... еще разок.'] : st.deaths ? ['Бой с Бадихоррором. Он меня уже ' + st.deaths + ' раз убил.', 'Сейчас отыграюсь.'] : ['На компе висит какая-то игра. «Бой с Бадихоррором»?', 'Одну катку. И на работу.'];
+    var ls = st.won ? [_L('Опять эта игра. Я же её уже прошел.'), _L('Ну... еще разок.')] : st.deaths ? [_L('Бой с Бадихоррором. Он меня уже ') + st.deaths + _L(' раз убил.'), _L('Сейчас отыграюсь.')] : [_L('На компе висит какая-то игра. «Бой с Бадихоррором»?'), _L('Одну катку. И на работу.')];
     dlgOpen(ls, function () {
       aptSnd('aptPcClick', function () { tone(1200, 0.04, 'square', 0.03); noise(0.2, 0.03, 3000); }); aptAmbStop();
       state.keys = Object.create(null); state.moving = false; prologue.hover = '';
@@ -12141,14 +12142,14 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (!state.prologue) return;
     aptAmbStart();
     var ar = res && res.arena, rh = res && res.rhythm, sl = res && res.slash, tet = prologue.day2 && res && (res.won || res.lost || res.quit) && !res.stub && !sl;
-    var ls = ar ? (res.won ? ['Десять уровней. Бадди... а за ним — Воук.', 'Бадди в игре не нападал первым. Ни разу. Только отвечал.', 'А Воук бил так, будто знает, куда я увернусь.', 'Он учится. На мне.', 'Ладно. Пора на смену.']
-        : res.lost ? (res.level >= 10 ? ['Почти. Бадди упал — а встал уже Воук.', 'Ладно. Пора на смену.'] : ['Уровень ' + (res.level || 1) + '. Дальше не пустили.', 'Ладно. Пора на смену.']) : ['Не до игр. Пора на смену.'])
-      : rh ? (res.won ? ['Все четыре песни. Голос сел, но он мой.', 'Под конец пел уже не Бадди. Воук. «Голос — есть».', 'Назар говорил то же самое. Дыхание, голос... лицо.', '«Я подожду. Я умею ждать за шторой». Какой ещё шторой?..', 'Ладно. Спать — нет. Пора на смену.'] : res.lost ? ['Сбился. Он сказал: «пауза — тоже нота».', 'Ночью, наверное, тоже. Ладно, пора.'] : ['Не до песен. Пора на смену.']) : sl ? (res.won ? ['Он учил меня драться. С кем — понятно.', 'Под конец в Бадди опять влез Воук. И Бадди его вытолкнул. Вместе со мной.', '«Свети ему в лицо». Запомню.', 'Ладно. Пора на смену. Третья ночь.']
-        : res.lost ? ['Он сказал «вставай». А я не встал.', 'Если ночью они бьют так же — мне конец.', 'Ладно. Пора на смену.'] : ['Не до игр. Пора на смену.'])
-      : tet ? (res.won ? ['Бадди... он не враг. Он меня тренировал.', 'А под конец в игру влез Воук. Прямо в мой комп.', 'Ему нужно моё лицо? Звучит как бред. Но после прошлой ночи...', 'Ладно. Пора на смену.']
-        : res.lost ? ['Под конец это был уже не Бадди. Что-то лезло через экран.', 'Если ночью он такой же быстрый — мне конец.', 'Ладно. Пора на смену.'] : ['Не сейчас. Пора на смену.'])
-      : (res && res.stub) ? ['Не запускается. Только «СКОРО».', 'Ну и ладно. Пора собираться.'] : (res && res.won) ? (res.mercy ? ['Пощадил его... а он сказал «увидимся ночью».', 'Это просто игра. Просто игра.'] : ['Я... победил?', '«Не открывай, когда постучат». Жуть какая.', 'Ладно, теперь точно на работу.'])
-      : (res && res.deaths >= 3) ? ['Это не игра, это издевательство.', 'Кто вообще такое проходит?'] : ['Ну его. А то еще опоздаю.'];
+    var ls = ar ? (res.won ? [_L('Десять уровней. Бадди... а за ним — Воук.'), _L('Бадди в игре не нападал первым. Ни разу. Только отвечал.'), _L('А Воук бил так, будто знает, куда я увернусь.'), _L('Он учится. На мне.'), _L('Ладно. Пора на смену.')]
+        : res.lost ? (res.level >= 10 ? [_L('Почти. Бадди упал — а встал уже Воук.'), _L('Ладно. Пора на смену.')] : [_L('Уровень ') + (res.level || 1) + _L('. Дальше не пустили.'), _L('Ладно. Пора на смену.')]) : [_L('Не до игр. Пора на смену.')])
+      : rh ? (res.won ? [_L('Все четыре песни. Голос сел, но он мой.'), _L('Под конец пел уже не Бадди. Воук. «Голос — есть».'), _L('Назар говорил то же самое. Дыхание, голос... лицо.'), _L('«Я подожду. Я умею ждать за шторой». Какой ещё шторой?..'), _L('Ладно. Спать — нет. Пора на смену.')] : res.lost ? [_L('Сбился. Он сказал: «пауза — тоже нота».'), _L('Ночью, наверное, тоже. Ладно, пора.')] : [_L('Не до песен. Пора на смену.')]) : sl ? (res.won ? [_L('Он учил меня драться. С кем — понятно.'), _L('Под конец в Бадди опять влез Воук. И Бадди его вытолкнул. Вместе со мной.'), _L('«Свети ему в лицо». Запомню.'), _L('Ладно. Пора на смену. Третья ночь.')]
+        : res.lost ? [_L('Он сказал «вставай». А я не встал.'), _L('Если ночью они бьют так же — мне конец.'), _L('Ладно. Пора на смену.')] : [_L('Не до игр. Пора на смену.')])
+      : tet ? (res.won ? [_L('Бадди... он не враг. Он меня тренировал.'), _L('А под конец в игру влез Воук. Прямо в мой комп.'), _L('Ему нужно моё лицо? Звучит как бред. Но после прошлой ночи...'), _L('Ладно. Пора на смену.')]
+        : res.lost ? [_L('Под конец это был уже не Бадди. Что-то лезло через экран.'), _L('Если ночью он такой же быстрый — мне конец.'), _L('Ладно. Пора на смену.')] : [_L('Не сейчас. Пора на смену.')])
+      : (res && res.stub) ? [_L('Не запускается. Только «СКОРО».'), _L('Ну и ладно. Пора собираться.')] : (res && res.won) ? (res.mercy ? [_L('Пощадил его... а он сказал «увидимся ночью».'), _L('Это просто игра. Просто игра.')] : [_L('Я... победил?'), _L('«Не открывай, когда постучат». Жуть какая.'), _L('Ладно, теперь точно на работу.')])
+      : (res && res.deaths >= 3) ? [_L('Это не игра, это издевательство.'), _L('Кто вообще такое проходит?')] : [_L('Ну его. А то еще опоздаю.')];
     prologue.fly = aptFlyPose('out'); prologue.fly.after = ls; prologue.veil = 1;   // экран погас — камера вылетает из монитора обратно в комнату
     aptSnd('aptDiveOut', function () { sfx.whoosh(0.4); });
   }
@@ -12215,13 +12216,13 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   function tutBox(c, title, text, done, keys) {
     var tl = aptWrap(text, 33), tw = 420, x = 6, y = 50, th = 62 + tl.length * 16 + 6, i;
     hudBox(x, y, tw, th, c);
-    c.drawImage(bmpText('ОБУЧЕНИЕ', 2, '#9a9aa8'), x + 8, y + 6);
+    c.drawImage(bmpText(_L('ОБУЧЕНИЕ'), 2, '#9a9aa8'), x + 8, y + 6);
     c.drawImage(bmpText(title, 3, done ? '#60e080' : '#f4e0a0'), x + 8, y + 28);
     for (i = 0; i < tl.length; i++) c.drawImage(bmpText(tl[i], 2, '#e8e0d0'), x + 8, y + 56 + i * 16);
     var kx = x + 8, ky = y + th + 14;
     keys.forEach(function (k) {
       if (k === '+') { c.drawImage(bmpText('+', 2, '#e8e0d0'), kx + 2, ky + 13); kx += 22; return; }
-      if (k[0] === 'LMB') { c.fillStyle = '#000'; c.fillRect(kx + 2, ky + 2, 26, 36); c.fillStyle = '#5a5560'; c.fillRect(kx, ky, 26, 36); c.fillStyle = k[1] ? '#60e080' : '#f0d870'; c.fillRect(kx, ky, 13, 18); c.fillStyle = '#35303a'; c.fillRect(kx, ky + 18, 26, 2); c.fillRect(kx + 12, ky, 2, 18); c.drawImage(bmpText('ЛКМ', 2, '#e8e0d0'), kx + 34, ky + 10); kx += 80; return; }
+      if (k[0] === 'LMB') { c.fillStyle = '#000'; c.fillRect(kx + 2, ky + 2, 26, 36); c.fillStyle = '#5a5560'; c.fillRect(kx, ky, 26, 36); c.fillStyle = k[1] ? '#60e080' : '#f0d870'; c.fillRect(kx, ky, 13, 18); c.fillStyle = '#35303a'; c.fillRect(kx, ky + 18, 26, 2); c.fillRect(kx + 12, ky, 2, 18); c.drawImage(bmpText(_L('ЛКМ'), 2, '#e8e0d0'), kx + 34, ky + 10); kx += 80; return; }
       aptKey(c, kx, ky + 8, k[1], k[0], k[2]); kx += k[1] + 10; });
   }
   var flTut = { done: 0 };
@@ -12233,7 +12234,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   function flTutSig() { var st = flTutState(); return st + (st === 1 && state.keys && state.keys.Space ? 'k' : ''); }
   function flTutDraw() {   // ночь 1: обучение фонарику — пока идёт звонок и игрок ещё ни разу не включил фонарик (save.flTip)
     var st = flTutState(); if (!hudCtx || !st) return;
-    tutBox(hudCtx, 'ФОНАРИК', 'НАЖМИ ПРОБЕЛ — ВКЛЮЧИТЬ ИЛИ ВЫКЛЮЧИТЬ ФОНАРИК. СВЕТИ МЫШЬЮ. БАТАРЕЙКА САДИТСЯ — СТАВЬ ФОНАРИК НА ЗАРЯДКУ.', st === 2, [['ПРОБЕЛ', 96, st === 2 || !!(state.keys && state.keys.Space)]]);
+    tutBox(hudCtx, _L('ФОНАРИК'), _L('НАЖМИ ПРОБЕЛ — ВКЛЮЧИТЬ ИЛИ ВЫКЛЮЧИТЬ ФОНАРИК. СВЕТИ МЫШЬЮ. БАТАРЕЙКА САДИТСЯ — СТАВЬ ФОНАРИК НА ЗАРЯДКУ.'), st === 2, [[_L('ПРОБЕЛ'), 96, st === 2 || !!(state.keys && state.keys.Space)]]);
   }
   function dlgPaint(c, d) {   // окно диалога: белая рамка, чёрный фон, текст по буквам (пролог, дом, газета)
     var i;
@@ -12253,7 +12254,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (prologue.endScr) { homeDrawEnd(c, W, H); return; }
     if (prologue.pcStub) { pcStubDraw(c, W, H); return; }
     if (ph === 'quest') {   // план дня
-      var TL = aptTaskList(), rows = TL.length, bh0 = 26 + rows * 18, ttl = n6p.on ? 'ПЛАН: ВОССТАНОВЛЕНИЕ' : prologue.home ? 'ПЛАН: СПАТЬ' : prologue.day2 ? (aptCycle === 4 ? 'ПЛАН: ВЕЧЕР 5' : aptCycle === 3 ? 'ПЛАН: ВЕЧЕР 4' : aptCycle === 2 ? 'ПЛАН: ВЕЧЕР 3' : 'ПЛАН: ВЕЧЕР 2') : 'ПЛАН', bw0 = bmpWidth(ttl, 2) + 20;
+      var TL = aptTaskList(), rows = TL.length, bh0 = 26 + rows * 18, ttl = n6p.on ? _L('ПЛАН: ВОССТАНОВЛЕНИЕ') : prologue.home ? _L('ПЛАН: СПАТЬ') : prologue.day2 ? (aptCycle === 4 ? _L('ПЛАН: ВЕЧЕР 5') : aptCycle === 3 ? _L('ПЛАН: ВЕЧЕР 4') : aptCycle === 2 ? _L('ПЛАН: ВЕЧЕР 3') : _L('ПЛАН: ВЕЧЕР 2')) : _L('ПЛАН'), bw0 = bmpWidth(ttl, 2) + 20;
       for (i = 0; i < rows; i++) bw0 = Math.max(bw0, 30 + bmpWidth(TL[i][1], 2) + 10);   // рамка по самой длинной строке — текст не вылезает
       hudBox(6, 6, bw0, bh0, c);
       c.drawImage(bmpText(ttl, 2, '#f4e0a0'), 14, 12);
@@ -12265,7 +12266,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     } else if (ph === 'tutorial') {   // обучение: заголовок, текст, полоса прогресса, клавиши
       var T = prologue.tut, st = APT_TUT[Math.min(T.step, APT_TUT.length - 1)], tl = aptWrap(st.text, 33), tw = 420, by2 = 62 + tl.length * 16 + 4, th2 = by2 + (st.keys === 'lmb' ? 2 : 18);   // у будильника нет полосы — окно короче
       hudBox(6, 6, tw, th2, c);
-      c.drawImage(bmpText('ОБУЧЕНИЕ ' + (Math.min(T.step, 3) + 1) + '/' + APT_TUT.length, 2, '#9a9aa8'), 14, 12);
+      c.drawImage(bmpText(_L('ОБУЧЕНИЕ ') + (Math.min(T.step, 3) + 1) + '/' + APT_TUT.length, 2, '#9a9aa8'), 14, 12);
       c.drawImage(bmpText(st.title, 3, T.wait > 0 ? '#60e080' : '#f4e0a0'), 14, 34);   // по вертикали посередине между «ОБУЧЕНИЕ n/4» (низ y=26) и текстом (верх y=62)
       for (i = 0; i < tl.length; i++) c.drawImage(bmpText(tl[i], 2, '#e8e0d0'), 14, 62 + i * 16);
       var bw2 = tw - 20, fr = T.wait > 0 ? 1 : Math.min(1, T.acc / st.goal);
@@ -12277,13 +12278,13 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       if (st.keys === 'wasd') { aptKey(c, 40, ky, 22, 'W', !!K.KeyW); aptKey(c, 14, ky + 26, 22, 'A', !!K.KeyA); aptKey(c, 40, ky + 26, 22, 'S', !!K.KeyS); aptKey(c, 66, ky + 26, 22, 'D', !!K.KeyD); }
       else if (st.keys === 'shift') { aptKey(c, 14, ky + 26, 74, 'SHIFT', !!(K.ShiftLeft || K.ShiftRight)); c.drawImage(bmpText('+', 2, '#e8e0d0'), 96, ky + 31); aptKey(c, 136, ky, 22, 'W', !!K.KeyW); aptKey(c, 110, ky + 26, 22, 'A', !!K.KeyA); aptKey(c, 136, ky + 26, 22, 'S', !!K.KeyS); aptKey(c, 162, ky + 26, 22, 'D', !!K.KeyD); }
       else if (st.keys === 'mouse') { c.fillStyle = '#000'; c.fillRect(18, ky + 2, 26, 36); c.fillStyle = '#5a5560'; c.fillRect(16, ky, 26, 36); c.fillStyle = '#35303a'; c.fillRect(16, ky + 16, 26, 2); c.fillRect(28, ky, 2, 18); }
-      else { c.fillStyle = '#000'; c.fillRect(18, ky + 2, 26, 36); c.fillStyle = '#5a5560'; c.fillRect(16, ky, 26, 36); c.fillStyle = '#f0d870'; c.fillRect(16, ky, 13, 18); c.fillStyle = '#35303a'; c.fillRect(16, ky + 18, 26, 2); c.fillRect(28, ky, 2, 18); c.drawImage(bmpText('ЛКМ', 2, '#e8e0d0'), 50, ky + 10); }
+      else { c.fillStyle = '#000'; c.fillRect(18, ky + 2, 26, 36); c.fillStyle = '#5a5560'; c.fillRect(16, ky, 26, 36); c.fillStyle = '#f0d870'; c.fillRect(16, ky, 13, 18); c.fillStyle = '#35303a'; c.fillRect(16, ky + 18, 26, 2); c.fillRect(28, ky, 2, 18); c.drawImage(bmpText(_L('ЛКМ'), 2, '#e8e0d0'), 50, ky + 10); }
       if (T.step === 3) {   // стрелка над будильником
         _aptV.set(-3.2, 0.95, -1.3).project(camera);
         var mx = (_aptV.x * 0.5 + 0.5) * W, my = (-_aptV.y * 0.5 + 0.5) * H - 14 - Math.round(Math.abs(Math.sin(prologue.t * 4)) * 5);
         var far = Math.hypot(state.px + 3.2, state.pz + 1.3) > 2.5;   // кликается только вблизи (2.6 м): издалека подсказываем подойти
         c.drawImage(bmpText('\u25BC', 3, far ? '#c8c0b0' : '#ffe030'), mx - 8, my - 18);
-        if (far && !prologue.hover) { var ft = 'ПОДОЙДИ БЛИЖЕ', fw = bmpWidth(ft, 2) + 16; hudBox(Math.round(mx - fw / 2), Math.round(my - 48), fw, 24, c); c.drawImage(bmpText(ft, 2, '#ffe030'), Math.round(mx - fw / 2) + 8, Math.round(my - 42)); }
+        if (far && !prologue.hover) { var ft = _L('ПОДОЙДИ БЛИЖЕ'), fw = bmpWidth(ft, 2) + 16; hudBox(Math.round(mx - fw / 2), Math.round(my - 48), fw, 24, c); c.drawImage(bmpText(ft, 2, '#ffe030'), Math.round(mx - fw / 2) + 8, Math.round(my - 42)); }
       }
     }
     // подсказка у предмета
@@ -12293,7 +12294,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (prologue.dress) {
       var dk = prologue.dress.t, da = aptDressFade(dk);
       c.fillStyle = 'rgba(0,0,0,' + (Math.ceil(da * 12) / 12) + ')'; c.fillRect(0, 0, W, H);
-      if (da > 0.9) { var dl2 = 'ПЕРЕОДЕВАЕМСЯ' + '...'.substr(0, 1 + Math.floor(dk * 4) % 3); c.drawImage(bmpText(dl2, 3, '#e8e0d0'), (W - bmpWidth(dl2, 3)) >> 1, H / 2 - 8); }
+      if (da > 0.9) { var dl2 = _L('ПЕРЕОДЕВАЕМСЯ') + '...'.substr(0, 1 + Math.floor(dk * 4) % 3); c.drawImage(bmpText(dl2, 3, '#e8e0d0'), (W - bmpWidth(dl2, 3)) >> 1, H / 2 - 8); }
     }
     if (prologue.veil > 0.001) { c.fillStyle = 'rgba(0,0,0,' + (Math.ceil(Math.min(1, prologue.veil) * 12) / 12) + ')'; c.fillRect(0, 0, W, H); }   // влёт в монитор: экран чернеет
     // затемнение (шагами, как всё остальное)
@@ -12345,7 +12346,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
         if (prologue.home) homeTaskDone(HOME_TXT.undress);
         else {
           var ls = [(prologue.day2 ? DAY2_LINES : APT_LINES).dress];
-          if (!aptTasksLeft().length) { ls.push(prologue.day2 ? DAY2_LINES.allDone : 'Все. Пора идти. Что там может пойти не так?'); if (prologue.dressDone) prologue.dressDone(); }
+          if (!aptTasksLeft().length) { ls.push(prologue.day2 ? DAY2_LINES.allDone : _L('Все. Пора идти. Что там может пойти не так?')); if (prologue.dressDone) prologue.dressDone(); }
           dlgOpen(ls);
         }
       }
@@ -12373,10 +12374,10 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (prologue.leaving === 0 && !prologue.sleepFade && prologue.fade > 0) prologue.fade = Math.max(0, prologue.fade - dt / 1.4);
     if (prologue.curt) aptCurtStep(dt); if (prologue.vokeWin) aptVokeWinStep(dt);
     if (prologue.home) homeTick(dt);
-    if (prologue.missing && !prologue.missSaid && !d && ph === 'quest' && !prologue.leaving && !(prologue.look && prologue.look.shoes) && Math.hypot(state.px - 2.7, state.pz + 2.48) < 1.5) { prologue.missSaid = true; dlgOpen(['...Стоп.', 'А где тапочки?']); }
-    if (prologue.day2 && aptCycle === 4 && prologue.nphone && prologue.nphone.visible && !prologue.nphSaid && !d && ph === 'quest' && !prologue.leaving && !(prologue.look && prologue.look.nphone) && Math.hypot(state.px - 3.55, state.pz + 0.75) < 1.25) { prologue.nphSaid = true; dlgOpen(['...', 'На столе — телефон.', 'Не мой. С поста.']); }   // вечер 5: подойдя к столу, замечает телефон из ночей   // вечер 4: проходя у двери, замечает пропажу
+    if (prologue.missing && !prologue.missSaid && !d && ph === 'quest' && !prologue.leaving && !(prologue.look && prologue.look.shoes) && Math.hypot(state.px - 2.7, state.pz + 2.48) < 1.5) { prologue.missSaid = true; dlgOpen([_L('...Стоп.'), _L('А где тапочки?')]); }
+    if (prologue.day2 && aptCycle === 4 && prologue.nphone && prologue.nphone.visible && !prologue.nphSaid && !d && ph === 'quest' && !prologue.leaving && !(prologue.look && prologue.look.nphone) && Math.hypot(state.px - 3.55, state.pz + 0.75) < 1.25) { prologue.nphSaid = true; dlgOpen(['...', _L('На столе — телефон.'), _L('Не мой. С поста.')]); }   // вечер 5: подойдя к столу, замечает телефон из ночей   // вечер 4: проходя у двери, замечает пропажу
     segWatch();
-    if (prologue.ckDlg && prologue.t > 0.9 && prologue.fade < 0.3) { prologue.ckDlg = false; if (prologue.ckLines) { var ckl = prologue.ckLines; prologue.ckLines = null; dlgOpen(ckl); } else dlgOpen([prologue.day2 ? 'Так. Шторы, форма, телефон, ключи, кофе. Как вчера.' : 'Так. Шторы, одеться, телефон, ключи, кофе. И можно идти.']); }
+    if (prologue.ckDlg && prologue.t > 0.9 && prologue.fade < 0.3) { prologue.ckDlg = false; if (prologue.ckLines) { var ckl = prologue.ckLines; prologue.ckLines = null; dlgOpen(ckl); } else dlgOpen([prologue.day2 ? _L('Так. Шторы, форма, телефон, ключи, кофе. Как вчера.') : _L('Так. Шторы, одеться, телефон, ключи, кофе. И можно идти.')]); }
     if (!prologue.woke && prologue.t > 2.2 && prologue.fade < 0.2) { prologue.woke = true; dlgOpen(prologue.day2 ? DAY2_WAKE : APT_WAKE, function () { prologue.phase = 'getup'; prologue.gu = 0; }); }
     if (d) {   // печатаем
       var tot = dlgTotal(d);
@@ -12389,7 +12390,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       var du = Math.min(1, prologue.dopen / 1.2), dx1 = du - 1;
       aptDoorSet(1.5 * (1 + 2.2 * dx1 * dx1 * dx1 + 1.2 * dx1 * dx1));
       prologue.dopen += dt;
-      if (prologue.dopen >= 1.2 + 0.45) { prologue.dopen = -1; aptDoorSet(1.5); dlgOpen([prologue.day2 ? DAY2_LEAVE : 'Ну, пошел. Надеюсь, ночь будет тихой.'], function () { prologue.leaving = 1; aptAmbStop(0.9); }); }   // фон квартиры гаснет вместе с экраном — в лоадере только его эмбиент
+      if (prologue.dopen >= 1.2 + 0.45) { prologue.dopen = -1; aptDoorSet(1.5); dlgOpen([prologue.day2 ? DAY2_LEAVE : _L('Ну, пошел. Надеюсь, ночь будет тихой.')], function () { prologue.leaving = 1; aptAmbStop(0.9); }); }   // фон квартиры гаснет вместе с экраном — в лоадере только его эмбиент
     }
     if (prologue.endScr && prologue.leaving === 2) prologue.endScr.t += dt;   // экран «продолжение следует» после вечера 3
     if (prologue.leaving === 1) {
@@ -12413,18 +12414,18 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   // Звуки: newsDrone, newsHum (лупы), newsSpot, newsStep, newsPaper, newsSting (tools/generate_news_sounds.*); нет файлов — процедурные.
   // =====================================================================================================
   var NEWS_LINES1 = [
-    'Опять этот стол. Опять эта лампа. Опять я.',
-    'Долги, счета, пустой холодильник. Звонят только коллекторы.',
-    'Настенька ушла. Сказала, что я «человек без будущего». Спорить было нечем.',
-    'Говорят, надо просто верить, и жизнь сама изменится. Я верил. Не изменилась.',
-    'Чудес не бывает. Бывают квитанции.',
-    'Ладно. Последняя газета. Если и тут пусто, значит, так тому и быть.'
+    _L('Опять этот стол. Опять эта лампа. Опять я.'),
+    _L('Долги, счета, пустой холодильник. Звонят только коллекторы.'),
+    _L('Настенька ушла. Сказала, что я «человек без будущего». Спорить было нечем.'),
+    _L('Говорят, надо просто верить, и жизнь сама изменится. Я верил. Не изменилась.'),
+    _L('Чудес не бывает. Бывают квитанции.'),
+    _L('Ладно. Последняя газета. Если и тут пусто, значит, так тому и быть.')
   ];
   var NEWS_LINES2 = [
-    'Ночные смены. Опыт не важен. Платим сразу.',
-    '«Не несёт ответственности за утрату лица»... Юристы. Шутят, наверное.',
-    'Неважно. Вот оно. Наконец-то.',
-    'То, что я так давно искал.'
+    _L('Ночные смены. Опыт не важен. Платим сразу.'),
+    _L('«Не несёт ответственности за утрату лица»... Юристы. Шутят, наверное.'),
+    _L('Неважно. Вот оно. Наконец-то.'),
+    _L('То, что я так давно искал.')
   ];
   var NEWS_W = 0.62, NEWS_H = NEWS_W * 941 / 1672, NEWS_Y = 0.797, NEWS_YAW = 0.07, NEWS_CX = 0.03, NEWS_CZ = 0.04;   // лист с объявлением на столе
   var NEWS_Z0 = 6.6, NEWS_Z1 = 1.28, NEWS_EYE = 1.62;   // откуда идём и где встаём у стола
@@ -12462,7 +12463,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     // газета: настоящий газетный лист (шапка, колонки, заметки, пятна), объявление врезано в него с растушёванными краями;
     // под ним ещё две страницы стопкой — края картинки нигде не торчат. Слои разнесены по высоте + polygonOffset (без мерцания).
     var PXM = 2438, SW = 2048, SH = 1536, AW = Math.round(NEWS_W * PXM), AH = Math.round(NEWS_H * PXM), AX = 420, AY = 600;   // лист 0.84 x 0.63 м; место объявления на листе (px)
-    var SYL = ['ро', 'на', 'ка', 'ми', 'то', 'ле', 'ст', 'ви', 'до', 'пр', 'ен', 'ос', 'ал', 'ти', 'ск', 'ва', 'не', 'ли', 'го', 'ру', 'де', 'за', 'по', 'ре', 'ны', 'ой', 'ть', 'ия', 'ом', 'ча'];
+    var SYL = [_L('ро'), _L('на'), _L('ка'), _L('ми'), _L('то'), _L('ле'), _L('ст'), _L('ви'), _L('до'), _L('пр'), _L('ен'), _L('ос'), _L('ал'), _L('ти'), _L('ск'), _L('ва'), _L('не'), _L('ли'), _L('го'), _L('ру'), _L('де'), _L('за'), _L('по'), _L('ре'), _L('ны'), _L('ой'), _L('ть'), _L('ия'), _L('ом'), _L('ча')];
     function nwRnd(seed) { var s = seed >>> 0 || 1; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
     function nwWord(r) { var n = 1 + Math.floor(r() * 4), w = ''; for (var i = 0; i < n; i++) w += SYL[Math.floor(r() * SYL.length)]; return w; }
     function nwCol(g, r, x, y, w, y2, fs) {   // колонка мелкого текста (настоящие «слова»: издалека — как газета)
@@ -12488,18 +12489,18 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       nwPaper(g, r, w, h);
       // шапка газеты
       g.fillStyle = 'rgba(26,23,22,0.9)'; g.fillRect(50, 44, w - 100, 6); g.fillRect(50, 214, w - 100, 3); g.fillRect(50, 258, w - 100, 6);
-      g.font = 'bold 132px Georgia, "Times New Roman", serif'; g.textAlign = 'center'; g.fillText(ad ? 'ВЕЧЕРНИЙ ВЕСТНИК' : 'ГОРОДСКИЕ ВЕСТИ', w / 2, 190);
-      g.font = 'italic 30px Georgia, serif'; g.fillText(ad ? '№ 47  ·  ПЯТНИЦА  ·  ЦЕНА 15 РУБ.  ·  ОБЪЯВЛЕНИЯ И ВАКАНСИИ' : '№ 46  ·  ЧЕТВЕРГ  ·  ЦЕНА 15 РУБ.', w / 2, 247); g.textAlign = 'left';
+      g.font = 'bold 132px Georgia, "Times New Roman", serif'; g.textAlign = 'center'; g.fillText(ad ? _L('ВЕЧЕРНИЙ ВЕСТНИК') : _L('ГОРОДСКИЕ ВЕСТИ'), w / 2, 190);
+      g.font = 'italic 30px Georgia, serif'; g.fillText(ad ? _L('№ 47  ·  ПЯТНИЦА  ·  ЦЕНА 15 РУБ.  ·  ОБЪЯВЛЕНИЯ И ВАКАНСИИ') : _L('№ 46  ·  ЧЕТВЕРГ  ·  ЦЕНА 15 РУБ.'), w / 2, 247); g.textAlign = 'left';
       if (ad) {
-        var yy = nwHead(g, 'СТРАННЫЕ ЗВУКИ У ДАТАЦЕНТРА', 60, 330, 40, 330); nwCol(g, r, 60, yy + 10, 330, 860, 21);
+        var yy = nwHead(g, _L('СТРАННЫЕ ЗВУКИ У ДАТАЦЕНТРА'), 60, 330, 40, 330); nwCol(g, r, 60, yy + 10, 330, 860, 21);
         g.fillStyle = '#4a4740'; g.fillRect(60, 890, 330, 210); var ng = g.createLinearGradient(0, 890, 0, 1100); ng.addColorStop(0, '#24221f'); ng.addColorStop(0.7, '#6d685d'); g.fillStyle = ng; g.fillRect(60, 890, 330, 150);   /* снимок: корпус датацентра, фонарь, луна, забор (был серый прямоугольник) */
         g.fillStyle = '#b9b2a0'; g.beginPath(); g.arc(340, 922, 15, 0, 6.3); g.fill(); g.fillStyle = '#171513'; g.fillRect(105, 940, 190, 105); g.fillRect(295, 972, 60, 73); g.fillRect(140, 918, 34, 24); g.fillRect(232, 905, 5, 36); for (var wy = 0; wy < 4; wy++) for (var wx = 0; wx < 8; wx++) { g.fillStyle = (wx * 7 + wy * 5) % 9 === 0 ? '#e6dfca' : '#3a3732'; g.fillRect(116 + wx * 22, 952 + wy * 21, 13, 11); }
         g.fillStyle = '#d8d0ba'; g.fillRect(312, 1010, 22, 35); g.fillStyle = '#141210'; g.fillRect(76, 930, 5, 118); g.fillStyle = '#efe8d2'; g.fillRect(70, 926, 18, 8); g.fillStyle = 'rgba(232,224,200,0.22)'; g.beginPath(); g.moveTo(74, 934); g.lineTo(84, 934); g.lineTo(122, 1100); g.lineTo(60, 1100); g.fill(); g.fillStyle = '#1b1917'; for (var fx = 60; fx < 390; fx += 13) g.fillRect(fx, 1052, 3, 34); g.fillRect(60, 1058, 330, 3); g.fillRect(60, 1076, 330, 3); for (var q = 0; q < 900; q++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '200,195,185' : '15,14,13') + ',' + (r() * 0.4).toFixed(2) + ')'; g.fillRect(60 + r() * 326, 890 + r() * 206, 3, 3); }   // зернистое фото
-        g.font = 'italic 19px Georgia, serif'; g.fillStyle = 'rgba(38,34,32,0.86)'; g.fillText('Здание ночью. Фото читателя.', 60, 1126);
-        yy = nwHead(g, 'ПОГОДА', 60, 1180, 34, 330); nwCol(g, r, 60, yy + 6, 330, h - 60, 21);
+        g.font = 'italic 19px Georgia, serif'; g.fillStyle = 'rgba(38,34,32,0.86)'; g.fillText(_L('Здание ночью. Фото читателя.'), 60, 1126);
+        yy = nwHead(g, _L('ПОГОДА'), 60, 1180, 34, 330); nwCol(g, r, 60, yy + 6, 330, h - 60, 21);
         g.fillStyle = 'rgba(26,23,22,0.55)'; g.fillRect(410, 300, 2, h - 360);   // линейки между колонками
-        yy = nwHead(g, 'ГОРОД ГОТОВИТСЯ К ХОЛОДАМ', 440, 330, 46, 700); nwCol(g, r, 440, yy + 8, 700, AY - 40, 21);
-        yy = nwHead(g, 'НАЙДЕН ЧЕЙ-ТО ФОНАРИК', 1180, 330, 40, 800); nwCol(g, r, 1180, yy + 8, 800, AY - 40, 21);
+        yy = nwHead(g, _L('ГОРОД ГОТОВИТСЯ К ХОЛОДАМ'), 440, 330, 46, 700); nwCol(g, r, 440, yy + 8, 700, AY - 40, 21);
+        yy = nwHead(g, _L('НАЙДЕН ЧЕЙ-ТО ФОНАРИК'), 1180, 330, 40, 800); nwCol(g, r, 1180, yy + 8, 800, AY - 40, 21);
         g.fillRect(1160, 300, 2, AY - 330);
         nwStain(g, 210, 640, 92);
         // объявление: выровненная по свету картинка, края растушёваны в бумагу
@@ -12512,7 +12513,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
           g.drawImage(tc, AX, AY);
         }
       } else {
-        for (var cx = 60; cx < w - 300; cx += 490) { var y0 = nwHead(g, ['ТРАМВАЙ ПУСТЯТ ПО НОВОМУ МАРШРУТУ', 'ЦЕНЫ НА ХЛЕБ', 'ОТКРЫЛСЯ КЛУБ ИГРОВЫХ АВТОМАТОВ', 'СПОРТ: НИЧЬЯ'][Math.floor(r() * 4)], cx, 330, 38, 440); nwCol(g, r, cx, y0 + 8, 440, h - 70, 21); if (cx > 60) { g.fillStyle = 'rgba(26,23,22,0.5)'; g.fillRect(cx - 24, 300, 2, h - 360); } }
+        for (var cx = 60; cx < w - 300; cx += 490) { var y0 = nwHead(g, [_L('ТРАМВАЙ ПУСТЯТ ПО НОВОМУ МАРШРУТУ'), _L('ЦЕНЫ НА ХЛЕБ'), _L('ОТКРЫЛСЯ КЛУБ ИГРОВЫХ АВТОМАТОВ'), _L('СПОРТ: НИЧЬЯ')][Math.floor(r() * 4)], cx, 330, 38, 440); nwCol(g, r, cx, y0 + 8, 440, h - 70, 21); if (cx > 60) { g.fillStyle = 'rgba(26,23,22,0.5)'; g.fillRect(cx - 24, 300, 2, h - 360); } }
         if (r() < 0.7) nwStain(g, 300 + r() * 1400, 500 + r() * 800, 80 + r() * 30);
       }
       g.restore();
@@ -12550,7 +12551,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var hnd = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.008, 4, 8, Math.PI), mat(0x8a2a24)); hnd.position.set(0.05, 0.05, 0); hnd.rotation.z = -Math.PI / 2; mug.add(hnd);
     var ring = new THREE.Mesh(new THREE.RingGeometry(0.036, 0.046, 12), PsxBasic({ color: 0x2a160c, transparent: true, opacity: 0.6 })); nwDecal(ring.material, 2); ring.rotation.x = -Math.PI / 2; ring.position.set(-0.58, 0.784, 0.3); S.add(ring);   // след от кружки
     // квитанции стопкой: красный штамп «ДОЛГ»
-    var bill = newsCanvasTex(48, 64, function (g, w, h) { g.fillStyle = '#d8d4c8'; g.fillRect(0, 0, w, h); g.fillStyle = '#7a7670'; for (var y = 8; y < 52; y += 4) g.fillRect(4, y, 18 + (y * 7 % 20), 1); g.strokeStyle = '#b02020'; g.lineWidth = 2; g.strokeRect(14, 40, 30, 14); g.fillStyle = '#b02020'; g.font = 'bold 9px monospace'; g.fillText('ДОЛГ', 17, 51); });
+    var bill = newsCanvasTex(48, 64, function (g, w, h) { g.fillStyle = '#d8d4c8'; g.fillRect(0, 0, w, h); g.fillStyle = '#7a7670'; for (var y = 8; y < 52; y += 4) g.fillRect(4, y, 18 + (y * 7 % 20), 1); g.strokeStyle = '#b02020'; g.lineWidth = 2; g.strokeRect(14, 40, 30, 14); g.fillStyle = '#b02020'; g.font = 'bold 9px monospace'; g.fillText(_L('ДОЛГ'), 17, 51); });
     for (var b = 0; b < 4; b++) { var bm = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.2), mat(0xffffff, { map: bill })); bm.rotation.x = -Math.PI / 2; bm.rotation.z = -0.4 + b * 0.27; nwDecal(bm.material, 4 + b); bm.position.set(-0.53 + b * 0.02, 0.806 + b * 0.003, 0.16 - b * 0.012); S.add(bm); }
     // рамка с фото лицом вниз
     var fr = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.012, 0.21), mat(0x2a2220)); fr.position.set(0.55, 0.787, -0.27); fr.rotation.y = 0.35; S.add(fr);
@@ -12746,48 +12747,48 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   //   Мысли о пустой сцене и костюмах за кулисами звучат здесь (раньше были на экране «дома» в побеге).
   // ===================================================================================================
   // реплики задач дома (цикл 1 — после первой ночи; цикл 2 — после второй, см. aptCycleSet)
-  var HOME_TXT = { phone: ['Телефон — на место. Ни одного пропущенного.', 'Ну и хорошо. Не хочу ни с кем говорить.'], keys: ['Ключи — на место. Чтобы вечером не искать.'],
-    undressDone: ['Форма висит в шкафу. Вечером снова её надевать.'], undress: ['Пижама. Форма — в шкаф, с глаз долой.'], alarm: ['Будильник... на вечер.', 'Высплюсь — и снова на смену.'],
-    curtains: ['Вот. Темно. Пусть утро подождёт.'], last: 'Всё. Теперь — спать.', rest: ['...Будильник на вечер. Шторы задёрнуты.', 'Ещё одна смена. Просто ещё одна смена.', 'Спать.'] };
-  var HOME_TASKS = [['phone', 'ПОЛОЖИТЬ ТЕЛЕФОН'], ['keys', 'ПОЛОЖИТЬ КЛЮЧИ'], ['undress', 'ПЕРЕОДЕТЬСЯ'], ['curtains', 'ЗАДЁРНУТЬ ШТОРЫ'], ['alarm', 'ЗАВЕСТИ БУДИЛЬНИК'], ['sleep', 'ЛЕЧЬ СПАТЬ']];
-  var HOME_INTRO = ['Дома. Дверь — на оба замка.', 'Сцена была пустая. А ведь на камерах Бадди всю ночь стоял именно там...',
-    'А за кулисами — они. Бадди, Билл, Миндер... вся ночная компания, свалены, как мешки.', 'Пустые внутри. Просто костюмы. Выключенные. Кто их туда стащил?..',
-    'Все — кроме Воука. Он не костюм.', '...Ладно. Не сейчас. Телефон и ключи — на место, переодеться, задёрнуть шторы, завести будильник. И спать.'];
+  var HOME_TXT = { phone: [_L('Телефон — на место. Ни одного пропущенного.'), _L('Ну и хорошо. Не хочу ни с кем говорить.')], keys: [_L('Ключи — на место. Чтобы вечером не искать.')],
+    undressDone: [_L('Форма висит в шкафу. Вечером снова её надевать.')], undress: [_L('Пижама. Форма — в шкаф, с глаз долой.')], alarm: [_L('Будильник... на вечер.'), _L('Высплюсь — и снова на смену.')],
+    curtains: [_L('Вот. Темно. Пусть утро подождёт.')], last: _L('Всё. Теперь — спать.'), rest: [_L('...Будильник на вечер. Шторы задёрнуты.'), _L('Ещё одна смена. Просто ещё одна смена.'), _L('Спать.')] };
+  var HOME_TASKS = [['phone', _L('ПОЛОЖИТЬ ТЕЛЕФОН')], ['keys', _L('ПОЛОЖИТЬ КЛЮЧИ')], ['undress', _L('ПЕРЕОДЕТЬСЯ')], ['curtains', _L('ЗАДЁРНУТЬ ШТОРЫ')], ['alarm', _L('ЗАВЕСТИ БУДИЛЬНИК')], ['sleep', _L('ЛЕЧЬ СПАТЬ')]];
+  var HOME_INTRO = [_L('Дома. Дверь — на оба замка.'), _L('Сцена была пустая. А ведь на камерах Бадди всю ночь стоял именно там...'),
+    _L('А за кулисами — они. Бадди, Билл, Миндер... вся ночная компания, свалены, как мешки.'), _L('Пустые внутри. Просто костюмы. Выключенные. Кто их туда стащил?..'),
+    _L('Все — кроме Воука. Он не костюм.'), _L('...Ладно. Не сейчас. Телефон и ключи — на место, переодеться, задёрнуть шторы, завести будильник. И спать.')];
   var HOME_LOOK = {
-    window: ['За окном ещё полумрак. Город спит.', 'Счастливые. Их никто не гонял ночью по коридорам.'],
-    windowShut: ['Шторы задёрнуты. Пусть утро подождёт.'],
-    poster: ['Постер. Всё такой же.', 'После этой ночи даже группа на нём выглядит подозрительно.'],
-    clock: ['Почти семь утра.', 'Надо выспаться. Смена ведь снова ночью.'],
-    fridge: ['Горчица и полбатона.', 'Есть не хочется. После такой ночи кусок в горло не лезет.'],
-    trash: ['Мусор. Вынесу вечером.', 'Обещаю. Себе. Опять.'],
-    mugs: ['Синяя кружка. Утром — кофе. Сейчас — только спать.'],
-    sofa: ['Диван. Нет. Если сяду — усну прямо в форме.'],
-    paper: ['«ОПЫТ НЕ ВАЖЕН».', 'Теперь понятно почему. Опытные туда просто не идут.'],
-    plant: ['Фикус. Тебе хорошо: тебя никто не гонял по коридорам.'],
-    plant2: ['Растение. Живое. Я тоже. Пока.'],
-    books: ['«Охрана объектов». Про такое там точно не написано.'],
-    tablet: ['Отзывов о датацентре всё так же ноль.', '«НЕ БЕРИТЕ ТРУБКУ ПОСЛЕ ШЕСТИ»... Я и не брал. Я бежал.'],
-    shoes: ['Тапочки Настеньки. Хоть что-то в этом доме на своём месте.'],
-    picture: ['Картина с озером.', 'Куст на берегу... Нет. Хватит с меня фигур в темноте.'],
-    note: ['«ДВЕРИ ЕДЯТ ЭНЕРГИЮ».', 'Вчера я не понимал, что это. Теперь понимаю. И откуда я это знал?..'],
-    sys: ['Системник молчит. И пусть молчит.'],
-    pc: ['Комп выключен. И пусть так и будет.', 'На сегодня с меня хватит игр.'],
-    coffee: ['Кофе? Сейчас? Мне надо уснуть, а не наоборот.'],
-    door: ['Заперто. На оба замка.', 'Проверил. Дважды. Ладно, трижды.'],
-    alarmSet: ['Будильник заведён на вечер. Можно спать.'],
-    bedEarly: ['Рано. Сначала: ']
+    window: [_L('За окном ещё полумрак. Город спит.'), _L('Счастливые. Их никто не гонял ночью по коридорам.')],
+    windowShut: [_L('Шторы задёрнуты. Пусть утро подождёт.')],
+    poster: [_L('Постер. Всё такой же.'), _L('После этой ночи даже группа на нём выглядит подозрительно.')],
+    clock: [_L('Почти семь утра.'), _L('Надо выспаться. Смена ведь снова ночью.')],
+    fridge: [_L('Горчица и полбатона.'), _L('Есть не хочется. После такой ночи кусок в горло не лезет.')],
+    trash: [_L('Мусор. Вынесу вечером.'), _L('Обещаю. Себе. Опять.')],
+    mugs: [_L('Синяя кружка. Утром — кофе. Сейчас — только спать.')],
+    sofa: [_L('Диван. Нет. Если сяду — усну прямо в форме.')],
+    paper: [_L('«ОПЫТ НЕ ВАЖЕН».'), _L('Теперь понятно почему. Опытные туда просто не идут.')],
+    plant: [_L('Фикус. Тебе хорошо: тебя никто не гонял по коридорам.')],
+    plant2: [_L('Растение. Живое. Я тоже. Пока.')],
+    books: [_L('«Охрана объектов». Про такое там точно не написано.')],
+    tablet: [_L('Отзывов о датацентре всё так же ноль.'), _L('«НЕ БЕРИТЕ ТРУБКУ ПОСЛЕ ШЕСТИ»... Я и не брал. Я бежал.')],
+    shoes: [_L('Тапочки Настеньки. Хоть что-то в этом доме на своём месте.')],
+    picture: [_L('Картина с озером.'), _L('Куст на берегу... Нет. Хватит с меня фигур в темноте.')],
+    note: [_L('«ДВЕРИ ЕДЯТ ЭНЕРГИЮ».'), _L('Вчера я не понимал, что это. Теперь понимаю. И откуда я это знал?..')],
+    sys: [_L('Системник молчит. И пусть молчит.')],
+    pc: [_L('Комп выключен. И пусть так и будет.'), _L('На сегодня с меня хватит игр.')],
+    coffee: [_L('Кофе? Сейчас? Мне надо уснуть, а не наоборот.')],
+    door: [_L('Заперто. На оба замка.'), _L('Проверил. Дважды. Ладно, трижды.')],
+    alarmSet: [_L('Будильник заведён на вечер. Можно спать.')],
+    bedEarly: [_L('Рано. Сначала: ')]
   };
   function homeTasksLeftText() { return aptTasksLeft().filter(function (t) { return t[0] !== 'sleep'; }).map(function (t) { return t[1].toLowerCase(); }).join(', ') + '.'; }
   function homePrompt(type) {
-    if (type === 'aptphone') return 'ЛКМ — ПОЛОЖИТЬ ТЕЛЕФОН';
-    if (type === 'aptkeys') return 'ЛКМ — ПОЛОЖИТЬ КЛЮЧИ';
-    if (type === 'aptdress') return prologue.done.undress ? 'ЛКМ — ШКАФ' : 'ЛКМ — ПЕРЕОДЕТЬСЯ';
-    if (type === 'aptwindow') return prologue.done.curtains ? 'ЛКМ — ОКНО' : 'ЛКМ — ЗАДЁРНУТЬ ШТОРЫ';
-    if (type === 'aptalarm') return prologue.done.alarm ? 'ЛКМ — БУДИЛЬНИК' : 'ЛКМ — ЗАВЕСТИ БУДИЛЬНИК';
-    if (type === 'aptbed') return aptTasksLeft().length > 1 ? 'ЛКМ — КРОВАТЬ' : 'ЛКМ — ЛЕЧЬ СПАТЬ';
-    if (type === 'aptdoor') return 'ЛКМ — ДВЕРЬ';
-    if (type === 'aptpc') return 'ЛКМ — КОМП';
-    if (type === 'aptcoffee') return 'ЛКМ — КОФЕВАРКА';
+    if (type === 'aptphone') return _L('ЛКМ — ПОЛОЖИТЬ ТЕЛЕФОН');
+    if (type === 'aptkeys') return _L('ЛКМ — ПОЛОЖИТЬ КЛЮЧИ');
+    if (type === 'aptdress') return prologue.done.undress ? _L('ЛКМ — ШКАФ') : _L('ЛКМ — ПЕРЕОДЕТЬСЯ');
+    if (type === 'aptwindow') return prologue.done.curtains ? _L('ЛКМ — ОКНО') : _L('ЛКМ — ЗАДЁРНУТЬ ШТОРЫ');
+    if (type === 'aptalarm') return prologue.done.alarm ? _L('ЛКМ — БУДИЛЬНИК') : _L('ЛКМ — ЗАВЕСТИ БУДИЛЬНИК');
+    if (type === 'aptbed') return aptTasksLeft().length > 1 ? _L('ЛКМ — КРОВАТЬ') : _L('ЛКМ — ЛЕЧЬ СПАТЬ');
+    if (type === 'aptdoor') return _L('ЛКМ — ДВЕРЬ');
+    if (type === 'aptpc') return _L('ЛКМ — КОМП');
+    if (type === 'aptcoffee') return _L('ЛКМ — КОФЕВАРКА');
     return null;
   }
   function homeTaskDone(lines) { if (aptTasksLeft().length === 1) lines = lines.concat([HOME_TXT.last]); dlgOpen(lines); }
@@ -12816,7 +12817,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     }
     if (ty === 'aptbed') {
       var left = aptTasksLeft().filter(function (t) { return t[0] !== 'sleep'; });
-      if (left.length) { dlgOpen(['Рано. Сначала: ' + homeTasksLeftText()]); return; }
+      if (left.length) { dlgOpen([_L('Рано. Сначала: ') + homeTasksLeftText()]); return; }
       homeSleepStart(); return;
     }
     if (ty === 'aptdoor') { aptSnd('aptDoorDeny', function () { sfx.deny(); }); dlgOpen(HOME_LOOK.door); return; }
@@ -12890,210 +12891,210 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   }
   function aptTaskSaid(id) {   // реплика после задачи утра (+ «всё, пора идти», если она последняя)
     var LN = prologue.day2 ? DAY2_LINES : APT_LINES, lines = [LN[id]];
-    if (!aptTasksLeft().length) { lines.push(prologue.day2 ? DAY2_LINES.allDone : 'Все. Пора идти. Что там может пойти не так?'); var dl = prologue.doorLamp; if (dl) { dl.material.color.setHex(0x30ff60); dl.material.emissive.setHex(0x20c050); } }
+    if (!aptTasksLeft().length) { lines.push(prologue.day2 ? DAY2_LINES.allDone : _L('Все. Пора идти. Что там может пойти не так?')); var dl = prologue.doorLamp; if (dl) { dl.material.color.setHex(0x30ff60); dl.material.emissive.setHex(0x20c050); } }
     dlgOpen(lines);
   }
   // ===================================================================================================
   // ===== ВТОРОЕ УТРО (перед второй ночью): то же, что пролог, но без обучения, другие реплики, на компе — другая игра (пока заглушка) =====
   // ===================================================================================================
-  var DAY2_TASKS = [['alarm', 'ВЫКЛЮЧИТЬ БУДИЛЬНИК']].concat(APT_TASKS);
-  var DAY2_WAKE = ['Бззз... Опять.', 'Мне снилось, что я бегу по коридору. А сзади — шаги. Длинные, тяжёлые.', 'Это был не сон. Это была моя первая смена.',
-    'Костюмы за кулисами... Воук... И я правда туда вернусь?', 'Вернусь. Долги сами себя не закроют.', 'Вставай, Глеб.'];
+  var DAY2_TASKS = [['alarm', _L('ВЫКЛЮЧИТЬ БУДИЛЬНИК')]].concat(APT_TASKS);
+  var DAY2_WAKE = [_L('Бззз... Опять.'), _L('Мне снилось, что я бегу по коридору. А сзади — шаги. Длинные, тяжёлые.'), _L('Это был не сон. Это была моя первая смена.'),
+    _L('Костюмы за кулисами... Воук... И я правда туда вернусь?'), _L('Вернусь. Долги сами себя не закроют.'), _L('Вставай, Глеб.')];
   var DAY2_LINES = {
-    curtains: 'Вечер. Последний свет. Скоро опять в темноту.',
-    dress: 'Форма. Пахнет вчерашним страхом. И немного вентиляцией.',
-    phone: 'Телефон. Ни одного пропущенного. Будто ночью ничего и не было.',
-    keys: 'Ключи. Свои. После вчерашнего я ими дорожу.',
-    coffee: 'Кофе. Двойной. Сегодня точно двойной.',
-    allDone: 'Всё. Вторая ночь. Соберись, Глеб.'
+    curtains: _L('Вечер. Последний свет. Скоро опять в темноту.'),
+    dress: _L('Форма. Пахнет вчерашним страхом. И немного вентиляцией.'),
+    phone: _L('Телефон. Ни одного пропущенного. Будто ночью ничего и не было.'),
+    keys: _L('Ключи. Свои. После вчерашнего я ими дорожу.'),
+    coffee: _L('Кофе. Двойной. Сегодня точно двойной.'),
+    allDone: _L('Всё. Вторая ночь. Соберись, Глеб.')
   };
   var DAY2_LOOK = {
-    bed: { l: ['Кровать. Я в ней почти не спал.', 'Каждый скрип — как шаг в коридоре.'], r: [['Ещё пять минут... нет. Нельзя опаздывать. Там опоздания не прощают.']] },
-    window: { l: ['Вечереет. Небо серое, фонари зажигаются.', 'Где-то там датацентр. Интересно, Воук сейчас там? Стоит? Ждёт?'], r: [['Голубь снова тут. Смотрит, будто знает.']] },
-    clock: { l: ['Вечер. Проспал весь день — и всё равно не выспался.', 'Часы всё так же спешат. Хоть что-то не меняется.'], r: [['Тик-так. До смены всё меньше.']] },
-    paper: { l: ['«ОПЫТ НЕ ВАЖЕН».', 'Теперь у меня есть опыт. Одна ночь. Не знаю, хорошо ли это.'], r: [['Мелким шрифтом: «Администрация не несёт...». Дальше не читаю.']] },
-    tablet: { l: ['Отзывов о датацентре всё так же ноль.', 'Может, написать свой? «Не берите трубку. И бегите».'], r: [['Батарея 2%. Я держусь чуть лучше.']] },
-    note: { l: ['«ДВЕРИ ЕДЯТ ЭНЕРГИЮ».', 'Я это написал до первой смены. Откуда я знал?..'], r: [['На обороте ничего нового. Или я просто не хочу видеть.']] },
-    sys: { l: ['Системник гудит. На рабочем столе — какая-то новая игра.', 'Вчера её не было.'], r: [['Тёплый. Как будто его включали без меня.']] },
+    bed: { l: [_L('Кровать. Я в ней почти не спал.'), _L('Каждый скрип — как шаг в коридоре.')], r: [[_L('Ещё пять минут... нет. Нельзя опаздывать. Там опоздания не прощают.')]] },
+    window: { l: [_L('Вечереет. Небо серое, фонари зажигаются.'), _L('Где-то там датацентр. Интересно, Воук сейчас там? Стоит? Ждёт?')], r: [[_L('Голубь снова тут. Смотрит, будто знает.')]] },
+    clock: { l: [_L('Вечер. Проспал весь день — и всё равно не выспался.'), _L('Часы всё так же спешат. Хоть что-то не меняется.')], r: [[_L('Тик-так. До смены всё меньше.')]] },
+    paper: { l: [_L('«ОПЫТ НЕ ВАЖЕН».'), _L('Теперь у меня есть опыт. Одна ночь. Не знаю, хорошо ли это.')], r: [[_L('Мелким шрифтом: «Администрация не несёт...». Дальше не читаю.')]] },
+    tablet: { l: [_L('Отзывов о датацентре всё так же ноль.'), _L('Может, написать свой? «Не берите трубку. И бегите».')], r: [[_L('Батарея 2%. Я держусь чуть лучше.')]] },
+    note: { l: [_L('«ДВЕРИ ЕДЯТ ЭНЕРГИЮ».'), _L('Я это написал до первой смены. Откуда я знал?..')], r: [[_L('На обороте ничего нового. Или я просто не хочу видеть.')]] },
+    sys: { l: [_L('Системник гудит. На рабочем столе — какая-то новая игра.'), _L('Вчера её не было.')], r: [[_L('Тёплый. Как будто его включали без меня.')]] },
     bed2: null
   };
   // ===== ЦИКЛЫ КВАРТИРЫ: 1 — после первой ночи (дом -> вечер 2), 2 — после второй (дом -> вечер 3). Механика та же, меняются только реплики =====
-  var aptCycle = 1, APT_CYC1 = null, DAY2_LEAVE = 'Ну, пошёл. Вторая ночь. Хуже ведь уже не будет?';
+  var aptCycle = 1, APT_CYC1 = null, DAY2_LEAVE = _L('Ну, пошёл. Вторая ночь. Хуже ведь уже не будет?');
   var APT_CYC2 = {
-    HOME_INTRO: ['Дома. Два замка. И цепочка — впервые в жизни.', 'Братья... Они правда думают, что у них сходка. Качаются, позируют, лупят дверь. Всю ночь.',
-      'А под всем этим — подвал. Стойка «Бадди-ноль». Доска с датасетом. Журнал охраны с зачёркнутыми фамилиями.', '«Образец сорок семь. Смена три». Пункт сорок семь три — это не пункт договора. Это я.',
-      'И Назар. «Ушёл через подвал». Выбрался — и всё равно звонит мне оттуда. Откуда — «оттуда»?..', '...Хватит. Телефон, ключи, переодеться, шторы, будильник. Спать. Как вчера.'],
+    HOME_INTRO: [_L('Дома. Два замка. И цепочка — впервые в жизни.'), _L('Братья... Они правда думают, что у них сходка. Качаются, позируют, лупят дверь. Всю ночь.'),
+      _L('А под всем этим — подвал. Стойка «Бадди-ноль». Доска с датасетом. Журнал охраны с зачёркнутыми фамилиями.'), _L('«Образец сорок семь. Смена три». Пункт сорок семь три — это не пункт договора. Это я.'),
+      _L('И Назар. «Ушёл через подвал». Выбрался — и всё равно звонит мне оттуда. Откуда — «оттуда»?..'), _L('...Хватит. Телефон, ключи, переодеться, шторы, будильник. Спать. Как вчера.')],
     HOME_LOOK: {
-      window: ['Опять рассвет. Второй раз встречаю его после смены.', 'Говорят, к любой работе привыкаешь. Говорят.'],
-      windowShut: ['Шторы задёрнуты. Темно, как в подвале. Только без стойки.'],
-      poster: ['Постер. Ребята на нём качаются.', 'Теперь я знаю, откуда у братьев «датасет». И от этого не легче.'],
-      clock: ['Семь утра. Снова.', 'Вечером — третья смена. «Смена три».'],
-      fridge: ['Горчица. Батон кончился.', 'Протеина нет. И слава богу.'],
-      trash: ['Мусор. Вторые сутки обещаю.', 'Вынесу после третьей смены. Если будет «после».'],
-      mugs: ['Кружка. Пусть сохнет до вечера.'],
-      sofa: ['Диван. Если сяду — не встану до самой смены.'],
-      paper: ['«ОПЫТ НЕ ВАЖЕН».', 'Им важен не опыт. Им важен страх. Мой. С дыханием и лицом.'],
-      plant: ['Фикус. Живой. Я тоже. Два из двух.'],
-      plant2: ['Растение. Полить бы. Себя бы тоже.'],
-      books: ['«Охрана объектов». Глава про лифты есть.', 'Про предохранитель, снятый ради прожектора качка, — нет.'],
-      tablet: ['Отзывов о датацентре всё так же ноль.', 'Теперь понятно почему. Те, кто мог бы написать, — в журнале. Зачёркнутые.'],
-      shoes: ['Тапочки Настеньки. Стоят ровно. Хоть что-то в порядке.'],
-      picture: ['Картина с озером.', 'На берегу никого. Проверил. Дважды.'],
-      note: ['«ДВЕРИ ЕДЯТ ЭНЕРГИЮ».', 'Надо дописать: «прожекторы едят предохранители». И «не смотри на Воука долго».'],
-      sys: ['Системник молчит.', 'Вчера там была игра с Бадихоррором. Не хочу знать, что там будет сегодня.'],
-      pc: ['Компьютер выключен.', 'Пусть остынет. Я тоже.'],
-      coffee: ['Кофе? Нет. Спать.'],
-      door: ['Заперто. Два замка, цепочка.', 'Подвал тоже был заперт. Пока я не открыл.'],
-      alarmSet: ['Будильник на вечер. Смена три.'],
-      bedEarly: ['Рано. Сначала: ']
+      window: [_L('Опять рассвет. Второй раз встречаю его после смены.'), _L('Говорят, к любой работе привыкаешь. Говорят.')],
+      windowShut: [_L('Шторы задёрнуты. Темно, как в подвале. Только без стойки.')],
+      poster: [_L('Постер. Ребята на нём качаются.'), _L('Теперь я знаю, откуда у братьев «датасет». И от этого не легче.')],
+      clock: [_L('Семь утра. Снова.'), _L('Вечером — третья смена. «Смена три».')],
+      fridge: [_L('Горчица. Батон кончился.'), _L('Протеина нет. И слава богу.')],
+      trash: [_L('Мусор. Вторые сутки обещаю.'), _L('Вынесу после третьей смены. Если будет «после».')],
+      mugs: [_L('Кружка. Пусть сохнет до вечера.')],
+      sofa: [_L('Диван. Если сяду — не встану до самой смены.')],
+      paper: [_L('«ОПЫТ НЕ ВАЖЕН».'), _L('Им важен не опыт. Им важен страх. Мой. С дыханием и лицом.')],
+      plant: [_L('Фикус. Живой. Я тоже. Два из двух.')],
+      plant2: [_L('Растение. Полить бы. Себя бы тоже.')],
+      books: [_L('«Охрана объектов». Глава про лифты есть.'), _L('Про предохранитель, снятый ради прожектора качка, — нет.')],
+      tablet: [_L('Отзывов о датацентре всё так же ноль.'), _L('Теперь понятно почему. Те, кто мог бы написать, — в журнале. Зачёркнутые.')],
+      shoes: [_L('Тапочки Настеньки. Стоят ровно. Хоть что-то в порядке.')],
+      picture: [_L('Картина с озером.'), _L('На берегу никого. Проверил. Дважды.')],
+      note: [_L('«ДВЕРИ ЕДЯТ ЭНЕРГИЮ».'), _L('Надо дописать: «прожекторы едят предохранители». И «не смотри на Воука долго».')],
+      sys: [_L('Системник молчит.'), _L('Вчера там была игра с Бадихоррором. Не хочу знать, что там будет сегодня.')],
+      pc: [_L('Компьютер выключен.'), _L('Пусть остынет. Я тоже.')],
+      coffee: [_L('Кофе? Нет. Спать.')],
+      door: [_L('Заперто. Два замка, цепочка.'), _L('Подвал тоже был заперт. Пока я не открыл.')],
+      alarmSet: [_L('Будильник на вечер. Смена три.')],
+      bedEarly: [_L('Рано. Сначала: ')]
     },
-    HOME_TXT: { phone: ['Телефон — на место.', 'Назар сказал: записывай всё. Бадди на двери — то же самое.', '...Записал голосовую. Про братьев, про подвал, про номер сорок семь. На всякий случай.'],
-      keys: ['Ключи — на место.', 'Обычные ключи. От двери, которая открывается. Как же это приятно.'],
-      undressDone: ['Форма в шкафу. Пахнет озоном из подвала.'], undress: ['Пижама. Форму — в шкаф. Сегодня даже не смотрю на неё.'],
-      alarm: ['Будильник — на вечер.', 'Третья смена. Они знают, что я приду. Я тоже знаю.'],
-      curtains: ['Темно. Пусть утро подождёт и сегодня.'], last: 'Всё. Спать.',
-      rest: ['...Шторы. Будильник. Замки.', 'Образец сорок семь лёг спать.', 'Спать, Глеб.'] },
-    DAY2_WAKE: ['Бззз...', 'Снился подвал. Стойка моргала мне лампочками, будто узнавала.', 'А в журнале охраны была новая строчка. Моим почерком.',
-      'Не помню, что там было написано. И, кажется, не хочу.', 'Третья смена. «Пока смена не закончится».', 'Вставай, Глеб.'],
-    DAY2_LINES: { curtains: 'Вечер. Небо рыжее. Как прожектор Протеина.', dress: 'Форма. Третий раз. Уже сидит как родная. Это и пугает.',
-      phone: 'Телефон. Голосовая заметка на месте. Сорок семь минут. Я так долго говорил?', keys: 'Ключи. Вчера они меня не спасли бы. Спас лифт.',
-      coffee: 'Кофе. Тройной. Под номер смены.', allDone: 'Всё. Третья смена. Посмотрим, кто кого.' },
+    HOME_TXT: { phone: [_L('Телефон — на место.'), _L('Назар сказал: записывай всё. Бадди на двери — то же самое.'), _L('...Записал голосовую. Про братьев, про подвал, про номер сорок семь. На всякий случай.')],
+      keys: [_L('Ключи — на место.'), _L('Обычные ключи. От двери, которая открывается. Как же это приятно.')],
+      undressDone: [_L('Форма в шкафу. Пахнет озоном из подвала.')], undress: [_L('Пижама. Форму — в шкаф. Сегодня даже не смотрю на неё.')],
+      alarm: [_L('Будильник — на вечер.'), _L('Третья смена. Они знают, что я приду. Я тоже знаю.')],
+      curtains: [_L('Темно. Пусть утро подождёт и сегодня.')], last: _L('Всё. Спать.'),
+      rest: [_L('...Шторы. Будильник. Замки.'), _L('Образец сорок семь лёг спать.'), _L('Спать, Глеб.')] },
+    DAY2_WAKE: [_L('Бззз...'), _L('Снился подвал. Стойка моргала мне лампочками, будто узнавала.'), _L('А в журнале охраны была новая строчка. Моим почерком.'),
+      _L('Не помню, что там было написано. И, кажется, не хочу.'), _L('Третья смена. «Пока смена не закончится».'), _L('Вставай, Глеб.')],
+    DAY2_LINES: { curtains: _L('Вечер. Небо рыжее. Как прожектор Протеина.'), dress: _L('Форма. Третий раз. Уже сидит как родная. Это и пугает.'),
+      phone: _L('Телефон. Голосовая заметка на месте. Сорок семь минут. Я так долго говорил?'), keys: _L('Ключи. Вчера они меня не спасли бы. Спас лифт.'),
+      coffee: _L('Кофе. Тройной. Под номер смены.'), allDone: _L('Всё. Третья смена. Посмотрим, кто кого.') },
     DAY2_LOOK: {
-      bed: { l: ['Кровать. Спал как убитый.', 'Плохое сравнение. Особенно сейчас.'], r: [['Ещё пять минут... нет. В журнале опоздания, наверное, тоже записывают.']] },
-      window: { l: ['Вечер. Фонари.', 'Где-то там старое крыло. Протеин, наверное, ищет свой предохранитель.'], r: [['Голубь опять тут. Он, кажется, тоже на смене.']] },
-      clock: { l: ['Вечер. Часы всё так же спешат.', 'Или это у меня время кончается быстрее.'], r: [['Тик-так. Смена три.']] },
-      paper: { l: ['«ОПЫТ НЕ ВАЖЕН».', 'Опыт: две ночи, один лифт, один подвал.'], r: [['Мелкий шрифт я теперь читаю. Там правда «пока смена не закончится».']] },
-      tablet: { l: ['Новых отзывов нет.', 'Написал бы. Но если они читают...'], r: [['Батарея 2%. Как фонарик под утро.']] },
-      note: { l: ['«ДВЕРИ ЕДЯТ ЭНЕРГИЮ».', 'Ниже — моей рукой, свежее: «47 — ЭТО Я». Не помню, когда это написал.'], r: [['Переверну. Не хочу видеть.']] },
-      sys: { l: ['Системник гудит. На рабочем столе — снова новая игра.', 'Вчера её не было. Опять.'], r: [['Тёплый. Его включали без меня. Опять.']] },
+      bed: { l: [_L('Кровать. Спал как убитый.'), _L('Плохое сравнение. Особенно сейчас.')], r: [[_L('Ещё пять минут... нет. В журнале опоздания, наверное, тоже записывают.')]] },
+      window: { l: [_L('Вечер. Фонари.'), _L('Где-то там старое крыло. Протеин, наверное, ищет свой предохранитель.')], r: [[_L('Голубь опять тут. Он, кажется, тоже на смене.')]] },
+      clock: { l: [_L('Вечер. Часы всё так же спешат.'), _L('Или это у меня время кончается быстрее.')], r: [[_L('Тик-так. Смена три.')]] },
+      paper: { l: [_L('«ОПЫТ НЕ ВАЖЕН».'), _L('Опыт: две ночи, один лифт, один подвал.')], r: [[_L('Мелкий шрифт я теперь читаю. Там правда «пока смена не закончится».')]] },
+      tablet: { l: [_L('Новых отзывов нет.'), _L('Написал бы. Но если они читают...')], r: [[_L('Батарея 2%. Как фонарик под утро.')]] },
+      note: { l: [_L('«ДВЕРИ ЕДЯТ ЭНЕРГИЮ».'), _L('Ниже — моей рукой, свежее: «47 — ЭТО Я». Не помню, когда это написал.')], r: [[_L('Переверну. Не хочу видеть.')]] },
+      sys: { l: [_L('Системник гудит. На рабочем столе — снова новая игра.'), _L('Вчера её не было. Опять.')], r: [[_L('Тёплый. Его включали без меня. Опять.')]] },
       bed2: null
     },
-    DAY2_LEAVE: 'Ну, пошёл. Третья ночь. Сорок седьмой идёт на смену.'
+    DAY2_LEAVE: _L('Ну, пошёл. Третья ночь. Сорок седьмой идёт на смену.')
   };
   // цикл 3 — после третьей ночи (побег из ядра -> дом -> вечер 4: «БАДДИ БИТ» на компе, Воук-мутант за окном)
   var APT_CYC3 = {
-    HOME_INTRO: ['Дома. Два замка, цепочка. И стул под ручкой.', 'Ядро... Как только пробило шесть, они замерли. Все, кроме одного.',
-      'Воук. Другой — длинный, сгорбленный. Он шёл за мной через всё ядро. Боялся только фонарика.', 'А когда дверь открылась, его рядом уже не было. Значит, вышел раньше меня. Куда?..',
-      'Назар сказал: «сорок шестой». Значит, я — сорок седьмой. И смена три «не закончена».', '...Телефон, ключи, переодеться, шторы, будильник. Спать. Шторы — обязательно.'],
+    HOME_INTRO: [_L('Дома. Два замка, цепочка. И стул под ручкой.'), _L('Ядро... Как только пробило шесть, они замерли. Все, кроме одного.'),
+      _L('Воук. Другой — длинный, сгорбленный. Он шёл за мной через всё ядро. Боялся только фонарика.'), _L('А когда дверь открылась, его рядом уже не было. Значит, вышел раньше меня. Куда?..'),
+      _L('Назар сказал: «сорок шестой». Значит, я — сорок седьмой. И смена три «не закончена».'), _L('...Телефон, ключи, переодеться, шторы, будильник. Спать. Шторы — обязательно.')],
     HOME_LOOK: {
-      window: { l: ['Рассвет. Третий раз.', 'За стеклом никого. Я проверил. Дважды.'], r: [['Голубь сел на подоконник. Посмотрел на меня. Улетел.', 'Даже голуби теперь что-то про меня знают.'], ['Пусто. Пусто. Пусто.', 'Хорошо. Пусть так и будет.']] },
-      windowShut: ['Шторы задёрнуты. Плотно. Даже щёлки нет.'],
-      poster: { l: ['Постер. Группа поёт.', 'Хоть кто-то в этом доме поёт добровольно.'], r: [['Солистка улыбается.', 'Воук тоже улыбался. Зря вспомнил.']] },
-      clock: { l: ['Семь утра.', 'Вечером — четвёртая. Про неё Назар ничего не сказал.'], r: [['Секундная стрелка дёрнулась назад.', '...Показалось. Точно показалось.']] },
-      fridge: { l: ['Горчица. Всё ещё горчица.', 'Надо купить еды. Если доживу до магазина.'], r: [['Горчица смотрит на меня. Я смотрю на горчицу.', 'Кто первый моргнёт.'], ['Лампочка в холодильнике мигнула.', 'Нет-нет-нет. Просто лампочка. Просто. Лампочка.']] },
-      trash: { l: ['Мусор. Третьи сутки.', 'Скоро сам уйдёт. Пешком.'], r: [['Сверху — чек из магазина. Горчица.', 'Вся моя жизнь в одном чеке.']] },
-      mugs: { l: ['Кружка. Холодная. Как ядро.'], r: [['Красная кружка Настеньки. Протёр.', 'Не знаю зачем. Пусть стоит чистая.']] },
-      sofa: { l: ['Диван. Нет. Кровать. Подальше от окна.'], r: [['Заглянул под диван.', 'Пусто. Новая привычка — проверять, где пусто.']] },
-      paper: ['«ОПЫТ НЕ ВАЖЕН».', 'Опыт: три ночи. Три побега. Сорок седьмой.'],
-      plant: { l: ['Фикус. Живой. Три из трёх.'], r: [['Рассказал фикусу про ночь.', 'Он молчит. Лучший собеседник за неделю.']] },
-      plant2: ['Растение. Полил. Хоть кому-то сегодня хорошо.'],
-      books: { l: ['«Охрана объектов». Про карту доступа в бухгалтерии там нет.', 'И про то, что за тобой ходит что-то длинное, — тоже.'], r: [['Открыл наугад: «Никогда не поворачивайтесь к угрозе спиной».', 'Спасибо, книга. Очень вовремя.']] },
-      tablet: { l: ['Отзывов о датацентре всё так же ноль.', 'Вбил в поиск «Воук». «Нет результатов». Как будто его и нет.'], r: [['Набрал: «как уволиться с ночной смены».', 'Первая ссылка: «Пункт 47.3». Закрыл.']] },
-      shoes: { l: ['Тапочки Настеньки. Стоят ровно. Значит, всё в порядке. Наверное.'], r: [['Настенька бы сказала: «Глеб, ты опять не спал».', 'Сказала бы. Если бы была тут.']] },
-      picture: { l: ['Картина с озером.', 'На стекле картины — моё отражение. Только моё. Проверил.'], r: [['Озеро. Ни ряби, ни людей.', 'Хочу туда. Где нет датацентров.']] },
-      note: ['«ДВЕРИ ЕДЯТ ЭНЕРГИЮ». «47 — ЭТО Я».', 'Дописал третью строчку: «СВЕТИ ЕМУ В МОРДУ».'],
-      sys: ['Системник молчит.', 'Каждый вечер там новая игра. Каждый вечер — Бадди.'],
-      pc: ['Компьютер выключен.', 'Вечером включу. Он и сам включится.'],
-      coffee: ['Кофе? Нет. Мне надо уснуть.'],
-      door: { l: ['Заперто. Два замка, цепочка, стул.', 'Стул — для спокойствия. Моего.'], r: [['Подёргал ручку. Заперто.', 'Ещё раз. Заперто.', 'Ладно. Верю.']] },
-      alarmSet: ['Будильник на вечер. Ночь четыре.'],
-      bedEarly: ['Рано. Сначала: ']
+      window: { l: [_L('Рассвет. Третий раз.'), _L('За стеклом никого. Я проверил. Дважды.')], r: [[_L('Голубь сел на подоконник. Посмотрел на меня. Улетел.'), _L('Даже голуби теперь что-то про меня знают.')], [_L('Пусто. Пусто. Пусто.'), _L('Хорошо. Пусть так и будет.')]] },
+      windowShut: [_L('Шторы задёрнуты. Плотно. Даже щёлки нет.')],
+      poster: { l: [_L('Постер. Группа поёт.'), _L('Хоть кто-то в этом доме поёт добровольно.')], r: [[_L('Солистка улыбается.'), _L('Воук тоже улыбался. Зря вспомнил.')]] },
+      clock: { l: [_L('Семь утра.'), _L('Вечером — четвёртая. Про неё Назар ничего не сказал.')], r: [[_L('Секундная стрелка дёрнулась назад.'), _L('...Показалось. Точно показалось.')]] },
+      fridge: { l: [_L('Горчица. Всё ещё горчица.'), _L('Надо купить еды. Если доживу до магазина.')], r: [[_L('Горчица смотрит на меня. Я смотрю на горчицу.'), _L('Кто первый моргнёт.')], [_L('Лампочка в холодильнике мигнула.'), _L('Нет-нет-нет. Просто лампочка. Просто. Лампочка.')]] },
+      trash: { l: [_L('Мусор. Третьи сутки.'), _L('Скоро сам уйдёт. Пешком.')], r: [[_L('Сверху — чек из магазина. Горчица.'), _L('Вся моя жизнь в одном чеке.')]] },
+      mugs: { l: [_L('Кружка. Холодная. Как ядро.')], r: [[_L('Красная кружка Настеньки. Протёр.'), _L('Не знаю зачем. Пусть стоит чистая.')]] },
+      sofa: { l: [_L('Диван. Нет. Кровать. Подальше от окна.')], r: [[_L('Заглянул под диван.'), _L('Пусто. Новая привычка — проверять, где пусто.')]] },
+      paper: [_L('«ОПЫТ НЕ ВАЖЕН».'), _L('Опыт: три ночи. Три побега. Сорок седьмой.')],
+      plant: { l: [_L('Фикус. Живой. Три из трёх.')], r: [[_L('Рассказал фикусу про ночь.'), _L('Он молчит. Лучший собеседник за неделю.')]] },
+      plant2: [_L('Растение. Полил. Хоть кому-то сегодня хорошо.')],
+      books: { l: [_L('«Охрана объектов». Про карту доступа в бухгалтерии там нет.'), _L('И про то, что за тобой ходит что-то длинное, — тоже.')], r: [[_L('Открыл наугад: «Никогда не поворачивайтесь к угрозе спиной».'), _L('Спасибо, книга. Очень вовремя.')]] },
+      tablet: { l: [_L('Отзывов о датацентре всё так же ноль.'), _L('Вбил в поиск «Воук». «Нет результатов». Как будто его и нет.')], r: [[_L('Набрал: «как уволиться с ночной смены».'), _L('Первая ссылка: «Пункт 47.3». Закрыл.')]] },
+      shoes: { l: [_L('Тапочки Настеньки. Стоят ровно. Значит, всё в порядке. Наверное.')], r: [[_L('Настенька бы сказала: «Глеб, ты опять не спал».'), _L('Сказала бы. Если бы была тут.')]] },
+      picture: { l: [_L('Картина с озером.'), _L('На стекле картины — моё отражение. Только моё. Проверил.')], r: [[_L('Озеро. Ни ряби, ни людей.'), _L('Хочу туда. Где нет датацентров.')]] },
+      note: [_L('«ДВЕРИ ЕДЯТ ЭНЕРГИЮ». «47 — ЭТО Я».'), _L('Дописал третью строчку: «СВЕТИ ЕМУ В МОРДУ».')],
+      sys: [_L('Системник молчит.'), _L('Каждый вечер там новая игра. Каждый вечер — Бадди.')],
+      pc: [_L('Компьютер выключен.'), _L('Вечером включу. Он и сам включится.')],
+      coffee: [_L('Кофе? Нет. Мне надо уснуть.')],
+      door: { l: [_L('Заперто. Два замка, цепочка, стул.'), _L('Стул — для спокойствия. Моего.')], r: [[_L('Подёргал ручку. Заперто.'), _L('Ещё раз. Заперто.'), _L('Ладно. Верю.')]] },
+      alarmSet: [_L('Будильник на вечер. Ночь четыре.')],
+      bedEarly: [_L('Рано. Сначала: ')]
     },
-    HOME_TXT: { phone: ['Телефон — на место.', 'Назар больше не звонил. Может, и не позвонит. Может, это хорошо.'],
-      keys: ['Ключи — на место.', 'Карта доступа осталась в кармане формы. «47». Пусть там и лежит.'],
-      undressDone: ['Форма в шкафу. От неё пахнет инеем.'], undress: ['Пижама. Форму — в шкаф. Вместе с картой.'],
-      alarm: ['Будильник — на вечер.', 'Ночь четыре. Сорок седьмой выйдет на смену.'],
-      curtains: ['Шторы — плотно. Без щёлки.', 'Если там кто-то есть, пусть смотрит на ткань.'], last: 'Всё. Спать.',
-      rest: ['...Шторы. Будильник. Замки. Стул.', 'Он не войдёт. Он только смотрит.', 'Спать, Глеб.'] },
-    DAY2_WAKE: ['Бззз...', 'Снилось ядро. Я шёл, а сзади — длинные шаги. Светил назад — шаги замирали.', 'А потом фонарик сел.',
-      'Проснулся. Шторы задёрнуты. В комнате тихо.', 'Слишком тихо. Как будто кто-то рядом задержал дыхание.', 'Вставай, Глеб.'],
-    DAY2_LINES: { curtains: 'Он был там. За стеклом. Всю дорогу — за мной.', dress: 'Форма. Карта в кармане. «47».',
-      phone: 'Телефон. Ни звонков, ни сообщений. Назар молчит.', keys: 'Ключи. И запасной фонарик. Сегодня их два.',
-      coffee: 'Кофе. Четверной. Сегодня я не моргаю.', allDone: 'Всё. Четвёртая ночь. Свети ему в морду, Глеб.' },
+    HOME_TXT: { phone: [_L('Телефон — на место.'), _L('Назар больше не звонил. Может, и не позвонит. Может, это хорошо.')],
+      keys: [_L('Ключи — на место.'), _L('Карта доступа осталась в кармане формы. «47». Пусть там и лежит.')],
+      undressDone: [_L('Форма в шкафу. От неё пахнет инеем.')], undress: [_L('Пижама. Форму — в шкаф. Вместе с картой.')],
+      alarm: [_L('Будильник — на вечер.'), _L('Ночь четыре. Сорок седьмой выйдет на смену.')],
+      curtains: [_L('Шторы — плотно. Без щёлки.'), _L('Если там кто-то есть, пусть смотрит на ткань.')], last: _L('Всё. Спать.'),
+      rest: [_L('...Шторы. Будильник. Замки. Стул.'), _L('Он не войдёт. Он только смотрит.'), _L('Спать, Глеб.')] },
+    DAY2_WAKE: [_L('Бззз...'), _L('Снилось ядро. Я шёл, а сзади — длинные шаги. Светил назад — шаги замирали.'), _L('А потом фонарик сел.'),
+      _L('Проснулся. Шторы задёрнуты. В комнате тихо.'), _L('Слишком тихо. Как будто кто-то рядом задержал дыхание.'), _L('Вставай, Глеб.')],
+    DAY2_LINES: { curtains: _L('Он был там. За стеклом. Всю дорогу — за мной.'), dress: _L('Форма. Карта в кармане. «47».'),
+      phone: _L('Телефон. Ни звонков, ни сообщений. Назар молчит.'), keys: _L('Ключи. И запасной фонарик. Сегодня их два.'),
+      coffee: _L('Кофе. Четверной. Сегодня я не моргаю.'), allDone: _L('Всё. Четвёртая ночь. Свети ему в морду, Глеб.') },
     DAY2_LOOK: {
-      bed: { l: ['Кровать. Спал — даже не помню как.', 'А проснулся так, будто на меня смотрели.'], r: [['Ещё пять минут... нет. Не у окна.']] },
-      window: { l: ['Окно. Стекло чистое.', 'Слишком чистое. Будто с той стороны его кто-то протёр.'], r: [['Голубя нет. Даже он улетел.']] },
-      clock: { l: ['Вечер. Часы спешат.', 'Или это я куда-то опаздываю.'], r: [['Тик-так. Ночь четыре.']] },
-      paper: { l: ['«ОПЫТ НЕ ВАЖЕН».', 'Опыт: три ночи, одна карта доступа, один Воук за окном.'], r: [['Мелкий шрифт: «пока смена не закончится». Она не закончится.']] },
-      tablet: { l: ['Новых отзывов нет.', 'А в истории поиска — «как петь его голосом». Это искал не я.'], r: [['Батарея 2%. Как всегда.']] },
-      note: { l: ['«47 — ЭТО Я». «СВЕТИ ЕМУ В МОРДУ».', 'Ниже — новое. Не моим почерком: «Я ПОДОЖДУ».'], r: [['Переворачиваю. Не хочу видеть.']] },
-      sys: { l: ['Системник гудит. На рабочем столе — снова новая игра.', 'Значок — микрофон.'], r: [['Тёплый. Опять включали без меня.']] },
-      shoes: { t: 'ОСМОТРЕТЬ МЕСТО У ДВЕРИ', l: ['...Тапочек нет.', 'Розовых. Настенькиных. Они стояли тут с того дня, как она ушла.', 'Я их не трогал. Ни разу. Даже пылесосил вокруг.'], r: [['На коврике — два чистых следа в пыли.', 'Кто-то взял их. Аккуратно. Пока я спал.'], ['Может, Настенька заходила? У неё же остался ключ...', '...Нет. Цепочка. Стул. Изнутри.']] },
-      picture: { t: 'ОСМОТРЕТЬ СТЕНУ', l: ['Картины нет.', 'Озеро висело тут ещё до меня. А теперь — только светлый прямоугольник.'], r: [['Как окно туда, где никого нет.', 'Раньше я туда хотел.']] },
-      mugs: { l: ['Кружки. Синяя — моя.', 'Красной нет. Настенькиной.', 'Сначала тапочки. Теперь кружка. Кто-то забирает её вещи. По одной.'], r: [['Синяя на месте. Пока.']] },
-      fridge: { l: ['Холодильник. Горчица на месте.', 'Хоть что-то не забрали.'], r: [['На дверце магнит. «47».', 'Я такого не покупал.']] },
-      trash: { l: ['Мусор вынесен.', '...Я его не выносил.'], r: [['На дне пустого ведра — розовая ниточка.', 'С тапочек.']] },
-      sofa: { l: ['Диван. Подушка вмята.', 'Будто кто-то сидел. Долго. Лицом к кровати.'], r: [['Не буду садиться. Даже рядом.']] },
-      books: { l: ['«Охрана объектов». Закладка переложена.', 'Глава «Ночные обходы». Подчёркнуто: «никогда не оставайтесь один».'], r: [['Подчёркнуто красным. Как объявление в газете.']] },
-      poster: { l: ['Постер. Группа поёт.', 'У солистки кто-то пририсовал улыбку. До ушей.'], r: [['Не смотрю. Не смотрю.']] },
-      plant: { l: ['Фикус. Живой.', 'Хоть ты остался. Не уходи, ладно?'], r: [['Полил. Мы держимся.']] },
-      plant2: { l: ['Растение повернулось листьями к окну.', 'Растения тянутся к свету. А там закат. Да. Просто закат.'], r: [['Повернул горшок обратно.', 'Завтра проверю, куда оно смотрит.']] },
+      bed: { l: [_L('Кровать. Спал — даже не помню как.'), _L('А проснулся так, будто на меня смотрели.')], r: [[_L('Ещё пять минут... нет. Не у окна.')]] },
+      window: { l: [_L('Окно. Стекло чистое.'), _L('Слишком чистое. Будто с той стороны его кто-то протёр.')], r: [[_L('Голубя нет. Даже он улетел.')]] },
+      clock: { l: [_L('Вечер. Часы спешат.'), _L('Или это я куда-то опаздываю.')], r: [[_L('Тик-так. Ночь четыре.')]] },
+      paper: { l: [_L('«ОПЫТ НЕ ВАЖЕН».'), _L('Опыт: три ночи, одна карта доступа, один Воук за окном.')], r: [[_L('Мелкий шрифт: «пока смена не закончится». Она не закончится.')]] },
+      tablet: { l: [_L('Новых отзывов нет.'), _L('А в истории поиска — «как петь его голосом». Это искал не я.')], r: [[_L('Батарея 2%. Как всегда.')]] },
+      note: { l: [_L('«47 — ЭТО Я». «СВЕТИ ЕМУ В МОРДУ».'), _L('Ниже — новое. Не моим почерком: «Я ПОДОЖДУ».')], r: [[_L('Переворачиваю. Не хочу видеть.')]] },
+      sys: { l: [_L('Системник гудит. На рабочем столе — снова новая игра.'), _L('Значок — микрофон.')], r: [[_L('Тёплый. Опять включали без меня.')]] },
+      shoes: { t: _L('ОСМОТРЕТЬ МЕСТО У ДВЕРИ'), l: [_L('...Тапочек нет.'), _L('Розовых. Настенькиных. Они стояли тут с того дня, как она ушла.'), _L('Я их не трогал. Ни разу. Даже пылесосил вокруг.')], r: [[_L('На коврике — два чистых следа в пыли.'), _L('Кто-то взял их. Аккуратно. Пока я спал.')], [_L('Может, Настенька заходила? У неё же остался ключ...'), _L('...Нет. Цепочка. Стул. Изнутри.')]] },
+      picture: { t: _L('ОСМОТРЕТЬ СТЕНУ'), l: [_L('Картины нет.'), _L('Озеро висело тут ещё до меня. А теперь — только светлый прямоугольник.')], r: [[_L('Как окно туда, где никого нет.'), _L('Раньше я туда хотел.')]] },
+      mugs: { l: [_L('Кружки. Синяя — моя.'), _L('Красной нет. Настенькиной.'), _L('Сначала тапочки. Теперь кружка. Кто-то забирает её вещи. По одной.')], r: [[_L('Синяя на месте. Пока.')]] },
+      fridge: { l: [_L('Холодильник. Горчица на месте.'), _L('Хоть что-то не забрали.')], r: [[_L('На дверце магнит. «47».'), _L('Я такого не покупал.')]] },
+      trash: { l: [_L('Мусор вынесен.'), _L('...Я его не выносил.')], r: [[_L('На дне пустого ведра — розовая ниточка.'), _L('С тапочек.')]] },
+      sofa: { l: [_L('Диван. Подушка вмята.'), _L('Будто кто-то сидел. Долго. Лицом к кровати.')], r: [[_L('Не буду садиться. Даже рядом.')]] },
+      books: { l: [_L('«Охрана объектов». Закладка переложена.'), _L('Глава «Ночные обходы». Подчёркнуто: «никогда не оставайтесь один».')], r: [[_L('Подчёркнуто красным. Как объявление в газете.')]] },
+      poster: { l: [_L('Постер. Группа поёт.'), _L('У солистки кто-то пририсовал улыбку. До ушей.')], r: [[_L('Не смотрю. Не смотрю.')]] },
+      plant: { l: [_L('Фикус. Живой.'), _L('Хоть ты остался. Не уходи, ладно?')], r: [[_L('Полил. Мы держимся.')]] },
+      plant2: { l: [_L('Растение повернулось листьями к окну.'), _L('Растения тянутся к свету. А там закат. Да. Просто закат.')], r: [[_L('Повернул горшок обратно.'), _L('Завтра проверю, куда оно смотрит.')]] },
       bed2: null
     },
-    DAY2_LEAVE: 'Ну, пошёл. Четвёртая ночь. Фонарик заряжен. Оба.'
+    DAY2_LEAVE: _L('Ну, пошёл. Четвёртая ночь. Фонарик заряжен. Оба.')
   };
   var APT_CYC4 = {   // утро после ночи 4 (побег от Воука по следам) и вечер перед ночью 5
-    HOME_INTRO: ['Дома. Два замка, цепочка, стул. И тумбочка — к стулу.', 'Подвал... В шесть всё встало. Котёл, шестерни, они.',
-      'А из решётки в полу вылез он. Воук. Длинный, тот, что ночью слушал у двери.', 'Он не видел меня. Он нюхал пол и шёл по моим следам. Шаг в шаг. Остановишься — и он ближе.',
-      'Голос, лицо, а теперь и мой след. Воук собирает меня по частям.', '...Телефон, ключи, переодеться, шторы, будильник. Спать.'],
+    HOME_INTRO: [_L('Дома. Два замка, цепочка, стул. И тумбочка — к стулу.'), _L('Подвал... В шесть всё встало. Котёл, шестерни, они.'),
+      _L('А из решётки в полу вылез он. Воук. Длинный, тот, что ночью слушал у двери.'), _L('Он не видел меня. Он нюхал пол и шёл по моим следам. Шаг в шаг. Остановишься — и он ближе.'),
+      _L('Голос, лицо, а теперь и мой след. Воук собирает меня по частям.'), _L('...Телефон, ключи, переодеться, шторы, будильник. Спать.')],
     HOME_LOOK: {
-      window: { l: ['Рассвет. Четвёртый.', 'Стекло целое. Вчера он бил в него ладонями — и ни трещинки.'], r: [['Пусто. Только моё отражение.', 'Стоит. Не уходит, пока я не отойду.']] },
-      windowShut: ['Шторы задёрнуты. Края прижал книгами.'],
-      poster: { l: ['Постер. Улыбку солистке так никто и не стёр.', 'Не я рисовал. Не я.'], r: [['Повернуть его к стене? Тогда он будет смотреть в стену. Хуже.']] },
-      clock: { l: ['Семь утра.', 'Вечером — пятая.'], r: [['Секундная стрелка идёт по кругу. Нормально. Пока.']] },
-      fridge: { l: ['Горчица. И магнит «47» на дверце.', 'Вчера я его снял. Он снова там.'], r: [['Открыл, закрыл. Лампочка внутри погасла не сразу.', 'Подождала, пока я отвернусь.']] },
-      trash: { l: ['Ведро пустое. Я так ничего и не выносил.'], r: [['На дне — та самая розовая ниточка.', 'Пусть лежит.']] },
-      mugs: { l: ['Синяя кружка. Одна.', 'Красной нет со вчера.'], r: [['Налил воды в синюю. Держу двумя руками.', 'Чтобы не забрали.']] },
-      sofa: { l: ['Подушка на диване снова вмята.', 'Вчера я её поправил. Точно поправил.'], r: [['Сяду на пол. На диван — нет.']] },
-      paper: ['«ОПЫТ НЕ ВАЖЕН».', 'Опыт: четыре ночи. Четыре побега. И один Глеб лишний.'],
-      plant: { l: ['Фикус. Живой.', 'Рассказал ему, кто шёл за мной по следам. Он молчит. Правильно делает.'], r: [['Полил. Мы держимся. Оба.']] },
-      plant2: ['Растение опять смотрит в окно. Повернул обратно.'],
-      books: { l: ['«Охрана объектов». Глава про пар... нет такой главы.', 'А жаль. Пар — единственное, что его плавило.'], r: [['Подчёркнуто красным: «никогда не оставайтесь один».', 'Я и не один. В том-то и дело.']] },
-      tablet: { l: ['Вбил в поиск: «существо идёт по запаху следов».', 'Форум. Последний пост: «я остановился». Больше он ничего не писал.'], r: [['Батарея 2%. Как всегда.']] },
-      shoes: { l: ['Тапочек нет. Вчера пропали — сегодня не вернулись.'], r: [['Мои ботинки — в чёрном масле. Его масле.', 'Он шёл за мной до самых ворот.']] },
-      picture: { l: ['Светлый прямоугольник на обоях. Озера нет.'], r: [['Повесить что-то другое? Нет. Пусть видно, что тут было.']] },
-      note: ['«47 — ЭТО Я». «СВЕТИ ЕМУ В МОРДУ». «Я ПОДОЖДУ».', 'Дописал внизу: «НЕ ОСТАНАВЛИВАЙСЯ».'],
-      sys: ['Системник молчит.', 'Вечером там будет новая игра. Каждый вечер — Бадди.'],
-      pc: ['Компьютер выключен.', 'Вечером включу. Он и сам включится.'],
-      coffee: ['Кофе? Нет. Мне надо уснуть.'],
-      door: { l: ['Заперто. Два замка, цепочка, стул, тумбочка.', 'Шаги за дверью? Нет. Это мои. Эхо.'], r: [['Подёргал ручку. Заперто.', 'Прислушался. На лестнице тихо. Хорошо.']] },
-      alarmSet: ['Будильник на вечер. Ночь пять.'],
-      bedEarly: ['Рано. Сначала: ']
+      window: { l: [_L('Рассвет. Четвёртый.'), _L('Стекло целое. Вчера он бил в него ладонями — и ни трещинки.')], r: [[_L('Пусто. Только моё отражение.'), _L('Стоит. Не уходит, пока я не отойду.')]] },
+      windowShut: [_L('Шторы задёрнуты. Края прижал книгами.')],
+      poster: { l: [_L('Постер. Улыбку солистке так никто и не стёр.'), _L('Не я рисовал. Не я.')], r: [[_L('Повернуть его к стене? Тогда он будет смотреть в стену. Хуже.')]] },
+      clock: { l: [_L('Семь утра.'), _L('Вечером — пятая.')], r: [[_L('Секундная стрелка идёт по кругу. Нормально. Пока.')]] },
+      fridge: { l: [_L('Горчица. И магнит «47» на дверце.'), _L('Вчера я его снял. Он снова там.')], r: [[_L('Открыл, закрыл. Лампочка внутри погасла не сразу.'), _L('Подождала, пока я отвернусь.')]] },
+      trash: { l: [_L('Ведро пустое. Я так ничего и не выносил.')], r: [[_L('На дне — та самая розовая ниточка.'), _L('Пусть лежит.')]] },
+      mugs: { l: [_L('Синяя кружка. Одна.'), _L('Красной нет со вчера.')], r: [[_L('Налил воды в синюю. Держу двумя руками.'), _L('Чтобы не забрали.')]] },
+      sofa: { l: [_L('Подушка на диване снова вмята.'), _L('Вчера я её поправил. Точно поправил.')], r: [[_L('Сяду на пол. На диван — нет.')]] },
+      paper: [_L('«ОПЫТ НЕ ВАЖЕН».'), _L('Опыт: четыре ночи. Четыре побега. И один Глеб лишний.')],
+      plant: { l: [_L('Фикус. Живой.'), _L('Рассказал ему, кто шёл за мной по следам. Он молчит. Правильно делает.')], r: [[_L('Полил. Мы держимся. Оба.')]] },
+      plant2: [_L('Растение опять смотрит в окно. Повернул обратно.')],
+      books: { l: [_L('«Охрана объектов». Глава про пар... нет такой главы.'), _L('А жаль. Пар — единственное, что его плавило.')], r: [[_L('Подчёркнуто красным: «никогда не оставайтесь один».'), _L('Я и не один. В том-то и дело.')]] },
+      tablet: { l: [_L('Вбил в поиск: «существо идёт по запаху следов».'), _L('Форум. Последний пост: «я остановился». Больше он ничего не писал.')], r: [[_L('Батарея 2%. Как всегда.')]] },
+      shoes: { l: [_L('Тапочек нет. Вчера пропали — сегодня не вернулись.')], r: [[_L('Мои ботинки — в чёрном масле. Его масле.'), _L('Он шёл за мной до самых ворот.')]] },
+      picture: { l: [_L('Светлый прямоугольник на обоях. Озера нет.')], r: [[_L('Повесить что-то другое? Нет. Пусть видно, что тут было.')]] },
+      note: [_L('«47 — ЭТО Я». «СВЕТИ ЕМУ В МОРДУ». «Я ПОДОЖДУ».'), _L('Дописал внизу: «НЕ ОСТАНАВЛИВАЙСЯ».')],
+      sys: [_L('Системник молчит.'), _L('Вечером там будет новая игра. Каждый вечер — Бадди.')],
+      pc: [_L('Компьютер выключен.'), _L('Вечером включу. Он и сам включится.')],
+      coffee: [_L('Кофе? Нет. Мне надо уснуть.')],
+      door: { l: [_L('Заперто. Два замка, цепочка, стул, тумбочка.'), _L('Шаги за дверью? Нет. Это мои. Эхо.')], r: [[_L('Подёргал ручку. Заперто.'), _L('Прислушался. На лестнице тихо. Хорошо.')]] },
+      alarmSet: [_L('Будильник на вечер. Ночь пять.')],
+      bedEarly: [_L('Рано. Сначала: ')]
     },
-    HOME_TXT: { phone: ['Телефон — на место.', 'Ни пропущенных, ни сообщений. 7:02.'],
-      keys: ['Ключи — на место.', 'На брелке чёрное масло. Вытер. Ещё раз вытер.'],
-      undressDone: ['Форма в шкафу. Пахнет паром и машинным маслом.'], undress: ['Пижама. Форму — в шкаф. Ботинки — за дверь.'],
-      alarm: ['Будильник — на вечер.', 'Ночь пять. Сорок седьмой выйдет на смену.'],
-      curtains: ['Шторы — плотно. Края прижал книгами.', 'Пусть смотрит на ткань.'], last: 'Всё. Спать.',
-      rest: ['...Шторы. Будильник. Замки. Стул. Тумбочка.', 'Если я остановлюсь — он догонит.', 'Глупость. Он остался там. Спать, Глеб.'] },
-    DAY2_WAKE: ['Бззз...', 'Снился подвал. Я шёл, а сзади — мои же шаги. Я остановился. Шаги — нет.', 'Проснулся. Сердце колотится.',
-      'В комнате что-то не так. Не знаю что. Пока не знаю.', 'Вставай, Глеб.'],
-    DAY2_LINES: { curtains: 'Окно пустое. Вечер. Даже голубей нет.', dress: 'Форма. Пахнет паром. Ботинки отмыл — не до конца.',
-      phone: 'Мой телефон. Ни звонков, ни сообщений.', keys: 'Ключи. Фонарик. Запасной фонарик.',
-      coffee: 'Кофе. Пью стоя. Не останавливаться — теперь привычка.', allDone: 'Всё. Пятая ночь. Не останавливайся, Глеб.' },
+    HOME_TXT: { phone: [_L('Телефон — на место.'), _L('Ни пропущенных, ни сообщений. 7:02.')],
+      keys: [_L('Ключи — на место.'), _L('На брелке чёрное масло. Вытер. Ещё раз вытер.')],
+      undressDone: [_L('Форма в шкафу. Пахнет паром и машинным маслом.')], undress: [_L('Пижама. Форму — в шкаф. Ботинки — за дверь.')],
+      alarm: [_L('Будильник — на вечер.'), _L('Ночь пять. Сорок седьмой выйдет на смену.')],
+      curtains: [_L('Шторы — плотно. Края прижал книгами.'), _L('Пусть смотрит на ткань.')], last: _L('Всё. Спать.'),
+      rest: [_L('...Шторы. Будильник. Замки. Стул. Тумбочка.'), _L('Если я остановлюсь — он догонит.'), _L('Глупость. Он остался там. Спать, Глеб.')] },
+    DAY2_WAKE: [_L('Бззз...'), _L('Снился подвал. Я шёл, а сзади — мои же шаги. Я остановился. Шаги — нет.'), _L('Проснулся. Сердце колотится.'),
+      _L('В комнате что-то не так. Не знаю что. Пока не знаю.'), _L('Вставай, Глеб.')],
+    DAY2_LINES: { curtains: _L('Окно пустое. Вечер. Даже голубей нет.'), dress: _L('Форма. Пахнет паром. Ботинки отмыл — не до конца.'),
+      phone: _L('Мой телефон. Ни звонков, ни сообщений.'), keys: _L('Ключи. Фонарик. Запасной фонарик.'),
+      coffee: _L('Кофе. Пью стоя. Не останавливаться — теперь привычка.'), allDone: _L('Всё. Пятая ночь. Не останавливайся, Глеб.') },
     DAY2_LOOK: {
-      bed: { l: ['Кровать. Одеяло сбито в ком.', 'Как будто я всю ночь от кого-то уходил.'], r: [['Нет. Не ложиться. Вечер.']] },
-      window: { l: ['Окно. Вечер.', 'На стекле с той стороны — два масляных отпечатка ладоней.', 'Низко. На уровне моих.'], r: [['Протёр изнутри. Снаружи не достать.']] },
-      clock: { l: ['Вечер. Часы идут правильно.', 'Это даже хуже.'], r: [['Тик-так. Ночь пять.']] },
-      paper: { l: ['«ОПЫТ НЕ ВАЖЕН».', 'Под объявлением кто-то дописал ручкой: «47 — ЛУЧШИЙ ЧЕРНОВИК».'], r: [['Скомкал. Расправил. Положил обратно. Улика.']] },
-      tablet: { l: ['История поиска: «как ходить его походкой».', 'Это искал не я. Снова.'], r: [['Батарея 2%. Неделю уже 2%.']] },
-      note: { l: ['Мои строчки на месте. «Я ПОДОЖДУ» — тоже.', 'А внизу, моим почерком: «Я УЖЕ ЗДЕСЬ».', 'Я этого не писал. Наверное.'], r: [['Перевернул. Обратная сторона чистая. Пока.']] },
-      sys: { l: ['Системник гудит. На рабочем столе — снова новая игра.', 'Значок — череп в короне. «АРЕНА».'], r: [['Тёплый. Опять включали без меня.']] },
-      shoes: { t: 'ОСМОТРЕТЬ МЕСТО У ДВЕРИ', l: ['Тапочек нет. Третий день.'], r: [['Коврик чистый. Даже следов от моих ботинок нет.']] },
-      picture: { t: 'ОСМОТРЕТЬ СТЕНУ', l: ['Светлый прямоугольник. Озера нет.'], r: [['Как окно туда, где никого нет.']] },
-      mugs: { t: 'ОСМОТРЕТЬ ПОЛКУ', l: ['Полка.', 'Синей кружки нет. Моей.', 'Сначала её вещи. Теперь мои.'], r: [['Белая и жёлтая остались. Не помню, откуда они.']] },
-      fridge: { l: ['Холодильник. Горчица на месте.', 'Магнит «47» — тоже. Он-то никуда не денется.'], r: [['Открыл. Закрыл. Есть не хочется.']] },
-      trash: { l: ['Ведро пустое.'], r: [['На дне — комочек земли. И зелёный лист.']] },
-      sofa: { l: ['Диван. Подушка вмята.', 'А рядом — вторая вмятина. Будто сидели двое.'], r: [['Не сажусь. Даже рядом.']] },
-      books: { l: ['«Охрана объектов». Закладка снова переложена.', 'Глава «Пересменка». Подчёркнуто: «смену не сдают, пока не пришёл сменщик».'], r: [['Сменщик. Кто сменит меня?..']] },
-      poster: { l: ['Постер. Улыбка солистки — до ушей.', 'Вчера была до ушей. Сегодня — дальше.'], r: [['Не смотрю.']] },
-      plant: { t: 'ОСМОТРЕТЬ УГОЛ', l: ['...Фикуса нет.', 'Ни горшка, ни земли. Только светлый круг на полу, без пыли.', 'Я же просил. «Не уходи, ладно?»'], r: [['Он был живой. Единственный тут живой, кроме меня.']] },
-      plant2: { l: ['Растение у стола. Листья — к столу.', 'К телефону.'], r: [['Повернул горшок. Через минуту — опять к телефону.']] },
-      nphone: { t: 'ОСМОТРЕТЬ ТЕЛЕФОН', l: ['...Телефон. Дисковый, с латунной планкой.', 'Тот, что стоит на посту. Каждую ночь.', 'Его не было, когда я ложился. Точно не было.', 'Провод уходит за стол. Посмотрел — ни во что не воткнут.'],
-        r: [['Снял трубку. Тишина. Не гудок — тишина.', 'Будто на том конце кто-то слушает. Положил.'], ['Трубка тёплая.', 'Как будто ей только что пользовались.']] },
+      bed: { l: [_L('Кровать. Одеяло сбито в ком.'), _L('Как будто я всю ночь от кого-то уходил.')], r: [[_L('Нет. Не ложиться. Вечер.')]] },
+      window: { l: [_L('Окно. Вечер.'), _L('На стекле с той стороны — два масляных отпечатка ладоней.'), _L('Низко. На уровне моих.')], r: [[_L('Протёр изнутри. Снаружи не достать.')]] },
+      clock: { l: [_L('Вечер. Часы идут правильно.'), _L('Это даже хуже.')], r: [[_L('Тик-так. Ночь пять.')]] },
+      paper: { l: [_L('«ОПЫТ НЕ ВАЖЕН».'), _L('Под объявлением кто-то дописал ручкой: «47 — ЛУЧШИЙ ЧЕРНОВИК».')], r: [[_L('Скомкал. Расправил. Положил обратно. Улика.')]] },
+      tablet: { l: [_L('История поиска: «как ходить его походкой».'), _L('Это искал не я. Снова.')], r: [[_L('Батарея 2%. Неделю уже 2%.')]] },
+      note: { l: [_L('Мои строчки на месте. «Я ПОДОЖДУ» — тоже.'), _L('А внизу, моим почерком: «Я УЖЕ ЗДЕСЬ».'), _L('Я этого не писал. Наверное.')], r: [[_L('Перевернул. Обратная сторона чистая. Пока.')]] },
+      sys: { l: [_L('Системник гудит. На рабочем столе — снова новая игра.'), _L('Значок — череп в короне. «АРЕНА».')], r: [[_L('Тёплый. Опять включали без меня.')]] },
+      shoes: { t: _L('ОСМОТРЕТЬ МЕСТО У ДВЕРИ'), l: [_L('Тапочек нет. Третий день.')], r: [[_L('Коврик чистый. Даже следов от моих ботинок нет.')]] },
+      picture: { t: _L('ОСМОТРЕТЬ СТЕНУ'), l: [_L('Светлый прямоугольник. Озера нет.')], r: [[_L('Как окно туда, где никого нет.')]] },
+      mugs: { t: _L('ОСМОТРЕТЬ ПОЛКУ'), l: [_L('Полка.'), _L('Синей кружки нет. Моей.'), _L('Сначала её вещи. Теперь мои.')], r: [[_L('Белая и жёлтая остались. Не помню, откуда они.')]] },
+      fridge: { l: [_L('Холодильник. Горчица на месте.'), _L('Магнит «47» — тоже. Он-то никуда не денется.')], r: [[_L('Открыл. Закрыл. Есть не хочется.')]] },
+      trash: { l: [_L('Ведро пустое.')], r: [[_L('На дне — комочек земли. И зелёный лист.')]] },
+      sofa: { l: [_L('Диван. Подушка вмята.'), _L('А рядом — вторая вмятина. Будто сидели двое.')], r: [[_L('Не сажусь. Даже рядом.')]] },
+      books: { l: [_L('«Охрана объектов». Закладка снова переложена.'), _L('Глава «Пересменка». Подчёркнуто: «смену не сдают, пока не пришёл сменщик».')], r: [[_L('Сменщик. Кто сменит меня?..')]] },
+      poster: { l: [_L('Постер. Улыбка солистки — до ушей.'), _L('Вчера была до ушей. Сегодня — дальше.')], r: [[_L('Не смотрю.')]] },
+      plant: { t: _L('ОСМОТРЕТЬ УГОЛ'), l: [_L('...Фикуса нет.'), _L('Ни горшка, ни земли. Только светлый круг на полу, без пыли.'), _L('Я же просил. «Не уходи, ладно?»')], r: [[_L('Он был живой. Единственный тут живой, кроме меня.')]] },
+      plant2: { l: [_L('Растение у стола. Листья — к столу.'), _L('К телефону.')], r: [[_L('Повернул горшок. Через минуту — опять к телефону.')]] },
+      nphone: { t: _L('ОСМОТРЕТЬ ТЕЛЕФОН'), l: [_L('...Телефон. Дисковый, с латунной планкой.'), _L('Тот, что стоит на посту. Каждую ночь.'), _L('Его не было, когда я ложился. Точно не было.'), _L('Провод уходит за стол. Посмотрел — ни во что не воткнут.')],
+        r: [[_L('Снял трубку. Тишина. Не гудок — тишина.'), _L('Будто на том конце кто-то слушает. Положил.')], [_L('Трубка тёплая.'), _L('Как будто ей только что пользовались.')]] },
       bed2: null
     },
-    DAY2_LEAVE: 'Ну, пошёл. Пятая ночь. Не останавливаться.'
+    DAY2_LEAVE: _L('Ну, пошёл. Пятая ночь. Не останавливаться.')
   };
   // вечер 4: Глеб раздёргивает шторы. Режиссура (≈3.5 с): шторы расходятся — окно пустое, камера медленно наезжает (тишина);
   //   1.35 — УДАР: Воук-мутант снизу врезается в стекло ладонями, резкий зум, вспышка, тряска; прижат, голова медленно
@@ -13197,7 +13198,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var S = prologue.pcStub;
     c.fillStyle = '#05070a'; c.fillRect(0, 0, W, H);
     for (var y = 0; y < H; y += 3) { c.fillStyle = 'rgba(80,120,180,0.05)'; c.fillRect(0, y, W, 1); }
-    var t1 = 'НОВАЯ ИГРА', t2 = 'СКОРО...', t3 = 'ЛКМ / ESC — ВЫЙТИ';
+    var t1 = _L('НОВАЯ ИГРА'), t2 = _L('СКОРО...'), t3 = _L('ЛКМ / ESC — ВЫЙТИ');
     c.drawImage(bmpText(t1, 4, '#a0c0ff'), (W - bmpWidth(t1, 4)) >> 1, 130);
     if (Math.floor(S.t * 2) % 2) c.drawImage(bmpText(t2, 2, '#6080b0'), (W - bmpWidth(t2, 2)) >> 1, 180);
     c.drawImage(bmpText(t3, 2, '#405070'), (W - bmpWidth(t3, 2)) >> 1, 300);
@@ -13272,10 +13273,10 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var E = prologue.endScr, a = Math.min(1, E.t / 1.2);
     c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
     c.globalAlpha = a;
-    var t1 = E.n5 ? 'ВПЕРЕДИ НОЧЬ 5' : E.n4 ? 'ВПЕРЕДИ НОЧЬ 4' : E.n3 ? 'ВПЕРЕДИ НОЧЬ 3' : E.day2 ? 'ВПЕРЕДИ НОЧЬ 2' : 'КОНЕЦ ПЕРВОГО ДНЯ', t2 = 'ПРОДОЛЖЕНИЕ СЛЕДУЕТ...';
+    var t1 = E.n5 ? _L('ВПЕРЕДИ НОЧЬ 5') : E.n4 ? _L('ВПЕРЕДИ НОЧЬ 4') : E.n3 ? _L('ВПЕРЕДИ НОЧЬ 3') : E.day2 ? _L('ВПЕРЕДИ НОЧЬ 2') : _L('КОНЕЦ ПЕРВОГО ДНЯ'), t2 = _L('ПРОДОЛЖЕНИЕ СЛЕДУЕТ...');
     c.drawImage(bmpText(t1, 4, '#e8dcc0'), (W - bmpWidth(t1, 4)) >> 1, 140);
     c.drawImage(bmpText(t2, 2, '#8a8090'), (W - bmpWidth(t2, 2)) >> 1, 186);
-    if (E.t > 1.5 && Math.floor(E.t * 2) % 2) { var t3 = 'ЛКМ — В МЕНЮ'; c.drawImage(bmpText(t3, 2, '#605868'), (W - bmpWidth(t3, 2)) >> 1, 300); }
+    if (E.t > 1.5 && Math.floor(E.t * 2) % 2) { var t3 = _L('ЛКМ — В МЕНЮ'); c.drawImage(bmpText(t3, 2, '#605868'), (W - bmpWidth(t3, 2)) >> 1, 300); }
     c.globalAlpha = 1;
   }
   function homeToMenu() {
@@ -13305,15 +13306,15 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   // список отладочных команд (F12 → Console → cmds())
   __dv.cmds = function () { var L = [
     ['НОЧЬ 1 / ПОБЕГ 1 / ДОМ', 'escapeNow() · homeNow() · day2Now() · sixAM()'],
-    ['КВАРТИРА', 'aptUse("dress"|"fridge"|"phone"...) — кликнуть предмет · aptState() — створки, прочитанные реплики, чекпоинт'],
+    [_L('КВАРТИРА'), 'aptUse("dress"|"fridge"|"phone"...) — кликнуть предмет · aptState() — створки, прочитанные реплики, чекпоинт'],
     ['НОЧЬ 2 / ПОБЕГ 2', 'night2Now() · escape2Now() · home2Now() · day3Now()'],
-    ['НОЧЬ 3', 'night3Now() · n3Skip() · n3God() · n3Tp(x, z)'],
+    [_L('НОЧЬ 3'), 'night3Now() · n3Skip() · n3God() · n3Tp(x, z)'],
     ['ПОБЕГ 3', 'escape3Now() · escape3Skip("card") — карта у Глеба, у двери · escape3Skip("door") — у открытой двери'],
     ['УТРО И ВЕЧЕР 4', 'home3Now() · day4Now() · vokeWindowNow() — сразу шторы с Воуком · night4Screen() — «впереди ночь 4»'],
     ['ПОБЕГ 4', 'escape4Now() · escape4Skip(0|1|2) — к вентилю · escape4Skip("gate") — ворота открыты · escape4Skip("god") — бессмертие · n4EscBfs() — проверка проходов'],
     ['УТРО И ВЕЧЕР 5', 'home4Now() · day5Now() · night5Screen() — «впереди ночь 5»'],
-    ['СМЕРТЕЛЬНАЯ АРЕНА', 'arenaNow() — открыть на компе · arenaNow(5) — сразу уровень 5 · bhaLevel(n) · bhaGod() — бессмертие · bhaWin() — победа'],
-    ['БАДДИ БИТ', 'bhrNow() — открыть на компе · bhrNow(4) — сразу песня 4 · bhrSong(n) · bhrGod() — без проигрыша · bhrWin() / bhrLose() — победа / проигрыш песни · bhrUnlock() / bhrReset() — выбор песен открыт / сброс'],
+    [_L('СМЕРТЕЛЬНАЯ АРЕНА'), 'arenaNow() — открыть на компе · arenaNow(5) — сразу уровень 5 · bhaLevel(n) · bhaGod() — бессмертие · bhaWin() — победа'],
+    [_L('БАДДИ БИТ'), 'bhrNow() — открыть на компе · bhrNow(4) — сразу песня 4 · bhrSong(n) · bhrGod() — без проигрыша · bhrWin() / bhrLose() — победа / проигрыш песни · bhrUnlock() / bhrReset() — выбор песен открыт / сброс'],
     ['ПРОЧЕЕ', 'sleepNow() · setVolume(0.5) · summonGold()']];
     L.forEach(function (q) { console.log('%c' + q[0] + '%c  ' + q[1], 'color:#e8c040;font-weight:bold', 'color:inherit'); }); return L.length + ' групп'; };
   __dv.aptDone = function () {   // квартира (утро / дом / вечер): все задачи разом, кроме «лечь спать»
@@ -13354,7 +13355,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       if (d.undress) aptSkin(true);
       if (d.curtains) { aptCurtSet(1); homeMood('shut'); }
       if (d.alarm) homeAlarmFace(true);
-      P.ckLines = [aptTasksLeft().length > 1 ? 'Так. Что там ещё осталось?' : 'Всё сделано. Теперь — спать.'];
+      P.ckLines = [aptTasksLeft().length > 1 ? _L('Так. Что там ещё осталось?') : _L('Всё сделано. Теперь — спать.')];
     } else {
       if (P.day2) aptFromCheckpoint();   // будильник выключен, Глеб стоит у кровати
       if (d.curtains) { aptCurtSet(0); aptLightLerp('morning', 'morning', 1); if (P.dust) { P.dust.pts.visible = true; P.dust.pts.material.opacity = 0.55; } }
@@ -13363,7 +13364,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       if (d.coffee && P.coffeeLed) { P.coffeeLed.material.color.setHex(0x30ff60); P.coffeeLed.material.emissive.setHex(0x20c050); }
       if (!aptTasksLeft().length && P.doorLamp) { P.doorLamp.material.color.setHex(0x30ff60); P.doorLamp.material.emissive.setHex(0x20c050); }
       var left = aptTasksLeft().length;
-      P.ckLines = Object.keys(d).length > 1 ? [left ? 'Так, на чём я остановился... Ещё: ' + aptTasksLeft().map(function (t) { return t[1].toLowerCase(); }).join(', ') + '.' : 'Всё готово. Можно идти.'] : null;
+      P.ckLines = Object.keys(d).length > 1 ? [left ? _L('Так, на чём я остановился... Ещё: ') + aptTasksLeft().map(function (t) { return t[1].toLowerCase(); }).join(', ') + '.' : _L('Всё готово. Можно идти.')] : null;
     }
     segFlagsRestore(save.seg && save.seg.f);
     P.ckDlg = true; segSig = (P.home ? 'home' : P.day2 ? 'day2' : 'prologue') + ':' + Object.keys(d).sort().join(',') + '|' + JSON.stringify(segFlags());
@@ -13411,41 +13412,41 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   function escClamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   var ESC_HALL_K = 0.55;   // холл и сцена — миниатюрная декорация (Бадди там маленький): Глеб и Воук в ней уменьшены
   var ESC_ROOMS = {
-    R: { name: 'П·КОРИДОР', r: [1.52, 3.08, -15.85, -4.7], light: [1.8, 2.5, -10.5],
+    R: { name: _L('П·КОРИДОР'), r: [1.52, 3.08, -15.85, -4.7], light: [1.8, 2.5, -10.5],
       cam: function (x, z) { var cz = escClamp(z + 2.4, -14.2, -4.8); return [[2.3, 2.55, cz], [2.3, 0.35, cz - 4.6]]; } },   // смотрим вдоль коридора к ЦЕНТРу, офис — за спиной камеры
-    L: { name: 'Л·КОРИДОР', r: [-3.08, -1.52, -15.85, -4.7], light: [-1.8, 2.5, -10.5],
+    L: { name: _L('Л·КОРИДОР'), r: [-3.08, -1.52, -15.85, -4.7], light: [-1.8, 2.5, -10.5],
       cam: function (x, z) { var cz = escClamp(z + 2.4, -14.2, -4.8); return [[-2.3, 2.55, cz], [-2.3, 0.35, cz - 4.6]]; } },
-    lobby: { name: 'ЦЕНТР', r: [57.85, 62.2, -14.7, -9.3], light: [59.4, 2.7, -12.4], li: 0.42, ld: 10,
+    lobby: { name: _L('ЦЕНТР'), r: [57.85, 62.2, -14.7, -9.3], light: [59.4, 2.7, -12.4], li: 0.42, ld: 10,
       cam: function (x, z) { var cx = escClamp(x, 58.4, 61.6); return [[cx, 2.75, -9.2], [cx * 0.75 + 15.0, 0.3, escClamp(z - 2.4, -15.0, -12.0)]]; } },
-    hall: { name: 'ХОЛЛ', r: [97.3, 102.7, -15.25, -9.35], light: [100, 2.85, -12.2], li: 0.55, ld: 11,
+    hall: { name: _L('ХОЛЛ'), r: [97.3, 102.7, -15.25, -9.35], light: [100, 2.85, -12.2], li: 0.55, ld: 11,
       cam: function (x, z) { var cz = escClamp(z + 2.8, -12.9, -9.25); return [[100 + (x - 100) * 0.4, 3.0, cz], [100 + (x - 100) * 0.6, 0.35, cz - 4.6]]; } },
-    stage: { name: 'СЦЕНА', r: [97.3, 102.7, -24.55, -15.75], light: [100, 2.9, -20.0], li: 0.6, ld: 13,
+    stage: { name: _L('СЦЕНА'), r: [97.3, 102.7, -24.55, -15.75], light: [100, 2.9, -20.0], li: 0.6, ld: 13,
       cam: function (x, z) { var cz = escClamp(z + 2.9, -21.2, -15.75); return [[100 + (x - 100) * 0.4, 3.05, cz], [100 + (x - 100) * 0.6, 0.35, cz - 4.8]]; } },
-    store: { name: 'СКЛАД', r: [-6.25, -3.7, -14.25, -10.75], light: [-5.0, 2.6, -12.5],
+    store: { name: _L('СКЛАД'), r: [-6.25, -3.7, -14.25, -10.75], light: [-5.0, 2.6, -12.5],
       cam: function (x, z) { var cx = escClamp(x, -5.6, -4.4); return [[cx, 2.58, -10.95], [cx * 0.5 - 2.5, 0.1, escClamp(z - 1.5, -13.9, -12.6)]]; } },   // у ящика с отвёрткой — вид на западную стену в лоб   // под потолком у северной стены, смотрит вниз на всю комнату
-    corner: { name: 'УГОЛ', r: [3.7, 6.25, -14.25, -10.75], light: [5.0, 2.6, -12.5],
+    corner: { name: _L('УГОЛ'), r: [3.7, 6.25, -14.25, -10.75], light: [5.0, 2.6, -12.5],
       cam: function (x, z) { var cx = escClamp(x, 4.4, 5.6); return [[cx, 2.58, -10.95], [cx * 0.5 + 2.5, 0.1, escClamp(z - 1.5, -13.9, -12.6)]]; } },   // у вентиляции — вид на решётку в лоб
-    back: { name: 'ЗА КУЛИСАМИ', r: [76.3, 83.7, -15.6, -9.55], light: [80.0, 2.9, -12.5],   // секретная комната за сценой (отдельная декорация, на камерах её нет)
+    back: { name: _L('ЗА КУЛИСАМИ'), r: [76.3, 83.7, -15.6, -9.55], light: [80.0, 2.9, -12.5],   // секретная комната за сценой (отдельная декорация, на камерах её нет)
       cam: function (x, z) { var cx = escClamp(x, 77.5, 82.5); return [[cx, 2.95, -9.3], [cx * 0.6 + 32.0, 0.3, escClamp(z - 2.8, -15.5, -12.0)]]; } }
   };
   // двери: в комнате room у точки (x, z) -> в комнату to, появляемся в (tx, tz) лицом yaw
   // логика как на плане объекта (камеры): офис — коридор (3 камеры) — ЦЕНТР (01) — ХОЛЛ (10) — СЦЕНА (12); склад (08) у Л·коридора, угловая (11) у П·коридора.
   // За кулисами — секретная комната с выходом (на камерах её нет).
   var ESC_DOORS = [
-    { room: 'R', x: 2.3, z: -15.8, to: 'lobby', tx: 61.75, tz: -12.0, yaw: -Math.PI / 2, wall: [2.3, -15.9, 0], name: 'В ЦЕНТР' },
-    { room: 'lobby', x: 62.25, z: -12.0, to: 'R', tx: 2.3, tz: -15.3, yaw: 0, wall: null, name: 'В П·КОРИДОР' },
-    { room: 'L', x: -2.3, z: -15.8, to: 'lobby', tx: 58.25, tz: -12.0, yaw: Math.PI / 2, wall: [-2.3, -15.9, 0], name: 'В ЦЕНТР' },
-    { room: 'lobby', x: 57.75, z: -12.0, to: 'L', tx: -2.3, tz: -15.3, yaw: 0, wall: null, name: 'В Л·КОРИДОР' },
-    { room: 'R', x: 3.05, z: -12.6, to: 'corner', tx: 4.15, tz: -12.6, yaw: Math.PI / 2, wall: [3.3, -12.6, -Math.PI / 2], w: 0.84, h: 1.95, noFrame: true, name: 'В УГЛОВУЮ' },
-    { room: 'corner', x: 3.73, z: -12.6, to: 'R', tx: 2.65, tz: -12.6, yaw: -Math.PI / 2, wall: [3.59, -12.6, Math.PI / 2], name: 'В П·КОРИДОР' },   // лицо стены угловой — x 3.575
-    { room: 'L', x: -3.05, z: -12.5, to: 'store', tx: -4.15, tz: -12.5, yaw: -Math.PI / 2, wall: [-3.36, -12.5, Math.PI / 2], name: 'НА СКЛАД' },
-    { room: 'store', x: -3.73, z: -12.5, to: 'L', tx: -2.65, tz: -12.5, yaw: Math.PI / 2, wall: [-3.59, -12.5, -Math.PI / 2], name: 'В Л·КОРИДОР' },   // лицо стены склада — x -3.575: дверь и чёрный проём перед ним
-    { room: 'lobby', x: 59.55, z: -14.5, to: 'hall', tx: 100, tz: -9.8, yaw: Math.PI, wall: [59.55, -14.85, 0], w: 0.95, h: 1.9, name: 'В ХОЛЛ', sign: 'ХОЛЛ' },
-    { room: 'hall', x: 100, z: -9.4, to: 'lobby', tx: 59.55, tz: -13.95, yaw: 0, wall: [100, -9.16, Math.PI], w: 0.95, h: 1.98, name: 'В ЦЕНТР' },
-    { room: 'hall', x: 100, z: -15.2, to: 'stage', tx: 100, tz: -16.25, yaw: Math.PI, wall: [100, -15.41, 0], w: 1.1, h: 2.1, name: 'В ЗАЛ', sign: 'ЗАЛ' },
-    { room: 'stage', x: 100, z: -15.8, to: 'hall', tx: 100, tz: -14.75, yaw: 0, wall: [100, -15.59, Math.PI], w: 1.1, h: 2.1, name: 'В ХОЛЛ' },
-    { room: 'stage', x: 100, z: -24.5, to: 'back', tx: 80.0, tz: -10.1, yaw: Math.PI, wall: null, name: 'ЗА КУЛИСЫ' },
-    { room: 'back', x: 80.0, z: -9.6, to: 'stage', tx: 100, tz: -24.0, yaw: 0, wall: null, name: 'НАЗАД НА СЦЕНУ' }
+    { room: 'R', x: 2.3, z: -15.8, to: 'lobby', tx: 61.75, tz: -12.0, yaw: -Math.PI / 2, wall: [2.3, -15.9, 0], name: _L('В ЦЕНТР') },
+    { room: 'lobby', x: 62.25, z: -12.0, to: 'R', tx: 2.3, tz: -15.3, yaw: 0, wall: null, name: _L('В П·КОРИДОР') },
+    { room: 'L', x: -2.3, z: -15.8, to: 'lobby', tx: 58.25, tz: -12.0, yaw: Math.PI / 2, wall: [-2.3, -15.9, 0], name: _L('В ЦЕНТР') },
+    { room: 'lobby', x: 57.75, z: -12.0, to: 'L', tx: -2.3, tz: -15.3, yaw: 0, wall: null, name: _L('В Л·КОРИДОР') },
+    { room: 'R', x: 3.05, z: -12.6, to: 'corner', tx: 4.15, tz: -12.6, yaw: Math.PI / 2, wall: [3.3, -12.6, -Math.PI / 2], w: 0.84, h: 1.95, noFrame: true, name: _L('В УГЛОВУЮ') },
+    { room: 'corner', x: 3.73, z: -12.6, to: 'R', tx: 2.65, tz: -12.6, yaw: -Math.PI / 2, wall: [3.59, -12.6, Math.PI / 2], name: _L('В П·КОРИДОР') },   // лицо стены угловой — x 3.575
+    { room: 'L', x: -3.05, z: -12.5, to: 'store', tx: -4.15, tz: -12.5, yaw: -Math.PI / 2, wall: [-3.36, -12.5, Math.PI / 2], name: _L('НА СКЛАД') },
+    { room: 'store', x: -3.73, z: -12.5, to: 'L', tx: -2.65, tz: -12.5, yaw: Math.PI / 2, wall: [-3.59, -12.5, -Math.PI / 2], name: _L('В Л·КОРИДОР') },   // лицо стены склада — x -3.575: дверь и чёрный проём перед ним
+    { room: 'lobby', x: 59.55, z: -14.5, to: 'hall', tx: 100, tz: -9.8, yaw: Math.PI, wall: [59.55, -14.85, 0], w: 0.95, h: 1.9, name: _L('В ХОЛЛ'), sign: _L('ХОЛЛ') },
+    { room: 'hall', x: 100, z: -9.4, to: 'lobby', tx: 59.55, tz: -13.95, yaw: 0, wall: [100, -9.16, Math.PI], w: 0.95, h: 1.98, name: _L('В ЦЕНТР') },
+    { room: 'hall', x: 100, z: -15.2, to: 'stage', tx: 100, tz: -16.25, yaw: Math.PI, wall: [100, -15.41, 0], w: 1.1, h: 2.1, name: _L('В ЗАЛ'), sign: _L('ЗАЛ') },
+    { room: 'stage', x: 100, z: -15.8, to: 'hall', tx: 100, tz: -14.75, yaw: 0, wall: [100, -15.59, Math.PI], w: 1.1, h: 2.1, name: _L('В ХОЛЛ') },
+    { room: 'stage', x: 100, z: -24.5, to: 'back', tx: 80.0, tz: -10.1, yaw: Math.PI, wall: null, name: _L('ЗА КУЛИСЫ') },
+    { room: 'back', x: 80.0, z: -9.6, to: 'stage', tx: 100, tz: -24.0, yaw: 0, wall: null, name: _L('НАЗАД НА СЦЕНУ') }
   ];
   // камера побега не должна заглядывать за стены: всё, что дальше стен текущей комнаты (соседние коридоры, офис, другие декорации), обрезается
   // плоскостями отсечения (renderer.clippingPlanes) — в проёмах и за открытыми дверями остаётся чернота. cm — запас за прямоугольником ходьбы (толщина стен)
@@ -13648,7 +13649,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var exPv = new THREE.Group(); exPv.position.set(-0.5, 0, 0.03); ex.add(exPv); P.exitPv = exPv;   // полотно на петлях, открывается внутрь комнаты
     addBox(exPv, 1.0, 2.12, 0.08, 0.5, 1.06, 0, mat(0x5a6470)); addBox(exPv, 0.7, 0.05, 0.08, 0.5, 1.05, 0.07, mat(0x9aa0a8));   // штанга «нажми»
     var exDay = lamp(new THREE.PointLight(0xb8d0ff, 0, 6, 1.6)); exDay.position.set(0, 1.4, 0.6); ex.add(exDay); P.exitDay = exDay;
-    var sign = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.24), new THREE.MeshBasicMaterial({ map: escTextTex('ВЫХОД', '#d0ffd8', '#0a7a30', 64, 20) }));
+    var sign = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.24), new THREE.MeshBasicMaterial({ map: escTextTex(_L('ВЫХОД'), '#d0ffd8', '#0a7a30', 64, 20) }));
     sign.position.set(0, 2.45, 0.08); ex.add(sign); P.exit = ex;
     var exL = lamp(new THREE.PointLight(0x40ff70, 0.5, 3, 2)); exL.position.set(0, 2.3, 0.5); ex.add(exL);
     // записка — на стойке в ЦЕНТРе (только в побеге)
@@ -13818,19 +13819,19 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   }
   function escDanger() { return escV.room === esc.room && (escV.mode === 'chase' || escV.mode === 'attack'); }   // Воук гонится тут же: не до чтения
   function escSayQuick(lines, toast, cb) { if (escDanger()) { if (toast) escToast(toast, 1.6); if (cb) cb(); } else escSay(lines, cb); }   // в погоне вместо диалога (он ставит игру на паузу) — короткая надпись
-  var ESC_HOME_LINES = ['Дома. Дверь на замок, свет — во всех комнатах.', 'Сцена была пустая. А ведь на камерах Бадди всю ночь стоял именно там...',
-    'А за кулисами — они. Бадди, Билл, Миндер... вся ночная компания, свалены, как мешки.', 'Пустые внутри. Просто костюмы. Выключенные. Кто их туда стащил?..',
-    'Все — кроме Воука. Он не костюм.', '...Первая смена. И вечером мне туда снова.'];
+  var ESC_HOME_LINES = [_L('Дома. Дверь на замок, свет — во всех комнатах.'), _L('Сцена была пустая. А ведь на камерах Бадди всю ночь стоял именно там...'),
+    _L('А за кулисами — они. Бадди, Билл, Миндер... вся ночная компания, свалены, как мешки.'), _L('Пустые внутри. Просто костюмы. Выключенные. Кто их туда стащил?..'),
+    _L('Все — кроме Воука. Он не костюм.'), _L('...Первая смена. И вечером мне туда снова.')];
   function escToast(t, dur) { esc.msg = t; esc.msgT = dur || 2.2; }
   function escObjective() {
     var I = esc.items;
     if (esc.done) return '';
-    if (I.key) return 'УЙТИ ЧЕРЕЗ ВЫХОД ЗА СЦЕНОЙ';
-    if (I.grille) return 'ЗАБРАТЬ КЛЮЧ ИЗ ВЕНТИЛЯЦИИ';
-    if (I.screw) return 'СНЯТЬ РЕШЁТКУ В УГЛОВОЙ КОМНАТЕ';
-    if (I.note) return 'НАЙТИ ОТВЁРТКУ НА СКЛАДЕ';
-    if (I.locked) return 'КЛЮЧ: ОСМОТРИ СТОЙКУ В ЦЕНТРЕ';
-    return esc.room === 'lobby' ? 'ОСМОТРЕТЬ СТОЙКУ ОХРАНЫ' : 'ДОЙТИ ДО ЦЕНТРА';
+    if (I.key) return _L('УЙТИ ЧЕРЕЗ ВЫХОД ЗА СЦЕНОЙ');
+    if (I.grille) return _L('ЗАБРАТЬ КЛЮЧ ИЗ ВЕНТИЛЯЦИИ');
+    if (I.screw) return _L('СНЯТЬ РЕШЁТКУ В УГЛОВОЙ КОМНАТЕ');
+    if (I.note) return _L('НАЙТИ ОТВЁРТКУ НА СКЛАДЕ');
+    if (I.locked) return _L('КЛЮЧ: ОСМОТРИ СТОЙКУ В ЦЕНТРЕ');
+    return esc.room === 'lobby' ? _L('ОСМОТРЕТЬ СТОЙКУ ОХРАНЫ') : _L('ДОЙТИ ДО ЦЕНТРА');
   }
   function escDraw() {
     var c = esc.ctx; if (!c) return; var W = 640, H = 360, i;
@@ -13839,7 +13840,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       var k = Math.min(1, esc.done.t / 1.2); c.fillStyle = 'rgba(0,0,0,' + (Math.ceil(k * 12) / 12) + ')'; c.fillRect(0, 0, W, H);
       if (esc.dlg) { escDrawDlg(c); return; }
       if (esc.done.t > 1.3 && (esc.done.said || save.homeDlg)) {
-        var a = 'ДОМОЙ', b = 'СЕГМЕНТ ДОМА — СКОРО', d2 = 'ЛКМ — В МЕНЮ';
+        var a = _L('ДОМОЙ'), b = _L('СЕГМЕНТ ДОМА — СКОРО'), d2 = _L('ЛКМ — В МЕНЮ');
         c.drawImage(bigText(a, 8, '#f4e0a0'), (W - bigText(a, 8, '#f4e0a0').width) >> 1, 110);
         c.drawImage(bmpText(b, 2, '#c8c0b0'), (W - bmpWidth(b, 2)) >> 1, 196);
         if (Math.floor(esc.done.t * 2) % 2 === 0) c.drawImage(bmpText(d2, 2, '#ffe890'), (W - bmpWidth(d2, 2)) >> 1, 300);
@@ -13854,14 +13855,14 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     }
     var ob = escObjective();
     if (!esc.vent) {   // слева сверху — комната, справа сверху — фонарик и стамина
-      hudBar(W - 316, 6, 'ФОНАРИК', Math.max(0, state.batt) / FLASH_BATT_MAX, Math.round(Math.max(0, state.batt)) + '%', '#4080d0', '#88b8ff', c);
-      hudBar(W - 160, 6, 'СТАМИНА', state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c);
+      hudBar(W - 316, 6, _L('ФОНАРИК'), Math.max(0, state.batt) / FLASH_BATT_MAX, Math.round(Math.max(0, state.batt)) + '%', '#4080d0', '#88b8ff', c);
+      hudBar(W - 160, 6, _L('СТАМИНА'), state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c);
       var rn = escRoomName(), rnw = bmpWidth(rn, 3) + 18; hudBox(6, 6, rnw, 36, c); c.drawImage(bmpText(rn, 3, '#f4e0a0'), 15, 14);
     }
     // раскладка (сетка 640x360): слева сверху — комната и задача (не шире 420, длинная — в 2 строки); справа — полоски, кнопка «ЗАРЯД», «РАНЕН»;
     // подсказки-тосты — по центру на y 122; «ЛКМ — …» и диалог — внизу (одновременно не показываются)
     if (ob && !esc.vent) { var obl = bmpWidth(ob, 2) > 290 ? aptWrap(ob, 22) : [ob], ow = 0; obl.forEach(function (l) { ow = Math.max(ow, bmpWidth(l, 2)); }); ow += 22; hudBox(6, 46, ow, 12 + obl.length * 18, c); obl.forEach(function (l, li) { c.drawImage(bmpText(l, 2, '#f4e0a0'), 17, 52 + li * 18); }); }
-    if (esc.hits > 0 && !esc.vent && Math.floor(performance.now() / 400) % 2 === 0) { var rwT = 'РАНЕН', rwW = bmpWidth(rwT, 2) + 18; hudBox(634 - rwW, 56, rwW, 26, c); c.drawImage(bmpText(rwT, 2, '#ff4050'), 643 - rwW, 62); }
+    if (esc.hits > 0 && !esc.vent && Math.floor(performance.now() / 400) % 2 === 0) { var rwT = _L('РАНЕН'), rwW = bmpWidth(rwT, 2) + 18; hudBox(634 - rwW, 56, rwW, 26, c); c.drawImage(bmpText(rwT, 2, '#ff4050'), 643 - rwW, 62); }
     if (!esc.vent && !esc.stage && !esc.dlg && !esc.hide) {   // карман с батарейками — левый нижний угол: значок, количество, клавиша R (кнопка «зарядить»)
       var B = ESC_INV_BTN, n = esc.inv | 0, act = n > 0 && state.batt < FLASH_BATT_MAX - 0.5, fl = esc.invFlash > 0 && Math.floor(esc.invFlash * 10) % 2 === 0;
       hudBox(B[0], B[1], B[2], B[3], c);
@@ -13873,12 +13874,12 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       if (act) { var lb = 'R'; c.fillStyle = Math.floor(esc.t * 2.5) % 2 ? '#ffe890' : '#c0a040'; c.fillRect(B[0] + B[2] - 24, B[1] + 6, 18, 18); c.drawImage(bmpText(lb, 2, '#000000'), B[0] + B[2] - 15 - (bmpWidth(lb, 2) >> 1), B[1] + 9); }
     }
     if (esc.hide && esc.hide.ph === 'hid') {   // лёгкая виньетка: Глеб внутри, шкафчик виден с камеры
-      var ht = 'ТЫ В ШКАФЧИКЕ  —  ЛКМ, ЧТОБЫ ВЫЙТИ'; hudBox((W - bmpWidth(ht, 2) - 16) >> 1, H - 44, bmpWidth(ht, 2) + 16, 26, c); c.drawImage(bmpText(ht, 2, '#ffffff'), (W - bmpWidth(ht, 2)) >> 1, H - 38); }
+      var ht = _L('ТЫ В ШКАФЧИКЕ  —  ЛКМ, ЧТОБЫ ВЫЙТИ'); hudBox((W - bmpWidth(ht, 2) - 16) >> 1, H - 44, bmpWidth(ht, 2) + 16, 26, c); c.drawImage(bmpText(ht, 2, '#ffffff'), (W - bmpWidth(ht, 2)) >> 1, H - 38); }
     if (esc.vent) {
       var vk = esc.vent;
-      if (vk.ph === 'look') { var vt2 = 'ЛКМ — ВЗЯТЬ КЛЮЧ'; hudBox((W - bmpWidth(vt2, 2) - 16) >> 1, H - 44, bmpWidth(vt2, 2) + 16, 26, c); c.drawImage(bmpText(vt2, 2, '#ffffff'), (W - bmpWidth(vt2, 2)) >> 1, H - 38); }
+      if (vk.ph === 'look') { var vt2 = _L('ЛКМ — ВЗЯТЬ КЛЮЧ'); hudBox((W - bmpWidth(vt2, 2) - 16) >> 1, H - 44, bmpWidth(vt2, 2) + 16, 26, c); c.drawImage(bmpText(vt2, 2, '#ffffff'), (W - bmpWidth(vt2, 2)) >> 1, H - 38); }
     }
-    if (esc.stage && !esc.dlg && !esc.go) { var st2 = 'ЛКМ — ЗА КУЛИСЫ   S — НАЗАД', sw2 = bmpWidth(st2, 2) + 16; hudBox((W - sw2) >> 1, H - 44, sw2, 26, c); c.drawImage(bmpText(st2, 2, '#ffffff'), ((W - sw2) >> 1) + 8, H - 38); }
+    if (esc.stage && !esc.dlg && !esc.go) { var st2 = _L('ЛКМ — ЗА КУЛИСЫ   S — НАЗАД'), sw2 = bmpWidth(st2, 2) + 16; hudBox((W - sw2) >> 1, H - 44, sw2, 26, c); c.drawImage(bmpText(st2, 2, '#ffffff'), ((W - sw2) >> 1) + 8, H - 38); }
     if (!esc.dlg && !esc.hide && !esc.vent && !esc.stage && esc.hover && esc.hoverT > 0.12) { var pt = esc.hover.label, pw = bmpWidth(pt, 2) + 16; hudBox((W - pw) >> 1, H - 44, pw, 26, c); c.drawImage(bmpText(pt, 2, '#ffffff'), ((W - pw) >> 1) + 8, H - 38); }
     if (esc.msgT > 0 && !esc.dlg) { var mw = bmpWidth(esc.msg, 2) + 16; hudBox((W - mw) >> 1, 122, mw, 26, c); c.drawImage(bmpText(esc.msg, 2, '#ffe890'), ((W - mw) >> 1) + 8, 128); }
     escDrawDlg(c);
@@ -13962,7 +13963,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     escNavCache = {};
     esc.ambT = null;
     if (home) { esc.done = { t: 1.3 }; esc.fade = 0; escV.mode = 'off'; }
-    else if (!ck) { escSetCheckpoint(0); escSay(['6 утра. Всё. Смена кончилась.', 'Так... дверь офиса захлопнулась. Назад нельзя.', 'Главный вход на ночь заперт. Служебный — за сценой, а ключи у охраны.', 'Сменщик говорил: если что — смотри записки на стойке в центре. Гляну там.'], null); }
+    else if (!ck) { escSetCheckpoint(0); escSay([_L('6 утра. Всё. Смена кончилась.'), _L('Так... дверь офиса захлопнулась. Назад нельзя.'), _L('Главный вход на ночь заперт. Служебный — за сценой, а ключи у охраны.'), _L('Сменщик говорил: если что — смотри записки на стойке в центре. Гляну там.')], null); }
     updateHud._sig = null; updateHud();
   }
   // ---- музыка Воука в побеге: два зацикленных трека по шине МУЗЫКА, громкость плавно переходит между ними ----
@@ -13998,8 +13999,8 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   }
   function escOverInfo() {   // строки геймовера в побеге: как далеко зашёл и откуда продолжишь
     var I = esc.items, ck = esc.ck || save.escData;
-    var got = I.key ? 'КЛЮЧ БЫЛ У ТЕБЯ В РУКАХ' : I.grille ? 'ВЕНТИЛЯЦИЯ УЖЕ ОТКРЫТА' : I.screw ? 'ОТВЁРТКА БЫЛА У ТЕБЯ' : I.note ? 'ЗАПИСКА ПРОЧИТАНА' : 'ДАЛЕКО ОТ ОФИСА НЕ УШЁЛ';
-    return ['ПОБЕГ: ' + got, 'ПРОДОЛЖИШЬ ' + (ck && ck.n === 2 ? 'С КЛЮЧОМ' : ck && ck.n ? 'С ОТВЁРТКОЙ' : 'С НАЧАЛА ПОБЕГА')];
+    var got = I.key ? _L('КЛЮЧ БЫЛ У ТЕБЯ В РУКАХ') : I.grille ? _L('ВЕНТИЛЯЦИЯ УЖЕ ОТКРЫТА') : I.screw ? _L('ОТВЁРТКА БЫЛА У ТЕБЯ') : I.note ? _L('ЗАПИСКА ПРОЧИТАНА') : _L('ДАЛЕКО ОТ ОФИСА НЕ УШЁЛ');
+    return [_L('ПОБЕГ: ') + got, _L('ПРОДОЛЖИШЬ ') + (ck && ck.n === 2 ? _L('С КЛЮЧОМ') : ck && ck.n ? _L('С ОТВЁРТКОЙ') : _L('С НАЧАЛА ПОБЕГА'))];
   }
   function escRestart() { if (PL.on) return; var data = esc.ck || save.escData; if (data) { save.escData = data; save.stage = 'escape'; saveWrite(); } el.over.classList.add('hidden'); startNightLoad('escape'); }   // «ещё раз»: прелоадер и чекпоинт
   function escCleanup() {
@@ -14091,28 +14092,28 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   // ---- что можно сделать рядом (ближайшее в радиусе ESC_REACH) ----
   function escInteractables() {
     var L = [], I = esc.items, P = esc.props, rm = esc.room;
-    ESC_DOORS.forEach(function (d) { if (d.room === rm) L.push({ x: d.x, z: d.z, label: 'ЛКМ — ' + d.name, act: function () { escDoor(d); } }); });
-    ESC_LOCKED.forEach(function (d) { if (d[0] === rm) L.push({ x: d[1], z: d[2], label: 'ЛКМ — ДВЕРЬ', act: function () { sfx.escDoorLocked(); escToast('ЗАПЕРТО', 1.4); } }); });
-    if (rm === 'R' || rm === 'L') L.push({ x: rm === 'R' ? 2.3 : -2.3, z: -4.75, label: 'ЛКМ — ДВЕРЬ В ОФИС', act: function () { sfx.escDoorLocked(); escSayQuick(['Заперто. Офис закрылся изнутри.', 'Возвращаться туда я всё равно не хочу.']); } });
-    if (rm === 'back') L.push({ x: 80.2, z: -15.3, label: I.key ? 'ЛКМ — ОТКРЫТЬ СЛУЖЕБНЫЙ ВЫХОД' : 'ЛКМ — СЛУЖЕБНЫЙ ВЫХОД', act: escExitDoor });
-    if (rm === 'lobby' && !I.note) L.push({ x: 60.95, z: -13.85, label: 'ЛКМ — ЗАПИСКА НА СТОЙКЕ', act: function () {
-      if (escDanger()) { sfx.deny(); escToast('НЕКОГДА ЧИТАТЬ — ВОУК РЯДОМ!', 1.8); return; }   // читать — только когда погони нет
+    ESC_DOORS.forEach(function (d) { if (d.room === rm) L.push({ x: d.x, z: d.z, label: _L('ЛКМ — ') + d.name, act: function () { escDoor(d); } }); });
+    ESC_LOCKED.forEach(function (d) { if (d[0] === rm) L.push({ x: d[1], z: d[2], label: _L('ЛКМ — ДВЕРЬ'), act: function () { sfx.escDoorLocked(); escToast(_L('ЗАПЕРТО'), 1.4); } }); });
+    if (rm === 'R' || rm === 'L') L.push({ x: rm === 'R' ? 2.3 : -2.3, z: -4.75, label: _L('ЛКМ — ДВЕРЬ В ОФИС'), act: function () { sfx.escDoorLocked(); escSayQuick([_L('Заперто. Офис закрылся изнутри.'), _L('Возвращаться туда я всё равно не хочу.')]); } });
+    if (rm === 'back') L.push({ x: 80.2, z: -15.3, label: I.key ? _L('ЛКМ — ОТКРЫТЬ СЛУЖЕБНЫЙ ВЫХОД') : _L('ЛКМ — СЛУЖЕБНЫЙ ВЫХОД'), act: escExitDoor });
+    if (rm === 'lobby' && !I.note) L.push({ x: 60.95, z: -13.85, label: _L('ЛКМ — ЗАПИСКА НА СТОЙКЕ'), act: function () {
+      if (escDanger()) { sfx.deny(); escToast(_L('НЕКОГДА ЧИТАТЬ — ВОУК РЯДОМ!'), 1.8); return; }   // читать — только когда погони нет
       I.note = true; escApplyProps(); aptSnd('aptLookPaper', function () { noise(0.2, 0.03, 1500); });
-      escSay(['Записка. Почерк дрожит:', '«Ключ от служебного выхода уронил в вентиляцию. Решётка — в угловой комнате, за столом. Без отвёртки не снять.', 'Отвёртка — в красном ящике на складе, в дальнем углу.', 'Если Воук бродит: он видит свет и слышит бег, но и темноту чует. Прячься в шкафчики».', '...Кто такой Воук?']);
+      escSay([_L('Записка. Почерк дрожит:'), _L('«Ключ от служебного выхода уронил в вентиляцию. Решётка — в угловой комнате, за столом. Без отвёртки не снять.'), _L('Отвёртка — в красном ящике на складе, в дальнем углу.'), _L('Если Воук бродит: он видит свет и слышит бег, но и темноту чует. Прячься в шкафчики».'), _L('...Кто такой Воук?')]);
       if (escV.mode === 'off') escV.spawnT = Math.min(escV.spawnT, 4);
     } });
-    if (rm === 'store' && !I.screw) L.push({ x: -5.85, z: -12.95, label: 'ЛКМ — ВЗЯТЬ ОТВЁРТКУ', act: function () {
+    if (rm === 'store' && !I.screw) L.push({ x: -5.85, z: -12.95, label: _L('ЛКМ — ВЗЯТЬ ОТВЁРТКУ'), act: function () {
       I.screw = true; escApplyProps(); sfx.escToolPickup();
-      escSayQuick(['Отвёртка. То, что надо.'], 'ОТВЁРТКА', function () { escSetCheckpoint(1); });   // чекпоинт — тихо, без уведомления (как везде в игре)
+      escSayQuick([_L('Отвёртка. То, что надо.')], _L('ОТВЁРТКА'), function () { escSetCheckpoint(1); });   // чекпоинт — тихо, без уведомления (как везде в игре)
     } });
-    if (rm === 'corner') L.push({ x: 6.08, z: -12.95, label: I.grille ? 'ЛКМ — ЛЕЗТЬ В ВЕНТИЛЯЦИЮ' : 'ЛКМ — РЕШЁТКА ВЕНТИЛЯЦИИ', act: function () {
-      if (!I.screw) { sfx.deny(); escSayQuick(['Решётка прикручена намертво. Нужна отвёртка.'], 'НУЖНА ОТВЁРТКА'); return; }
-      if (!I.grille) { I.grille = true; escApplyProps(); sfx.escGrilleScrew(); escSayQuick(['Четыре винта... готово. Внутри темно.'], null, function () { if (!I.key) escVentStart(); }); return; }
-      if (!I.key) escVentStart(); else escToast('ТАМ БОЛЬШЕ НИЧЕГО НЕТ', 1.4);
+    if (rm === 'corner') L.push({ x: 6.08, z: -12.95, label: I.grille ? _L('ЛКМ — ЛЕЗТЬ В ВЕНТИЛЯЦИЮ') : _L('ЛКМ — РЕШЁТКА ВЕНТИЛЯЦИИ'), act: function () {
+      if (!I.screw) { sfx.deny(); escSayQuick([_L('Решётка прикручена намертво. Нужна отвёртка.')], _L('НУЖНА ОТВЁРТКА')); return; }
+      if (!I.grille) { I.grille = true; escApplyProps(); sfx.escGrilleScrew(); escSayQuick([_L('Четыре винта... готово. Внутри темно.')], null, function () { if (!I.key) escVentStart(); }); return; }
+      if (!I.key) escVentStart(); else escToast(_L('ТАМ БОЛЬШЕ НИЧЕГО НЕТ'), 1.4);
     } });
-    if (P) P.hides.forEach(function (h) { if (h.room === rm) L.push({ x: h.x + Math.sin(h.yaw) * (h.d / 2 + 0.25), z: h.z + Math.cos(h.yaw) * (h.d / 2 + 0.25), label: 'ЛКМ — СПРЯТАТЬСЯ В ШКАФЧИК', act: function () { escHideIn(h); } }); });
-    if (P) P.batts.forEach(function (b) { if (b.room === rm && esc.batts.indexOf(b.i) < 0) L.push({ x: b.x, z: b.z, label: 'ЛКМ — БАТАРЕЙКА', act: function () {
-      esc.batts.push(b.i); escApplyProps(); esc.inv = (esc.inv | 0) + 1; sfx.escBattPickup(); if (!esc.items.battTip && !save.battTip) { esc.items.battTip = true; save.battTip = 1; saveWrite(); escToast('БАТАРЕЙКА В КАРМАНЕ  (R — ЗАРЯДИТЬ)', 2.2); } esc.invFlash = 0.6;   // подсказка — только первый раз, дальше мигает кнопка
+    if (P) P.hides.forEach(function (h) { if (h.room === rm) L.push({ x: h.x + Math.sin(h.yaw) * (h.d / 2 + 0.25), z: h.z + Math.cos(h.yaw) * (h.d / 2 + 0.25), label: _L('ЛКМ — СПРЯТАТЬСЯ В ШКАФЧИК'), act: function () { escHideIn(h); } }); });
+    if (P) P.batts.forEach(function (b) { if (b.room === rm && esc.batts.indexOf(b.i) < 0) L.push({ x: b.x, z: b.z, label: _L('ЛКМ — БАТАРЕЙКА'), act: function () {
+      esc.batts.push(b.i); escApplyProps(); esc.inv = (esc.inv | 0) + 1; sfx.escBattPickup(); if (!esc.items.battTip && !save.battTip) { esc.items.battTip = true; save.battTip = 1; saveWrite(); escToast(_L('БАТАРЕЙКА В КАРМАНЕ  (R — ЗАРЯДИТЬ)'), 2.2); } esc.invFlash = 0.6;   // подсказка — только первый раз, дальше мигает кнопка
     } }); });
     return L;
   }
@@ -14134,8 +14135,8 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   var ESC_INV_BTN = [6, 324, 96, 30];   // карман с батарейками / кнопка «зарядить» (сетка 640x360), левый нижний угол
   function escCharge() {   // вставить батарейку из кармана: +ESC_BATT_ADD% фонарика
     if (esc.dlg || esc.done || esc.vent || esc.stage || esc.go) return;
-    if (!(esc.inv > 0)) { sfx.deny(); escToast('БАТАРЕЕК НЕТ — ИЩИ ПО КОМНАТАМ', 1.8); return; }
-    if (state.batt >= FLASH_BATT_MAX - 0.5) { sfx.deny(); escToast('ФОНАРИК И ТАК ПОЛНЫЙ', 1.4); return; }
+    if (!(esc.inv > 0)) { sfx.deny(); escToast(_L('БАТАРЕЕК НЕТ — ИЩИ ПО КОМНАТАМ'), 1.8); return; }
+    if (state.batt >= FLASH_BATT_MAX - 0.5) { sfx.deny(); escToast(_L('ФОНАРИК И ТАК ПОЛНЫЙ'), 1.4); return; }
     esc.inv--; state.batt = Math.min(FLASH_BATT_MAX, state.batt + ESC_BATT_ADD); esc.darkT = 0; sfx.escBattInsert(); esc.invFlash = 0.4; updateHud._sig = null;
   }
   function escInvHit(e) { var x = e.clientX / innerWidth * 640, y = e.clientY / innerHeight * 360, b = ESC_INV_BTN; return x >= b[0] && x <= b[0] + b[2] && y >= b[1] && y <= b[1] + b[3]; }
@@ -14163,7 +14164,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (esc.go) return;
     // RE-переход: Глеб поворачивается к двери, она открывается, затемнение, с той стороны дверь за ним закрывается
     esc.go = { d: d, t: 0, pre: d.pv ? 0.34 : 0.06 }; state.keys = Object.create(null);
-    if (d.pv) { d.tgt = 1; d.hold = 0; sfx.escDoorOpen(); } else if (/КУЛИС|СЦЕН/.test(d.name || '')) sfx.escCurtain();   // проход через занавес — шорох ткани
+    if (d.pv) { d.tgt = 1; d.hold = 0; sfx.escDoorOpen(); } else if (/КУЛИС|СЦЕН|STAGE/.test(d.name || '')) sfx.escCurtain();   // проход через занавес — шорох ткани
     if (playerRoot) playerRoot.userData.yaw = Math.atan2(d.x - state.px, d.z - state.pz);
   }
   // ---- сцена: вид как с камеры 12 (сама сцена — миниатюра, Глеб на неё не встаёт); ЛКМ — за кулисы, S — назад ----
@@ -14179,7 +14180,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (into && !esc.items.backSeen) { esc.items.backSeen = true; esc.go.after = true; }
   }
   function escExitDoor() {
-    if (!esc.items.key) { esc.items.locked = true; sfx.escDoorLocked(); escToast('ЗАПЕРТО — НУЖЕН КЛЮЧ', 1.8); return; }
+    if (!esc.items.key) { esc.items.locked = true; sfx.escDoorLocked(); escToast(_L('ЗАПЕРТО — НУЖЕН КЛЮЧ'), 1.8); return; }
     if (esc.leave) return;
     escV.mode = 'off'; if (enemyMeshes.voke) enemyMeshes.voke.visible = false;
     state.keys = Object.create(null); esc.fadeDir = 0; esc.leave = { t: 0, x0: state.px, z0: state.pz, face: Math.PI, walk: false };
@@ -14210,7 +14211,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var v = esc.vent; v.t += dt;
     if (v.ph === 'in') { esc.fade = Math.min(1, v.t / 0.45); if (v.t > 0.5) { v.ph = 'look'; v.t = 0; playerRoot.visible = false; camera.position.set(10, 0.72, -20.5); camera.lookAt(10, 0.25, -26); camera.fov = 58; camera.updateProjectionMatrix(); camLight.position.set(10, 0.9, -23); camLight.intensity = 0.5; camLight.distance = 8; esc.fadeDir = -1; } }
     if (v.ph === 'out') esc.fade = Math.min(1, v.t / 0.45);
-    if (v.ph === 'out' && v.t > 0.5) { sfx.escVentCrawl(); esc.vent = null; esc.fadeDir = -1; playerRoot.visible = true; escEnterRoom('corner', 6.0, -12.95, -Math.PI / 2, true); escSay(['Ключ! Маленький, тяжёлый, холодный.', 'Теперь — через холл на сцену, за кулисы, к служебному выходу. И домой.', '...Где-то хлопнула дверь. Он понял.'], function () { escSetCheckpoint(2); esc.rage = true; if (escV.mode === 'off') escV.spawnT = 0.5; }); }
+    if (v.ph === 'out' && v.t > 0.5) { sfx.escVentCrawl(); esc.vent = null; esc.fadeDir = -1; playerRoot.visible = true; escEnterRoom('corner', 6.0, -12.95, -Math.PI / 2, true); escSay([_L('Ключ! Маленький, тяжёлый, холодный.'), _L('Теперь — через холл на сцену, за кулисы, к служебному выходу. И домой.'), _L('...Где-то хлопнула дверь. Он понял.')], function () { escSetCheckpoint(2); esc.rage = true; if (escV.mode === 'off') escV.spawnT = 0.5; }); }
   }
   // ---- шкафчики ----
   function escHideIn(h) {
@@ -14397,15 +14398,15 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var nb = ESC_LINKS[esc.room], from = nb[Math.floor(Math.random() * nb.length)], d = escDoorBetween(from, esc.room);
     if (d) escDoorPulse(escDoorPair(d), 0.8);
     escV.room = esc.room; escV.x = d ? d.tx : state.px; escV.z = d ? d.tz : state.pz; escV.mode = 'chase'; escV._yelled = false; escV.saw = 0; escV.cd = 0.6; escV.leaveTo = null; escV.yaw = Math.atan2(state.px - escV.x, state.pz - escV.z);
-    sfx.escDoorOpen(); sfx.vokeGroan ? sfx.vokeGroan() : 0; escToast('ВОУК ПРИШЁЛ НА ЗВУК В ТЕМНОТЕ!', 2.4);
+    sfx.escDoorOpen(); sfx.vokeGroan ? sfx.vokeGroan() : 0; escToast(_L('ВОУК ПРИШЁЛ НА ЗВУК В ТЕМНОТЕ!'), 2.4);
   }
   function escVHit() {
     var V = escV; esc.hits++; V.mode = 'chase'; V.cd = 3;
     voke.stabAnim = 1; vokeImpact(3); sfx.stab();
-    if (esc.hits >= 2) { escV.mode = 'off'; state.flashOn = false; gameOver(state.batt <= 0 ? 'добил в темноте, пока ты был ранен' : 'добил ножом, пока ты был ранен', 'Воук'); return; }
+    if (esc.hits >= 2) { escV.mode = 'off'; state.flashOn = false; gameOver(state.batt <= 0 ? _L('добил в темноте, пока ты был ранен') : _L('добил ножом, пока ты был ранен'), _L('Воук')); return; }
     sfx.glebHurt();
     state.stamina = 0; state.exhausted = true; esc.drainT = 3.5; state.batt = 0; state.flashOn = false;   // первый удар: ни стамины, ни фонарика
-    V.recoilT = 1.4; hurtTipOnce(function () { escToast('РАНЕН! ОТДЫШИСЬ — И ИЩИ БАТАРЕЙКУ', 2.8); }); updateHud._sig = null;
+    V.recoilT = 1.4; hurtTipOnce(function () { escToast(_L('РАНЕН! ОТДЫШИСЬ — И ИЩИ БАТАРЕЙКУ'), 2.8); }); updateHud._sig = null;
   }
 
   // дыхание при усталости (и выдох, когда отдышался) и стук о стену — как ночью и в прологе
@@ -14477,7 +14478,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       escPickCam(false, dt);
     }
     // фонарик: садится, батарейки заряжают
-    if (state.flashOn && state.batt > 0 && !esc.dlg) { state.batt -= ESC_DRAIN * dt; if (state.batt <= 0) { state.batt = 0; state.flashOn = false; sfx.flashDead(); escToast(esc.inv > 0 ? 'ФОНАРИК СЕЛ — R: ВСТАВИТЬ БАТАРЕЙКУ' : 'ФОНАРИК СЕЛ — ИЩИ БАТАРЕЙКИ', 2.4); } }
+    if (state.flashOn && state.batt > 0 && !esc.dlg) { state.batt -= ESC_DRAIN * dt; if (state.batt <= 0) { state.batt = 0; state.flashOn = false; sfx.flashDead(); escToast(esc.inv > 0 ? _L('ФОНАРИК СЕЛ — R: ВСТАВИТЬ БАТАРЕЙКУ') : _L('ФОНАРИК СЕЛ — ИЩИ БАТАРЕЙКИ'), 2.4); } }
     var flOn = state.flashOn && !esc.hide && !esc.vent && !esc.stage;
     if (!esc.glebL) { esc.glebL = new THREE.PointLight(0xffe8c8, 0, 1.9, 2); scene.add(esc.glebL); }   // отсвет вокруг Глеба: его видно и в темноте (сильнее, когда фонарик горит)
     esc.glebL.visible = true; esc.glebL.intensity = esc.hide && esc.hide.ph === 'hid' ? 0 : flOn ? 0.5 : 0.22; esc.glebL.position.set(state.px, 1.3 * escK(), state.pz);
@@ -14496,7 +14497,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (!state.flashOn && escV.mode !== 'off' && !esc.hide && !esc.vent && !esc.dlg && !esc.go) {
       esc.darkT = (esc.darkT || 0) + dt;
       var lim = state.batt > 0 ? ESC_DARK_T + 6 : ESC_DARK_T;
-      if (esc.darkT > lim - 4 && !esc.darkWarn) { esc.darkWarn = true; escToast('В ТЕМНОТЕ ЧТО-ТО ШЕВЕЛИТСЯ... ВКЛЮЧИ СВЕТ', 2.6); sfx.escDarkWarn(); }
+      if (esc.darkT > lim - 4 && !esc.darkWarn) { esc.darkWarn = true; escToast(_L('В ТЕМНОТЕ ЧТО-ТО ШЕВЕЛИТСЯ... ВКЛЮЧИ СВЕТ'), 2.6); sfx.escDarkWarn(); }
       if (esc.darkT > lim && escV.room !== esc.room && escV.recoilT <= 0 && !(escV.calm > 0)) { esc.darkT = 0; esc.darkWarn = false; escVHunt(); }
     } else { esc.darkT = 0; esc.darkWarn = false; }
     if ((!busy || esc.hide) && !esc.done && !esc.leave) escVStep(dt);   // в диалоге, на финальном экране и в уходе Воук стоит
@@ -14504,7 +14505,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     updateHud._sig = null; updateHud();
     escDraw();
   }
-  __dv.sixAM = function () { if (n2.on) { n2Win(); return '6 AM'; } if (!state.running) return 'начни ночь сначала'; winNight(); return '6 AM'; };   // отладка: сразу конец ночи
+  __dv.sixAM = function () { if (n2.on) { n2Win(); return '6 AM'; } if (!state.running) return _L('начни ночь сначала'); winNight(); return '6 AM'; };   // отладка: сразу конец ночи
   __dv.escapeNow = function () { save.escData = null; startEscape(false); return 'побег после 6 AM'; };   // отладка: сразу в сегмент побега
   __dv.escapeReset = function () { if (PL.on) return 'подожди загрузку'; if (state.running) { state.running = false; stopAmbient(); } el.over.classList.add('hidden'); el.win.classList.add('hidden'); save.escData = null; save.escCk = 0; save.stage = 'escape'; saveWrite(); startNightLoad('escape'); return 'побег заново, весь прогресс сброшен'; };   // побег с нуля (через прелоадер)
   __dv.escState = function () { return { room: esc.room, x: +state.px.toFixed(2), z: +state.pz.toFixed(2), items: esc.items, batt: Math.round(state.batt), voke: { mode: escV.mode, room: escV.room, x: +escV.x.toFixed(2), z: +escV.z.toFixed(2) }, hits: esc.hits, cam: esc.camKey, dlg: !!esc.dlg, hover: esc.hover ? esc.hover.label : '' }; };
@@ -14542,14 +14543,14 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   var N2_NODES = { hallFar: [3, 14.2, 1], hallMid: [2.6, 8.2, 1], stairBot: [-4.6, 6.2, 1], stairMid: [-4.6, 2.5, 1.5], stairTop: [-4.6, -1.5, 2],
     breaker: [0, 0.5, 1], lift: [6, 0, 1], east: [6, 0, 2], catwalk: [8.3, 8, 2], bridge: [3, 11.8, 2], window: [0, 3.6, 2] };
   var N2_CAMS = [   // монитор: имя, позиция, куда смотрит (локально; Y — мировая)
-    { n: 'ЗАЛ', f: 1, p: [-2.75, 3.3, 3.45], l: [6.5, 0.3, 12.5] },   /* весь зал от двери на лестницу (северо-запад): проходы между стойками, шкафчики, лифт; мостик — с другой стороны */
-    { n: 'МОСТИК', f: 2, p: [8.7, N2_F2 + 2.9, 14.7], l: [2.5, N2_F2 + 0.2, 11.4] },
-    { n: 'ЛЕСТНИЦА', f: 2, p: [-4.6, N2_F2 + 2.9, -2.8], l: [-4.6, 1.0, 5.0] },
-    { n: 'ЩИТОВАЯ', f: 1, p: [2.7, 3.0, 2.7], l: [-0.6, 0.7, -2.6] },
-    { n: 'ГРУЗОВОЙ', f: 1, p: [3.4, 3.0, 2.8], l: [6.5, 1.0, -3.0] },   /* на створки лифта */
-    { n: 'АРХИВ', f: 2, p: [8.85, N2_F2 + 2.9, -2.85], l: [6.5, N2_F2 + 0.4, 2.2] },   /* проход между стеллажами к зарядке */
-    { n: 'СТОЙКИ', f: 1, p: [-2.8, 3.2, 14.75], l: [4.5, 0.4, 14.0] },   /* конец зала: скамья Дропсета */
-    { n: 'НИЗ ЛЕСТНИЦЫ', f: 1, p: [-5.9, 2.8, 6.9], l: [-3.1, 1.0, 7.4] }];   /* на дверь-заслонку из лестничной клетки */
+    { n: _L('ЗАЛ'), f: 1, p: [-2.75, 3.3, 3.45], l: [6.5, 0.3, 12.5] },   /* весь зал от двери на лестницу (северо-запад): проходы между стойками, шкафчики, лифт; мостик — с другой стороны */
+    { n: _L('МОСТИК'), f: 2, p: [8.7, N2_F2 + 2.9, 14.7], l: [2.5, N2_F2 + 0.2, 11.4] },
+    { n: _L('ЛЕСТНИЦА'), f: 2, p: [-4.6, N2_F2 + 2.9, -2.8], l: [-4.6, 1.0, 5.0] },
+    { n: _L('ЩИТОВАЯ'), f: 1, p: [2.7, 3.0, 2.7], l: [-0.6, 0.7, -2.6] },
+    { n: _L('ГРУЗОВОЙ'), f: 1, p: [3.4, 3.0, 2.8], l: [6.5, 1.0, -3.0] },   /* на створки лифта */
+    { n: _L('АРХИВ'), f: 2, p: [8.85, N2_F2 + 2.9, -2.85], l: [6.5, N2_F2 + 0.4, 2.2] },   /* проход между стеллажами к зарядке */
+    { n: _L('СТОЙКИ'), f: 1, p: [-2.8, 3.2, 14.75], l: [4.5, 0.4, 14.0] },   /* конец зала: скамья Дропсета */
+    { n: _L('НИЗ ЛЕСТНИЦЫ'), f: 1, p: [-5.9, 2.8, 6.9], l: [-3.1, 1.0, 7.4] }];   /* на дверь-заслонку из лестничной клетки */
   // камеры игрока — как в побеге / RE: на каждую область своя неподвижная точка, камера только поворачивается за Глебом (без рывков от «подъезда»).
   // r — где действует (x0, x1, z0, z1), fl — этаж (1, 2) или 's' (лестница, zr — кусок пролёта по z), p — точка камеры (локально, Y мировой)
   var N2_VIEWS = [
@@ -14563,7 +14564,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     { id: 'eastCh', fl: 2, r: [6.9, 9, -3, 3], p: [8.85, N2_F2 + 3.0, -2.85] },   /* дальний проход архива — сверху из угла: видно столик с зарядкой */
     { id: 'hall', fl: 1, r: [-3, 9, 3.2, 15], p: [8.5, 6.3, 4.4] },   /* весь зал одной камерой — из угла над грузовым, под потолком: камера только поворачивается, управление не переворачивается */
   ];
-  var N2_ZONE_NAME = { office: 'ДИСПЕТЧЕРСКАЯ', stairTop: 'ЛЕСТНИЦА', stairs: 'ЛЕСТНИЦА', stairBot: 'НИЗ ЛЕСТНИЦЫ', hall: 'ЗАЛ', breaker: 'ЩИТОВАЯ', lift: 'ГРУЗОВОЙ ОТСЕК', east: 'АРХИВ', catwalk: 'МОСТИК', bridge: 'МОСТ' };
+  var N2_ZONE_NAME = { office: _L('ДИСПЕТЧЕРСКАЯ'), stairTop: _L('ЛЕСТНИЦА'), stairs: _L('ЛЕСТНИЦА'), stairBot: _L('НИЗ ЛЕСТНИЦЫ'), hall: _L('ЗАЛ'), breaker: _L('ЩИТОВАЯ'), lift: _L('ГРУЗОВОЙ ОТСЕК'), east: _L('АРХИВ'), catwalk: _L('МОСТИК'), bridge: _L('МОСТ') };
   var N2_DRAIN = 1.7, N2_CHARGE = 3.6, N2_AMB = 0.17, N2_CAM_AMB = 0.24;   /* общий свет ниже — пятна от ламп контрастнее */   // свет: общий / «ночное зрение» камер   // фонарик: % в секунду
   var n2 = { on: false, built: false };
 
@@ -14740,7 +14741,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       n2.pcLed = addBox(pg, 0.02, 0.012, 0.02, 0.08, 0.055, 0.04, mat(0x30ff40, { emissive: 0x20ff30, ei: 1.2 }));
       // записка на столе рядом (почерк Назара)
       var cv = document.createElement('canvas'); cv.width = 96; cv.height = 96; var cx = cv.getContext('2d'); cx.fillStyle = '#e8d860'; cx.fillRect(0, 0, 96, 96); cx.fillStyle = '#c8b840'; cx.fillRect(0, 0, 96, 10);
-      cx.fillStyle = '#1a1a40'; cx.font = 'bold 15px monospace'; cx.textAlign = 'center'; ['ЛИЦО В', 'МОНИТОРЕ —', 'ВЫРУБАЙ', 'КРАСНУЮ!'].forEach(function (t, i) { cx.fillText(t, 48, 30 + i * 18); });
+      cx.fillStyle = '#1a1a40'; cx.font = 'bold 15px monospace'; cx.textAlign = 'center'; [_L('ЛИЦО В'), _L('МОНИТОРЕ —'), _L('ВЫРУБАЙ'), _L('КРАСНУЮ!')].forEach(function (t, i) { cx.fillText(t, 48, 30 + i * 18); });
       var tx = new THREE.CanvasTexture(cv); tx.magFilter = THREE.NearestFilter; tx.minFilter = THREE.NearestFilter; tx.generateMipmaps = false;
       var nt = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.14), mat(0xffffff, { map: tx })); nt.rotation.set(-Math.PI / 2, 0, 0.35); nt.position.set(0.0, 0.004, -0.17); nt.userData.noRock = true; nt.userData.beamThin = true; pg.add(nt); })();
     n2BuildPhoneSet(R, -1.05, F + 0.82, 2.45, Math.PI - 0.5);   /* телефон как в первой ночи (бакелитовый, с диском и трубкой на рычагах) */
@@ -15000,16 +15001,16 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     else if (kind === 'pool') { var g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.45, 'rgba(255,255,255,0.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); }
     else if (kind === 'stain') { for (var j = 0; j < 9; j++) { var gx = 16 + Math.random() * 32, gy = 16 + Math.random() * 32, r = 6 + Math.random() * 14, g2 = x.createRadialGradient(gx, gy, 0, gx, gy, r); g2.addColorStop(0, 'rgba(0,0,0,0.55)'); g2.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g2; x.fillRect(0, 0, 64, 64); } }
     else if (kind === 'stripes') { x.fillStyle = '#d8b018'; x.fillRect(0, 0, W, H); x.fillStyle = '#141414'; for (var k = -64; k < 64; k += 16) { x.beginPath(); x.moveTo(k, 64); x.lineTo(k + 8, 64); x.lineTo(k + 72, 0); x.lineTo(k + 64, 0); x.fill(); } }
-    else if (kind === 'poster') { x.fillStyle = '#c8c0a8'; x.fillRect(0, 0, W, H); x.fillStyle = '#a01818'; x.fillRect(4, 4, W - 8, 20); txt('ВНИМАНИЕ', 32, 18, 9, '#f0e8d0'); x.fillStyle = '#2a2a2a'; for (var l = 32; l < H - 8; l += 7) x.fillRect(8, l, 30 + (l * 5) % 18, 3); }
-    else if (kind === 'mge') { x.fillStyle = '#1a1420'; x.fillRect(0, 0, W, H); x.fillStyle = '#c03030'; x.fillRect(0, 0, W, 14); txt('МГЕ', 32, 11, 10, '#fff'); x.fillStyle = '#b08870';
-      x.beginPath(); x.arc(32, 30, 7, 0, 7); x.fill(); x.fillRect(14, 38, 36, 20); x.fillRect(4, 36, 12, 8); x.fillRect(48, 36, 12, 8); x.fillRect(0, 26, 8, 14); x.fillRect(56, 26, 8, 14); x.fillStyle = '#202028'; x.fillRect(18, 58, 28, 24); txt('ВСТУПАЙ', 32, 86, 8, '#d0d0d0'); }
+    else if (kind === 'poster') { x.fillStyle = '#c8c0a8'; x.fillRect(0, 0, W, H); x.fillStyle = '#a01818'; x.fillRect(4, 4, W - 8, 20); txt(_L('ВНИМАНИЕ'), 32, 18, 9, '#f0e8d0'); x.fillStyle = '#2a2a2a'; for (var l = 32; l < H - 8; l += 7) x.fillRect(8, l, 30 + (l * 5) % 18, 3); }
+    else if (kind === 'mge') { x.fillStyle = '#1a1420'; x.fillRect(0, 0, W, H); x.fillStyle = '#c03030'; x.fillRect(0, 0, W, 14); txt(_L('МГЕ'), 32, 11, 10, '#fff'); x.fillStyle = '#b08870';
+      x.beginPath(); x.arc(32, 30, 7, 0, 7); x.fill(); x.fillRect(14, 38, 36, 20); x.fillRect(4, 36, 12, 8); x.fillRect(48, 36, 12, 8); x.fillRect(0, 26, 8, 14); x.fillRect(56, 26, 8, 14); x.fillStyle = '#202028'; x.fillRect(18, 58, 28, 24); txt(_L('ВСТУПАЙ'), 32, 86, 8, '#d0d0d0'); }
     else if (kind === 'board') { x.fillStyle = '#8a6438'; x.fillRect(0, 0, W, H); x.fillStyle = '#5a3e20'; x.fillRect(0, 0, W, 3); x.fillRect(0, H - 3, W, 3);
       var cols = ['#e8e070', '#e8a070', '#a0d0e0', '#e8e8e0']; for (var n = 0; n < 9; n++) { x.fillStyle = cols[n % 4]; var nx = 4 + (n % 3) * 20, ny = 6 + Math.floor(n / 3) * 27; x.fillRect(nx, ny, 16, 18); x.fillStyle = '#c02020'; x.fillRect(nx + 7, ny + 1, 2, 2); x.fillStyle = '#555'; x.fillRect(nx + 2, ny + 7, 11, 1); x.fillRect(nx + 2, ny + 11, 8, 1); } }
-    else if (kind === 'plan') { x.fillStyle = '#e0e0d8'; x.fillRect(0, 0, W, H); txt('ПЛАН ЭВАКУАЦИИ', 32, 9, 6, '#206020'); x.strokeStyle = '#303030'; x.lineWidth = 2; x.strokeRect(8, 16, 48, 60); x.strokeRect(8, 16, 22, 26); x.strokeRect(30, 42, 26, 34); x.fillStyle = '#20a040'; x.fillRect(12, 60, 10, 3); x.fillRect(12, 56, 3, 7); x.fillStyle = '#c02020'; x.beginPath(); x.arc(42, 30, 3, 0, 7); x.fill(); }
-    else if (kind === 'exit') { x.fillStyle = '#0a5a20'; x.fillRect(0, 0, W, H); txt('ВЫХОД', 56, 28, 18, '#d8ffd8'); x.fillStyle = '#d8ffd8'; x.fillRect(8, 12, 10, 18); x.fillRect(18, 18, 8, 4); }
-    else if (kind === 'zone') { x.fillStyle = '#e8e8e0'; x.fillRect(0, 0, W, H); x.fillStyle = '#183c8a'; x.fillRect(0, 0, 30, H); txt('B2', 15, 28, 16, '#fff'); txt('СТОЙКИ', 63, 26, 13, '#183c8a'); }
-    else if (kind === 'sign') { x.fillStyle = '#e8d020'; x.fillRect(0, 0, W, H); x.fillStyle = '#141414'; x.beginPath(); x.moveTo(20, 4); x.lineTo(36, 34); x.lineTo(4, 34); x.fill(); x.fillStyle = '#e8d020'; x.fillRect(19, 14, 3, 12); x.fillRect(19, 28, 3, 3); txt('380 В', 66, 26, 13, '#141414'); }
-    else if (kind === 'graffiti') { x.clearRect(0, 0, W, H); x.strokeStyle = 'rgba(160,20,20,0.9)'; x.lineWidth = 4; x.beginPath(); x.moveTo(6, 50); x.quadraticCurveTo(20, 6, 34, 40); x.quadraticCurveTo(48, 60, 58, 10); x.stroke(); txt('ОН ТУТ', 32, 60, 10, 'rgba(200,200,200,0.8)'); }
+    else if (kind === 'plan') { x.fillStyle = '#e0e0d8'; x.fillRect(0, 0, W, H); txt(_L('ПЛАН ЭВАКУАЦИИ'), 32, 9, 6, '#206020'); x.strokeStyle = '#303030'; x.lineWidth = 2; x.strokeRect(8, 16, 48, 60); x.strokeRect(8, 16, 22, 26); x.strokeRect(30, 42, 26, 34); x.fillStyle = '#20a040'; x.fillRect(12, 60, 10, 3); x.fillRect(12, 56, 3, 7); x.fillStyle = '#c02020'; x.beginPath(); x.arc(42, 30, 3, 0, 7); x.fill(); }
+    else if (kind === 'exit') { x.fillStyle = '#0a5a20'; x.fillRect(0, 0, W, H); txt(_L('ВЫХОД'), 56, 28, 18, '#d8ffd8'); x.fillStyle = '#d8ffd8'; x.fillRect(8, 12, 10, 18); x.fillRect(18, 18, 8, 4); }
+    else if (kind === 'zone') { x.fillStyle = '#e8e8e0'; x.fillRect(0, 0, W, H); x.fillStyle = '#183c8a'; x.fillRect(0, 0, 30, H); txt('B2', 15, 28, 16, '#fff'); txt(_L('СТОЙКИ'), 63, 26, 13, '#183c8a'); }
+    else if (kind === 'sign') { x.fillStyle = '#e8d020'; x.fillRect(0, 0, W, H); x.fillStyle = '#141414'; x.beginPath(); x.moveTo(20, 4); x.lineTo(36, 34); x.lineTo(4, 34); x.fill(); x.fillStyle = '#e8d020'; x.fillRect(19, 14, 3, 12); x.fillRect(19, 28, 3, 3); txt(_L((BHL.en ? '380 V' : '380 В')), 66, 26, 13, '#141414'); }
+    else if (kind === 'graffiti') { x.clearRect(0, 0, W, H); x.strokeStyle = 'rgba(160,20,20,0.9)'; x.lineWidth = 4; x.beginPath(); x.moveTo(6, 50); x.quadraticCurveTo(20, 6, 34, 40); x.quadraticCurveTo(48, 60, 58, 10); x.stroke(); txt(_L('ОН ТУТ'), 32, 60, 10, 'rgba(200,200,200,0.8)'); }
     var t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; n2.dtex[kind] = t; return t;
   }
   function n2Decal(R, kind, w, h, x, y, z, ry, rx, opt) {   // плоскость с картинкой: на полу (rx = -PI/2) или на стене
@@ -15410,19 +15411,19 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   var _n2Box = new THREE.Box3(), _n2Hit = new THREE.Vector3();
   function n2IaPrompt(id) {
     if (id[0] === 'e') return n2.esc ? n2EscPrompt(id) : null;   /* предметы побега */
-    if (n2.esc) { if (id === 'monitor' || id === 'phone' || id === 'pcpow') return null; var rr = n2IaPromptN(id); return rr && rr[1].indexOf('ЛКМ') === 0 ? rr : null; }   /* в побеге — только то, что можно сделать (как в побеге первой ночи), без надписей-состояний */
+    if (n2.esc) { if (id === 'monitor' || id === 'phone' || id === 'pcpow') return null; var rr = n2IaPromptN(id); return rr && rr[1].indexOf(_L('ЛКМ')) === 0 ? rr : null; }   /* в побеге — только то, что можно сделать (как в побеге первой ночи), без надписей-состояний */
     return n2IaPromptN(id);
   }
   function n2IaPromptN(id) {
-    if (id === 'pcpow') return ['pcpow', !n2.power ? (n2.pcOff ? 'ЛКМ — КНОПКУ В «ВКЛ» (НЕТ СВЕТА)' : 'ЛКМ — КНОПКУ В «ВЫКЛ» (НЕТ СВЕТА)') : n2.pcOff ? 'ЛКМ — ВКЛЮЧИТЬ КОМПЬЮТЕР' : 'ЛКМ — ВЫКЛЮЧИТЬ КОМПЬЮТЕР'];
-    if (id === 'monitor') { if (n2.pcOff || n2.pcBoot > 0) return ['monitor', n2.pcOff ? 'КОМПЬЮТЕР ВЫКЛЮЧЕН' : 'КОМПЬЮТЕР ЗАГРУЖАЕТСЯ']; return ['monitor', n2.power ? 'ЛКМ — ОТКРЫТЬ КАМЕРЫ' : 'КАМЕРЫ: НЕТ ПИТАНИЯ']; }
-    if (id === 'phone') return n2.call && n2.call.ph !== 'done' ? ['phone', n2.call.ph === 'ring' ? 'ЛКМ — ТЕЛЕФОН ЗВОНИТ' : 'ЛКМ — ТЕЛЕФОН'] : null;
-    if (id === 'shutter') return ['shutter', !n2.power ? 'ЗАСЛОНКА: НЕТ ПИТАНИЯ' : n2.shutJam > 0 ? 'ЗАСЛОНКА ПЕРЕГРЕЛАСЬ' : n2.shut > 0.5 ? 'ЛКМ — ПОДНЯТЬ ЗАСЛОНКУ' : 'ЛКМ — ОПУСТИТЬ ЗАСЛОНКУ'];
-    if (id === 'lever') return ['lever', n2.power ? 'РУБИЛЬНИК: СВЕТ ЕСТЬ' : 'ЛКМ — ПОДНЯТЬ РУБИЛЬНИК'];
-    if (id === 'shutBtnS' || id === 'shutBtnH') return ['shutBtn' + id.slice(7), n2.shut > 0.5 ? 'ЛКМ — ПОДНЯТЬ ЗАСЛОНКУ' : 'ЛКМ — ОПУСТИТЬ ЗАСЛОНКУ'];
-    if (id === 'crankS' || id === 'crankH') return [id, 'ЛКМ — КРУТИТЬ МАХОВИК'];
-    if (id.indexOf('hide') === 0) return ['hide' + id.slice(4), 'ЛКМ — СПРЯТАТЬСЯ В ШКАФЧИК'];
-    if (id === 'charge') return ['charge', 'ЗАРЯДКА'];   /* как в ночах 1 и 3: держишь ЛКМ на зарядке — заряжается, отпустил — забрал (n2ChgTick) */
+    if (id === 'pcpow') return ['pcpow', !n2.power ? (n2.pcOff ? _L('ЛКМ — КНОПКУ В «ВКЛ» (НЕТ СВЕТА)') : _L('ЛКМ — КНОПКУ В «ВЫКЛ» (НЕТ СВЕТА)')) : n2.pcOff ? _L('ЛКМ — ВКЛЮЧИТЬ КОМПЬЮТЕР') : _L('ЛКМ — ВЫКЛЮЧИТЬ КОМПЬЮТЕР')];
+    if (id === 'monitor') { if (n2.pcOff || n2.pcBoot > 0) return ['monitor', n2.pcOff ? _L('КОМПЬЮТЕР ВЫКЛЮЧЕН') : _L('КОМПЬЮТЕР ЗАГРУЖАЕТСЯ')]; return ['monitor', n2.power ? _L('ЛКМ — ОТКРЫТЬ КАМЕРЫ') : _L('КАМЕРЫ: НЕТ ПИТАНИЯ')]; }
+    if (id === 'phone') return n2.call && n2.call.ph !== 'done' ? ['phone', n2.call.ph === 'ring' ? _L('ЛКМ — ТЕЛЕФОН ЗВОНИТ') : _L('ЛКМ — ТЕЛЕФОН')] : null;
+    if (id === 'shutter') return ['shutter', !n2.power ? _L('ЗАСЛОНКА: НЕТ ПИТАНИЯ') : n2.shutJam > 0 ? _L('ЗАСЛОНКА ПЕРЕГРЕЛАСЬ') : n2.shut > 0.5 ? _L('ЛКМ — ПОДНЯТЬ ЗАСЛОНКУ') : _L('ЛКМ — ОПУСТИТЬ ЗАСЛОНКУ')];
+    if (id === 'lever') return ['lever', n2.power ? _L('РУБИЛЬНИК: СВЕТ ЕСТЬ') : _L('ЛКМ — ПОДНЯТЬ РУБИЛЬНИК')];
+    if (id === 'shutBtnS' || id === 'shutBtnH') return ['shutBtn' + id.slice(7), n2.shut > 0.5 ? _L('ЛКМ — ПОДНЯТЬ ЗАСЛОНКУ') : _L('ЛКМ — ОПУСТИТЬ ЗАСЛОНКУ')];
+    if (id === 'crankS' || id === 'crankH') return [id, _L('ЛКМ — КРУТИТЬ МАХОВИК')];
+    if (id.indexOf('hide') === 0) return ['hide' + id.slice(4), _L('ЛКМ — СПРЯТАТЬСЯ В ШКАФЧИК')];
+    if (id === 'charge') return ['charge', _L('ЗАРЯДКА')];   /* как в ночах 1 и 3: держишь ЛКМ на зарядке — заряжается, отпустил — забрал (n2ChgTick) */
     return null;
   }
   function n2Near() {   // предмет под курсором, до которого Глеб дотягивается: [id, подсказка]
@@ -15508,254 +15509,254 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   var N2_CALL_KEY = 'phoneCall2';
   // тайминги — разметкой записи (паузы речи + слоги), как PHONE_SUBS первой ночи
   var N2_CALL_SUBS = [
-    [0.04, 0.60, "Алло?"],
-    [0.73, 1.36, "Глеб?"],
-    [1.66, 2.38, "Живой!"],
-    [2.78, 4.52, "Я ставил на то, что не дотянешь."],
-    [4.65, 6.73, "Да, я говорил, что звоню один раз."],
-    [6.79, 7.46, "Соврал."],
-    [8.01, 9.43, "Где я сейчас — неважно."],
-    [9.47, 10.36, "Связь тут..."],
-    [10.63, 11.49, "странная."],
-    [11.51, 13.06, "Тебя перевели в старое крыло."],
-    [13.61, 14.78, "Сюда никто не ходит."],
-    [15.14, 19.56, "Здесь училась первая версия той нейросети, что делает игру."],
-    [19.91, 20.76, "До Бадди."],
-    [20.88, 21.70, "До Воука."],
-    [21.78, 24.51, "Костюмы им рисовали по датасету из качалки."],
-    [25.04, 29.52, "Видосы с МГЕ, тренировки, споры в раздевалке..."],
-    [29.82, 31.13, "Вот и вышли братья."],
-    [31.41, 33.80, "Они до сих пор думают, что у них сходка."],
-    [34.29, 35.30, "Короче, слушай."],
-    [35.44, 37.12, "Дропсет ходит по залу."],
-    [37.42, 39.57, "Опусти заслонку на нижней двери."],
-    [39.95, 41.55, "Поколотит и уйдёт."],
-    [41.62, 43.59, "Поднимешь — и он у тебя в офисе."],
-    [44.11, 46.04, "Заслонка сама не тратится."],
-    [46.05, 48.24, "Её мнут только его удары."],
-    [48.68, 52.21, "Протеин выходит на мостик под прожектор и позирует."],
-    [52.72, 55.13, "Свети на него фонариком, пока позирует."],
-    [55.33, 56.40, "Похвали, короче."],
-    [56.41, 58.63, "Не похвалишь — полезет к тебе."],
-    [58.73, 59.57, "Обидчивый."],
-    [60.27, 63.12, "Гриф приезжает на лифте и вырубает свет."],
-    [63.37, 65.24, "Рубильник в щитовой внизу."],
-    [65.46, 66.90, "Без света камер нет."],
-    [66.99, 70.04, "Без света заслонку крути руками, маховиком."],
-    [70.24, 72.23, "А в темноте вылезает их брат."],
-    [72.70, 74.20, "Из люка под мостиком."],
-    [74.56, 75.56, "Он слепой."],
-    [75.78, 76.84, "Слышит всё."],
-    [76.93, 78.86, "Не бегай, не шуми."],
-    [78.84, 81.50, "Свет вернёшь — он сам в свой люк убежит."],
-    [82.13, 83.50, "Камни у тебя в кармане."],
-    [84.02, 85.59, "Кинь — пойдут на звук."],
-    [85.93, 87.03, "Дальше хуже."],
-    [87.54, 89.77, "В одном шкафчике кто-то сидит."],
-    [90.02, 90.71, "Дышит."],
-    [91.19, 92.30, "Не открывай его."],
-    [92.59, 95.75, "Над лестницей, под потолком, висит длинный."],
-    [96.35, 98.96, "Сыплется труха — под ним не ходи."],
-    [99.15, 102.76, "Скелет в синей куртке фонарика боится."],
-    [102.95, 103.74, "Посвети."],
-    [104.27, 105.54, "Золотой..."],
-    [105.70, 107.62, "Сидит в офисе — не смотри на него."],   /* механика Золотого: не смотреть (курсор/фонарик); фраза перезаписана */
-    [107.86, 108.66, "Отвернись."],
-    [108.88, 109.44, "Жди."],
-    [109.63, 111.10, "Он вообще не отсюда."],
-    [111.36, 112.91, "Как будто из потом."],
-    [113.46, 115.33, "Под утро вылезает мелочь."],
-    [115.52, 118.44, "Не убивают, просто бесят."],
-    [118.87, 122.98, "Один на спину прыгает — мотай башкой, пока не свалится."],
-    [123.21, 125.31, "Другой стулом прикидывается."],
-    [125.43, 127.60, "Стул заорал — беги."],
-    [127.63, 128.70, "А теперь главное."],
-    [128.77, 129.58, "Воук."],
-    [129.86, 132.11, "Часа в четыре он полезет по камерам."],
-    [132.49, 134.07, "Не смотри на него долго."],
-    [134.31, 135.66, "Он от этого быстрее."],
-    [136.04, 138.72, "Залез в монитор — вырубай компьютер."],
-    [139.10, 140.82, "Красная клавиша на столе."],
-    [141.30, 143.15, "Я её сам туда приколхозил."],
-    [143.60, 144.91, "И записку оставил."],
-    [144.98, 146.38, "Знаешь, зачем ему всё это?"],
-    [146.81, 147.87, "Он учится."],
-    [148.01, 149.30, "На твоём страхе."],
-    [150.11, 152.96, "Голос, лицо, как ты дышишь..."],
-    [153.50, 156.33, "Он хочет сделать настоящий хоррор."],
-    [157.10, 158.71, "А у него нет души."],
-    [159.43, 161.73, "Поэтому он берёт чужое."],
-    [162.43, 163.93, "Я ему своё не отдал."],
-    [164.26, 164.88, "Почти."],
-    [165.16, 167.81, "Пункт сорок семь три ты, конечно, не читал."],
-    [167.85, 171.07, "Там не написано «до шести утра»."],
-    [171.52, 174.40, "Там написано «пока смена не закончится»."],
-    [174.79, 175.69, "И ещё."],
-    [175.83, 177.12, "Бадди нормальный."],
-    [177.42, 179.99, "Если он тебе пишет — слушай его."],
-    [180.25, 181.71, "И записывай всё."],
-    [181.86, 182.88, "На телефон."],
-    [183.28, 184.23, "Пригодится."],
-    [184.30, 185.28, "Не тебе."],
-    [185.45, 187.40, "Всё, у меня тут опять в дверь..."],
-    [187.40, 191.83, "(НУ ВСЁ, СКОТИНА, ЕСЛИ НЕ ОТКРОЕШЬ ДВЕРЬ, ТЕБЕ ПИЗДЕЦ!)"],
-    [191.87, 192.95, "Держись!"]
+    [0.04, 0.60, _L("Алло?")],
+    [0.73, 1.36, _L("Глеб?")],
+    [1.66, 2.38, _L("Живой!")],
+    [2.78, 4.52, _L("Я ставил на то, что не дотянешь.")],
+    [4.65, 6.73, _L("Да, я говорил, что звоню один раз.")],
+    [6.79, 7.46, _L("Соврал.")],
+    [8.01, 9.43, _L("Где я сейчас — неважно.")],
+    [9.47, 10.36, _L("Связь тут...")],
+    [10.63, 11.49, _L("странная.")],
+    [11.51, 13.06, _L("Тебя перевели в старое крыло.")],
+    [13.61, 14.78, _L("Сюда никто не ходит.")],
+    [15.14, 19.56, _L("Здесь училась первая версия той нейросети, что делает игру.")],
+    [19.91, 20.76, _L("До Бадди.")],
+    [20.88, 21.70, _L("До Воука.")],
+    [21.78, 24.51, _L("Костюмы им рисовали по датасету из качалки.")],
+    [25.04, 29.52, _L("Видосы с МГЕ, тренировки, споры в раздевалке...")],
+    [29.82, 31.13, _L("Вот и вышли братья.")],
+    [31.41, 33.80, _L("Они до сих пор думают, что у них сходка.")],
+    [34.29, 35.30, _L("Короче, слушай.")],
+    [35.44, 37.12, _L("Дропсет ходит по залу.")],
+    [37.42, 39.57, _L("Опусти заслонку на нижней двери.")],
+    [39.95, 41.55, _L("Поколотит и уйдёт.")],
+    [41.62, 43.59, _L("Поднимешь — и он у тебя в офисе.")],
+    [44.11, 46.04, _L("Заслонка сама не тратится.")],
+    [46.05, 48.24, _L("Её мнут только его удары.")],
+    [48.68, 52.21, _L("Протеин выходит на мостик под прожектор и позирует.")],
+    [52.72, 55.13, _L("Свети на него фонариком, пока позирует.")],
+    [55.33, 56.40, _L("Похвали, короче.")],
+    [56.41, 58.63, _L("Не похвалишь — полезет к тебе.")],
+    [58.73, 59.57, _L("Обидчивый.")],
+    [60.27, 63.12, _L("Гриф приезжает на лифте и вырубает свет.")],
+    [63.37, 65.24, _L("Рубильник в щитовой внизу.")],
+    [65.46, 66.90, _L("Без света камер нет.")],
+    [66.99, 70.04, _L("Без света заслонку крути руками, маховиком.")],
+    [70.24, 72.23, _L("А в темноте вылезает их брат.")],
+    [72.70, 74.20, _L("Из люка под мостиком.")],
+    [74.56, 75.56, _L("Он слепой.")],
+    [75.78, 76.84, _L("Слышит всё.")],
+    [76.93, 78.86, _L("Не бегай, не шуми.")],
+    [78.84, 81.50, _L("Свет вернёшь — он сам в свой люк убежит.")],
+    [82.13, 83.50, _L("Камни у тебя в кармане.")],
+    [84.02, 85.59, _L("Кинь — пойдут на звук.")],
+    [85.93, 87.03, _L("Дальше хуже.")],
+    [87.54, 89.77, _L("В одном шкафчике кто-то сидит.")],
+    [90.02, 90.71, _L("Дышит.")],
+    [91.19, 92.30, _L("Не открывай его.")],
+    [92.59, 95.75, _L("Над лестницей, под потолком, висит длинный.")],
+    [96.35, 98.96, _L("Сыплется труха — под ним не ходи.")],
+    [99.15, 102.76, _L("Скелет в синей куртке фонарика боится.")],
+    [102.95, 103.74, _L("Посвети.")],
+    [104.27, 105.54, _L("Золотой...")],
+    [105.70, 107.62, _L("Сидит в офисе — не смотри на него.")],   /* механика Золотого: не смотреть (курсор/фонарик); фраза перезаписана */
+    [107.86, 108.66, _L("Отвернись.")],
+    [108.88, 109.44, _L("Жди.")],
+    [109.63, 111.10, _L("Он вообще не отсюда.")],
+    [111.36, 112.91, _L("Как будто из потом.")],
+    [113.46, 115.33, _L("Под утро вылезает мелочь.")],
+    [115.52, 118.44, _L("Не убивают, просто бесят.")],
+    [118.87, 122.98, _L("Один на спину прыгает — мотай башкой, пока не свалится.")],
+    [123.21, 125.31, _L("Другой стулом прикидывается.")],
+    [125.43, 127.60, _L("Стул заорал — беги.")],
+    [127.63, 128.70, _L("А теперь главное.")],
+    [128.77, 129.58, _L("Воук.")],
+    [129.86, 132.11, _L("Часа в четыре он полезет по камерам.")],
+    [132.49, 134.07, _L("Не смотри на него долго.")],
+    [134.31, 135.66, _L("Он от этого быстрее.")],
+    [136.04, 138.72, _L("Залез в монитор — вырубай компьютер.")],
+    [139.10, 140.82, _L("Красная клавиша на столе.")],
+    [141.30, 143.15, _L("Я её сам туда приколхозил.")],
+    [143.60, 144.91, _L("И записку оставил.")],
+    [144.98, 146.38, _L("Знаешь, зачем ему всё это?")],
+    [146.81, 147.87, _L("Он учится.")],
+    [148.01, 149.30, _L("На твоём страхе.")],
+    [150.11, 152.96, _L("Голос, лицо, как ты дышишь...")],
+    [153.50, 156.33, _L("Он хочет сделать настоящий хоррор.")],
+    [157.10, 158.71, _L("А у него нет души.")],
+    [159.43, 161.73, _L("Поэтому он берёт чужое.")],
+    [162.43, 163.93, _L("Я ему своё не отдал.")],
+    [164.26, 164.88, _L("Почти.")],
+    [165.16, 167.81, _L("Пункт сорок семь три ты, конечно, не читал.")],
+    [167.85, 171.07, _L("Там не написано «до шести утра».")],
+    [171.52, 174.40, _L("Там написано «пока смена не закончится».")],
+    [174.79, 175.69, _L("И ещё.")],
+    [175.83, 177.12, _L("Бадди нормальный.")],
+    [177.42, 179.99, _L("Если он тебе пишет — слушай его.")],
+    [180.25, 181.71, _L("И записывай всё.")],
+    [181.86, 182.88, _L("На телефон.")],
+    [183.28, 184.23, _L("Пригодится.")],
+    [184.30, 185.28, _L("Не тебе.")],
+    [185.45, 187.40, _L("Всё, у меня тут опять в дверь...")],
+    [187.40, 191.83, _L("(НУ ВСЁ, СКОТИНА, ЕСЛИ НЕ ОТКРОЕШЬ ДВЕРЬ, ТЕБЕ ПИЗДЕЦ!)")],
+    [191.87, 192.95, _L("Держись!")]
   ];
   var N2_CALL_DUR = 194;
   // ---- ночь 3: звонок Назара (tools/night3/CALL_NIGHT3.md). Голос: tools/sounds_src/phone/phone_call_night3.ogg (ключ phoneCall3, 4:30; оригинал — phone/_original_manual/).
   //   Тайминги — по словам: запись распознана офлайн (vosk) и выровнена с текстом звонка. В скобках капсом — голос из-за двери (как в ночи 2)
   var N3_CALL_KEY = 'phoneCall3', N3_CALL_DUR = 271;
   var N3_CALL_SUBS = [
-    [0.01, 0.67, "Алло."],
-    [0.70, 1.57, "Глеб."],
-    [1.60, 2.89, "Ты всё-таки пошёл на третью."],
-    [2.98, 4.03, "Я бы не пошёл."],
-    [4.09, 5.59, "Хотя... я и пошёл."],
-    [5.62, 6.67, "Ладно, не об этом."],
-    [6.73, 8.14, "Ты сейчас в ядре."],
-    [8.17, 10.45, "Самый низ центрального корпуса."],
-    [10.48, 12.85, "Тут стоят сервера, на которых он живёт."],
-    [12.88, 14.62, "Их охлаждают. Сильно."],
-    [14.65, 17.05, "Поэтому холодно, и будет только холоднее."],
-    [17.17, 18.70, "Печка во втором офисе."],
-    [18.73, 20.41, "Стой у неё, грей руки."],
-    [20.50, 22.75, "Замёрзнешь — всё, смена закончилась."],
-    [22.78, 23.65, "Совсем."],
-    [23.68, 25.00, "И лужи тут замёрзли."],
-    [25.03, 27.49, "На льду скользко, и холод от него тянет."],
-    [27.52, 28.90, "Не стой на нём зря."],
-    [28.93, 30.43, "Фонарик заряжай на зарядке."],
-    [30.46, 31.69, "Зажми и держи."],
-    [31.72, 33.19, "Отпустишь — перестанет."],
-    [33.22, 34.54, "И не свети попусту."],
-    [34.57, 36.31, "Батарейку тут жрёт быстро."],
-    [36.37, 37.87, "Теперь про тех, кто тут сидит."],
-    [37.90, 40.30, "Помнишь, в подвале было написано «образец»?"],
-    [40.33, 41.86, "Вот они. Образцы."],
-    [41.89, 43.54, "Первые, на ком он учился."],
-    [43.66, 46.93, "Старые, кривые. Но живые. Ну, почти."],
-    [47.14, 48.04, "Рушанчик."],
-    [48.16, 50.32, "Тяжёлый такой, ходит с востока."],
-    [50.35, 52.51, "Пока смотришь на него по камере — стоит."],
-    [52.54, 53.86, "Но долго не гляди."],
-    [53.89, 55.96, "Надоест — пойдёт и под камерой."],
-    [55.99, 57.40, "У двери опусти заслонку."],
-    [57.43, 58.93, "Поколотит и уйдёт."],
-    [58.96, 60.64, "Только заслонку долго не держи."],
-    [60.67, 61.75, "Её клинит."],
-    [61.78, 64.48, "Заклинит — она не опустится, когда будет нужно."],
-    [64.51, 66.73, "Уйдёшь из офиса — клинит медленнее."],
-    [66.76, 67.78, "Но клинит."],
-    [67.90, 69.97, "Могз сидит в третьем офисе."],
-    [70.00, 70.99, "У него шкатулка."],
-    [71.02, 73.57, "Заводи её. Зажми и крути."],
-    [73.66, 76.27, "Крутится туго, так что закладывай время."],
-    [76.33, 78.64, "Голову поднял — ты опоздал."],
-    [78.67, 80.86, "Встал — ты очень опоздал."],
-    [80.89, 82.66, "Шкатулка замолчала..."],
-    [82.69, 83.74, "ну, ты понял."],
-    [83.77, 84.49, "Кошки."],
-    [84.52, 86.92, "Лезут по трубе к решётке во втором офисе."],
-    [86.95, 88.87, "Посвети в решётку — уползут."],
-    [88.90, 90.94, "Не посветишь — будут ждать."],
-    [91.24, 92.23, "А ты к печке пойдёшь."],
-    [92.26, 93.04, "Греться."],
-    [93.07, 94.54, "Свети в решётку, Глеб."],
-    [94.57, 96.28, "С часу ночи — Наталья."],
-    [96.31, 98.92, "Ходит, только когда на неё никто не смотрит."],
-    [98.95, 101.98, "Хотя... засмотришься — пару шагов всё равно сделает."],
-    [102.01, 103.54, "Пришла в проём — свети."],
-    [103.63, 105.07, "Пока светишь, стоит."],
-    [105.10, 106.54, "Подержишь — уйдёт."],
-    [106.57, 108.07, "Отведёшь фонарь — шагнёт."],
-    [108.10, 110.17, "Или опусти заслонку, тоже уйдёт."],
-    [110.20, 110.86, "Сипа."],
-    [110.89, 113.14, "Монетка звякнет — значит, он на камере."],
-    [113.17, 115.36, "Вплотную. В объектив."],
-    [115.39, 117.61, "Не залипай на нём, переключай."],
-    [117.64, 118.93, "Камеру сожжёт."],
-    [118.96, 120.16, "Он не убивает."],
-    [120.19, 122.14, "Он просто... тупой."],
-    [122.26, 123.16, "И ещё."],
-    [123.19, 126.49, "Когда тебе совсем холодно, приходит Золотой."],
-    [126.52, 128.05, "Я его вообще-то в прошлый раз видел."],
-    [128.08, 130.42, "Сидит рядом, там, куда ты не смотришь."],
-    [130.78, 131.89, "Не смотри на него."],
-    [132.07, 133.36, "Планшет не открывай."],
-    [133.51, 134.50, "Иди к печке."],
-    [134.65, 136.54, "Отогреешься — его не было."],
-    [136.78, 138.34, "А если замёрзнешь совсем..."],
-    [138.49, 140.05, "оттаять не жди."],
-    [140.23, 141.85, "Он за ледышками приходит сам."],
-    [142.12, 143.83, "Он и сейчас, наверное, не здесь."],
-    [143.86, 145.33, "Он вообще из другого места."],
-    [145.36, 146.11, "Из потом."],
-    [146.14, 147.34, "В два — Писмилях."],
-    [147.37, 149.89, "Мелкий, залезает в печку, и та гаснет."],
-    [149.92, 152.20, "Посвети в топку, он с визгом сбежит."],
-    [152.23, 155.71, "Не убивает. Но без печки ты долго не протянешь."],
-    [155.74, 156.46, "Яша."],
-    [156.49, 158.74, "Услышишь колокольчик — он уже бежит."],
-    [158.77, 160.30, "Под заслонку пролезает."],
-    [160.33, 161.68, "Только свет в лицо."],
-    [161.71, 162.49, "Быстро."],
-    [162.52, 164.02, "В три — Джон Джурик."],
-    [164.05, 166.96, "Если тебя нет в первом офисе и заслонка открыта..."],
-    [166.99, 169.18, "он зайдёт и сядет за твой монитор."],
-    [169.21, 169.93, "Печатает."],
-    [169.96, 171.82, "Пока печатает — часы стоят."],
-    [171.85, 173.11, "Не свети на него."],
-    [173.14, 174.88, "Он не любит, когда на него смотрят."],
-    [174.94, 177.10, "Открой рядом с ним планшет и смотри камеры."],
-    [177.13, 178.93, "Посмотрит, посмотрит — и уйдёт."],
-    [178.96, 180.40, "Ему просто скучно."],
-    [180.49, 181.18, "Андриана."],
-    [181.21, 183.76, "Сидит на какой-то камере. Симпатичная."],
-    [183.79, 184.96, "Не засматривайся."],
-    [184.99, 186.85, "Засмотришься — она в проёме."],
-    [186.97, 188.74, "Тогда сразу заслонку."],
-    [188.80, 191.50, "И не думай, что можно просто туда не смотреть."],
-    [191.62, 192.91, "Она пересаживается."],
-    [192.94, 195.43, "Туда, где ты смотрел в последний раз."],
-    [195.46, 196.75, "Четыре часа."],
-    [197.20, 197.92, "Воук."],
-    [197.95, 199.84, "Тут он не прячется в мониторе."],
-    [199.87, 200.95, "Тут он дома."],
-    [200.98, 203.38, "Он то обычный, то... другой."],
-    [203.44, 205.60, "Перерождается, прямо на камере."],
-    [205.69, 208.00, "Обычный пришёл в проём — замри."],
-    [208.21, 211.42, "Не ходи, не свети, не заряжай, ничего не трогай."],
-    [211.45, 213.55, "Тишина — и он уйдёт."],
-    [213.58, 215.83, "Другой, мутант, — наоборот."],
-    [215.86, 217.63, "Свет в морду, и держи."],
-    [217.66, 220.54, "Заслонка не поможет ни против того, ни против другого."],
-    [220.57, 221.77, "Смотри, какой пришёл."],
-    [221.80, 222.94, "Перепутаешь — всё."],
-    [222.97, 224.74, "Хорошо хоть, в проём они по очереди."],
-    [224.77, 226.69, "Один ушёл — пара секунд тишины."],
-    [226.72, 227.71, "Воздух переведи."],
-    [227.74, 229.51, "Кроме мутанта. Тот не ждёт."],
-    [229.54, 231.03, "И к пяти тут всё быстрее."],
-    [231.19, 234.52, "Шкатулка садится быстрее, Воук меняется чаще."],
-    [234.64, 236.74, "Последний час — самый длинный."],
-    [236.83, 237.97, "Знаешь, что тут самое смешное?"],
-    [238.42, 239.98, "Я раньше думал, что сбежал."],
-    [240.01, 241.63, "Через подвал, как в журнале."],
-    [241.66, 244.72, "А потом понял, почему мне тут так хорошо слышно."],
-    [244.75, 246.25, "Почему связь странная."],
-    [246.28, 248.44, "Почему я знаю, где у тебя печка."],
-    [248.47, 250.66, "Хотя я тебе не говорил, в каком ты офисе."],
-    [250.69, 252.25, "Сорок шестой, Глеб."],
-    [252.28, 254.83, "Дыхание — есть. Голос — есть."],
-    [254.86, 255.55, "Лицо..."],
-    [255.58, 257.92, "Неважно! Главное, ты до шести."],
-    [257.95, 259.82, "И записывай всё. Как Бадди сказал."],
-    [259.85, 261.40, "(ПОСЛУШАЙ ВНИМАТЕЛЬНО, БРАТ)"],
-    [261.42, 262.90, "О, опять ко мне в дверь..."],
-    [262.93, 264.60, "(ДВЕРЬ ОТКРОЙ)"],
-    [264.62, 265.70, "У меня тут нет двери."],
-    [265.72, 267.85, "(А ТО ПОД ДВЕРЬЮ СТОЯТЬ БУДЕМ)"],
-    [267.88, 270.30, "Глеб, это у тебя. Заслонку!"]
+    [0.01, 0.67, _L("Алло.")],
+    [0.70, 1.57, _L("Глеб.")],
+    [1.60, 2.89, _L("Ты всё-таки пошёл на третью.")],
+    [2.98, 4.03, _L("Я бы не пошёл.")],
+    [4.09, 5.59, _L("Хотя... я и пошёл.")],
+    [5.62, 6.67, _L("Ладно, не об этом.")],
+    [6.73, 8.14, _L("Ты сейчас в ядре.")],
+    [8.17, 10.45, _L("Самый низ центрального корпуса.")],
+    [10.48, 12.85, _L("Тут стоят сервера, на которых он живёт.")],
+    [12.88, 14.62, _L("Их охлаждают. Сильно.")],
+    [14.65, 17.05, _L("Поэтому холодно, и будет только холоднее.")],
+    [17.17, 18.70, _L("Печка во втором офисе.")],
+    [18.73, 20.41, _L("Стой у неё, грей руки.")],
+    [20.50, 22.75, _L("Замёрзнешь — всё, смена закончилась.")],
+    [22.78, 23.65, _L("Совсем.")],
+    [23.68, 25.00, _L("И лужи тут замёрзли.")],
+    [25.03, 27.49, _L("На льду скользко, и холод от него тянет.")],
+    [27.52, 28.90, _L("Не стой на нём зря.")],
+    [28.93, 30.43, _L("Фонарик заряжай на зарядке.")],
+    [30.46, 31.69, _L("Зажми и держи.")],
+    [31.72, 33.19, _L("Отпустишь — перестанет.")],
+    [33.22, 34.54, _L("И не свети попусту.")],
+    [34.57, 36.31, _L("Батарейку тут жрёт быстро.")],
+    [36.37, 37.87, _L("Теперь про тех, кто тут сидит.")],
+    [37.90, 40.30, _L("Помнишь, в подвале было написано «образец»?")],
+    [40.33, 41.86, _L("Вот они. Образцы.")],
+    [41.89, 43.54, _L("Первые, на ком он учился.")],
+    [43.66, 46.93, _L("Старые, кривые. Но живые. Ну, почти.")],
+    [47.14, 48.04, _L("Рушанчик.")],
+    [48.16, 50.32, _L("Тяжёлый такой, ходит с востока.")],
+    [50.35, 52.51, _L("Пока смотришь на него по камере — стоит.")],
+    [52.54, 53.86, _L("Но долго не гляди.")],
+    [53.89, 55.96, _L("Надоест — пойдёт и под камерой.")],
+    [55.99, 57.40, _L("У двери опусти заслонку.")],
+    [57.43, 58.93, _L("Поколотит и уйдёт.")],
+    [58.96, 60.64, _L("Только заслонку долго не держи.")],
+    [60.67, 61.75, _L("Её клинит.")],
+    [61.78, 64.48, _L("Заклинит — она не опустится, когда будет нужно.")],
+    [64.51, 66.73, _L("Уйдёшь из офиса — клинит медленнее.")],
+    [66.76, 67.78, _L("Но клинит.")],
+    [67.90, 69.97, _L("Могз сидит в третьем офисе.")],
+    [70.00, 70.99, _L("У него шкатулка.")],
+    [71.02, 73.57, _L("Заводи её. Зажми и крути.")],
+    [73.66, 76.27, _L("Крутится туго, так что закладывай время.")],
+    [76.33, 78.64, _L("Голову поднял — ты опоздал.")],
+    [78.67, 80.86, _L("Встал — ты очень опоздал.")],
+    [80.89, 82.66, _L("Шкатулка замолчала...")],
+    [82.69, 83.74, _L("ну, ты понял.")],
+    [83.77, 84.49, _L("Кошки.")],
+    [84.52, 86.92, _L("Лезут по трубе к решётке во втором офисе.")],
+    [86.95, 88.87, _L("Посвети в решётку — уползут.")],
+    [88.90, 90.94, _L("Не посветишь — будут ждать.")],
+    [91.24, 92.23, _L("А ты к печке пойдёшь.")],
+    [92.26, 93.04, _L("Греться.")],
+    [93.07, 94.54, _L("Свети в решётку, Глеб.")],
+    [94.57, 96.28, _L("С часу ночи — Наталья.")],
+    [96.31, 98.92, _L("Ходит, только когда на неё никто не смотрит.")],
+    [98.95, 101.98, _L("Хотя... засмотришься — пару шагов всё равно сделает.")],
+    [102.01, 103.54, _L("Пришла в проём — свети.")],
+    [103.63, 105.07, _L("Пока светишь, стоит.")],
+    [105.10, 106.54, _L("Подержишь — уйдёт.")],
+    [106.57, 108.07, _L("Отведёшь фонарь — шагнёт.")],
+    [108.10, 110.17, _L("Или опусти заслонку, тоже уйдёт.")],
+    [110.20, 110.86, _L("Сипа.")],
+    [110.89, 113.14, _L("Монетка звякнет — значит, он на камере.")],
+    [113.17, 115.36, _L("Вплотную. В объектив.")],
+    [115.39, 117.61, _L("Не залипай на нём, переключай.")],
+    [117.64, 118.93, _L("Камеру сожжёт.")],
+    [118.96, 120.16, _L("Он не убивает.")],
+    [120.19, 122.14, _L("Он просто... тупой.")],
+    [122.26, 123.16, _L("И ещё.")],
+    [123.19, 126.49, _L("Когда тебе совсем холодно, приходит Золотой.")],
+    [126.52, 128.05, _L("Я его вообще-то в прошлый раз видел.")],
+    [128.08, 130.42, _L("Сидит рядом, там, куда ты не смотришь.")],
+    [130.78, 131.89, _L("Не смотри на него.")],
+    [132.07, 133.36, _L("Планшет не открывай.")],
+    [133.51, 134.50, _L("Иди к печке.")],
+    [134.65, 136.54, _L("Отогреешься — его не было.")],
+    [136.78, 138.34, _L("А если замёрзнешь совсем...")],
+    [138.49, 140.05, _L("оттаять не жди.")],
+    [140.23, 141.85, _L("Он за ледышками приходит сам.")],
+    [142.12, 143.83, _L("Он и сейчас, наверное, не здесь.")],
+    [143.86, 145.33, _L("Он вообще из другого места.")],
+    [145.36, 146.11, _L("Из потом.")],
+    [146.14, 147.34, _L("В два — Писмилях.")],
+    [147.37, 149.89, _L("Мелкий, залезает в печку, и та гаснет.")],
+    [149.92, 152.20, _L("Посвети в топку, он с визгом сбежит.")],
+    [152.23, 155.71, _L("Не убивает. Но без печки ты долго не протянешь.")],
+    [155.74, 156.46, _L("Яша.")],
+    [156.49, 158.74, _L("Услышишь колокольчик — он уже бежит.")],
+    [158.77, 160.30, _L("Под заслонку пролезает.")],
+    [160.33, 161.68, _L("Только свет в лицо.")],
+    [161.71, 162.49, _L("Быстро.")],
+    [162.52, 164.02, _L("В три — Джон Джурик.")],
+    [164.05, 166.96, _L("Если тебя нет в первом офисе и заслонка открыта...")],
+    [166.99, 169.18, _L("он зайдёт и сядет за твой монитор.")],
+    [169.21, 169.93, _L("Печатает.")],
+    [169.96, 171.82, _L("Пока печатает — часы стоят.")],
+    [171.85, 173.11, _L("Не свети на него.")],
+    [173.14, 174.88, _L("Он не любит, когда на него смотрят.")],
+    [174.94, 177.10, _L("Открой рядом с ним планшет и смотри камеры.")],
+    [177.13, 178.93, _L("Посмотрит, посмотрит — и уйдёт.")],
+    [178.96, 180.40, _L("Ему просто скучно.")],
+    [180.49, 181.18, _L("Андриана.")],
+    [181.21, 183.76, _L("Сидит на какой-то камере. Симпатичная.")],
+    [183.79, 184.96, _L("Не засматривайся.")],
+    [184.99, 186.85, _L("Засмотришься — она в проёме.")],
+    [186.97, 188.74, _L("Тогда сразу заслонку.")],
+    [188.80, 191.50, _L("И не думай, что можно просто туда не смотреть.")],
+    [191.62, 192.91, _L("Она пересаживается.")],
+    [192.94, 195.43, _L("Туда, где ты смотрел в последний раз.")],
+    [195.46, 196.75, _L("Четыре часа.")],
+    [197.20, 197.92, _L("Воук.")],
+    [197.95, 199.84, _L("Тут он не прячется в мониторе.")],
+    [199.87, 200.95, _L("Тут он дома.")],
+    [200.98, 203.38, _L("Он то обычный, то... другой.")],
+    [203.44, 205.60, _L("Перерождается, прямо на камере.")],
+    [205.69, 208.00, _L("Обычный пришёл в проём — замри.")],
+    [208.21, 211.42, _L("Не ходи, не свети, не заряжай, ничего не трогай.")],
+    [211.45, 213.55, _L("Тишина — и он уйдёт.")],
+    [213.58, 215.83, _L("Другой, мутант, — наоборот.")],
+    [215.86, 217.63, _L("Свет в морду, и держи.")],
+    [217.66, 220.54, _L("Заслонка не поможет ни против того, ни против другого.")],
+    [220.57, 221.77, _L("Смотри, какой пришёл.")],
+    [221.80, 222.94, _L("Перепутаешь — всё.")],
+    [222.97, 224.74, _L("Хорошо хоть, в проём они по очереди.")],
+    [224.77, 226.69, _L("Один ушёл — пара секунд тишины.")],
+    [226.72, 227.71, _L("Воздух переведи.")],
+    [227.74, 229.51, _L("Кроме мутанта. Тот не ждёт.")],
+    [229.54, 231.03, _L("И к пяти тут всё быстрее.")],
+    [231.19, 234.52, _L("Шкатулка садится быстрее, Воук меняется чаще.")],
+    [234.64, 236.74, _L("Последний час — самый длинный.")],
+    [236.83, 237.97, _L("Знаешь, что тут самое смешное?")],
+    [238.42, 239.98, _L("Я раньше думал, что сбежал.")],
+    [240.01, 241.63, _L("Через подвал, как в журнале.")],
+    [241.66, 244.72, _L("А потом понял, почему мне тут так хорошо слышно.")],
+    [244.75, 246.25, _L("Почему связь странная.")],
+    [246.28, 248.44, _L("Почему я знаю, где у тебя печка.")],
+    [248.47, 250.66, _L("Хотя я тебе не говорил, в каком ты офисе.")],
+    [250.69, 252.25, _L("Сорок шестой, Глеб.")],
+    [252.28, 254.83, _L("Дыхание — есть. Голос — есть.")],
+    [254.86, 255.55, _L("Лицо...")],
+    [255.58, 257.92, _L("Неважно! Главное, ты до шести.")],
+    [257.95, 259.82, _L("И записывай всё. Как Бадди сказал.")],
+    [259.85, 261.40, _L("(ПОСЛУШАЙ ВНИМАТЕЛЬНО, БРАТ)")],
+    [261.42, 262.90, _L("О, опять ко мне в дверь...")],
+    [262.93, 264.60, _L("(ДВЕРЬ ОТКРОЙ)")],
+    [264.62, 265.70, _L("У меня тут нет двери.")],
+    [265.72, 267.85, _L("(А ТО ПОД ДВЕРЬЮ СТОЯТЬ БУДЕМ)")],
+    [267.88, 270.30, _L("Глеб, это у тебя. Заслонку!")]
   ];
   function n2CallKey() { return n2.n5 ? N5_NCALL_KEY : n2.n4 ? N4_CALL_KEY : n2.n3 ? N3_CALL_KEY : N2_CALL_KEY; }   /* одна машина звонка на обе ночи */
   function n2CallSubs() { return n2.n5 ? N5_NCALL_SUBS : n2.n4 ? N4_CALL_SUBS : n2.n3 ? N3_CALL_SUBS : N2_CALL_SUBS; }
@@ -15763,9 +15764,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var C = n2.call; if (!C || C.ph === 'done') return;
     introUi(); if (!intro.menuEl) return;
     var ring = C.ph === 'ring', W = 640, H = 360, mx = (W - PM_W) >> 1, my = 140, gap = 12, bx = mx + ((PM_W - (PM_BW * 2 + gap)) >> 1), by = my + PM_H - PM_BH - 12;
-    intro.title = ring ? 'ТЕЛЕФОН ЗВОНИТ' : 'ИДЁТ ЗВОНОК';
-    intro.btns = ring ? [{ act: 'take', label: 'ВЗЯТЬ', primary: true }, { act: 'hang', label: 'СБРОСИТЬ', primary: false }]
-      : [{ act: 'hang', label: 'СБРОСИТЬ', primary: true }, { act: 'keep', label: 'СЛУШАТЬ ДАЛЬШЕ', primary: false }];
+    intro.title = ring ? _L('ТЕЛЕФОН ЗВОНИТ') : _L('ИДЁТ ЗВОНОК');
+    intro.btns = ring ? [{ act: 'take', label: _L('ВЗЯТЬ'), primary: true }, { act: 'hang', label: _L('СБРОСИТЬ'), primary: false }]
+      : [{ act: 'hang', label: _L('СБРОСИТЬ'), primary: true }, { act: 'keep', label: _L('СЛУШАТЬ ДАЛЬШЕ'), primary: false }];
     Array.prototype.forEach.call(intro.menuEl.querySelectorAll('button[data-act]'), function (btn) { btn.style.display = 'none'; });
     intro.btns.forEach(function (b, i) {
       b.x = bx + i * (PM_BW + gap); b.y = by; b.w = PM_BW; b.h = PM_BH;
@@ -15910,8 +15911,8 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   function n2CamSet(i) { if (n2.n5) return n5CamSet(i); if (n2.n4) return n4CamSet(i); if (n2.n3) return n3CamSet(i); if (!n2.mon) return; i = (i + N2_CAMS.length) % N2_CAMS.length; if (i === n2.cam) return; n2.cam = i; n2.camSince = 0; camStaticPulse = Math.max(camStaticPulse, 1.2); sfx.camStatic(0.18); sfx.camSwitch(); n2CamUI(); }
   // план на el.mapCanvas — в тех же координатах (MAP_W x MAP_H) и том же стиле, что план первой ночи
   var N2_MAPR = [   // [камера (-1 — офис), подпись, x, y, w, h]
-    [2, 'ЛЕСТНИЦА', 8, 60, 74, 38], [-1, 'ОФИС', 96, 56, 68, 54], [5, 'АРХИВ', 178, 60, 74, 38], [1, 'МОСТИК', 178, 120, 74, 38],
-    [7, 'НИЗ ЛЕСТН', 8, 200, 74, 38], [3, 'ЩИТОВАЯ', 93, 200, 74, 38], [4, 'ГРУЗОВОЙ', 178, 200, 74, 38], [0, 'ЗАЛ', 93, 262, 74, 38], [6, 'СТОЙКИ', 178, 262, 74, 38]];
+    [2, _L('ЛЕСТНИЦА'), 8, 60, 74, 38], [-1, _L('ОФИС'), 96, 56, 68, 54], [5, _L('АРХИВ'), 178, 60, 74, 38], [1, _L('МОСТИК'), 178, 120, 74, 38],
+    [7, _L('НИЗ ЛЕСТН'), 8, 200, 74, 38], [3, _L('ЩИТОВАЯ'), 93, 200, 74, 38], [4, _L('ГРУЗОВОЙ'), 178, 200, 74, 38], [0, _L('ЗАЛ'), 93, 262, 74, 38], [6, _L('СТОЙКИ'), 178, 262, 74, 38]];
   function n2CamButtons() {
     if (n2.n5) return n5CamButtons();   // N5
     if (n2.n4) return n4CamButtons();
@@ -15943,7 +15944,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     function R(a, b, w, h, col) { x.fillStyle = col; x.fillRect(a, b, w, h); }
     var bands = [[82, 74, 14, 10], [164, 74, 14, 10], [210, 98, 10, 22], [40, 98, 10, 102], [82, 214, 11, 10], [167, 214, 11, 10], [125, 238, 10, 24], [167, 276, 11, 10]];
     bands.forEach(function (b) { R(b[0] - 1, b[1] - 1, b[2] + 2, b[3] + 2, '#0a0507'); }); bands.forEach(function (b) { R(b[0], b[1], b[2], b[3], '#3a2a31'); });
-    x.drawImage(bmpText('2 ЭТАЖ', 1, '#9a7a82'), 98, 118); x.drawImage(bmpText('1 ЭТАЖ', 1, '#9a7a82'), 98, 184); R(0, 176, MAP_W, 1, '#3a2a31');
+    x.drawImage(bmpText(_L('2 ЭТАЖ'), 1, '#9a7a82'), 98, 118); x.drawImage(bmpText(_L('1 ЭТАЖ'), 1, '#9a7a82'), 98, 184); R(0, 176, MAP_W, 1, '#3a2a31');
     x.drawImage(bmpText('▲▼', 1, '#9a7a82'), 54, 146);
     function bevel(a, b, w, h, fill, hi, lo) { R(a, b, w, h, '#000'); R(a + 1, b + 1, w - 2, h - 2, fill); R(a + 1, b + 1, w - 2, 1, hi); R(a + 1, b + 1, 1, h - 2, hi); R(a + 1, b + h - 2, w - 2, 1, lo); R(a + w - 2, b + 1, 1, h - 2, lo); }
     var vc = n2.voke && n2.voke.st === 'cam' ? N2_VOKE_ROUTE[n2.voke.i] : -1, blink = Math.floor(now / 350) % 2 === 0;
@@ -15951,7 +15952,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     N2_MAPR.forEach(function (m) {
       var ci = m[0], a = m[2], b = m[3], w = m[4], h = m[5], act = ci === n2.cam;
       if (ci >= 0) state._mapHits.push({ x: a, y: b, w: w, h: h, cam: ci, n2: true });   /* вся плашка помещения — кнопка, как в первой ночи */
-      if (ci < 0) { bevel(a, b, w, h, '#2a1c22', '#c0a0a8', '#1a0a10'); x.drawImage(bmpText('ОФИС', 2, '#f4e0a0'), a + ((w - bmpWidth('ОФИС', 2)) >> 1), b + 16); x.drawImage(bmpText('▲', 1, '#7ac0ff'), a + (w >> 1) - 2, b + h - 14); return; }
+      if (ci < 0) { bevel(a, b, w, h, '#2a1c22', '#c0a0a8', '#1a0a10'); x.drawImage(bmpText(_L('ОФИС'), 2, '#f4e0a0'), a + ((w - bmpWidth(_L('ОФИС'), 2)) >> 1), b + 16); x.drawImage(bmpText('▲', 1, '#7ac0ff'), a + (w >> 1) - 2, b + h - 14); return; }
       bevel(a, b, w, h, act ? '#7a2432' : '#241a1f', act ? '#ffe890' : '#9a7a82', act ? '#4a0c18' : '#1a0a10');
       var lw = bmpWidth(m[1], 1); x.drawImage(bmpText(m[1], 1, act ? '#fff0c0' : '#e0d0b0'), a + ((w - lw) >> 1), b + h - 11);
       var bx0 = a + w - 16, by0 = b + 1; R(bx0, by0, 16, 12, '#000'); R(bx0 + 1, by0 + 1, 14, 10, act ? '#f4e0a0' : '#3a2a31');
@@ -15969,9 +15970,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var idT = 'CAM ' + String(n2.cam + 1).padStart(2, '0'), nm = N2_CAMS[n2.cam].n, tw = Math.max(bmpWidth(idT, 3), bmpWidth(nm, 2)) + 18;
     hudBox(6, 6, tw, 54, c); c.drawImage(bmpText(idT, 3, '#f4e0a0'), 15, 13); c.drawImage(bmpText(nm, 2, '#e0d0b0'), 15, 40);
     if (Math.floor(now / 550) % 2 === 0) c.drawImage(bmpText('● REC', 2, '#e03040'), 12, H - 24);
-    var x0 = W - 10 - 150; hudBar(x0, 6, 'ЗАСЛОН', n2.shutE / 100, Math.round(n2.shutE) + '%', n2.shut > 0.5 ? '#c08a20' : '#38a050', n2.shut > 0.5 ? '#f0c060' : '#78d890', c);
+    var x0 = W - 10 - 150; hudBar(x0, 6, _L('ЗАСЛОН'), n2.shutE / 100, Math.round(n2.shutE) + '%', n2.shut > 0.5 ? '#c08a20' : '#38a050', n2.shut > 0.5 ? '#f0c060' : '#78d890', c);
     var ct = n2Clock(), cw = bmpWidth(ct, 3) + 18; hudBox(x0 - 6 - cw, 6, cw, 36, c); c.drawImage(bmpText(ct, 3, '#f4e0a0'), x0 - cw + 3, 14);
-    var bt = '\u25BC ЗАКРЫТЬ ПЛАНШЕТ \u25BC', bw = 250, bh = 28, bxx = (W - bw) >> 1, byy = H - 34, hv = camUiHover.close;   // кнопка как в первой ночи (кликается невидимая DOM-кнопка сверху)
+    var bt = _L('\u25BC ЗАКРЫТЬ ПЛАНШЕТ \u25BC'), bw = 250, bh = 28, bxx = (W - bw) >> 1, byy = H - 34, hv = camUiHover.close;   // кнопка как в первой ночи (кликается невидимая DOM-кнопка сверху)
     c.fillStyle = '#000'; c.fillRect(bxx + 3, byy + 3, bw, bh); c.fillStyle = hv ? '#a82a42' : '#8a1c30'; c.fillRect(bxx, byy, bw, bh);
     c.fillStyle = '#e08898'; c.fillRect(bxx, byy, bw, 2); c.fillRect(bxx, byy, 2, bh); c.fillStyle = '#4a0c18'; c.fillRect(bxx, byy + bh - 2, bw, 2); c.fillRect(bxx + bw - 2, byy, 2, bh);
     c.drawImage(bmpText(bt, 2, hv ? '#ffe890' : '#ffffff'), bxx + ((bw - bmpWidth(bt, 2)) >> 1), byy + 7);
@@ -17626,8 +17627,8 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   }
   // ---- смерть: скример (камера в лицо убийце), потом экран «ещё раз / в меню»
   // ---- смерть — как в первой ночи: короткий захват в мире (0.45 с), потом скример в отдельной сцене (startScare) и экран GAME OVER (showEnd)
-  var N2_KILLER = { rub: 'ГРИФ', stair: 'ДРОПСЕТ', pose: 'ПРОТЕИН', voke: 'ВОУК', gold: 'ЗОЛОТОЙ БАДИХОРРОР', blind: 'СЛЕПОЙ БРАТ', testo: 'ТЕСТОСТЕРОН', magniy: 'МАГНИЙ САХУР', teanin: 'ТЕАНИН' };
-  var N2_REASON = { rub: 'поймал в темноте', stair: 'добрался по лестнице', pose: 'влетел в офис', voke: 'вылез из монитора', gold: 'ты смотрел на него', blind: 'услышал тебя', testo: 'ждал в шкафчике', magniy: 'упал с потолка лестницы', teanin: 'подкрался в темноте' };
+  var N2_KILLER = { rub: _L('ГРИФ'), stair: _L('ДРОПСЕТ'), pose: _L('ПРОТЕИН'), voke: _L('ВОУК'), gold: _L('ЗОЛОТОЙ БАДИХОРРОР'), blind: _L('СЛЕПОЙ БРАТ'), testo: _L('ТЕСТОСТЕРОН'), magniy: _L('МАГНИЙ САХУР'), teanin: _L('ТЕАНИН') };
+  var N2_REASON = { rub: _L('поймал в темноте'), stair: _L('добрался по лестнице'), pose: _L('влетел в офис'), voke: _L('вылез из монитора'), gold: _L('ты смотрел на него'), blind: _L('услышал тебя'), testo: _L('ждал в шкафчике'), magniy: _L('упал с потолка лестницы'), teanin: _L('подкрался в темноте') };
   var N2_SCARE = { rub: 'n2rub', stair: 'n2stair', pose: 'n2pose', voke: 'v', gold: 'q', blind: 'n2blind', testo: 'n2testo', magniy: 'n2magniy', teanin: 'n2teanin' };   // Воук и Золотой — скримеры первой ночи
   function n2Die(who) {
     if (n2.dead || n2.won) return;
@@ -17887,8 +17888,8 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
 
   // ---------------------------------------------------------------- интерфейс (640x360) — тот же стиль, что у первой ночи: hudBox / hudBar / bmpText
   var N2_MAP = [   // схема для планшета: [cam (-1 — офис), подпись, x, y, w, h]
-    [2, 'ЛЕСТНИЦА', 414, 52, 60, 30], [-1, 'ОФИС', 482, 52, 66, 44], [5, 'АРХИВ', 556, 52, 68, 30], [1, 'МОСТИК', 556, 100, 68, 30],
-    [7, 'НИЗ ЛЕСТН', 414, 182, 60, 30], [3, 'ЩИТОВАЯ', 482, 182, 66, 30], [4, 'ГРУЗОВОЙ', 556, 182, 68, 30], [0, 'ЗАЛ', 482, 232, 66, 30], [6, 'СТОЙКИ', 556, 232, 68, 30]];
+    [2, _L('ЛЕСТНИЦА'), 414, 52, 60, 30], [-1, _L('ОФИС'), 482, 52, 66, 44], [5, _L('АРХИВ'), 556, 52, 68, 30], [1, _L('МОСТИК'), 556, 100, 68, 30],
+    [7, _L('НИЗ ЛЕСТН'), 414, 182, 60, 30], [3, _L('ЩИТОВАЯ'), 482, 182, 66, 30], [4, _L('ГРУЗОВОЙ'), 556, 182, 68, 30], [0, _L('ЗАЛ'), 482, 232, 66, 30], [6, _L('СТОЙКИ'), 556, 232, 68, 30]];
   var N2_CLOSE = [214, 322, 212, 28];   // кнопка «ЗАКРЫТЬ ПЛАНШЕТ»
   var n2MapDither = null;
   function n2Clock() { return n2.hour === 0 ? '12 AM' : n2.hour + ' AM'; }
@@ -17904,9 +17905,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     else {
       var ct = n2Clock(); hudBox(6, 6, bmpWidth(ct, 3) + 18, 36, c); c.drawImage(bmpText(ct, 3, '#f4e0a0'), 15, 14);
       var x0 = W - 10 - (150 * 3 + 12);
-      hudBar(x0, 6, 'ЗАСЛОН', n2.shutE / 100, Math.round(n2.shutE) + '%', n2.shutJam > 0 ? '#c03040' : n2.shut > 0.5 ? '#c08a20' : '#38a050', n2.shutJam > 0 ? '#ff7080' : n2.shut > 0.5 ? '#f0c060' : '#78d890', c);
-      hudBar(x0 + 156, 6, n2.charging ? 'ЗАРЯДКА' : 'ФОНАРИК', Math.max(0, state.batt) / 100, Math.round(Math.max(0, state.batt)) + '%', n2.charging ? '#38c060' : '#4080d0', n2.charging ? '#90f0a8' : '#80b8ff', c);
-      hudBar(x0 + 312, 6, 'СТАМИНА', state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c);
+      hudBar(x0, 6, _L('ЗАСЛОН'), n2.shutE / 100, Math.round(n2.shutE) + '%', n2.shutJam > 0 ? '#c03040' : n2.shut > 0.5 ? '#c08a20' : '#38a050', n2.shutJam > 0 ? '#ff7080' : n2.shut > 0.5 ? '#f0c060' : '#78d890', c);
+      hudBar(x0 + 156, 6, n2.charging ? _L('ЗАРЯДКА') : _L('ФОНАРИК'), Math.max(0, state.batt) / 100, Math.round(Math.max(0, state.batt)) + '%', n2.charging ? '#38c060' : '#4080d0', n2.charging ? '#90f0a8' : '#80b8ff', c);
+      hudBar(x0 + 312, 6, _L('СТАМИНА'), state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c);
       n2DrawRocks(c, W, 56);
       /* никаких надписей поверх игры (этаж, «заслонка опущена», «нет питания», «ЛКМ — …») — только часы и полоски, как в первой ночи */
     }
@@ -17923,7 +17924,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (T.done > 0) { T.done -= n2.dt || 0.016; if (T.done <= 0) { n2.rockTut = null; return; } }
     else if (!n2.call || n2.call.ph !== 'call') return;
     var aim = !!state.keys.KeyE || n2.aimK > 0.3;
-    tutBox(c, 'КАМЕНЬ', 'ЗАЖМИ E — ПРИЦЕЛИТЬСЯ, ЛКМ — БРОСИТЬ. КАМЕНЬ ШУМИТ: ВРАГИ ИДУТ НА ЗВУК. ЭТОТ КАМЕНЬ — ЛИШНИЙ, ПОПРОБУЙ.', T.done > 0, [['E', 22, aim], '+', ['LMB', T.done > 0]]);
+    tutBox(c, _L('КАМЕНЬ'), _L('ЗАЖМИ E — ПРИЦЕЛИТЬСЯ, ЛКМ — БРОСИТЬ. КАМЕНЬ ШУМИТ: ВРАГИ ИДУТ НА ЗВУК. ЭТОТ КАМЕНЬ — ЛИШНИЙ, ПОПРОБУЙ.'), T.done > 0, [['E', 22, aim], '+', ['LMB', T.done > 0]]);
   }
   function n2DrawDead(c, W, H) {   // только вспышка/рябь во время захвата; дальше — скример и GAME OVER первой ночи
     if (Math.random() < 0.45) { c.fillStyle = 'rgba(255,255,255,0.14)'; c.fillRect(0, 0, W, H); }
@@ -18059,10 +18060,10 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     function plane(tx, pw, ph, x, y, z, ry, em) { var m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshLambertMaterial({ map: tx, emissive: 0xffffff, emissiveMap: tx, emissiveIntensity: em || 0.35 })); m.position.set(x, y, z); m.rotation.y = ry || 0; R.add(m); return m; }
     // доска с датасетом (северная стена, справа от лифта)
     box(2.0, 1.2, 0.05, bx1 - 1.6, 1.65, bz0 + 0.03, mat(0xd8d8d0));
-    E.board = plane(canv(['ДАТАСЕТ:', ' МГЕ / КАЧАЛКА / РАЗДЕВАЛКА', ' -> БРАТЬЯ v0.3', '"ДУМАЮТ, ЧТО У НИХ СХОДКА"', '', 'v1 - СТРАХ.', 'ИСТОЧНИК: НОЧНАЯ СМЕНА'], 256, 150, '#d8d8d0', '#283048', 1), 1.9, 1.1, bx1 - 1.6, 1.65, bz0 + 0.06, 0, 0.25);
+    E.board = plane(canv([_L('ДАТАСЕТ:'), _L(' МГЕ / КАЧАЛКА / РАЗДЕВАЛКА'), _L(' -> БРАТЬЯ v0.3'), _L('"ДУМАЮТ, ЧТО У НИХ СХОДКА"'), '', _L('v1 - СТРАХ.'), _L('ИСТОЧНИК: НОЧНАЯ СМЕНА')], 256, 150, '#d8d8d0', '#283048', 1), 1.9, 1.1, bx1 - 1.6, 1.65, bz0 + 0.06, 0, 0.25);
     // стол с ЭЛТ-монитором и журналом (центр)
     box(2.4, 0.08, 0.9, cx + 0.4, 0.78, cz + 0.2, M.wood); [[-0.75, -0.3], [1.55, -0.3], [-0.75, 0.7], [1.55, 0.7]].forEach(function (q) { box(0.08, 0.78, 0.08, cx + q[0], 0.39, cz + q[1], M.metalD); });
-    box(0.6, 0.5, 0.55, cx - 0.2, 1.07, cz + 0.05, mat(0xb8b0a0)); E.crt = plane(canv(['ЭПОХА 4096', 'ОБРАЗЕЦ 46: ДЫХАНИЕ+', ' ГОЛОС+ ЛИЦО+', 'ОБРАЗЕЦ 47: СМЕНА 3', ' СТАТУС: НЕ ЗАКОНЧЕНА', '>_'], 160, 100, '#041008', '#40ff70', 1), 0.46, 0.34, cx - 0.2, 1.09, cz + 0.335, 0, 0.9);
+    box(0.6, 0.5, 0.55, cx - 0.2, 1.07, cz + 0.05, mat(0xb8b0a0)); E.crt = plane(canv([_L('ЭПОХА 4096'), _L('ОБРАЗЕЦ 46: ДЫХАНИЕ+'), _L(' ГОЛОС+ ЛИЦО+'), _L('ОБРАЗЕЦ 47: СМЕНА 3'), _L(' СТАТУС: НЕ ЗАКОНЧЕНА'), '>_'], 160, 100, '#041008', '#40ff70', 1), 0.46, 0.34, cx - 0.2, 1.09, cz + 0.335, 0, 0.9);
     box(0.36, 0.05, 0.26, cx + 1.0, 0.845, cz + 0.25, mat(0x5a2a20)); box(0.32, 0.01, 0.22, cx + 1.0, 0.875, cz + 0.25, mat(0xe0d8c0));   /* журнал охраны */
     // головы первых костюмов на стеллаже (восток)
     box(0.4, 1.8, 2.4, bx1 - 0.3, 0.9, cz - 1.2, M.metalD);
@@ -18089,7 +18090,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       cyl(0.03, 0.8, cx - 0.6, 0.4, cz - 0.15, 'y', blk);
       // стопка коробок между стойкой и лифтом: «КОСТЮМЫ v0.1», «ГОЛОСА», «НЕ ВСКРЫВАТЬ»
       [[38.75, -7.35, 0.7, 0.55, 0], [38.7, -7.3, 0.55, 0.45, 0.55], [39.3, -7.4, 0.5, 0.4, 0], [38.2, -6.9, 0.45, 0.4, 0]].forEach(function (q, i) { var bxm = box(q[2], q[3], q[2] * 0.8, q[0], q[4] + q[3] / 2, q[1], card); bxm.rotation.y = (i - 1.5) * 0.15; });
-      plane(canv(['КОСТЮМЫ v0.1'], 96, 22, '#a08a68', '#2a2018', 1), 0.42, 0.1, 38.75, 0.3, -7.06, 0, 0.15); plane(canv(['ГОЛОСА'], 64, 22, '#a08a68', '#2a2018', 1), 0.3, 0.1, 38.7, 0.8, -7.1, 0, 0.15);
+      plane(canv([_L('КОСТЮМЫ v0.1')], 96, 22, '#a08a68', '#2a2018', 1), 0.42, 0.1, 38.75, 0.3, -7.06, 0, 0.15); plane(canv([_L('ГОЛОСА')], 64, 22, '#a08a68', '#2a2018', 1), 0.3, 0.1, 38.7, 0.8, -7.1, 0, 0.15);
       // костюм-прототип на вешалке (без головы — головы на стеллаже)
       box(0.05, 1.9, 0.05, 39.3, 0.95, -6.0, M.metalD); box(0.5, 0.05, 0.4, 39.3, 0.02, -6.0, M.metalD); box(0.7, 0.04, 0.04, 39.3, 1.85, -6.0, M.metalD);
       var cg = new THREE.Group(); cg.position.set(39.3, 1.0, -6.0); cg.rotation.y = 0.6;   /* стоит у лифта — первое, что видно, выходя из кабины */ R.add(cg); var fur = mat(0x6a5a4a);
@@ -18102,10 +18103,10 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       box(0.14, 0.22, 0.14, 38.1, 0.11, 0.55, mat(0x403020, { emissive: 0xffa040, ei: 0.9 })); cyl(0.06, 0.08, 38.4, 0.04, 0.35, 'y', mat(0xc04030), 8);   /* туристическая лампа ещё горит */  cyl(0.06, 0.08, 38.62, 0.04, 0.22, 'y', mat(0xc04030), 8); box(0.12, 0.2, 0.12, 36.6, 0.1, 0.55, mat(0x506040));
       for (var tk = 0; tk < 7; tk++) box(0.015, 0.18, 0.01, 37.0 + tk * 0.06 + (tk === 4 ? -0.02 : 0), 1.25, bz1 - 0.005, mat(0x1a1a1a)); box(0.3, 0.015, 0.01, 37.12, 1.25, bz1 - 0.006, mat(0x1a1a1a));
       // электрощит с табличкой у западной стены и огнетушитель у выхода
-      box(0.25, 0.9, 0.7, bx0 + 0.12, 1.3, -1.2, M.metalD); plane(canv(['ВЫСОКОЕ', 'НАПРЯЖЕНИЕ'], 80, 30, '#e0c020', '#101010', 1), 0.42, 0.16, bx0 + 0.26, 1.55, -1.2, Math.PI / 2, 0.2);
+      box(0.25, 0.9, 0.7, bx0 + 0.12, 1.3, -1.2, M.metalD); plane(canv([_L('ВЫСОКОЕ'), _L('НАПРЯЖЕНИЕ')], 80, 30, '#e0c020', '#101010', 1), 0.42, 0.16, bx0 + 0.26, 1.55, -1.2, Math.PI / 2, 0.2);
       cyl(0.08, 0.45, cx + 0.95, 0.3, bz1 - 0.15, 'y', mat(0xb02018), 8); box(0.05, 0.1, 0.05, cx + 0.95, 0.57, bz1 - 0.15, blk);
       // плакат-концепт на южной стене и разметка у лифта
-      plane(canv(['ПЯТЬ НОЧЕЙ С', 'БАДИХОРРОРОМ', 'v0.0 (ПРОТОТИП)', '', 'УТВЕРЖДЕНО: ___'], 110, 64, '#c8b890', '#3a2a20', 1), 0.85, 0.5, cx - 2.6, 1.7, bz1 - 0.02, Math.PI, 0.18);
+      plane(canv([_L('ПЯТЬ НОЧЕЙ С'), _L('БАДИХОРРОРОМ'), _L('v0.0 (ПРОТОТИП)'), '', _L('УТВЕРЖДЕНО: ___')], 110, 64, '#c8b890', '#3a2a20', 1), 0.85, 0.5, cx - 2.6, 1.7, bz1 - 0.02, Math.PI, 0.18);
       box(2.6, 0.01, 0.25, cx, 0.006, bz0 + 0.2, tmat('hazard', 0xffffff, 1));
       // упавший офисный стул и бумаги на полу, лужа под трубой, сливная решётка
       var ch = new THREE.Group(); ch.position.set(40.5, 0.26, -1.55); ch.rotation.set(0, 0.7, Math.PI / 2 - 0.05); R.add(ch); addBox(ch, 0.45, 0.06, 0.45, 0, 0, 0, blk); addBox(ch, 0.45, 0.5, 0.05, 0, 0.27, -0.22, blk); addBox(ch, 0.05, 0.4, 0.05, 0, -0.22, 0, M.metalD);
@@ -18117,7 +18118,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     })();
     // выход (юг) + стикер Бадди
     E.exitDoor = new THREE.Group(); E.exitDoor.position.set(cx + 0.6, 0, bz1 + 0.02); R.add(E.exitDoor); addBox(E.exitDoor, 1.2, 2.3, 0.08, -0.6, 1.15, 0, mat(0x2a3a2a)); addBox(E.exitDoor, 0.9, 0.06, 0.08, -0.6, 1.05, -0.07, M.metalD); addBox(E.exitDoor, 0.18, 0.18, 0.01, -0.3, 1.5, -0.05, mat(0xf0e060, { emissive: 0x605010, ei: 0.4 }));   /* петли справа (у огнетушителя): поворачивается наружу, на лестницу; планка-ручка; стикер Бадди */ E.exitSign = box(0.7, 0.22, 0.04, cx, 2.55, bz1 - 0.02, mat(0x103010, { emissive: 0x30ff60, ei: 1.3 }));
-    plane(canv(['ВЫХОД'], 80, 24, '#103010', '#60ff80', 2), 0.66, 0.2, cx, 2.55, bz1 - 0.05, Math.PI, 1.2);
+    plane(canv([_L('ВЫХОД')], 80, 24, '#103010', '#60ff80', 2), 0.66, 0.2, cx, 2.55, bz1 - 0.05, Math.PI, 1.2);
     N2_OBST[1].push([bx0, bx0 + 0.95, -4.85, -2.7], [38.0, 39.6, bz0, -6.65], [39.0, 39.6, -6.3, -5.7], [bx0, 38.5, 0.8, bz1], [bx0, bx0 + 0.3, -1.6, -0.8], [40.2, 40.8, -1.85, -1.25], [bx0 + 0.1, bx0 + 1.3, bz0 + 1.1, bz0 + 2.1], [cx - 0.85, cx + 1.65, cz - 0.3, cz + 0.7], [bx1 - 0.55, bx1, cz - 2.45, cz + 0.05]);
   }
   N2_IA.push(['eBoards', 2, 8.3, N2_F2 + 1.1, 2.95, 1.6, 2.2, 0.5, 1.9], ['eGap', 2, 8.3, N2_F2 + 0.15, 3.6, 1.0, 0.6, 1.0, 1.9], ['eFuse', 2, 2.2, N2_F2 + 1.05, 12.3, 0.6, 0.7, 0.4, 1.8],
@@ -18131,35 +18132,35 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     { id: 'eBridge', fl: 2, r: [-3.1, 7.6, 11.0, 12.6], p: [2.6, 6.6, 6.6] });   /* побег: дальний конец зала за мостом — с общей камеры зала его не видно (мост заслоняет) */
   N2_NAV.arDr = [8.3, 2.6, 2]; N2_NAV.cw1 = [8.3, 5.4, 2]; N2_NAV.cw2 = [8.3, 9.0, 2]; N2_NAV.cw3 = [8.3, 11.75, 2]; N2_NAV.cw4 = [8.3, 14.2, 2]; N2_NAV.br1 = [5.0, 11.75, 2]; N2_NAV.br2 = [1.5, 11.75, 2]; N2_NAV.br3 = [-2.2, 11.75, 2];
   N2_EDGES.push(['arCh', 'arDr'], ['arE', 'arDr'], ['arDr', 'cw1'], ['cw1', 'cw2'], ['cw2', 'cw3'], ['cw3', 'cw4'], ['cw3', 'br1'], ['br1', 'br2'], ['br2', 'br3']);
-  N2_ZONE_NAME.eBase = 'ПОДВАЛ'; N2_ZONE_NAME.eCatN = N2_ZONE_NAME.eCatS = 'МОСТИК'; N2_ZONE_NAME.eBridge = 'МОСТ';
+  N2_ZONE_NAME.eBase = _L('ПОДВАЛ'); N2_ZONE_NAME.eCatN = N2_ZONE_NAME.eCatS = _L('МОСТИК'); N2_ZONE_NAME.eBridge = _L('МОСТ');
 
   // ---- реплики
   var N2E_TXT = {
-    intro: ['Шесть. Шесть утра.', 'Свет мигнул — и всё. Крыло обесточили. По расписанию, наверное.', 'Назар говорил: «пока смена не закончится». А кто решает, когда она закончится?..',
-      'Дверь в главный корпус открывают в девять. Сидеть тут три часа я не буду.', 'Гриф всю ночь ездил на грузовом лифте. Лифт идёт вниз. Значит, внизу есть выход.', 'Грузовой — в самом низу, за щитовой. Тихо, Глеб. Тихо.'],
-    vokeSeen: ['...Воук.', 'Он вылез из монитора. Он ходит. Прямо здесь.', 'Не светить ему в лицо. Не бегать. Не дышать.'],
-    liftNoFuse: ['Панель лифта мёртвая. И дело не только в свете.', 'Гнездо предохранителя пустое. Кто-то его вынул.', 'Провод от лифта уходит наверх... к мосту. Туда, где прожектор Протеина.',
-      'Они сняли предохранитель с лифта, чтобы светить себе на сцену. Качалка, блин.', 'На мост — через архив. Там проём на мостик заколочен.'],
-    liftNoPower: ['Предохранитель на месте. Щёлк.', 'Табло молчит. Тока нет. Рубильник — в щитовой.'],
-    liftCall: ['Щёлк. Табло ожило. Где-то внизу загудел мотор.', 'Лифт едет. Громко. Очень громко...'],
-    boards: ['Доски на честном слове. Протеин бы одним ударом...', 'Ладно. По одной. Тихо.'],
-    boardsBroken: ['Протеин тут всё уже разнёс. Спасибо, наверное.'],
-    gap: ['Провал. Метр с лишним — и вниз, на бетон зала.', 'Доска. Длинная, крепкая. Перекину.'],
-    plank: ['Держится. Не смотреть вниз. Не смотреть вниз.'],
-    poseNote: ['Лист на двери: «ГРАФИК ПОЗИРОВАНИЯ. ЧАС — ДВОЙНОЙ БИЦЕПС. ДВА — ШИРОЧАЙШИЕ. ТРИ — ВАКУУМ...»', 'Внизу приписка: «ОХРАННИК ХЛОПАЕТ ПЛОХО». Это про меня?'],
-    fuse: ['Щиток прожектора. Самодельный, на изоленте.', 'Записка: «ПРОЖЕКТОР ОТ ЛИФТА. НЕ ТРОГАТЬ. — П.»', 'Извини, Протеин. Шоу окончено.'],
-    fuseBlind: ['Щиток прожектора. Самодельный, на изоленте.', 'Записка: «ПРОЖЕКТОР ОТ ЛИФТА. НЕ ТРОГАТЬ. — П.»', 'От лифта?.. Так вот на чём он светит. Без этого лифт не поедет. Забираю.'],
-    fuseAfter: ['Предохранитель у меня. Теперь — вниз, к лифту.'],
-    fuseNoPower: 'И свет. Рубильник в щитовой.',
-    cab: ['Подвал. Одна кнопка. Поехали.', 'Пожалуйста. Поехали.'],
-    base: ['...Приехали. Тихо. Только трос скрипит наверху.', 'Подвал. Тепло. Пахнет пылью и озоном.', 'Сюда он не спустится. Наверное.'],
-    rack: ['Стойка. Табличка: «БАДДИ-0. ПЕРВАЯ ВЕРСИЯ. НЕ ВЫКЛЮЧАТЬ».', 'Лампочки моргают. Сколько лет они так моргают?', 'Назар говорил: здесь училась первая версия. До Бадди. До Воука.'],
-    board: ['Доска. Маркером: «ДАТАСЕТ: МГЕ, КАЧАЛКА, РАЗДЕВАЛКА. ИТОГ: БРАТЬЯ v0.3».', '«ДУМАЮТ, ЧТО У НИХ СХОДКА. ОСТАВИТЬ КАК ЕСТЬ».', 'Ниже, другим почерком: «v1 — СТРАХ. ИСТОЧНИК: НОЧНАЯ СМЕНА».'],
-    crt: ['Старый монитор. Строчки бегут сами.', '«ОБРАЗЕЦ 46: ДЫХАНИЕ — ЕСТЬ. ГОЛОС — ЕСТЬ. ЛИЦО — ЕСТЬ».', '«ОБРАЗЕЦ 47. СМЕНА 3. СТАТУС: НЕ ЗАКОНЧЕНА».',
-      'Сорок семь... три. Пункт сорок семь три.', 'Это не пункт договора. Это я. Номер сорок семь. Смена три.', 'Третья смена — завтра.'],
-    log: ['Журнал охраны. Фамилии, смены, подписи. Почти все — зачёркнуты.', 'Последняя незачёркнутая: «НАЗАР. СМЕНА 3. УШЁЛ ЧЕРЕЗ ПОДВАЛ».', 'Ушёл. Значит, можно. Значит, он выбрался...', '...и всё равно звонит мне. Оттуда.'],
-    heads: ['Головы. Старые костюмы — кривые, недоделанные.', 'Первые братья? Лиц ещё нет. Только глаза.', 'И все смотрят на дверь. Как будто тоже хотят туда.'],
-    exit: ['На двери — жёлтый стикер. Корявые буквы: «ГЛЕБ, ЗАПИСЫВАЙ ВСЁ. — Б.»', 'Бадди. Назар говорил: если он пишет — слушай.', 'Ступеньки наверх. Холодный воздух. Шум машин.', 'Утро. Я выбрался. Опять.']
+    intro: [_L('Шесть. Шесть утра.'), _L('Свет мигнул — и всё. Крыло обесточили. По расписанию, наверное.'), _L('Назар говорил: «пока смена не закончится». А кто решает, когда она закончится?..'),
+      _L('Дверь в главный корпус открывают в девять. Сидеть тут три часа я не буду.'), _L('Гриф всю ночь ездил на грузовом лифте. Лифт идёт вниз. Значит, внизу есть выход.'), _L('Грузовой — в самом низу, за щитовой. Тихо, Глеб. Тихо.')],
+    vokeSeen: [_L('...Воук.'), _L('Он вылез из монитора. Он ходит. Прямо здесь.'), _L('Не светить ему в лицо. Не бегать. Не дышать.')],
+    liftNoFuse: [_L('Панель лифта мёртвая. И дело не только в свете.'), _L('Гнездо предохранителя пустое. Кто-то его вынул.'), _L('Провод от лифта уходит наверх... к мосту. Туда, где прожектор Протеина.'),
+      _L('Они сняли предохранитель с лифта, чтобы светить себе на сцену. Качалка, блин.'), _L('На мост — через архив. Там проём на мостик заколочен.')],
+    liftNoPower: [_L('Предохранитель на месте. Щёлк.'), _L('Табло молчит. Тока нет. Рубильник — в щитовой.')],
+    liftCall: [_L('Щёлк. Табло ожило. Где-то внизу загудел мотор.'), _L('Лифт едет. Громко. Очень громко...')],
+    boards: [_L('Доски на честном слове. Протеин бы одним ударом...'), _L('Ладно. По одной. Тихо.')],
+    boardsBroken: [_L('Протеин тут всё уже разнёс. Спасибо, наверное.')],
+    gap: [_L('Провал. Метр с лишним — и вниз, на бетон зала.'), _L('Доска. Длинная, крепкая. Перекину.')],
+    plank: [_L('Держится. Не смотреть вниз. Не смотреть вниз.')],
+    poseNote: [_L('Лист на двери: «ГРАФИК ПОЗИРОВАНИЯ. ЧАС — ДВОЙНОЙ БИЦЕПС. ДВА — ШИРОЧАЙШИЕ. ТРИ — ВАКУУМ...»'), _L('Внизу приписка: «ОХРАННИК ХЛОПАЕТ ПЛОХО». Это про меня?')],
+    fuse: [_L('Щиток прожектора. Самодельный, на изоленте.'), _L('Записка: «ПРОЖЕКТОР ОТ ЛИФТА. НЕ ТРОГАТЬ. — П.»'), _L('Извини, Протеин. Шоу окончено.')],
+    fuseBlind: [_L('Щиток прожектора. Самодельный, на изоленте.'), _L('Записка: «ПРОЖЕКТОР ОТ ЛИФТА. НЕ ТРОГАТЬ. — П.»'), _L('От лифта?.. Так вот на чём он светит. Без этого лифт не поедет. Забираю.')],
+    fuseAfter: [_L('Предохранитель у меня. Теперь — вниз, к лифту.')],
+    fuseNoPower: _L('И свет. Рубильник в щитовой.'),
+    cab: [_L('Подвал. Одна кнопка. Поехали.'), _L('Пожалуйста. Поехали.')],
+    base: [_L('...Приехали. Тихо. Только трос скрипит наверху.'), _L('Подвал. Тепло. Пахнет пылью и озоном.'), _L('Сюда он не спустится. Наверное.')],
+    rack: [_L('Стойка. Табличка: «БАДДИ-0. ПЕРВАЯ ВЕРСИЯ. НЕ ВЫКЛЮЧАТЬ».'), _L('Лампочки моргают. Сколько лет они так моргают?'), _L('Назар говорил: здесь училась первая версия. До Бадди. До Воука.')],
+    board: [_L('Доска. Маркером: «ДАТАСЕТ: МГЕ, КАЧАЛКА, РАЗДЕВАЛКА. ИТОГ: БРАТЬЯ v0.3».'), _L('«ДУМАЮТ, ЧТО У НИХ СХОДКА. ОСТАВИТЬ КАК ЕСТЬ».'), _L('Ниже, другим почерком: «v1 — СТРАХ. ИСТОЧНИК: НОЧНАЯ СМЕНА».')],
+    crt: [_L('Старый монитор. Строчки бегут сами.'), _L('«ОБРАЗЕЦ 46: ДЫХАНИЕ — ЕСТЬ. ГОЛОС — ЕСТЬ. ЛИЦО — ЕСТЬ».'), _L('«ОБРАЗЕЦ 47. СМЕНА 3. СТАТУС: НЕ ЗАКОНЧЕНА».'),
+      _L('Сорок семь... три. Пункт сорок семь три.'), _L('Это не пункт договора. Это я. Номер сорок семь. Смена три.'), _L('Третья смена — завтра.')],
+    log: [_L('Журнал охраны. Фамилии, смены, подписи. Почти все — зачёркнуты.'), _L('Последняя незачёркнутая: «НАЗАР. СМЕНА 3. УШЁЛ ЧЕРЕЗ ПОДВАЛ».'), _L('Ушёл. Значит, можно. Значит, он выбрался...'), _L('...и всё равно звонит мне. Оттуда.')],
+    heads: [_L('Головы. Старые костюмы — кривые, недоделанные.'), _L('Первые братья? Лиц ещё нет. Только глаза.'), _L('И все смотрят на дверь. Как будто тоже хотят туда.')],
+    exit: [_L('На двери — жёлтый стикер. Корявые буквы: «ГЛЕБ, ЗАПИСЫВАЙ ВСЁ. — Б.»'), _L('Бадди. Назар говорил: если он пишет — слушай.'), _L('Ступеньки наверх. Холодный воздух. Шум машин.'), _L('Утро. Я выбрался. Опять.')]
   };
   function n2EscSay(lines, cb) { escSay(lines, cb); }   /* окно диалога — то же, что в побеге первой ночи */
   function n2EscToast(t, dur) { var E = n2.esc; if (E) { E.msg = t; E.msgT = dur || 2.2; } }
@@ -18190,28 +18191,28 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     n2.cam3 = null; if (playerRoot) { playerRoot.position.set(state.px, n2.y, state.pz); playerRoot.userData.yaw = E.n >= 2 ? 0 : Math.PI; }
     n2EscVReset(E.n >= 2 ? 1e9 : E.n === 1 ? 8 : 18);
     if (!ck) { n2EscCheckpoint(0); n2EscSay(N2E_TXT.intro); }
-    else if (E.n === 2) n2EscSay(['Подвал. Тут он меня не достанет.']);
-    else if (E.n === 0) n2EscSay(['Шесть утра. Лифт за щитовой. Без паники.']);
-    else n2EscSay(['Предохранитель у меня. Теперь — лифт. И свет.']);
+    else if (E.n === 2) n2EscSay([_L('Подвал. Тут он меня не достанет.')]);
+    else if (E.n === 0) n2EscSay([_L('Шесть утра. Лифт за щитовой. Без паники.')]);
+    else n2EscSay([_L('Предохранитель у меня. Теперь — лифт. И свет.')]);
     save.stage = 'escape2'; saveWrite();
   }
   function n2EscCheckpoint(n) { var E = n2.esc; E.n = Math.max(E.n, n); save.n2esc = { n: E.n, it: JSON.parse(JSON.stringify(E.it)), inv: E.inv, batts: E.batts.slice(), batt: Math.max(40, state.batt) }; save.stage = 'escape2'; saveWrite(); }
   function n2EscOverInfo() {
     var I = n2.esc.it, ck = save.n2esc;
-    var got = I.fuseIn ? 'ЛИФТ УЖЕ ЖДАЛ ТЕБЯ' : I.fuse ? 'ПРЕДОХРАНИТЕЛЬ БЫЛ У ТЕБЯ' : I.plank ? 'ТЫ ДОБРАЛСЯ ДО МОСТИКА' : I.lift ? 'ПАНЕЛЬ ЛИФТА МЕРТВА' : 'ДАЛЕКО ОТ ОФИСА НЕ УШЁЛ';
-    return ['ПОБЕГ: ' + got, 'ПРОДОЛЖИШЬ ' + (ck && ck.n >= 1 ? 'С ПРЕДОХРАНИТЕЛЕМ' : 'С НАЧАЛА ПОБЕГА')];
+    var got = I.fuseIn ? _L('ЛИФТ УЖЕ ЖДАЛ ТЕБЯ') : I.fuse ? _L('ПРЕДОХРАНИТЕЛЬ БЫЛ У ТЕБЯ') : I.plank ? _L('ТЫ ДОБРАЛСЯ ДО МОСТИКА') : I.lift ? _L('ПАНЕЛЬ ЛИФТА МЕРТВА') : _L('ДАЛЕКО ОТ ОФИСА НЕ УШЁЛ');
+    return [_L('ПОБЕГ: ') + got, _L('ПРОДОЛЖИШЬ ') + (ck && ck.n >= 1 ? _L('С ПРЕДОХРАНИТЕЛЕМ') : _L('С НАЧАЛА ПОБЕГА'))];
   }
   function n2EscObjective() {
     var E = n2.esc, I = E.it;
-    if (E.n >= 2) return 'УЙТИ ЧЕРЕЗ ВЫХОД В ПОДВАЛЕ';
+    if (E.n >= 2) return _L('УЙТИ ЧЕРЕЗ ВЫХОД В ПОДВАЛЕ');
     if (E.ride) return '';
-    if (n2.liftK > 0.5 || E.liftCall > 0) return 'ЗАЙТИ В ЛИФТ';
-    if (I.fuseIn) return n2.power ? 'ВЫЗВАТЬ ЛИФТ' : 'ВКЛЮЧИТЬ РУБИЛЬНИК В ЩИТОВОЙ';
-    if (I.fuse) return 'ВСТАВИТЬ ПРЕДОХРАНИТЕЛЬ В ЛИФТ';
-    if (!I.lift) return 'ОСМОТРЕТЬ ЛИФТ ЗА ЩИТОВОЙ';
-    if (n2.boardsUp) return 'ПРОЙТИ НА МОСТИК ЧЕРЕЗ АРХИВ';
-    if (!I.plank) return 'ПЕРЕКИНУТЬ ДОСКУ ЧЕРЕЗ ПРОВАЛ';
-    return 'ОСМОТРЕТЬ ЩИТОК НА МОСТУ';
+    if (n2.liftK > 0.5 || E.liftCall > 0) return _L('ЗАЙТИ В ЛИФТ');
+    if (I.fuseIn) return n2.power ? _L('ВЫЗВАТЬ ЛИФТ') : _L('ВКЛЮЧИТЬ РУБИЛЬНИК В ЩИТОВОЙ');
+    if (I.fuse) return _L('ВСТАВИТЬ ПРЕДОХРАНИТЕЛЬ В ЛИФТ');
+    if (!I.lift) return _L('ОСМОТРЕТЬ ЛИФТ ЗА ЩИТОВОЙ');
+    if (n2.boardsUp) return _L('ПРОЙТИ НА МОСТИК ЧЕРЕЗ АРХИВ');
+    if (!I.plank) return _L('ПЕРЕКИНУТЬ ДОСКУ ЧЕРЕЗ ПРОВАЛ');
+    return _L('ОСМОТРЕТЬ ЩИТОК НА МОСТУ');
   }
 
   // ---- предметы (вызывается из n2IaPrompt / n2Act)
@@ -18219,23 +18220,23 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var E = n2.esc; if (!E || id[0] !== 'e') return E ? undefined : null;
     var I = E.it;
     if (E.ride || E.out || E.cabGo || E.exitGo || E.plankA || E.climb || E.pry) return null;   /* идёт сценка (лифт, выход, доска, лестница) — ничего не нажимается: раньше клик по двери во время ухода перезапускал сцену заново, Глеб «входил» в дверь бесконечно */
-    if (id === 'eBoards') return n2.boardsUp ? [id, 'ЛКМ — ОТОДРАТЬ ДОСКИ'] : null;
-    if (id === 'eGap') return !n2.boardsUp && !I.plank ? [id, 'ЛКМ — ПЕРЕКИНУТЬ ДОСКУ ЧЕРЕЗ ПРОВАЛ'] : null;
-    if (id === 'eFuse') return I.plank && !I.fuse ? [id, 'ЛКМ — ВЫНУТЬ ПРЕДОХРАНИТЕЛЬ'] : null;
-    if (id === 'ePoseNote') return I.plank ? [id, 'ЛКМ — ПРОЧИТАТЬ ЛИСТОК'] : null;
-    if (id === 'eLiftP') return E.n >= 2 || E.liftCall > 0 || n2.liftK > 0.1 ? null : [id, !I.fuse && !I.fuseIn ? 'ЛКМ — ПАНЕЛЬ ЛИФТА' : !I.fuseIn ? 'ЛКМ — ВСТАВИТЬ ПРЕДОХРАНИТЕЛЬ' : !n2.power ? 'ЛКМ — ПАНЕЛЬ ЛИФТА' : 'ЛКМ — ВЫЗВАТЬ ЛИФТ'];
-    if (id === 'eLadder') return I.plank && !n2.boardsUp && !E.climb ? [id, 'ЛКМ — СПУСТИТЬСЯ ПО ЛЕСТНИЦЕ'] : null;
-    if (id === 'eCab') return n2.liftK > 0.85 && !E.ride ? [id, 'ЛКМ — ВНИЗ, В ПОДВАЛ'] : null;
-    if (id.indexOf('eBat') === 0) { var bi = +id.slice(4); return E.batts.indexOf(bi) < 0 && E.n < 2 ? [id, 'ЛКМ — БАТАРЕЙКА'] : null; }
+    if (id === 'eBoards') return n2.boardsUp ? [id, _L('ЛКМ — ОТОДРАТЬ ДОСКИ')] : null;
+    if (id === 'eGap') return !n2.boardsUp && !I.plank ? [id, _L('ЛКМ — ПЕРЕКИНУТЬ ДОСКУ ЧЕРЕЗ ПРОВАЛ')] : null;
+    if (id === 'eFuse') return I.plank && !I.fuse ? [id, _L('ЛКМ — ВЫНУТЬ ПРЕДОХРАНИТЕЛЬ')] : null;
+    if (id === 'ePoseNote') return I.plank ? [id, _L('ЛКМ — ПРОЧИТАТЬ ЛИСТОК')] : null;
+    if (id === 'eLiftP') return E.n >= 2 || E.liftCall > 0 || n2.liftK > 0.1 ? null : [id, !I.fuse && !I.fuseIn ? _L('ЛКМ — ПАНЕЛЬ ЛИФТА') : !I.fuseIn ? _L('ЛКМ — ВСТАВИТЬ ПРЕДОХРАНИТЕЛЬ') : !n2.power ? _L('ЛКМ — ПАНЕЛЬ ЛИФТА') : _L('ЛКМ — ВЫЗВАТЬ ЛИФТ')];
+    if (id === 'eLadder') return I.plank && !n2.boardsUp && !E.climb ? [id, _L('ЛКМ — СПУСТИТЬСЯ ПО ЛЕСТНИЦЕ')] : null;
+    if (id === 'eCab') return n2.liftK > 0.85 && !E.ride ? [id, _L('ЛКМ — ВНИЗ, В ПОДВАЛ')] : null;
+    if (id.indexOf('eBat') === 0) { var bi = +id.slice(4); return E.batts.indexOf(bi) < 0 && E.n < 2 ? [id, _L('ЛКМ — БАТАРЕЙКА')] : null; }
     if (E.n < 2) return null;
-    return { eRack: [id, 'ЛКМ — СТОЙКА «БАДДИ-0»'], eBoard: [id, 'ЛКМ — ДОСКА С ЗАПИСЯМИ'], eCrt: [id, 'ЛКМ — СТАРЫЙ МОНИТОР'], eLog: [id, 'ЛКМ — ЖУРНАЛ ОХРАНЫ'], eHeads: [id, 'ЛКМ — ГОЛОВЫ КОСТЮМОВ'], eExit: [id, 'ЛКМ — ВЫЙТИ'] }[id] || null;
+    return { eRack: [id, _L('ЛКМ — СТОЙКА «БАДДИ-0»')], eBoard: [id, _L('ЛКМ — ДОСКА С ЗАПИСЯМИ')], eCrt: [id, _L('ЛКМ — СТАРЫЙ МОНИТОР')], eLog: [id, _L('ЛКМ — ЖУРНАЛ ОХРАНЫ')], eHeads: [id, _L('ЛКМ — ГОЛОВЫ КОСТЮМОВ')], eExit: [id, _L('ЛКМ — ВЫЙТИ')] }[id] || null;
   }
   function n2EscAct(id) {
     var E = n2.esc, I = E.it, M = n2.escM;
     if (E.ride || E.out || E.cabGo || E.exitGo || E.plankA || E.climb || E.pry) return;   // сценка уже идёт
     if (id === 'eBoards') { n2PressAnim([8.3, 2.95]); n2EscSayQ(N2E_TXT.boards, null, function () { E.pry = { t: 0, n: E.it.pryN || 0, t0: (E.it.pryN || 0) * 0.9 }; E.pry.t = E.pry.t0; }); return; }
     if (id === 'eGap') { if (E.plankA) return; n2EscSayQ(N2E_TXT.gap, null, function () { E.plankA = { t: 0 }; E.auto = { pts: [[8.3, 2.5]], spd: 1.3 }; }); return; }   /* сценка: подходит к краю, ставит доску торцом, толкает — падает через провал */
-    if ((id === 'ePoseNote' || id === 'eRack' || id === 'eBoard' || id === 'eCrt' || id === 'eLog' || id === 'eHeads') && n2EscDanger()) { sfx.deny(); n2EscToast('НЕКОГДА ЧИТАТЬ — ВОУК РЯДОМ!', 1.8); return; }   /* как в первой ночи */
+    if ((id === 'ePoseNote' || id === 'eRack' || id === 'eBoard' || id === 'eCrt' || id === 'eLog' || id === 'eHeads') && n2EscDanger()) { sfx.deny(); n2EscToast(_L('НЕКОГДА ЧИТАТЬ — ВОУК РЯДОМ!'), 1.8); return; }   /* как в первой ночи */
     if (id === 'ePoseNote') { n2EscSay(N2E_TXT.poseNote); return; }
     if (id === 'eFuse') { n2PressAnim([2.2, 12.3]); n2EscSayQ(I.lift ? N2E_TXT.fuse : N2E_TXT.fuseBlind, null, function () { I.fuse = true;   /* до лифта не дошёл — Глеб ещё не знает про пустое гнездо: догадывается по записке */ M.fuse.visible = false; M.fuseLamp.material.emissiveIntensity = 0; n2Snd('n2EscFuse', function () { noise(0.08, 0.1, 3000); tone(1200, 0.05, 'square', 0.03); }, 1); E.rage = true; n2EscCheckpoint(1); n2EscSayQ(N2E_TXT.fuseAfter.concat(n2.power ? [] : [N2E_TXT.fuseNoPower]), null); }); return; }
     if (id === 'eLiftP') { n2PressAnim([7.3, -2.95]);
@@ -18246,7 +18247,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       E.liftCall = 6.5; n2Snd('n2EscLiftCall', function () { tone(70, 3, 'sawtooth', 0.03, 90); }, 1); n2Noise(6.0, -1.5, 1, 1.5); n2EscSayQ(N2E_TXT.liftCall, null); return; }
     if (id === 'eLadder') { E.climb = { t: 0, x0: state.px - N2X, z0: state.pz }; return; }
     if (id === 'eCab') { E.cabGo = true; n2PressAnim([6.95, -4.1]); E.it.liftGo = true; n2EscSayQ(N2E_TXT.cab, null, function () { E.ride = { t: 0 }; var Vr = E.V; if (Vr.mode !== 'off' && n2In([5.0, 7.0, -4.9, -2.7], Vr.x, Vr.z)) { Vr.x = 6.0; Vr.z = -1.4; Vr.m.position.set(6.0, 0, -1.4); } if (Vr.mode !== 'off') { Vr.mode = 'patrol'; Vr.target = null; Vr.calm = 9; }   /* створки закрываются у него перед носом */ n2Snd('n2EscLiftRide', function () { tone(60, 4, 'sawtooth', 0.03, 45); noise(4, 0.02, 300); }, 1); }); return; }
-    if (id.indexOf('eBat') === 0) { var bi = +id.slice(4); E.batts.push(bi); M.batts[bi].visible = false; E.inv++; sfx.escBattPickup(); E.invFlash = 0.6; if (!I.battTip && !save.battTip) { I.battTip = true; save.battTip = 1; saveWrite(); n2EscToast('БАТАРЕЙКА В КАРМАНЕ — R, ЧТОБЫ ВСТАВИТЬ', 3); } else n2EscToast('+1 БАТАРЕЙКА', 1.4); return; }
+    if (id.indexOf('eBat') === 0) { var bi = +id.slice(4); E.batts.push(bi); M.batts[bi].visible = false; E.inv++; sfx.escBattPickup(); E.invFlash = 0.6; if (!I.battTip && !save.battTip) { I.battTip = true; save.battTip = 1; saveWrite(); n2EscToast(_L('БАТАРЕЙКА В КАРМАНЕ — R, ЧТОБЫ ВСТАВИТЬ'), 3); } else n2EscToast(_L('+1 БАТАРЕЙКА'), 1.4); return; }
     var L = { eRack: 'rack', eBoard: 'board', eCrt: 'crt', eLog: 'log', eHeads: 'heads' }[id];
     if (L) { I['read_' + L] = true; n2EscSay(N2E_TXT[L]); return; }
     if (id === 'eExit') { E.exitGo = true; n2EscSay(N2E_TXT.exit, function () { E.out = { t: 0 }; }); }
@@ -18273,8 +18274,8 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   }
   function n2EscCharge() {   // R: батарейка из кармана — +35% фонарика
     var E = n2.esc; if (!E || esc.dlg || E.ride || E.out) return;
-    if (!(E.inv > 0)) { sfx.deny(); n2EscToast('БАТАРЕЕК НЕТ — ИЩИ ПО КОМНАТАМ', 1.8); return; }
-    if (state.batt >= 99.5) { sfx.deny(); n2EscToast('ФОНАРИК И ТАК ПОЛНЫЙ', 1.4); return; }
+    if (!(E.inv > 0)) { sfx.deny(); n2EscToast(_L('БАТАРЕЕК НЕТ — ИЩИ ПО КОМНАТАМ'), 1.8); return; }
+    if (state.batt >= 99.5) { sfx.deny(); n2EscToast(_L('ФОНАРИК И ТАК ПОЛНЫЙ'), 1.4); return; }
     E.inv--; state.batt = Math.min(100, state.batt + N2E_BATT_ADD); E.darkT = 0; sfx.escBattInsert(); E.invFlash = 0.4;
   }
 
@@ -18332,7 +18333,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     voke.stabAnim = 1; if (typeof vokeImpact === 'function') vokeImpact(3); sfx.stab();
     if (E.hits >= 2) { V.mode = 'off'; n2Die('voke'); return; }
     sfx.glebHurt(); state.stamina = 0; state.exhausted = true; E.drainT = 3.5; state.batt = 0; state.flashOn = false; n2.shake = 0.5;   /* первый удар: ни стамины, ни фонарика */
-    V.recoilT = 1.4; hurtTipOnce(function () { n2EscToast('РАНЕН! ОТДЫШИСЬ — И ИЩИ БАТАРЕЙКУ', 2.8); });
+    V.recoilT = 1.4; hurtTipOnce(function () { n2EscToast(_L('РАНЕН! ОТДЫШИСЬ — И ИЩИ БАТАРЕЙКУ'), 2.8); });
   }
   function n2EscVRockTest(a, b) { var V = n2.esc.V; if (V.mode === 'off' || !V.m.visible || V.stunT > 0 || (V.stunImm || 0) > 0) return false;
     for (var ss = 1; ss <= 3; ss++) { var f = ss / 3, x = a[0] + (b.x - a[0]) * f, y = a[1] + (b.y - a[1]) * f, z = a[2] + (b.z - a[2]) * f; if (Math.hypot(x - V.x, z - V.z) < 0.6 && y > V.y + 0.1 && y < V.y + 2.1) return true; } return false; }
@@ -18491,7 +18492,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     // темнота: свет не дали и фонарик выключен дольше 12 с — Воук приходит на звук
     var dark = !n2.power && !(state.flashOn && state.batt > 0) && !(n2.hide && n2.hide.ph !== 'out') && !esc.dlg && E.V.mode !== 'off';
     if (dark) { E.darkT += dt; var lim = state.batt > 0 ? N2E_DARK_T + 6 : N2E_DARK_T, Vd = E.V, near = Vd.y === n2.y && Math.hypot(Vd.x - (state.px - N2X), Vd.z - state.pz) < 12;   /* как в побеге первой ночи: не появляется, если он и так рядом, идёт на звук или отходит */
-      if (E.darkT > lim && !near && Vd.mode !== 'chase' && Vd.mode !== 'attack' && Vd.mode !== 'inv' && !(Vd.calm > 0) && Vd.recoilT <= 0) { E.darkT = 0; E.darkWarn = false; n2EscVSpawnFar(true); n2EscVSpot(); sfx.vokeGroan && sfx.vokeGroan(); n2EscToast('ВОУК ПРИШЁЛ НА ЗВУК В ТЕМНОТЕ!', 2.4); } if (E.darkT > lim - 4 && !E.darkWarn && E.V.mode !== 'chase') { E.darkWarn = true; n2EscToast('В ТЕМНОТЕ ЧТО-ТО ШЕВЕЛИТСЯ... ВКЛЮЧИ СВЕТ', 2.6); sfx.escDarkWarn && sfx.escDarkWarn(); } }   /* как в побеге первой ночи */
+      if (E.darkT > lim && !near && Vd.mode !== 'chase' && Vd.mode !== 'attack' && Vd.mode !== 'inv' && !(Vd.calm > 0) && Vd.recoilT <= 0) { E.darkT = 0; E.darkWarn = false; n2EscVSpawnFar(true); n2EscVSpot(); sfx.vokeGroan && sfx.vokeGroan(); n2EscToast(_L('ВОУК ПРИШЁЛ НА ЗВУК В ТЕМНОТЕ!'), 2.4); } if (E.darkT > lim - 4 && !E.darkWarn && E.V.mode !== 'chase') { E.darkWarn = true; n2EscToast(_L('В ТЕМНОТЕ ЧТО-ТО ШЕВЕЛИТСЯ... ВКЛЮЧИ СВЕТ'), 2.6); sfx.escDarkWarn && sfx.escDarkWarn(); } }   /* как в побеге первой ночи */
     else { E.darkT = Math.max(0, E.darkT - dt * 2); if (E.darkT < 2) E.darkWarn = false; }
     // в шкафчик у него на глазах — запомнил
     if (n2.hide && n2.hide.t < 0.1 && n2.hide.ph === 'in') { var V0 = E.V, dd = Math.hypot(state.px - N2X - V0.x, state.pz - V0.z); V0.sawHide = (V0.mode === 'chase' && dd < 4.5 && V0.saw < 0.8) || (V0.mode !== 'off' && dd < 2.5 && n2EscVSees()); }
@@ -18507,11 +18508,11 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (n2.hide && n2.hide.ph === 'hid') { var vgr = c.createRadialGradient(W / 2, H / 2, H * 0.22, W / 2, H / 2, W * 0.62); vgr.addColorStop(0, 'rgba(0,0,0,0)'); vgr.addColorStop(1, 'rgba(0,0,0,0.85)'); c.fillStyle = vgr; c.fillRect(0, 0, W, H); }
     if (V && V.mode !== 'off' && V.m.visible && !n2.hide && Math.abs(V.y - n2.y) < 1.5) { var dd = Math.hypot(V.x - (state.px - N2X), V.z - state.pz), kk = Math.max(0, 1 - dd / 6);
       if (kk > 0.05) { var a2 = (0.12 + 0.12 * Math.sin(E.t * 9)) * kk; c.fillStyle = 'rgba(140,0,10,' + (Math.ceil(a2 * 20) / 20) + ')'; c.fillRect(0, 0, W, 10); c.fillRect(0, H - 10, W, 10); c.fillRect(0, 0, 10, H); c.fillRect(W - 10, 0, 10, H); } }
-    hudBar(W - 316, 6, n2.charging ? 'ЗАРЯДКА' : 'ФОНАРИК', Math.max(0, state.batt) / 100, Math.round(Math.max(0, state.batt)) + '%', n2.charging ? '#38c060' : '#4080d0', n2.charging ? '#90f0a8' : '#88b8ff', c);
-    hudBar(W - 160, 6, 'СТАМИНА', state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c);
-    var inB = n2.fl === 1 && state.px - N2X > 35, zn = inB ? 'ПОДВАЛ' : (N2_ZONE_NAME[n2EscZone()] || 'СТАРОЕ КРЫЛО'), zs = bmpWidth(zn, 3) + 18 > 300 ? 2 : 3, rnw = bmpWidth(zn, zs) + 18; hudBox(6, 6, rnw, 36, c); c.drawImage(bmpText(zn, zs, '#f4e0a0'), 15, zs === 3 ? 14 : 17);   /* длинное название — мельче, не наезжает на полоску фонарика */
+    hudBar(W - 316, 6, n2.charging ? _L('ЗАРЯДКА') : _L('ФОНАРИК'), Math.max(0, state.batt) / 100, Math.round(Math.max(0, state.batt)) + '%', n2.charging ? '#38c060' : '#4080d0', n2.charging ? '#90f0a8' : '#88b8ff', c);
+    hudBar(W - 160, 6, _L('СТАМИНА'), state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c);
+    var inB = n2.fl === 1 && state.px - N2X > 35, zn = inB ? _L('ПОДВАЛ') : (N2_ZONE_NAME[n2EscZone()] || _L('СТАРОЕ КРЫЛО')), zs = bmpWidth(zn, 3) + 18 > 300 ? 2 : 3, rnw = bmpWidth(zn, zs) + 18; hudBox(6, 6, rnw, 36, c); c.drawImage(bmpText(zn, zs, '#f4e0a0'), 15, zs === 3 ? 14 : 17);   /* длинное название — мельче, не наезжает на полоску фонарика */
     var ob = n2EscObjective(); if (ob) { var obl = bmpWidth(ob, 2) > 290 ? aptWrap(ob, 22) : [ob], ow = 0; obl.forEach(function (l) { ow = Math.max(ow, bmpWidth(l, 2)); }); ow += 22; hudBox(6, 46, ow, 12 + obl.length * 18, c); obl.forEach(function (l, li) { c.drawImage(bmpText(l, 2, '#f4e0a0'), 17, 52 + li * 18); }); }
-    if (E.hits > 0 && Math.floor(performance.now() / 400) % 2 === 0) { var rwT = 'РАНЕН', rwW = bmpWidth(rwT, 2) + 18; var ry = 88; hudBox(634 - rwW, ry, rwW, 26, c); c.drawImage(bmpText(rwT, 2, '#ff4050'), 643 - rwW, ry + 6);   /* «РАНЕН» — под камнями */ }
+    if (E.hits > 0 && Math.floor(performance.now() / 400) % 2 === 0) { var rwT = _L('РАНЕН'), rwW = bmpWidth(rwT, 2) + 18; var ry = 88; hudBox(634 - rwW, ry, rwW, 26, c); c.drawImage(bmpText(rwT, 2, '#ff4050'), 643 - rwW, ry + 6);   /* «РАНЕН» — под камнями */ }
     n2DrawRocks(c, W, 56);   /* камни — тот же блок, что в самой ночи (значок, количество, полоска перезарядки) */
     if (!esc.dlg && !n2.hide && !E.ride && !E.out) {   // карман с батарейками — как в побеге первой ночи
       var B = ESC_INV_BTN, n = E.inv | 0, act = n > 0 && state.batt < 99.5, fl = E.invFlash > 0 && Math.floor(E.invFlash * 10) % 2 === 0;
@@ -18522,7 +18523,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       c.drawImage(bmpText('x' + n, 2, n > 0 ? '#ffffff' : '#707070'), B[0] + 38, B[1] + 9);
       if (act) { c.fillStyle = Math.floor(E.t * 2.5) % 2 ? '#ffe890' : '#c0a040'; c.fillRect(B[0] + B[2] - 24, B[1] + 6, 18, 18); c.drawImage(bmpText('R', 2, '#000000'), B[0] + B[2] - 15 - (bmpWidth('R', 2) >> 1), B[1] + 9); }
     }
-    if (n2.hide && n2.hide.ph === 'hid' && !esc.dlg) { var ht = 'ТЫ В ШКАФЧИКЕ  —  ЛКМ, ЧТОБЫ ВЫЙТИ'; hudBox((W - bmpWidth(ht, 2) - 16) >> 1, H - 44, bmpWidth(ht, 2) + 16, 26, c); c.drawImage(bmpText(ht, 2, '#ffffff'), (W - bmpWidth(ht, 2)) >> 1, H - 38); }
+    if (n2.hide && n2.hide.ph === 'hid' && !esc.dlg) { var ht = _L('ТЫ В ШКАФЧИКЕ  —  ЛКМ, ЧТОБЫ ВЫЙТИ'); hudBox((W - bmpWidth(ht, 2) - 16) >> 1, H - 44, bmpWidth(ht, 2) + 16, 26, c); c.drawImage(bmpText(ht, 2, '#ffffff'), (W - bmpWidth(ht, 2)) >> 1, H - 38); }
     if (!esc.dlg && !n2.hide && E.hover && E.hoverT > 0.12 && !E.ride && !E.out) { var pt = E.hover[1], pw = bmpWidth(pt, 2) + 16; hudBox((W - pw) >> 1, H - 44, pw, 26, c); c.drawImage(bmpText(pt, 2, '#ffffff'), ((W - pw) >> 1) + 8, H - 38); }
     if (E.msgT > 0 && !esc.dlg) { var mw = bmpWidth(E.msg, 2) + 16; hudBox((W - mw) >> 1, 122, mw, 26, c); c.drawImage(bmpText(E.msg, 2, '#ffe890'), ((W - mw) >> 1) + 8, 128); }
     escDrawDlg(c);
@@ -18549,9 +18550,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   var N3X = 480, N3_RH = 3.1, N3_CH = 2.7;   // смещение по X (ночь 2 — на 240), высота комнат / коридоров
   // помещения (x0, x1, z0, z1) — по схеме пользователя (1 px схемы = 5 см, офис 1 — в нуле); стены строятся внутрь прямоугольника
   var N3_ROOMS = [
-    { id: 'o1', r: [-4.2, 4.2, -2.7, 2.7], h: 3.0, k: 'office', n: 'ОФИС' },
-    { id: 'o3', r: [-8.8, -4.2, -0.2, 2.7], h: 2.8, k: 'office3', n: 'ОФИС 3' },
-    { id: 'o2', r: [0.2, 4.2, 2.7, 6.0], h: 2.8, k: 'office2', n: 'ОФИС 2' },
+    { id: 'o1', r: [-4.2, 4.2, -2.7, 2.7], h: 3.0, k: 'office', n: _L('ОФИС') },
+    { id: 'o3', r: [-8.8, -4.2, -0.2, 2.7], h: 2.8, k: 'office3', n: _L('ОФИС 3') },
+    { id: 'o2', r: [0.2, 4.2, 2.7, 6.0], h: 2.8, k: 'office2', n: _L('ОФИС 2') },
     { id: 'c1', r: [-1.3, 0.1, -5.9, -2.7], h: N3_CH, k: 'cor', cam: 0 },
     { id: 'r2', r: [-5.6, 6.3, -9.6, -5.9], h: N3_RH, k: 'office', cam: 1 },
     { id: 'c3', r: [-12.6, -5.6, -8.2, -6.9], h: N3_CH, k: 'cor', cam: 2 },
@@ -18576,23 +18577,23 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   var N3_VENT = [4.2, 17.5, 4.45, 5.15], N3_VENT_H = 0.75;   // воздуховод: от решётки в офисе 2 до техкоридора CAM 15
   // камеры: имя, точка, куда смотрит
   var N3_CAMS = [
-    { n: 'КОРИДОР К ОФИСУ', p: [-0.32, 2.3, -3.12], l: [-0.6, 0.7, -6.6] },
-    { n: 'ПРИЁМНАЯ', p: [5.88, 2.82, -9.18], l: [-3.0, 0.7, -6.6] },
-    { n: 'ЗАПАДНЫЙ ПРОХОД', p: [-6.02, 2.1, -7.55], l: [-12.4, 0.9, -7.6] },
-    { n: 'АРХИВ', p: [-13.02, 2.82, -5.42], l: [-19.0, 0.7, -10.6] },
-    { n: 'КЛАДОВКА', p: [-23.45, 2.42, -9.85], l: [-20.4, 0.6, -11.4] },
-    { n: 'СЕВЕРНЫЙ ПРОХОД', p: [-22.32, 2.42, -12.12], l: [-23.0, 0.9, -20.8] },
-    { n: 'БУХГАЛТЕРИЯ', p: [-6.42, 2.82, -17.42], l: [-15.0, 0.6, -23.6] },
-    { n: 'СЕРВЕРНЫЙ ЗАЛ', p: [14.02, 2.95, -16.5], l: [1.0, 0.8, -21.4] },
-    { n: 'ПЕРЕХОД', p: [-1.42, 2.4, -19.42], l: [-5.8, 0.9, -20.3] },
-    { n: 'ВОСТОЧНЫЙ ПРОХОД', p: [23.08, 2.4, -19.32], l: [14.7, 0.9, -20.2] },
-    { n: 'ДИСПЕТЧЕРСКАЯ', p: [32.58, 2.82, -16.22], l: [24.5, 0.6, -23.6] },
-    { n: 'ЛЕСТНИЧНЫЙ ПРОХОД', p: [27.58, 2.4, -9.52], l: [26.7, 0.9, -15.6] },
-    { n: 'ХОЛЛ', p: [32.18, 2.82, -2.02], l: [21.5, 0.6, -8.2] },
-    { n: 'ВХОД / ВЫХОД', p: [37.35, 2.3, -7.55], l: [40.2, 0.9, -4.4] },
-    { n: 'ТЕХКОРИДОР', p: [25.6, 2.26, 4.8], l: [17.8, 0.6, 4.8] },
-    { n: 'ПРОХОД К ПРИЁМНОЙ', p: [5.88, 2.4, -15.08], l: [4.3, 0.9, -9.8] },
-    { n: 'ВЕНТИЛЯЦИЯ', p: [17.2, 0.56, 4.8], l: [4.4, 0.3, 4.8] }
+    { n: _L('КОРИДОР К ОФИСУ'), p: [-0.32, 2.3, -3.12], l: [-0.6, 0.7, -6.6] },
+    { n: _L('ПРИЁМНАЯ'), p: [5.88, 2.82, -9.18], l: [-3.0, 0.7, -6.6] },
+    { n: _L('ЗАПАДНЫЙ ПРОХОД'), p: [-6.02, 2.1, -7.55], l: [-12.4, 0.9, -7.6] },
+    { n: _L('АРХИВ'), p: [-13.02, 2.82, -5.42], l: [-19.0, 0.7, -10.6] },
+    { n: _L('КЛАДОВКА'), p: [-23.45, 2.42, -9.85], l: [-20.4, 0.6, -11.4] },
+    { n: _L('СЕВЕРНЫЙ ПРОХОД'), p: [-22.32, 2.42, -12.12], l: [-23.0, 0.9, -20.8] },
+    { n: _L('БУХГАЛТЕРИЯ'), p: [-6.42, 2.82, -17.42], l: [-15.0, 0.6, -23.6] },
+    { n: _L('СЕРВЕРНЫЙ ЗАЛ'), p: [14.02, 2.95, -16.5], l: [1.0, 0.8, -21.4] },
+    { n: _L('ПЕРЕХОД'), p: [-1.42, 2.4, -19.42], l: [-5.8, 0.9, -20.3] },
+    { n: _L('ВОСТОЧНЫЙ ПРОХОД'), p: [23.08, 2.4, -19.32], l: [14.7, 0.9, -20.2] },
+    { n: _L('ДИСПЕТЧЕРСКАЯ'), p: [32.58, 2.82, -16.22], l: [24.5, 0.6, -23.6] },
+    { n: _L('ЛЕСТНИЧНЫЙ ПРОХОД'), p: [27.58, 2.4, -9.52], l: [26.7, 0.9, -15.6] },
+    { n: _L('ХОЛЛ'), p: [32.18, 2.82, -2.02], l: [21.5, 0.6, -8.2] },
+    { n: _L('ВХОД / ВЫХОД'), p: [37.35, 2.3, -7.55], l: [40.2, 0.9, -4.4] },
+    { n: _L('ТЕХКОРИДОР'), p: [25.6, 2.26, 4.8], l: [17.8, 0.6, 4.8] },
+    { n: _L('ПРОХОД К ПРИЁМНОЙ'), p: [5.88, 2.4, -15.08], l: [4.3, 0.9, -9.8] },
+    { n: _L('ВЕНТИЛЯЦИЯ'), p: [17.2, 0.56, 4.8], l: [4.4, 0.3, 4.8] }
   ];
   // точки маршрутов (x, z). Рёбра — по коридорам; враги ходят только по ним (прямые отрезки не задевают стены)
   var N3_N = {
@@ -18812,7 +18813,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     addBox(mon, 0.62, 0.48, 0.42, 0, 0.3, 0, tmat('metal', 0x8a8a84, 0.5)); n3.monScr = addBox(mon, 0.5, 0.36, 0.02, 0, 0.32, -0.215, mat(0x203028, { emissive: 0x506a58, ei: 0.6 })); addBox(mon, 0.5, 0.04, 0.2, 0, 0.02, -0.25, M.metalD);
     addBox(mon, 0.45, 0.03, 0.16, 0.0, 0.0, -0.45, mat(0xb8b4a8));   // клавиатура
     (function () { var cv = document.createElement('canvas'); cv.width = 96; cv.height = 96; var cx = cv.getContext('2d'); cx.fillStyle = '#e8d860'; cx.fillRect(0, 0, 96, 96); cx.fillStyle = '#c8b840'; cx.fillRect(0, 0, 96, 10);
-      cx.fillStyle = '#1a1a40'; cx.font = 'bold 14px monospace'; cx.textAlign = 'center'; ['ХОЛОДНО —', 'ГРЕЙСЯ', 'У ПЕЧКИ!', 'ЗАВОДИ', 'ШКАТУЛКУ'].forEach(function (t, i) { cx.fillText(t, 48, 26 + i * 16); });
+      cx.fillStyle = '#1a1a40'; cx.font = 'bold 14px monospace'; cx.textAlign = 'center'; [_L('ХОЛОДНО —'), _L('ГРЕЙСЯ'), _L('У ПЕЧКИ!'), _L('ЗАВОДИ'), _L('ШКАТУЛКУ')].forEach(function (t, i) { cx.fillText(t, 48, 26 + i * 16); });
       var tx = new THREE.CanvasTexture(cv); tx.magFilter = tx.minFilter = THREE.NearestFilter; tx.generateMipmaps = false; var nt = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.15), mat(0xffffff, { map: tx })); nt.rotation.set(-Math.PI / 2, 0, -Math.PI / 2 + 0.3); nt.position.set(3.25, 0.815, -0.2); nt.userData.noRock = true; R.add(nt); })();
     // телефон для звонка Назара — та же модель, что в ночах 1–2: на южном краю стола, трубкой к Глебу (у n2 свой телефон — его не трогаем)
     (function () { var sv = [n2.ph, n2.phone, n2.handset, n2.phoneLamp]; n2BuildPhoneSet(R, N3_PHONE[0], 0.81, N3_PHONE[1], -2.2); n3.ph = n2.ph; n2.ph = sv[0]; n2.phone = sv[1]; n2.handset = sv[2]; n2.phoneLamp = sv[3]; })();
@@ -19891,15 +19892,15 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   // план на el.mapCanvas — схема в том же стиле, что во второй ночи: плашки помещений с номером камеры, между ними коридоры
   var N3_MC = [5, 56, 107, 158, 209], N3_MR = [34, 74, 114, 154, 194, 234, 274], N3_PW = 46, N3_PH = 32;   // схема по центру холста MAP_W x MAP_H
   var N3_MAPR = [   // [камера (-1 — офис), подпись, столбец, строка, ширина в столбцах]
-    [6, 'БУХГАЛТ', 0, 0], [8, 'ПЕРЕХОД', 1, 0], [7, 'СЕРВЕРН', 2, 0], [9, 'ВОСТОК', 3, 0], [10, 'ДИСПЕТЧ', 4, 0],
-    [5, 'СЕВЕР', 0, 1], [15, 'К ПРИЁМ', 2, 1], [11, 'ЛЕСТН', 4, 1],
-    [4, 'КЛАДОВ', 0, 2], [12, 'ХОЛЛ', 3, 2, 2],
-    [3, 'АРХИВ', 0, 3], [2, 'ЗАПАД', 1, 3], [1, 'ПРИЁМН', 2, 3], [14, 'ТЕХКОР', 3, 3], [13, 'ВЫХОД', 4, 3],
-    [0, 'КОРИДОР', 2, 4],
-    [16, 'ВЕНТ', 3, 5], [-1, 'ШКАТУЛКА', 0, 5, 2], [-1, 'ОФИС', 2, 5], [-1, 'ПЕЧЬ', 2, 6]];
-  var N3_MLINK = [['БУХГАЛТ', 'ПЕРЕХОД'], ['ПЕРЕХОД', 'СЕРВЕРН'], ['СЕРВЕРН', 'ВОСТОК'], ['ВОСТОК', 'ДИСПЕТЧ'], ['ДИСПЕТЧ', 'ЛЕСТН'], ['ЛЕСТН', 'ХОЛЛ'], ['ХОЛЛ', 'ТЕХКОР'], ['ХОЛЛ', 'ВЫХОД'],
-    ['БУХГАЛТ', 'СЕВЕР'], ['СЕВЕР', 'КЛАДОВ'], ['КЛАДОВ', 'АРХИВ'], ['АРХИВ', 'ЗАПАД'], ['ЗАПАД', 'ПРИЁМН'], ['СЕРВЕРН', 'К ПРИЁМ'], ['К ПРИЁМ', 'ПРИЁМН'],
-    ['ПРИЁМН', 'КОРИДОР'], ['КОРИДОР', 'ОФИС'], ['ШКАТУЛКА', 'ОФИС'], ['ОФИС', 'ПЕЧЬ']];
+    [6, _L('БУХГАЛТ'), 0, 0], [8, _L('ПЕРЕХОД'), 1, 0], [7, _L('СЕРВЕРН'), 2, 0], [9, _L('ВОСТОК'), 3, 0], [10, _L('ДИСПЕТЧ'), 4, 0],
+    [5, _L('СЕВЕР'), 0, 1], [15, _L('К ПРИЁМ'), 2, 1], [11, _L('ЛЕСТН'), 4, 1],
+    [4, _L('КЛАДОВ'), 0, 2], [12, _L('ХОЛЛ'), 3, 2, 2],
+    [3, _L('АРХИВ'), 0, 3], [2, _L('ЗАПАД'), 1, 3], [1, _L('ПРИЁМН'), 2, 3], [14, _L('ТЕХКОР'), 3, 3], [13, _L('ВЫХОД'), 4, 3],
+    [0, _L('КОРИДОР'), 2, 4],
+    [16, _L('ВЕНТ'), 3, 5], [-1, _L('ШКАТУЛКА'), 0, 5, 2], [-1, _L('ОФИС'), 2, 5], [-1, _L('ПЕЧЬ'), 2, 6]];
+  var N3_MLINK = [[_L('БУХГАЛТ'), _L('ПЕРЕХОД')], [_L('ПЕРЕХОД'), _L('СЕРВЕРН')], [_L('СЕРВЕРН'), _L('ВОСТОК')], [_L('ВОСТОК'), _L('ДИСПЕТЧ')], [_L('ДИСПЕТЧ'), _L('ЛЕСТН')], [_L('ЛЕСТН'), _L('ХОЛЛ')], [_L('ХОЛЛ'), _L('ТЕХКОР')], [_L('ХОЛЛ'), _L('ВЫХОД')],
+    [_L('БУХГАЛТ'), _L('СЕВЕР')], [_L('СЕВЕР'), _L('КЛАДОВ')], [_L('КЛАДОВ'), _L('АРХИВ')], [_L('АРХИВ'), _L('ЗАПАД')], [_L('ЗАПАД'), _L('ПРИЁМН')], [_L('СЕРВЕРН'), _L('К ПРИЁМ')], [_L('К ПРИЁМ'), _L('ПРИЁМН')],
+    [_L('ПРИЁМН'), _L('КОРИДОР')], [_L('КОРИДОР'), _L('ОФИС')], [_L('ШКАТУЛКА'), _L('ОФИС')], [_L('ОФИС'), _L('ПЕЧЬ')]];
   function n3MapRect(m) { var a = N3_MC[m[2]], b = N3_MR[m[3]], w = (m[4] || 1) * N3_PW + ((m[4] || 1) - 1) * (N3_MC[1] - N3_MC[0] - N3_PW); return { x: a, y: b, w: w, h: N3_PH }; }
   function n3MapByName(s) { for (var i = 0; i < N3_MAPR.length; i++) if (N3_MAPR[i][1] === s) return n3MapRect(N3_MAPR[i]); return null; }
   function n3CamButtons() {
@@ -19920,7 +19921,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     N3_MLINK.forEach(function (l) { var p = n3MapByName(l[0]), q = n3MapByName(l[1]); if (!p || !q) return;
       if (q.y >= p.y + p.h) { var x0 = Math.max(p.x, q.x), x1 = Math.min(p.x + p.w, q.x + q.w), cx = Math.round((x0 + x1) / 2); bands.push([cx - 5, p.y + p.h, 10, q.y - p.y - p.h]); }
       else { var a = p.x < q.x ? p : q, b = p.x < q.x ? q : p; bands.push([a.x + a.w, a.y + 10, b.x - a.x - a.w, 10]); } });
-    var tk = n3MapByName('ТЕХКОР'), vn = n3MapByName('ВЕНТ'), pe = n3MapByName('ПЕЧЬ'), vx = tk.x + (tk.w >> 1) - 3, vy = pe.y + (pe.h >> 1) - 3;   // воздуховод: техкоридор — труба (CAM 17) — решётка у печи
+    var tk = n3MapByName(_L('ТЕХКОР')), vn = n3MapByName(_L('ВЕНТ')), pe = n3MapByName(_L('ПЕЧЬ')), vx = tk.x + (tk.w >> 1) - 3, vy = pe.y + (pe.h >> 1) - 3;   // воздуховод: техкоридор — труба (CAM 17) — решётка у печи
     var vent = [[vx, tk.y + tk.h, 6, vn.y - tk.y - tk.h], [vx, vn.y + vn.h, 6, vy + 6 - vn.y - vn.h], [pe.x + pe.w, vy, vx - pe.x - pe.w, 6]];
     bands.concat(vent).forEach(function (b) { R(b[0] - 1, b[1] - 1, b[2] + 2, b[3] + 2, '#0a0507'); });
     bands.forEach(function (b) { R(b[0], b[1], b[2], b[3], '#3a2a31'); }); vent.forEach(function (b) { R(b[0], b[1], b[2], b[3], '#2c3a42'); });
@@ -19929,7 +19930,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     N3_MAPR.forEach(function (m) {
       var ci = m[0], r = n3MapRect(m), a = r.x, b = r.y, w = r.w, h = r.h, act = ci === n3.cam, br = ci >= 0 && n3.broken[ci] > 0;
       if (ci < 0) { bevel(a, b, w, h, '#2a1c22', '#c0a0a8', '#1a0a10'); var ow = bmpWidth(m[1], 1); x.drawImage(bmpText(m[1], 1, '#f4e0a0'), a + ((w - ow) >> 1), b + 12);
-        if (m[1] === 'ОФИС') x.drawImage(bmpText('▲', 1, '#7ac0ff'), a + (w >> 1) - 2, b + 2); return; }
+        if (m[1] === _L('ОФИС')) x.drawImage(bmpText('▲', 1, '#7ac0ff'), a + (w >> 1) - 2, b + 2); return; }
       state._mapHits.push({ x: a, y: b, w: w, h: h, cam: ci, n2: true });
       bevel(a, b, w, h, act ? '#7a2432' : br ? '#2a2a2a' : '#241a1f', act ? '#ffe890' : '#9a7a82', act ? '#4a0c18' : '#1a0a10');
       var lw = bmpWidth(m[1], 1); x.drawImage(bmpText(m[1], 1, act ? '#fff0c0' : br ? '#808080' : '#e0d0b0'), a + ((w - lw) >> 1), b + h - 11);
@@ -19945,11 +19946,11 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var idT = 'CAM ' + String(n3.cam + 1).padStart(2, '0'), nm = N3_CAMS[n3.cam].n, tw = Math.max(bmpWidth(idT, 3), bmpWidth(nm, 2)) + 18;
     hudBox(6, 6, tw, 54, c); c.drawImage(bmpText(idT, 3, '#f4e0a0'), 15, 13); c.drawImage(bmpText(nm, 2, '#e0d0b0'), 15, 40);
     if (Math.floor(now / 550) % 2 === 0) c.drawImage(bmpText('● REC', 2, '#e03040'), 12, H - 24);
-    var x0 = W - 10 - 168; hudBar(x0, 6, 'ТЕПЛО', n3.temp / 100, Math.round(n3.temp) + '%', n3.temp > 30 ? '#d06030' : '#4080d0', n3.temp > 30 ? '#ffa070' : '#80b8ff', c, 168);
-    hudBar(x0, 52, 'ШКАТУЛКА', n3.box / 100, Math.round(n3.box) + '%', n3.box > 30 ? '#8a50c0' : '#c03040', n3.box > 30 ? '#c090f0' : '#ff7080', c, 168);
+    var x0 = W - 10 - 168; hudBar(x0, 6, _L('ТЕПЛО'), n3.temp / 100, Math.round(n3.temp) + '%', n3.temp > 30 ? '#d06030' : '#4080d0', n3.temp > 30 ? '#ffa070' : '#80b8ff', c, 168);
+    hudBar(x0, 52, _L('ШКАТУЛКА'), n3.box / 100, Math.round(n3.box) + '%', n3.box > 30 ? '#8a50c0' : '#c03040', n3.box > 30 ? '#c090f0' : '#ff7080', c, 168);
     var ct = n3Clock(), cw = bmpWidth(ct, 3) + 18; hudBox(x0 - 6 - cw, 6, cw, 36, c); c.drawImage(bmpText(ct, 3, n3.clockStop && Math.floor(now / 300) % 2 ? '#ff5050' : '#f4e0a0'), x0 - cw + 3, 14);
-    if (n3.broken[n3.cam] > 0) { var t1 = 'НЕТ СИГНАЛА'; hudBox((W - bmpWidth(t1, 3)) / 2 - 12, H / 2 - 24, bmpWidth(t1, 3) + 24, 40, c); c.drawImage(bmpText(t1, 3, '#ff6060'), (W - bmpWidth(t1, 3)) / 2, H / 2 - 14); }
-    var bt = '▼ ЗАКРЫТЬ ПЛАНШЕТ ▼', bw = 250, bh = 28, bxx = (W - bw) >> 1, byy = H - 34, hv = camUiHover.close;
+    if (n3.broken[n3.cam] > 0) { var t1 = _L('НЕТ СИГНАЛА'); hudBox((W - bmpWidth(t1, 3)) / 2 - 12, H / 2 - 24, bmpWidth(t1, 3) + 24, 40, c); c.drawImage(bmpText(t1, 3, '#ff6060'), (W - bmpWidth(t1, 3)) / 2, H / 2 - 14); }
+    var bt = _L('▼ ЗАКРЫТЬ ПЛАНШЕТ ▼'), bw = 250, bh = 28, bxx = (W - bw) >> 1, byy = H - 34, hv = camUiHover.close;
     c.fillStyle = '#000'; c.fillRect(bxx + 3, byy + 3, bw, bh); c.fillStyle = hv ? '#a82a42' : '#8a1c30'; c.fillRect(bxx, byy, bw, bh);
     c.fillStyle = '#e08898'; c.fillRect(bxx, byy, bw, 2); c.fillRect(bxx, byy, 2, bh); c.fillStyle = '#4a0c18'; c.fillRect(bxx, byy + bh - 2, bw, 2); c.fillRect(bxx + bw - 2, byy, 2, bh);
     c.drawImage(bmpText(bt, 2, hv ? '#ffe890' : '#ffffff'), bxx + ((bw - bmpWidth(bt, 2)) >> 1), byy + 7);
@@ -19960,7 +19961,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     camCamera.position.set(N3X + P0[0], P0[1], P0[2]); camCamera.lookAt(N3X + L0[0] + Math.sin(n3.t * 0.25) * 0.4, L0[1], L0[2]);
     var o = [ambient.intensity, ambient.color.getHex(), hemi.intensity, hemi.color.getHex(), hemi.groundColor.getHex(), scene.fog.near, scene.fog.far, scene.fog.color.getHex(), flashLight.intensity];
     ambient.color.setHex(0x7c8490); ambient.intensity = 0.34; hemi.color.setHex(0x8a909a); hemi.groundColor.setHex(0x202226); hemi.intensity = 0.26; scene.fog.color.setHex(0x121315); scene.fog.near = 14; scene.fog.far = 46;
-    if (CM.n === 'ВЕНТИЛЯЦИЯ') { scene.fog.color.setHex(0x030304); scene.fog.near = 3.2; scene.fog.far = 11.5; }   /* труба: дальний конец уходит в тень, а не светится квадратом решётки */
+    if (CM.n === _L('ВЕНТИЛЯЦИЯ')) { scene.fog.color.setHex(0x030304); scene.fog.near = 3.2; scene.fog.far = 11.5; }   /* труба: дальний конец уходит в тень, а не светится квадратом решётки */
     camLight.position.set(N3X + (P0[0] + L0[0]) * 0.5, Math.max(L0[1], P0[1] - 0.8), (P0[2] + L0[2]) * 0.5); camLight.intensity = 0.7; camLight.distance = 20; camLight.decay = 1.1;
     camSpot.position.set(camCamera.position.x, camCamera.position.y + 0.2, camCamera.position.z); camSpotTarget.position.set(N3X + L0[0], L0[1], L0[2]); camSpot.intensity = 1.0; camSpot.distance = 28;
     flashLight.intensity = 0; camFx.value = 1; shadowAmb.value = SHADOW_AMB_CAM;
@@ -19989,19 +19990,19 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (!n2.mon && !n2.won) {
       var ct = n3Clock(); hudBox(6, 6, bmpWidth(ct, 3) + 18, 36, c); c.drawImage(bmpText(ct, 3, n3.clockStop && Math.floor(n3.t * 3) % 2 ? '#ff5050' : '#f4e0a0'), 15, 14);
       var BW = 168, x0 = W - 10 - (BW * 3 + 12), fr = n3.frozen > 0;
-      hudBar(x0, 6, fr ? 'ЗАМЁРЗ' : 'ТЕПЛО', n3.temp / 100, Math.round(n3.temp) + '%', fr || n3.temp < 30 ? '#4080d0' : '#d06030', fr || n3.temp < 30 ? '#a0d0ff' : '#ffa070', c, BW);
-      hudBar(x0 + BW + 6, 6, 'ШКАТУЛКА', n3.box / 100, Math.round(n3.box) + '%', n3.box > 30 ? '#8a50c0' : (Math.floor(n3.t * 4) % 2 ? '#c03040' : '#601020'), n3.box > 30 ? '#c090f0' : '#ff7080', c, BW);
-      hudBar(x0 + (BW + 6) * 2, 6, n3.charging ? 'ЗАРЯДКА' : 'ФОНАРИК', state.batt / 100, Math.round(state.batt) + '%', n3.charging ? '#38c060' : n3.flDead ? '#603030' : '#4080d0', n3.charging ? '#90f0a8' : n3.flDead ? '#a06060' : '#80b8ff', c, BW);
-      hudBar(x0 + (BW + 6) * 2, 52, 'СТАМИНА', state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c, BW);   /* вторым рядом под фонариком: четыре плашки в строку не влезают рядом с часами */
+      hudBar(x0, 6, fr ? _L('ЗАМЁРЗ') : _L('ТЕПЛО'), n3.temp / 100, Math.round(n3.temp) + '%', fr || n3.temp < 30 ? '#4080d0' : '#d06030', fr || n3.temp < 30 ? '#a0d0ff' : '#ffa070', c, BW);
+      hudBar(x0 + BW + 6, 6, _L('ШКАТУЛКА'), n3.box / 100, Math.round(n3.box) + '%', n3.box > 30 ? '#8a50c0' : (Math.floor(n3.t * 4) % 2 ? '#c03040' : '#601020'), n3.box > 30 ? '#c090f0' : '#ff7080', c, BW);
+      hudBar(x0 + (BW + 6) * 2, 6, n3.charging ? _L('ЗАРЯДКА') : _L('ФОНАРИК'), state.batt / 100, Math.round(state.batt) + '%', n3.charging ? '#38c060' : n3.flDead ? '#603030' : '#4080d0', n3.charging ? '#90f0a8' : n3.flDead ? '#a06060' : '#80b8ff', c, BW);
+      hudBar(x0 + (BW + 6) * 2, 52, _L('СТАМИНА'), state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c, BW);   /* вторым рядом под фонариком: четыре плашки в строку не влезают рядом с часами */
       /* подсказок взаимодействия («ЛКМ — …») в ночах нет, как в ночах 1–2: только дневные сегменты и местами побег */
-      if (n3.tut) { n3.tut.t += n2.dt || 0.016; tutBox(c, 'НОЧЬ 3: ХОЛОДНОЕ ЯДРО', 'ГРЕЙСЯ У ПЕЧКИ (ОФИС 2) — ИНАЧЕ ГЛЕБ ЗАМЁРЗНЕТ. ЗАВОДИ ШКАТУЛКУ (ОФИС 3, ЗАЖМИ ЛКМ) — ИНАЧЕ МОГЗ. ПРОБЕЛ — ФОНАРИК, ЗАРЯДКА — НА ШКАФУ В УГЛУ. ПРОХОД — ЗАСЛОНКА И КАМЕРЫ НА ПУЛЬТЕ.', false, [['SPACE', 40, !!n3.tut.fl], '+', ['LMB', false]]); if (n3.tut.t > 16) n3Tut(true); }
+      if (n3.tut) { n3.tut.t += n2.dt || 0.016; tutBox(c, _L('НОЧЬ 3: ХОЛОДНОЕ ЯДРО'), _L('ГРЕЙСЯ У ПЕЧКИ (ОФИС 2) — ИНАЧЕ ГЛЕБ ЗАМЁРЗНЕТ. ЗАВОДИ ШКАТУЛКУ (ОФИС 3, ЗАЖМИ ЛКМ) — ИНАЧЕ МОГЗ. ПРОБЕЛ — ФОНАРИК, ЗАРЯДКА — НА ШКАФУ В УГЛУ. ПРОХОД — ЗАСЛОНКА И КАМЕРЫ НА ПУЛЬТЕ.'), false, [['SPACE', 40, !!n3.tut.fl], '+', ['LMB', false]]); if (n3.tut.t > 16) n3Tut(true); }
     }
     if (n3.fade > 0) { c.fillStyle = 'rgba(0,0,0,' + n3.fade + ')'; c.fillRect(0, 0, W, H); }
   }
   // ---------------------------------------------------------------- смерть и победа
-  var N3_KILLER = { rush: 'РУШАНЧИК', mogz: 'МОГЗ', cats: 'КОШКИ', yasha: 'ЯША', natalya: 'НАТАЛЬЯ', john: 'ДЖОН ДЖУРИК', andriana: 'АНДРИАНА', voke: 'ВОУК', vokem: 'ВОУК-МУТАНТ', gold: 'ЗОЛОТОЙ БАДИХОРРОР' };
-  var N3_REASON = { rush: 'зашёл в открытый проход', mogz: 'шкатулка замолчала', cats: 'ждали за решёткой', yasha: 'нужен был свет в проёме', natalya: 'шагнула из темноты', john: 'не любит, когда на него смотрят', andriana: 'ты слишком долго на неё смотрел',
-    voke: 'ты шумел', vokem: 'нужен был свет в морду', gold: 'холод показал тебе его' };
+  var N3_KILLER = { rush: _L('РУШАНЧИК'), mogz: _L('МОГЗ'), cats: _L('КОШКИ'), yasha: _L('ЯША'), natalya: _L('НАТАЛЬЯ'), john: _L('ДЖОН ДЖУРИК'), andriana: _L('АНДРИАНА'), voke: _L('ВОУК'), vokem: _L('ВОУК-МУТАНТ'), gold: _L('ЗОЛОТОЙ БАДИХОРРОР') };
+  var N3_REASON = { rush: _L('зашёл в открытый проход'), mogz: _L('шкатулка замолчала'), cats: _L('ждали за решёткой'), yasha: _L('нужен был свет в проёме'), natalya: _L('шагнула из темноты'), john: _L('не любит, когда на него смотрят'), andriana: _L('ты слишком долго на неё смотрел'),
+    voke: _L('ты шумел'), vokem: _L('нужен был свет в морду'), gold: _L('холод показал тебе его') };
   function n3Die(who, cold) {
     if (n3.dead || n2.won) return;
     if (n3.god) { n3GodSkip(who); return; }
@@ -20027,7 +20028,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       camera.fov = 60 - 18 * k; camera.updateProjectionMatrix(); camera.position.set(head.x + fwd.x * dist + (Math.random() - 0.5) * 0.15 * k, head.y - 0.05 + (Math.random() - 0.5) * 0.12 * k, head.z + fwd.z * dist); camera.lookAt(head.x, head.y - 0.05, head.z);
       var P = m.userData.rig ? n3Pz() : null; if (P) { P.lax = P.rax = -1.5; P.laz = P.raz = 0.3; P.leb = P.reb = 0.4; P.nx = -0.2; P.sx = 0.2; n3PoseApply(m, P, Math.min(1, dt * 12)); }
     }
-    if (D.t > (direct ? 0 : 0.45)) { D.sc = true; if (n3.frostEl) n3.frostEl.style.opacity = 0; state.hour = n3.hour; startScare(N3_SCARE[D.who]); state.scare.who = N3_KILLER[D.who]; state.scare.reason = D.cold ? (D.who === 'gold' ? 'Глеб замёрз — за ледышкой пришёл Золотой' : 'Глеб замёрз — ' + N3_REASON[D.who]) : N3_REASON[D.who]; if (n3.esc) state.scare.reason = 'отвернулся — и он подошёл'; }
+    if (D.t > (direct ? 0 : 0.45)) { D.sc = true; if (n3.frostEl) n3.frostEl.style.opacity = 0; state.hour = n3.hour; startScare(N3_SCARE[D.who]); state.scare.who = N3_KILLER[D.who]; state.scare.reason = D.cold ? (D.who === 'gold' ? _L('Глеб замёрз — за ледышкой пришёл Золотой') : _L('Глеб замёрз — ') + N3_REASON[D.who]) : N3_REASON[D.who]; if (n3.esc) state.scare.reason = _L('отвернулся — и он подошёл'); }
   }
   function n3Win() {
     n2.won = { t: 0 }; n3.windHold = false; flushGameAudio(); n2aStop(0.05); NA2.t = null; if (n2.mon) n2MonClose(); state.flashOn = false; n3Amb(false); if (n3.frostEl) n3.frostEl.style.opacity = 0;
@@ -20041,16 +20042,16 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   // ===================================================================================================
   var N3E_CARD = [-9.1, -21.55], N3E_BATT =   /* приёмная: была на полу под столом (-4.5,-9.0) — её закрывала стенка стола и сам Глеб; теперь лежит на стойке ресепшена, ближе к камере */ [[10.8, -16.4], [25.6, -24.0], [-16.5, -6.0, 0.02], [-22.5, -10.6, 0.02], [0.9, -8.45, 1.115], [24.0, -3.0, 0.02], [-14.4, -19.6, 0.02], [-23.4, -14.2, 0.02]], N3E_DRAIN = 1.5, N3E_BATT_ADD = 35, N3E_DARK_T = 14,   /* батарейки: x, z[, высота — по умолчанию на столе]; фонарик в побеге садится, как в побегах 1–2 */ N3E_DOOR_X = 40.1, N3E_DOOR_Z = -5.6;
   var N3E_TXT = {
-    start: ['Шесть. Всё. Они замерли там, где их застало утро.', 'Холод ушёл. Лёд потёк, печка остыла... Тихо. Слишком тихо.', 'Выход — на востоке, но по утрам его запирают. Нужна карта доступа.', 'У Назара в журнале было: «карта — в бухгалтерии, на столе у окна». Это запад. Через всё ядро.'],
-    locked: ['Заперто. Лампа красная.', 'Без карты не выйти. Бухгалтерия — на западе.'],
-    first: ['...Там. В дальнем конце. Длинный. Сгорбленный.', 'Он не ушёл с остальными. Он идёт за мной.'],
-    lit: ['Он боится света. Как ночью. Фонарик — в морду, и держать.'],
-    card: ['Карта. «ОХРАНА. СМЕНА 3».', 'На обороте маркером: «47». Конечно.', '...Сзади скребётся. Он понял, что я нашёл. Теперь — бегом на восток.'],
-    batt: ['Батарейка. Фонарик скажет спасибо.'],
-    open: ['Зелёная. Открыто.', 'Утро. Настоящее. Иди и не оборачивайся.'],
-    noCard: ['Заперто. Без карты — никак.']
+    start: [_L('Шесть. Всё. Они замерли там, где их застало утро.'), _L('Холод ушёл. Лёд потёк, печка остыла... Тихо. Слишком тихо.'), _L('Выход — на востоке, но по утрам его запирают. Нужна карта доступа.'), _L('У Назара в журнале было: «карта — в бухгалтерии, на столе у окна». Это запад. Через всё ядро.')],
+    locked: [_L('Заперто. Лампа красная.'), _L('Без карты не выйти. Бухгалтерия — на западе.')],
+    first: [_L('...Там. В дальнем конце. Длинный. Сгорбленный.'), _L('Он не ушёл с остальными. Он идёт за мной.')],
+    lit: [_L('Он боится света. Как ночью. Фонарик — в морду, и держать.')],
+    card: [_L('Карта. «ОХРАНА. СМЕНА 3».'), _L('На обороте маркером: «47». Конечно.'), _L('...Сзади скребётся. Он понял, что я нашёл. Теперь — бегом на восток.')],
+    batt: [_L('Батарейка. Фонарик скажет спасибо.')],
+    open: [_L('Зелёная. Открыто.'), _L('Утро. Настоящее. Иди и не оборачивайся.')],
+    noCard: [_L('Заперто. Без карты — никак.')]
   };
-  var N3E_ROOMNAME = { o1: 'ОФИС', o2: 'ОФИС 2', o3: 'ОФИС 3' };
+  var N3E_ROOMNAME = { o1: _L('ОФИС'), o2: _L('ОФИС 2'), o3: _L('ОФИС 3') };
   function n3EscRoom(x, z) { for (var i = 0; i < N3_ROOMS.length; i++) if (n3In(N3_ROOMS[i].r, x, z)) return N3_ROOMS[i]; return null; }
   // ---- где можно ходить: сетка 10 см, снятая с самой сцены (стены и мебель — их рамки по полу; пол, ковры, кабели и всё выше 1.7 м — не мешают)
   var _n3eG = null, N3E_GX = -25, N3E_GZ = -26, N3E_NX = 670, N3E_NZ = 340;
@@ -20136,16 +20137,16 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (playerRoot) { playerRoot.position.set(state.px, 0, state.pz); }
     save.stage = 'escape3'; if (!ck) save.n3esc = null; saveWrite();
     if (!ck) setTimeout(function () { if (n3.esc && !n3.dead) escSay(N3E_TXT.start); }, 1300);
-    else n3EscToast(ck.n >= 2 ? 'КАРТА У ТЕБЯ. ВЫХОД — НА ВОСТОКЕ' : 'КАРТА — В БУХГАЛТЕРИИ, НА ЗАПАДЕ', 3);
+    else n3EscToast(ck.n >= 2 ? _L('КАРТА У ТЕБЯ. ВЫХОД — НА ВОСТОКЕ') : _L('КАРТА — В БУХГАЛТЕРИИ, НА ЗАПАДЕ'), 3);
   }
   function n3EscToast(t, d) { var E = n3.esc; if (E) { E.msg = t; E.msgT = d || 2.4; } }
-  function n3EscObjective() { var E = n3.esc; if (E.out) return ''; return !E.card ? 'КАРТА ДОСТУПА: БУХГАЛТЕРИЯ (ЗАПАД)' : 'ВЫХОД: ВОСТОК, ЧЕРЕЗ ХОЛЛ'; }
+  function n3EscObjective() { var E = n3.esc; if (E.out) return ''; return !E.card ? _L('КАРТА ДОСТУПА: БУХГАЛТЕРИЯ (ЗАПАД)') : _L('ВЫХОД: ВОСТОК, ЧЕРЕЗ ХОЛЛ'); }
   function n3EscNear() {   // что рядом и можно нажать: дверь, карта, батарейки, зарядка
     var E = n3.esc, x = n3PX(), z = state.pz, best = null, bd = 1e9;
     function c(id, px, pz, r, t) { var d = Math.hypot(x - px, z - pz); if (d < r && d < bd) { bd = d; best = [id, t]; } }
-    if (!E.open) c('door', 39.6, N3E_DOOR_Z, 1.5, 'ЛКМ — ДВЕРЬ');
-    if (!E.card) c('card', N3E_CARD[0], N3E_CARD[1], 1.6, 'ЛКМ — ВЗЯТЬ КАРТУ');
-    N3E_BATT.forEach(function (q, i) { if (E.batts[i]) c('b' + i, q[0] + (q[2] != null ? 0 : 0.3), q[1], 1.5, 'ЛКМ — БАТАРЕЙКА'); });
+    if (!E.open) c('door', 39.6, N3E_DOOR_Z, 1.5, _L('ЛКМ — ДВЕРЬ'));
+    if (!E.card) c('card', N3E_CARD[0], N3E_CARD[1], 1.6, _L('ЛКМ — ВЗЯТЬ КАРТУ'));
+    N3E_BATT.forEach(function (q, i) { if (E.batts[i]) c('b' + i, q[0] + (q[2] != null ? 0 : 0.3), q[1], 1.5, _L('ЛКМ — БАТАРЕЙКА')); });
     return best;
   }
   function n3EscAct() {
@@ -20157,12 +20158,12 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
         if (!E.doorTried) { E.doorTried = true; escSay(N3E_TXT.locked); } else escSay(N3E_TXT.noCard); return; }
       n3EscOpen(); return; }
     if (N[0] === 'card') { E.card = true; n3.escP.card.visible = false; n3PressAnim(N3E_CARD, 0.6); n3Snd('n3eCard', function () { tone(1400, 0.05, 'square', 0.03); tone(1900, 0.06, 'square', 0.03); }, 0.8); escSay(N3E_TXT.card, function () { n3EscCk(2); var V = E.V; if (V.reveal) { V.reveal = false; E.first = true; } if (V.mode === 'off') { V.cd = Math.min(V.cd, 3); V.close = true; } }); return; }   /* карта взята — Воук сразу идёт по следу */
-    if (N[0].charAt(0) === 'b') { var i = +N[0].slice(1); E.batts[i] = 0; n3.escP.batts[i].visible = false; E.inv = (E.inv | 0) + 1; E.invFlash = 0.6; n3PressAnim(N3E_BATT[i], 0.5); sfx.escBattPickup(); if (!E.battTip && !save.battTip) { E.battTip = true; save.battTip = 1; saveWrite(); n3EscToast('БАТАРЕЙКА В КАРМАНЕ  (R — ЗАРЯДИТЬ)', 2.4); } else n3EscToast('+1 БАТАРЕЙКА', 1.4); }   /* как в побегах 1–2: в карман, вставить — R или клик по карману */
+    if (N[0].charAt(0) === 'b') { var i = +N[0].slice(1); E.batts[i] = 0; n3.escP.batts[i].visible = false; E.inv = (E.inv | 0) + 1; E.invFlash = 0.6; n3PressAnim(N3E_BATT[i], 0.5); sfx.escBattPickup(); if (!E.battTip && !save.battTip) { E.battTip = true; save.battTip = 1; saveWrite(); n3EscToast(_L('БАТАРЕЙКА В КАРМАНЕ  (R — ЗАРЯДИТЬ)'), 2.4); } else n3EscToast(_L('+1 БАТАРЕЙКА'), 1.4); }   /* как в побегах 1–2: в карман, вставить — R или клик по карману */
   }
   function n3EscCharge() {   // R: батарейка из кармана — +35% фонарика (свет — единственная защита от Воука: ни шкафов, ни камней)
     var E = n3.esc; if (!E || esc.dlg || E.out || n3.dead) return;
-    if (!(E.inv > 0)) { sfx.deny(); n3EscToast('БАТАРЕЕК НЕТ — ИЩИ ПО КОМНАТАМ', 1.8); return; }
-    if (state.batt >= 99.5) { sfx.deny(); n3EscToast('ФОНАРИК И ТАК ПОЛНЫЙ', 1.4); return; }
+    if (!(E.inv > 0)) { sfx.deny(); n3EscToast(_L('БАТАРЕЕК НЕТ — ИЩИ ПО КОМНАТАМ'), 1.8); return; }
+    if (state.batt >= 99.5) { sfx.deny(); n3EscToast(_L('ФОНАРИК И ТАК ПОЛНЫЙ'), 1.4); return; }
     E.inv--; state.batt = Math.min(100, state.batt + N3E_BATT_ADD); n3.flDead = false; E.darkT = 0; sfx.escBattInsert(); E.invFlash = 0.4;
   }
   function n3EscOpen() {
@@ -20254,13 +20255,13 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var E = n3.esc, V = E.V; E.hits++;
     if (E.hits >= 2) { V.mode = 'off'; n3Die('voke'); return; }
     sfx.stab && sfx.stab(); sfx.glebHurt(); state.stamina = 0; state.exhausted = true; E.drainT = 3.5; state.batt = Math.min(state.batt, 8); state.flashOn = false; n3.shake = 0.5; n3.chgHold = false; if (n3.docked) n3Undock();
-    V.recoilT = 2.0; n3EscVFlee(); hurtTipOnce(function () { n3EscToast('РАНЕН! ОТДЫШИСЬ — И ВСТАВЬ БАТАРЕЙКУ (R)', 2.8); });
+    V.recoilT = 2.0; n3EscVFlee(); hurtTipOnce(function () { n3EscToast(_L('РАНЕН! ОТДЫШИСЬ — И ВСТАВЬ БАТАРЕЙКУ (R)'), 2.8); });
   }
   function n3EscDark(dt) {   // долго в темноте (фонарик выключен / сел, не у зарядки) — Воук приходит на звук; вблизи офисов с лампами не считается
     var E = n3.esc, V = E.V, R = n3EscRoom(n3PX(), state.pz), lit = R && (R.id === 'o1' || R.id === 'o2' || R.id === 'o3');
     var dark = !(state.flashOn && state.batt > 0) && !n3.docked && !lit && E.first && !E.out;
     if (dark) { E.darkT += dt; var lim = state.batt > 0 ? N3E_DARK_T + 6 : N3E_DARK_T;
-      if (E.darkT > lim - 4 && !E.darkWarn) { E.darkWarn = true; n3EscToast('В ТЕМНОТЕ ЧТО-ТО ШЕВЕЛИТСЯ... ВКЛЮЧИ СВЕТ', 2.6); sfx.escDarkWarn(); }
+      if (E.darkT > lim - 4 && !E.darkWarn) { E.darkWarn = true; n3EscToast(_L('В ТЕМНОТЕ ЧТО-ТО ШЕВЕЛИТСЯ... ВКЛЮЧИ СВЕТ'), 2.6); sfx.escDarkWarn(); }
       if (E.darkT > lim && V.mode === 'off' && !V.reveal) { E.darkT = 0; E.darkWarn = false; V.cd = 0; V.close = true; } }
     else { E.darkT = Math.max(0, E.darkT - dt * 2); if (E.darkT < 2) E.darkWarn = false; }
   }
@@ -20296,18 +20297,18 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (V.mode === 'stalk' && Q.mm.visible) { var dd = Math.hypot(Q.x - n3PX(), Q.z - state.pz), kk = Math.max(0, 1 - dd / 6);
       if (kk > 0.05) { var a2 = (0.12 + 0.12 * Math.sin(E.t * 9)) * kk; c.fillStyle = 'rgba(140,0,10,' + (Math.ceil(a2 * 20) / 20) + ')'; c.fillRect(0, 0, W, 10); c.fillRect(0, H - 10, W, 10); c.fillRect(0, 0, 10, H); c.fillRect(W - 10, 0, 10, H); } }
     if (!E.out || !E.out.walk) {
-      hudBar(W - 316, 6, n3.charging ? 'ЗАРЯДКА' : 'ФОНАРИК', Math.max(0, state.batt) / 100, Math.round(Math.max(0, state.batt)) + '%', n3.charging ? '#38c060' : n3.flDead ? '#603030' : '#4080d0', n3.charging ? '#90f0a8' : n3.flDead ? '#a06060' : '#88b8ff', c);
-      hudBar(W - 160, 6, 'СТАМИНА', state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c);
-      var R = n3EscRoom(n3PX(), state.pz), zn = R ? (N3E_ROOMNAME[R.id] || (R.cam != null ? N3_CAMS[R.cam].n : 'ЯДРО')) : 'ЯДРО', zs = bmpWidth(zn, 3) + 18 > 300 ? 2 : 3, rnw = bmpWidth(zn, zs) + 18; hudBox(6, 6, rnw, 36, c); c.drawImage(bmpText(zn, zs, '#f4e0a0'), 15, zs === 3 ? 14 : 17);   /* длинное название — мельче, не наезжает на полоску фонарика */
+      hudBar(W - 316, 6, n3.charging ? _L('ЗАРЯДКА') : _L('ФОНАРИК'), Math.max(0, state.batt) / 100, Math.round(Math.max(0, state.batt)) + '%', n3.charging ? '#38c060' : n3.flDead ? '#603030' : '#4080d0', n3.charging ? '#90f0a8' : n3.flDead ? '#a06060' : '#88b8ff', c);
+      hudBar(W - 160, 6, _L('СТАМИНА'), state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c);
+      var R = n3EscRoom(n3PX(), state.pz), zn = R ? (N3E_ROOMNAME[R.id] || (R.cam != null ? N3_CAMS[R.cam].n : _L('ЯДРО'))) : _L('ЯДРО'), zs = bmpWidth(zn, 3) + 18 > 300 ? 2 : 3, rnw = bmpWidth(zn, zs) + 18; hudBox(6, 6, rnw, 36, c); c.drawImage(bmpText(zn, zs, '#f4e0a0'), 15, zs === 3 ? 14 : 17);   /* длинное название — мельче, не наезжает на полоску фонарика */
       var ob = n3EscObjective(); if (ob) { var obl = bmpWidth(ob, 2) > 290 ? aptWrap(ob, 22) : [ob], ow = 0; obl.forEach(function (l) { ow = Math.max(ow, bmpWidth(l, 2)); }); ow += 22; hudBox(6, 46, ow, 12 + obl.length * 18, c); obl.forEach(function (l, li) { c.drawImage(bmpText(l, 2, '#f4e0a0'), 17, 52 + li * 18); }); }
-      if (E.hits > 0 && Math.floor(performance.now() / 400) % 2 === 0) { var rwT = 'РАНЕН', rwW = bmpWidth(rwT, 2) + 18; hudBox(634 - rwW, E.card ? 88 : 56, rwW, 26, c); c.drawImage(bmpText(rwT, 2, '#ff4050'), 643 - rwW, (E.card ? 88 : 56) + 6); }
+      if (E.hits > 0 && Math.floor(performance.now() / 400) % 2 === 0) { var rwT = _L('РАНЕН'), rwW = bmpWidth(rwT, 2) + 18; hudBox(634 - rwW, E.card ? 88 : 56, rwW, 26, c); c.drawImage(bmpText(rwT, 2, '#ff4050'), 643 - rwW, (E.card ? 88 : 56) + 6); }
       if (!esc.dlg) { var B = ESC_INV_BTN, n = E.inv | 0, act = n > 0 && state.batt < 99.5, fl = E.invFlash > 0 && Math.floor(E.invFlash * 10) % 2 === 0;   /* карман с батарейками — как в побегах 1–2 */
         hudBox(B[0], B[1], B[2], B[3], c); if (fl) { c.fillStyle = 'rgba(120,255,140,0.25)'; c.fillRect(B[0] + 3, B[1] + 3, B[2] - 6, B[3] - 6); }
         c.fillStyle = n > 0 ? '#30c050' : '#3a4a3e'; c.fillRect(B[0] + 9, B[1] + 9, 20, 12); c.fillStyle = n > 0 ? '#d0d0d0' : '#555'; c.fillRect(B[0] + 29, B[1] + 12, 3, 6);
         c.fillStyle = '#000'; c.fillRect(B[0] + 12, B[1] + 14, 3, 2); c.fillRect(B[0] + 22, B[1] + 12, 2, 6); c.fillRect(B[0] + 20, B[1] + 14, 6, 2);
         c.drawImage(bmpText('x' + n, 2, n > 0 ? '#ffffff' : '#707070'), B[0] + 38, B[1] + 9);
         if (act) { c.fillStyle = Math.floor(E.t * 2.5) % 2 ? '#ffe890' : '#c0a040'; c.fillRect(B[0] + B[2] - 24, B[1] + 6, 18, 18); c.drawImage(bmpText('R', 2, '#000000'), B[0] + B[2] - 15 - (bmpWidth('R', 2) >> 1), B[1] + 9); } }
-      if (E.card) { var ct = 'КАРТА', cw = bmpWidth(ct, 2) + 40; hudBox(W - 10 - cw, 56, cw, 28, c); c.fillStyle = '#e8eef4'; c.fillRect(W - 4 - cw + 10, 64, 18, 12); c.fillStyle = '#2050c0'; c.fillRect(W - 4 - cw + 12, 67, 6, 4); c.drawImage(bmpText(ct, 2, '#ffffff'), W - 4 - cw + 34, 63); }
+      if (E.card) { var ct = _L('КАРТА'), cw = bmpWidth(ct, 2) + 40; hudBox(W - 10 - cw, 56, cw, 28, c); c.fillStyle = '#e8eef4'; c.fillRect(W - 4 - cw + 10, 64, 18, 12); c.fillStyle = '#2050c0'; c.fillRect(W - 4 - cw + 12, 67, 6, 4); c.drawImage(bmpText(ct, 2, '#ffffff'), W - 4 - cw + 34, 63); }
     }
     if (!esc.dlg && E.hover && E.hoverT > 0.12 && !E.out) { var pt = E.hover[1], pw = bmpWidth(pt, 2) + 16; hudBox((W - pw) >> 1, H - 44, pw, 26, c); c.drawImage(bmpText(pt, 2, '#ffffff'), ((W - pw) >> 1) + 8, H - 38); }
     if (E.msgT > 0 && !esc.dlg) { var mw = bmpWidth(E.msg, 2) + 16; hudBox((W - mw) >> 1, 122, mw, 26, c); c.drawImage(bmpText(E.msg, 2, '#ffe890'), ((W - mw) >> 1) + 8, 128); }
@@ -20492,9 +20493,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     R.forEach(function (r) { var f = new Function('x', 'y', 'z', 'return ' + r[1]); for (var i = 0; i < P.count; i++) if (f(P.getX(i) / H, P.getY(i) / H, P.getZ(i) / H)) { I.setXYZW(i, r[0], 0, 0, 0); W.setXYZW(i, 1, 0, 0, 0); } }); I.needsUpdate = W.needsUpdate = true; }
   // роли (docs/NIGHT6_DESIGN.md, «Последний час»): рост в метрах, имя
   var N6_COPIES = {
-    skel: { h: 1.85, name: 'СКЕЛЕТ' }, crawl: { h: 1.05, name: 'ПОЛЗУН' }, claw: { h: 1.9, name: 'КОГТИ' }, rot: { h: 1.95, name: 'ГНИЛОЙ' },
-    brute: { h: 2.25, name: 'КАЧОК' }, spike: { h: 1.9, name: 'ШИПАСТЫЙ' }, hollow: { h: 1.8, name: 'ПУСТОЙ' }, toon: { h: 1.75, name: 'МУЛЬТЯШНЫЙ' },
-    tall: { h: 2.55, name: 'ДЛИННЫЙ' }, small: { h: 1.15, name: 'МАЛОЙ' }, gold: { h: 1.8, name: 'ЗОЛОТОЙ ГЛЕБ' }, shadow: { h: 2.0, name: 'ТЕНЕВОЙ БАДДИ' }
+    skel: { h: 1.85, name: _L('СКЕЛЕТ') }, crawl: { h: 1.05, name: _L('ПОЛЗУН') }, claw: { h: 1.9, name: _L('КОГТИ') }, rot: { h: 1.95, name: _L('ГНИЛОЙ') },
+    brute: { h: 2.25, name: _L('КАЧОК') }, spike: { h: 1.9, name: _L('ШИПАСТЫЙ') }, hollow: { h: 1.8, name: _L('ПУСТОЙ') }, toon: { h: 1.75, name: _L('МУЛЬТЯШНЫЙ') },
+    tall: { h: 2.55, name: _L('ДЛИННЫЙ') }, small: { h: 1.15, name: _L('МАЛОЙ') }, gold: { h: 1.8, name: _L('ЗОЛОТОЙ ГЛЕБ') }, shadow: { h: 2.0, name: _L('ТЕНЕВОЙ БАДДИ') }
   };
   // ---------------------------------------------------------------- Ползун: свой скелет. Он четвероногий, человеческий риг (n3Rigify) ему не подходит: ноги были без костей и скользили, руки висели.
   //   Кости лежат в пространстве модели (доли роста), без вложенности: тело — прямой кинематикой, лапы — IK к точкам на полу, поэтому стоящая лапа не едет.
@@ -20632,7 +20633,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   var N6_H = 90;   // час ночи 6 = час части 2
   var N6_SEGH = [0, 1, 2, 3, 4, 5];   // с какого часа идёт сегмент (решение автора): 12–1, 1–2, 2–3, 3–4, 4–5 — ночи 1–5, 5–6 — копии, 6–7 — «Кошмар» (без загрузки, n6d_nm.js)
   function n6Clock(h) { h = h == null ? N6_SEGH[n6.seg] : h; return h >= 7 ? '7 AM' : (h === 0 ? 12 : h) + ' AM'; }
-  __dv.n6LoadTitle = function () { return n6.ldTitle || 'НОЧЬ 6'; };
+  __dv.n6LoadTitle = function () { return n6.ldTitle || _L('НОЧЬ 6'); };
   function n6Snd(keys, v, pan) { keys = [].concat(keys); for (var i = 0; i < keys.length; i++) if (SND[keys[i]] && sndPlay(keys[i], v == null ? 1 : v, pan || 0)) return true; return false; }
   function n6Canvas() {
     if (n6.cv) return n6.cv;
@@ -20670,9 +20671,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   // ---------------------------------------------------------------- реплики (своё окно, шрифт игры)
   // реплики — то же окно, что в катсценах ночи 5 и дома Глеба (dlgOpen / dlgPaint): табличка с именем, текст по буквам, голос-блип
   // печатный звук у каждого свой: Назар — n6BlipNazar (пока нет файла — голос печати Глеба, ниже и мягче), Бадди — его же из ночи 5, поддельный Глеб — голос Глеба, севший
-  var N6_BLIP = { 'НАЗАР': function (k) { n5Blip('n6BlipNazar', k, 0.74, function () { tone(300 + (k * 37 % 5) * 20, 0.035, 'square', 0.028); }); }, 'БАДДИ': function (k) { N5_WHO.buddy.voice(k); },
-    'ГЛЕБ': function (k) { aptSnd('aptBlip', function () { tone(360 + (k * 37 % 5) * 20, 0.04, 'square', 0.03); }, 1, 0.8 + (k * 37 % 5) * 0.02); } };
-  function n6Who(w, c) { var W = w === 'ГЛЕБ' ? N5_WHO.gleb : null; return { name: w, col: c || (W ? W.col : '#ff5a50'), voice: w === 'ГЛЕБ' ? null : N6_BLIP[w.replace('ГОЛОС · ', '')] || N5_WHO.unk.voice }; }
+  var N6_BLIP = { [_L("НАЗАР")]: function (k) { n5Blip('n6BlipNazar', k, 0.74, function () { tone(300 + (k * 37 % 5) * 20, 0.035, 'square', 0.028); }); }, [_L("БАДДИ")]: function (k) { N5_WHO.buddy.voice(k); },
+    [_L("ГЛЕБ")]: function (k) { aptSnd('aptBlip', function () { tone(360 + (k * 37 % 5) * 20, 0.04, 'square', 0.03); }, 1, 0.8 + (k * 37 % 5) * 0.02); } };
+  function n6Who(w, c) { var W = w === _L('ГЛЕБ') ? N5_WHO.gleb : null; return { name: w, col: c || (W ? W.col : '#ff5a50'), voice: w === _L('ГЛЕБ') ? null : N6_BLIP[w.replace(_L('ГОЛОС · '), '')] || N5_WHO.unk.voice }; }
   // голос реплики: запись автора (ключ n6Ev…, список — docs/ОЗВУЧКА_НОЧЬ6.md). Нет записи — null, реплика идёт с печатным звуком
   function n6Vo(key) { n6VoOff(); if (!key || !SND[key]) return null; PHONE_REL[key] = 0.42; var h = phoneStream(key, false); if (h) n6.vo = h; return h; }
   function n6VoOff() { if (n6.vo) { phoneStreamStop(n6.vo); n6.vo = null; } }
@@ -20681,7 +20682,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   function n6Small() { return n6.ph === 'esc'; }   // побег: вместо окна на пол-экрана — строка внизу
   function n6Say(lines, cb) {   // цепочка реплик с разными говорящими; пока идёт — n6.dlg (Глеб стоит)
     var L = lines.slice(), i = 0, D = n6.dlg = { L: L, cb: cb };
-    (function next() { if (n6.dlg !== D) return; if (i >= L.length) { n6.dlg = null; if (cb) cb(); return; } var q = L[i++], W = n6Who(q.w || 'ГЛЕБ', q.c);
+    (function next() { if (n6.dlg !== D) return; if (i >= L.length) { n6.dlg = null; if (cb) cb(); return; } var q = L[i++], W = n6Who(q.w || _L('ГЛЕБ'), q.c);
       dlgOpen([q.t || q], next); var d = prologue.dlg; if (n6Small()) d.pages = n6SubPages(q.t || q); d.hold = 0; d.who = W.name; d.whoCol = W.col; d.voice = W.voice; d.n6 = true; n6VoFit(d, n6Vo(q.v)); })();
   }
   function n6DlgNext() { if (n6.dlg && prologue.dlg && prologue.dlg.n6) dlgAdvance(); }
@@ -20819,7 +20820,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   //   Сегмент = сама ночь k, запущенная без звонка и сразу переведённая на 5 AM: «максимум» — это её же числа последнего часа,
   //   своего ИИ нет (у каждой ночи свой режиссёр). Час = 90 с. Когда ночь доходит до 6 AM, вместо экрана победы — конец часа ночи 6.
   var N6_SEGK = ['retry', 'night2retry', 'night3retry', 'night4retry', 'night5retry'];
-  var N6_SEGN = ['ПЕРВАЯ СМЕНА', 'СТАРОЕ КРЫЛО', 'ХОЛОДНОЕ ЯДРО', 'ПАРОВОЙ ПОДВАЛ', 'ПАВИЛЬОН', 'ПОСЛЕДНИЙ ЧАС'];
+  var N6_SEGN = [_L('ПЕРВАЯ СМЕНА'), _L('СТАРОЕ КРЫЛО'), _L('ХОЛОДНОЕ ЯДРО'), _L('ПАРОВОЙ ПОДВАЛ'), _L('ПАВИЛЬОН'), _L('ПОСЛЕДНИЙ ЧАС')];
 
   // ПРОДОЛЖИТЬ в меню ведёт на чекпоинт сложной ночи, пока она не пройдена (n6act)
   function n6Ck(k) { save.n6act = true; save.n6ck = k; if (!save.n6prev) save.n6prev = n6.prevStage || save.stage; saveWrite(); }
@@ -20843,10 +20844,10 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (PL.on) { setTimeout(function () { if (n6.on) n6LoadOwn(what, title); }, 300); return; }
     if (what === 'lift' && n6Seamless()) { n6NewsOff(); n6.on = true; el.boot.classList.add('hidden'); N6_OWN.lift(); return; }   /* из часа — сразу в кабину: темнота конца часа и есть переход */
     n6NewsOff();
-    n6.ldTitle = title || (what === 'lift' ? 'НОЧЬ 6 · ЛИФТ' : what === 'last' ? 'НОЧЬ 6 · 5 AM' : what === 'esc' ? 'НОЧЬ 6 · 7 AM · ПОБЕГ' : 'НОЧЬ 6');
+    n6.ldTitle = title || (what === 'lift' ? _L('НОЧЬ 6 · ЛИФТ') : what === 'last' ? _L('НОЧЬ 6 · 5 AM') : what === 'esc' ? _L('НОЧЬ 6 · 7 AM · ПОБЕГ') : _L('НОЧЬ 6'));
     el.boot.classList.add('hidden');
-    plRun('n6', [{ label: 'ЗВУКИ', w: 0.3, wait: function () { return sndPending <= 0; }, prog: function () { return sndTotal ? 1 - sndPending / sndTotal : 1; } },
-      { label: 'СЦЕНА', w: 0.7, fn: function () { if (!renderer) initThree(); } }], function () { n6.on = true; n6.warm = true; el.boot.classList.add('hidden'); var f = N6_OWN[what]; if (f) f(); });
+    plRun('n6', [{ label: _L('ЗВУКИ'), w: 0.3, wait: function () { return sndPending <= 0; }, prog: function () { return sndTotal ? 1 - sndPending / sndTotal : 1; } },
+      { label: _L('СЦЕНА'), w: 0.7, fn: function () { if (!renderer) initThree(); } }], function () { n6.on = true; n6.warm = true; el.boot.classList.add('hidden'); var f = N6_OWN[what]; if (f) f(); });
   }
   var N6_OWN = {};
 
@@ -20856,7 +20857,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (PL.on) { setTimeout(function () { if (n6.on) n6SegLoad(seg); }, 300); return; }   // лоадер ещё не ушёл — подождать
     n6NewsOff();
     n6.seg = seg; n6.ph = 'load'; n6.clockH = N6_SEGH[seg]; save.n6seg = seg;   /* внутри ночи чекпоинтов нет */
-    n6.ldTitle = 'НОЧЬ 6 · ' + n6Clock(N6_SEGH[seg]) + ' · ' + N6_SEGN[seg];
+    n6.ldTitle = _L('НОЧЬ 6 · ') + n6Clock(N6_SEGH[seg]) + ' · ' + N6_SEGN[seg];
     n6OwnOff(); if (n6.cv) n6.cv.style.display = 'none'; n6.draw = null; n6.fade = n6.fadeTo = 0;
     if (seg >= 5) { n6LoadOwn('last'); return; }
     if (n6Seamless()) {   /* бесшовно: кабина уже потемнела — строим ночь под чёрной шторкой, греем шейдеры, открываем прямо у дверей лифта */
@@ -20866,8 +20867,8 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
         n6.fade = 1; n6.fadeTo = 1; n6Canvas().style.display = 'block';
         setTimeout(function () { if (n6.on && n6.seg === seg) { n6.fadeTo = 0; n6.fadeK = 2.2; } }, 260); }, 40);
       return; }
-    plRun('n6', [{ label: 'ЗВУКИ', w: 0.3, wait: function () { return sndPending <= 0; }, prog: function () { return sndTotal ? 1 - sndPending / sndTotal : 1; } },
-      { label: 'СЦЕНА', w: 0.7, fn: function () { if (!renderer) initThree(); } }], function () { el.boot.classList.add('hidden'); n6StartDirect(N6_SEGK[seg]); try { renderer.compile(scene, camera); } catch (e) {} });   /* полоска с «НОЧЬ 6 · …», а не с названием обычной ночи */
+    plRun('n6', [{ label: _L('ЗВУКИ'), w: 0.3, wait: function () { return sndPending <= 0; }, prog: function () { return sndTotal ? 1 - sndPending / sndTotal : 1; } },
+      { label: _L('СЦЕНА'), w: 0.7, fn: function () { if (!renderer) initThree(); } }], function () { el.boot.classList.add('hidden'); n6StartDirect(N6_SEGK[seg]); try { renderer.compile(scene, camera); } catch (e) {} });   /* полоска с «НОЧЬ 6 · …», а не с названием обычной ночи */
   }
   function n6StartDirect(kind) {   // то же, что делает startNightLoad после полоски, — без самой полоски
     try { escCleanup(); aptAmbStop(0.2); pcMusic('stop'); pcAmb(null); } catch (e) {}
@@ -20975,7 +20976,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   }
 
   // ---------------------------------------------------------------- лифт: поездка между часами (сцена своя, 6–9 с)
-  function n6LiftGo(seg, how) { if (how !== 'ride') n6.warm = false;   /* из дома и из меню — всегда через прелоадер; между часами — бесшовно */ n6.liftTo = seg; n6.liftHow = how; n6LoadOwn('lift', 'НОЧЬ 6 · ' + n6Clock(N6_SEGH[seg])); }
+  function n6LiftGo(seg, how) { if (how !== 'ride') n6.warm = false;   /* из дома и из меню — всегда через прелоадер; между часами — бесшовно */ n6.liftTo = seg; n6.liftHow = how; n6LoadOwn('lift', _L('НОЧЬ 6 · ') + n6Clock(N6_SEGH[seg])); }
   function n6CanvTex(w, h, fn) { var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.imageSmoothingEnabled = false; fn(x, w, h); var t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.userData = { c: c, x: x, fn: fn }; return t; }
   function n6Noise(x, w, h, base, amp, seed) { var r = seed || 1; for (var yy = 0; yy < h; yy += 2) for (var xx = 0; xx < w; xx += 2) { r = (r * 16807) % 2147483647; var v = base + ((r % 1000) / 1000 - 0.5) * amp; x.fillStyle = 'rgb(' + (v | 0) + ',' + ((v * 1.02) | 0) + ',' + ((v * 1.08) | 0) + ')'; x.fillRect(xx, yy, 2, 2); } }
   // кабина: старый офисный лифт — деревянные панели, металл, латунный поручень, ковролин-шашка, настоящее «зеркало» (за проёмом в стене стоит отражённая копия кабины) и коридор за дверями
@@ -21040,7 +21041,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     // табло над дверью, панель с кнопками на стойке, табличка
     L.ind = n6CanvTex(64, 24, function () {}); box(0.62, 0.27, 0.05, brass, 0, 2.3, Z1 - 0.02); pl(0.54, 0.2, new THREE.MeshBasicMaterial({ map: L.ind }), 0, 2.3, Z1 - 0.05, Math.PI);
     L.pan = n6CanvTex(40, 128, function () {}); box(0.34, 1.02, 0.04, brass, (DW + fw) / 2, 1.42, Z1 - 0.015); pl(0.3, 0.96, new THREE.MeshBasicMaterial({ map: L.pan, color: 0xd8d0c0 }), (DW + fw) / 2, 1.42, Z1 - 0.04, Math.PI);
-    var nT = n6CanvTex(40, 52, function (x, w, h) { x.fillStyle = '#d0c4a0'; x.fillRect(0, 0, w, h); x.fillStyle = '#8a2018'; x.fillRect(2, 2, w - 4, 10); var t = function (s, y, c) { var b = bmpText(s, 1, c); x.drawImage(b, (w - b.width) >> 1, y); }; t('ЛИФТ', 3, '#fff0d0'); t('320 КГ', 17, '#2a1c10'); t('4 ЧЕЛ', 27, '#2a1c10'); t('1 ГЛЕБ', 39, '#a02018'); });
+    var nT = n6CanvTex(40, 52, function (x, w, h) { x.fillStyle = '#d0c4a0'; x.fillRect(0, 0, w, h); x.fillStyle = '#8a2018'; x.fillRect(2, 2, w - 4, 10); var t = function (s, y, c) { var b = bmpText(s, 1, c); x.drawImage(b, (w - b.width) >> 1, y); }; t(_L('ЛИФТ'), 3, '#fff0d0'); t(_L('320 КГ'), 17, '#2a1c10'); t(_L('4 ЧЕЛ'), 27, '#2a1c10'); t(_L('1 ГЛЕБ'), 39, '#a02018'); });
     pl(0.3, 0.39, mat(0xffffff, { map: nT, emissive: 0xffffff, ei: 0.2, emap: nT }), -(DW + fw) / 2, 1.75, Z1 - 0.012, Math.PI);
     // Глеб и отражение: вторая кабина, вывернутая по X, видна только сквозь проём зеркала
     L.g = n6GlebBuild(); if (L.g) { L.g.position.set(-0.36, 0, 0.42); sc.add(L.g); }
@@ -21066,10 +21067,10 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     x.fillStyle = exitBlink ? '#ff4028' : '#481410'; x.fillRect(8, 108, 24, 12); x.fillStyle = exitBlink ? '#ffd0b0' : '#8a3028'; x.fillRect(8, 108, 24, 1); x.fillStyle = '#b8a888'; for (var k = 0; k < 5; k++) x.fillRect(7 + k * 6, 105, 1, 18); x.fillRect(6, 105, 27, 1); x.fillRect(6, 122, 27, 1);   // ВЫХОД за решёткой
     L.pan.needsUpdate = true; }
   // звонок Назара (запись автора). Время строк — по паузам в записи, секунды от начала
-  var N6_CALL = [[0.14, 0.75, 'Глеб.'], [1.0, 2.7, 'Не бойся, это я.'], [3.06, 5.6, 'Знаю. Я сам говорил не брать.'], [5.98, 7.6, 'Но тебе уже можно.'], [7.87, 9.4, 'Тебя уже удалили.'], [9.75, 12.5, 'Извини. Я не умею такое говорить.'], [12.94, 15.1, 'Короче. Ты в корзине.'], [15.44, 18.2, 'Сюда падает всё, что он стёр.'], [18.63, 20.8, 'Тут все пять твоих ночей.'], [21.05, 22.7, 'По часу на каждую.'],
-    [22.89, 25.8, 'И все, кто в них был, придут сразу.'], [26.25, 29.2, 'Правила те же. Ты их знаешь.'], [29.45, 30.75, 'Золотого нет.'], [31.0, 32.9, 'Вместо него — тень.'], [33.35, 35.4, 'С ней так же, как с ним.'], [35.9, 38.6, 'Час кончится — часы встанут.'], [39.1, 41.3, 'Все замрут. Кроме него.'], [41.55, 44.6, 'Иди в лифт и свети ему в морду.'],
-    [45.05, 47.3, 'После пяти камер не будет.'], [47.55, 50.1, 'Только ты, фонарик и вспышка.'], [50.54, 53.4, 'И там будут... ну, ты.'], [53.7, 54.8, 'Много тебя.'], [55.21, 57.3, 'На золотого себя не свети.'], [57.64, 59.95, 'Глеб. Он пишет Насте.'], [60.07, 63.0, 'С твоего телефона. Твоими словами.'], [63.32, 64.4, 'Она придёт.'], [64.72, 66.9, 'Голосом ты её не предупредишь.'], [67.3, 69.3, 'Голос у него тоже твой.'], [69.73, 71.0, 'Придумай что-нибудь.'],
-    [71.38, 72.45, 'И последнее.'], [72.51, 74.6, 'Я звоню один раз.'], [74.78, 78.45, 'Услышишь меня ещё раз этой ночью — это не я.'], [78.55, 80.0, 'О, ко мне приехали.'], [80.0, 82.85, '(ВЫХОДИ, БРАТАН, ТВОЙ ЭТАЖ)'], [82.93, 84.1, 'У меня нет лифта.'], [84.2, 86.4, 'Глеб, это у тебя.']];
+  var N6_CALL = [[0.14, 0.75, _L('Глеб.')], [1.0, 2.7, _L('Не бойся, это я.')], [3.06, 5.6, _L('Знаю. Я сам говорил не брать.')], [5.98, 7.6, _L('Но тебе уже можно.')], [7.87, 9.4, _L('Тебя уже удалили.')], [9.75, 12.5, _L('Извини. Я не умею такое говорить.')], [12.94, 15.1, _L('Короче. Ты в корзине.')], [15.44, 18.2, _L('Сюда падает всё, что он стёр.')], [18.63, 20.8, _L('Тут все пять твоих ночей.')], [21.05, 22.7, _L('По часу на каждую.')],
+    [22.89, 25.8, _L('И все, кто в них был, придут сразу.')], [26.25, 29.2, _L('Правила те же. Ты их знаешь.')], [29.45, 30.75, _L('Золотого нет.')], [31.0, 32.9, _L('Вместо него — тень.')], [33.35, 35.4, _L('С ней так же, как с ним.')], [35.9, 38.6, _L('Час кончится — часы встанут.')], [39.1, 41.3, _L('Все замрут. Кроме него.')], [41.55, 44.6, _L('Иди в лифт и свети ему в морду.')],
+    [45.05, 47.3, _L('После пяти камер не будет.')], [47.55, 50.1, _L('Только ты, фонарик и вспышка.')], [50.54, 53.4, _L('И там будут... ну, ты.')], [53.7, 54.8, _L('Много тебя.')], [55.21, 57.3, _L('На золотого себя не свети.')], [57.64, 59.95, _L('Глеб. Он пишет Насте.')], [60.07, 63.0, _L('С твоего телефона. Твоими словами.')], [63.32, 64.4, _L('Она придёт.')], [64.72, 66.9, _L('Голосом ты её не предупредишь.')], [67.3, 69.3, _L('Голос у него тоже твой.')], [69.73, 71.0, _L('Придумай что-нибудь.')],
+    [71.38, 72.45, _L('И последнее.')], [72.51, 74.6, _L('Я звоню один раз.')], [74.78, 78.45, _L('Услышишь меня ещё раз этой ночью — это не я.')], [78.55, 80.0, _L('О, ко мне приехали.')], [80.0, 82.85, _L('(ВЫХОДИ, БРАТАН, ТВОЙ ЭТАЖ)')], [82.93, 84.1, _L('У меня нет лифта.')], [84.2, 86.4, _L('Глеб, это у тебя.')]];
   function n6CallEnd(L) { var C = L.call; if (!C || C.hung) return; C.hung = C.t; C.sub = ''; if (C.ring) { phoneStreamStop(C.ring); C.ring = null; } if (C.au) phoneStreamStop(C.au); n6Snd(['phoneHang'], 0.7); }
   N6_OWN.lift = function () {
     var L = n6LiftBuild(); n6.L = L; n6.ph = 'lift'; n6.t = 0; n6DlgKill(); n6.keepCv = false;
@@ -21077,7 +21078,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (n6.liftHow === 'call') { n6.callWant = true; n6.liftHow = 'start'; }   n6.onKey = function (e) { if (n6.L === L && L.call && (e.code === 'KeyE' || e.code === 'Space')) n6CallEnd(L); };   /* 12 AM с ПРОДОЛЖИТЬ / из дома: звонок ждёт в офисе ночи 1 (n6zzzz_fix.js), в кабине тихо; трубку можно положить в любой момент, как в прошлых ночах */
     var to = n6.liftTo, from = n6.liftHow === 'ride' ? to - 1 : -1; L.to = to; L.gag = to;   // своя выходка у каждой поездки
     L.open = n6.liftHow === 'ride' ? 0 : 1; n6LiftInd(L, from < 0 ? '-' : String(from + 1)); n6LiftPan(L, to);
-    n6.draw = function (c) { if (L.sub && L.subT > 0) { if (L.subW) n6Txt(c, L.subW, 320, 284, 1, '#9fe0b0', true); n6Txt(c, L.sub, 320, 300, 2, '#d8e8ff', true); } if (L.call && L.call.sub) { n6Txt(c, 'ТЕЛЕФОН', 320, 270, 1, '#8fb8ff', true); n6Txt(c, L.call.sub, 320, 290, 2, '#d8e8ff', true); } };
+    n6.draw = function (c) { if (L.sub && L.subT > 0) { if (L.subW) n6Txt(c, L.subW, 320, 284, 1, '#9fe0b0', true); n6Txt(c, L.sub, 320, 300, 2, '#d8e8ff', true); } if (L.call && L.call.sub) { n6Txt(c, _L('ТЕЛЕФОН'), 320, 270, 1, '#8fb8ff', true); n6Txt(c, L.call.sub, 320, 290, 2, '#d8e8ff', true); } };
     n6LiftDoors(L, L.open); n6LiftGlow(L, L.open ? 0x7f95b8 : N6_LCOL[to] || 0xffdca0); n6LiftView(L, L.open ? 'home' : 's' + Math.min(5, to));
   };
   N6_PH.lift = function (dt) {
@@ -21109,11 +21110,11 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       if (g === 0 && L.sh) { L.sh.visible = true; L.shT = 0; n6Snd(['n6ShadowMirror', 'n5Whisper', 'phantomWhisper'], 0.7); }
       if (g === 2) { n6Snd(['n6RoofSteps', 'n2EscLiftClunk'], 0.9); L.roof = SND.n6RoofSteps ? 0 : 1.6; }
       if (g === 3) { L.dark = true; n6Snd(['n6LiftGlitch', 'phantomGlitch'], 0.7); }
-      if (g === 4) { n6Snd(['n5fMsg'], 0.7); n6Bark('СООБЩЕНИЕ', '#8fb8ff', '«ты где?»', 1.6, 'mute'); }
+      if (g === 4) { n6Snd(['n5fMsg'], 0.7); n6Bark(_L('СООБЩЕНИЕ'), '#8fb8ff', _L('«ты где?»'), 1.6, 'mute'); }
       if (g === 1) L.blink = 1;
       if (g === 5) { L.dark = true; L.roof = 1.2; n6Snd(['n6LiftGlitch'], 0.5); n6Snd(['n6FleshShift', 'squelch'], 0.6); setTimeout(function () { n6Snd(['n6Drip', 'n3EnvDrip'], 0.5); }, 700); } }
     if (L.sh && L.sh.visible) { L.shT += dt; n6ShadowMirror(L.sh, Math.min(1, L.shT / 2), dt); if (L.shT > 1.95 && !L.shK) { L.shK = 1; L.dark = true; n6Snd(['n6LiftGlitch', 'phantomGlitch'], 0.6); } if (L.shT > 2.1) { L.sh.visible = false; if (!save.n6shS) { save.n6shS = true; saveWrite(); L.shS = 0.01; } } }
-    if (L.shS) { L.shS += dt; if (L.shS > 0.35 && !L.shA) { L.shA = 1; n6Bark('ГЛЕБ', null, 'Бадди?..', 0.5); } if (L.shS > 1.2 && L.shA === 1) { L.shA = 2; n6Bark('ГЛЕБ', null, 'Нет. Это то, что от него осталось.', 2.0); } }   /* один раз за прохождение: после смерти не повторяет */   /* свет моргнул — и его нет */
+    if (L.shS) { L.shS += dt; if (L.shS > 0.35 && !L.shA) { L.shA = 1; n6Bark(_L('ГЛЕБ'), null, _L('Бадди?..'), 0.5); } if (L.shS > 1.2 && L.shA === 1) { L.shA = 2; n6Bark(_L('ГЛЕБ'), null, _L('Нет. Это то, что от него осталось.'), 2.0); } }   /* один раз за прохождение: после смерти не повторяет */   /* свет моргнул — и его нет */
     if (L.dark && t > 5.4) L.dark = false;
     if (L.roof > 0) { L.roof -= dt; if (Math.random() < dt * 5) n6Snd(['n2EscLiftClunk'], 0.25); }
     if (L.blink) n6LiftPan(L, Math.min(5, L.to), Math.floor(t * 6) % 2 === 0 && t < 6);
@@ -21448,7 +21449,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       locker: m(32, 64, function (x, w, h) { px(x, '#5a6a66', 0, 0, w, h); px(x, 'rgba(0,0,0,0.6)', 0, 0, w, 1); px(x, 'rgba(0,0,0,0.6)', 0, 0, 1, h); px(x, 'rgba(0,0,0,0.6)', w - 1, 0, 1, h); for (var i = 0; i < 4; i++) { px(x, '#1a2220', 8, 7 + i * 3, 16, 1); px(x, '#1a2220', 8, 50 + i * 3, 16, 1); } px(x, '#b0b4b0', 25, 31, 3, 6); px(x, '#c8c0a0', 11, 22, 10, 5); px(x, 'rgba(110,60,26,0.6)', 3, 56, 4, 7); px(x, 'rgba(110,60,26,0.5)', 22, 2, 7, 3); }),
       drawers: m(32, 64, function (x, w, h) { px(x, '#6e7468', 0, 0, w, h); for (var i = 0; i < 4; i++) { px(x, 'rgba(0,0,0,0.65)', 0, i * 16, w, 1); px(x, 'rgba(255,255,255,0.12)', 1, i * 16 + 1, w - 2, 1); px(x, '#c0c4c0', 11, i * 16 + 10, 10, 2); px(x, '#d8d0b8', 11, i * 16 + 4, 10, 4); } }),
       rack: m(32, 64, function (x, w, h) { px(x, '#121418', 0, 0, w, h); for (var i = 0; i < 10; i++) { px(x, i % 3 ? '#2a2e34' : '#1c1f24', 2, 2 + i * 6, w - 4, 5); for (var k = 0; k < 6; k++) px(x, '#0a0b0d', 12 + k * 3, 4 + i * 6, 2, 1); } }), rackL: mat(0xffffff, { emissive: 0x30ff60, ei: 0.9 }), rackR: mat(0xffffff, { emissive: 0xff5020, ei: 0.9 }),
-      vend: m(48, 96, function (x, w, h) { px(x, '#7a1c20', 0, 0, w, h); px(x, '#0c1014', 4, 14, 28, 62); var r = n6Rnd(3), c = ['#d04030', '#40a0d0', '#d8b040', '#50b060', '#d0d0d0']; for (var y = 0; y < 5; y++) { px(x, '#39424a', 4, 25 + y * 12, 28, 1); for (var i = 0; i < 5; i++) if (r() < 0.72) px(x, c[r() * 5 | 0], 6 + i * 5, 17 + y * 12, 4, 8); } px(x, '#202428', 35, 18, 10, 26); px(x, '#50c070', 37, 20, 6, 3); for (i = 0; i < 9; i++) px(x, '#9aa0a4', 37 + (i % 3) * 2, 26 + (i / 3 | 0) * 3, 1, 2); px(x, '#08080a', 8, 80, 22, 9); txt(x, 'ЕДА', 1, '#f0e0c0', 24, 4); }, {}),
+      vend: m(48, 96, function (x, w, h) { px(x, '#7a1c20', 0, 0, w, h); px(x, '#0c1014', 4, 14, 28, 62); var r = n6Rnd(3), c = ['#d04030', '#40a0d0', '#d8b040', '#50b060', '#d0d0d0']; for (var y = 0; y < 5; y++) { px(x, '#39424a', 4, 25 + y * 12, 28, 1); for (var i = 0; i < 5; i++) if (r() < 0.72) px(x, c[r() * 5 | 0], 6 + i * 5, 17 + y * 12, 4, 8); } px(x, '#202428', 35, 18, 10, 26); px(x, '#50c070', 37, 20, 6, 3); for (i = 0; i < 9; i++) px(x, '#9aa0a4', 37 + (i % 3) * 2, 26 + (i / 3 | 0) * 3, 1, 2); px(x, '#08080a', 8, 80, 22, 9); txt(x, _L('ЕДА'), 1, '#f0e0c0', 24, 4); }, {}),
       cork: m(64, 40, function (x, w, h) { px(x, '#54341e', 0, 0, w, h); var r = n6Rnd(14); for (var y = 2; y < h - 2; y += 2) for (var i = 2; i < w - 2; i += 2) { var v = r() * 26; px(x, 'rgb(' + (150 + v | 0) + ',' + (108 + v | 0) + ',' + (66 + v * 0.6 | 0) + ')', i, y, 2, 2); } var N = [[6, 5, 12, 9, '#e0dcc8'], [23, 4, 9, 12, '#d8c868'], [38, 6, 14, 10, '#e0dcc8'], [8, 20, 10, 13, '#c8d0d8'], [25, 22, 13, 9, '#e0dcc8'], [45, 22, 11, 12, '#d89880']]; N.forEach(function (n, j) { px(x, n[4], n[0], n[1], n[2], n[3]); for (var k = 2; k < n[3] - 1; k += 2) px(x, 'rgba(30,30,40,0.6)', n[0] + 1, n[1] + k, n[2] - 3 - (k * 3 + j) % 4, 1); }); x.strokeStyle = '#c02020'; x.beginPath(); x.moveTo(12, 5); x.lineTo(27, 4); x.lineTo(45, 6); x.lineTo(31, 22); x.lineTo(12, 20); x.lineTo(50, 22); x.stroke(); N.forEach(function (n) { px(x, '#ff3020', n[0] + (n[2] >> 1), n[1], 2, 2); }); }),
       rug: m(64, 48, function (x, w, h) { px(x, '#4a2420', 0, 0, w, h); px(x, '#8a6a40', 2, 2, w - 4, 1); px(x, '#8a6a40', 2, h - 3, w - 4, 1); px(x, '#8a6a40', 2, 2, 1, h - 4); px(x, '#8a6a40', w - 3, 2, 1, h - 4); for (var i = 0; i < 6; i++) { px(x, '#6a3a2c', 8 + i * 9, 10, 5, h - 20); px(x, '#8a6a40', 10 + i * 9, 20, 1, 8); } var r = n6Rnd(6); for (i = 0; i < 160; i++) px(x, 'rgba(0,0,0,0.22)', r() * w | 0, r() * h | 0, 2, 1); }),
       micro: m(32, 16, function (x) { px(x, '#24262a', 0, 0, 32, 16); px(x, '#0a0c10', 2, 2, 19, 12); px(x, 'rgba(255,255,255,0.12)', 4, 3, 3, 10); px(x, '#50c070', 24, 3, 6, 3); for (var i = 0; i < 6; i++) px(x, '#787c80', 24 + (i % 3) * 2, 8 + (i / 3 | 0) * 3, 1, 2); }),
@@ -21461,7 +21462,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     };
     D.vend.emissive.setHex(0xffffff); D.vend.emissiveMap = D.vend.map; D.vend.emissiveIntensity = 0.42; D.rug.polygonOffset = true; D.rug.polygonOffsetFactor = -1; D.rug.polygonOffsetUnits = -1;
     var plate = function (bg, fg, L, w, h) { return m(w || 48, h || 64, function (x, W, H) { px(x, bg, 0, 0, W, H); px(x, 'rgba(0,0,0,0.25)', 0, 0, W, 2); L.forEach(function (s, i) { txt(x, s, 1, fg, W >> 1, 10 + i * 11); }); for (var k = 0; k < 30; k++) px(x, 'rgba(0,0,0,0.15)', (k * 17) % W, (k * 29) % H, 2, 1); }); };
-    D.post = [plate('#c8b878', '#401010', ['НЕ', 'ВЫХОДИТЬ', 'ДО', '7:00']), plate('#8aa0b0', '#101820', ['СМЕНА', 'НОЧНАЯ', '00-07']), plate('#2a6a3a', '#e0ffe0', ['ВЫХОД', '→']), plate('#b0a090', '#300808', ['ТЫ', 'УЖЕ', 'БЫЛ', 'ЗДЕСЬ'])]; D.num = {};
+    D.post = [plate('#c8b878', '#401010', [_L('НЕ'), _L('ВЫХОДИТЬ'), _L('ДО'), '7:00']), plate('#8aa0b0', '#101820', [_L('СМЕНА'), _L('НОЧНАЯ'), '00-07']), plate('#2a6a3a', '#e0ffe0', [_L('ВЫХОД'), '→']), plate('#b0a090', '#300808', [_L('ТЫ'), _L('УЖЕ'), _L('БЫЛ'), _L('ЗДЕСЬ')])]; D.num = {};
     var lay = function (m, f, u) { m.polygonOffset = true; m.polygonOffsetFactor = f; m.polygonOffsetUnits = u; }; ['locker', 'drawers', 'rack', 'vend', 'cork', 'micro', 'fuse', 'door', 'clock', 'books', 'pud', 'rug'].forEach(function (k) { lay(D[k], -1, -4); }); D.post.forEach(function (m) { lay(m, -1, -4); }); lay(D.paperF = mat(0xd2cdbb, { emissive: 0x202020, ei: 0.2 }), -2, -8);
     return (N6_DM = D);
   }
@@ -21639,7 +21640,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     G.pool = [1, 2, 3].map(function (sd) { return dec(48, 48, function (x) { var r = n6Rnd(sd * 331), L = []; for (var i = 0; i < 7; i++) L.push([24 + (r() - 0.5) * 22, 24 + (r() - 0.5) * 22, 4 + r() * 8]); for (var y = 0; y < 48; y++) for (var a = 0; a < 48; a++) { var f = 0; L.forEach(function (q) { f += q[2] * q[2] / (Math.pow(a - q[0], 2) + Math.pow(y - q[1], 2) + 1); }); var an = Math.atan2(y - 24, a - 24); f *= Math.max(0, 1.35 + 0.28 * Math.sin(an * 3 + sd * 2) + 0.2 * Math.sin(an * 5 + sd) + 0.1 * Math.sin(an * 11) - Math.hypot(a - 24, y - 24) / 16); if (f > 1.15) { x.fillStyle = f < 1.6 ? '#2a0306' : Math.hypot(a - 17, (y - 17) * 2) < 4 ? '#8a1a20' : f > 5 ? '#4c060b' : '#40050a'; x.fillRect(a, y, 1, 1); } } for (i = 0; i < 18; i++) { x.fillStyle = '#4a060a'; x.fillRect(r() * 46 | 0, r() * 46 | 0, 1 + r() * 2 | 0, 1 + r() * 2 | 0); } }); });
     G.run = [1, 2].map(function (sd) { return dec(48, 64, function (x) { var r = n6Rnd(sd * 77); for (var i = 0; i < 13; i++) { var a = 2 + i * 3.4 | 0, l = 12 + r() * 46 | 0, w = 1 + r() * 3 | 0; x.fillStyle = i % 2 ? '#5e080e' : '#48060a'; x.fillRect(a, 0, w, l); x.fillRect(a - 1, l - 2, w + 2, 3); } x.fillStyle = '#5e080e'; x.fillRect(0, 0, 48, 5); }); });
     G.pool.forEach(function (m) { m.polygonOffsetFactor = -3; }); G.hand = dec(32, 32, function (x) { x.fillStyle = '#6e0a10'; x.fillRect(10, 14, 12, 11); [[9, 5, 10], [13, 2, 13], [17, 3, 12], [21, 7, 9]].forEach(function (f) { x.fillRect(f[0], f[1], 2, f[2]); }); x.fillRect(5, 15, 5, 2); x.fillRect(4, 12, 2, 4); x.fillRect(12, 25, 1, 7); x.fillRect(17, 25, 2, 5); x.clearRect(13, 18, 4, 3); });
-    G.word = ['БЕГИ', 'НЕ УЙДЁШЬ', 'СМОТРИ НА МЕНЯ', 'МЫ ВНУТРИ'].map(function (s, j) { return dec(128, 48, function (x) { var b = bmpText(s, 2, '#e8d4ae'), k = Math.min(1.7, 120 / b.width); x.save(); x.translate(64, 16); x.rotate((j % 2 ? 1 : -1) * 0.05); x.drawImage(b, -b.width * k / 2, -b.height * k / 2, b.width * k, b.height * k); x.restore(); var r = n6Rnd(j * 50 + 9); for (var i = 0; i < 16; i++) { var a = 12 + r() * 104 | 0; x.fillStyle = '#8a1018'; x.fillRect(a, 20, 1 + (i % 2), 4 + r() * 22 | 0); } }); });
+    G.word = [_L('БЕГИ'), _L('НЕ УЙДЁШЬ'), _L('СМОТРИ НА МЕНЯ'), _L('МЫ ВНУТРИ')].map(function (s, j) { return dec(128, 48, function (x) { var b = bmpText(s, 2, '#e8d4ae'), k = Math.min(1.7, 120 / b.width); x.save(); x.translate(64, 16); x.rotate((j % 2 ? 1 : -1) * 0.05); x.drawImage(b, -b.width * k / 2, -b.height * k / 2, b.width * k, b.height * k); x.restore(); var r = n6Rnd(j * 50 + 9); for (var i = 0; i < 16; i++) { var a = 12 + r() * 104 | 0; x.fillStyle = '#8a1018'; x.fillRect(a, 20, 1 + (i % 2), 4 + r() * 22 | 0); } }); });
     G.foot = dec(16, 32, function (x) { x.fillStyle = '#5e080e'; x.fillRect(4, 2, 8, 14); x.fillRect(3, 5, 10, 8); x.fillRect(5, 16, 6, 4); x.fillRect(4, 21, 8, 9); x.clearRect(5, 8, 6, 1); x.clearRect(5, 12, 6, 1); x.clearRect(6, 25, 4, 1); }); G.foot.polygonOffsetFactor = -4; G.pus = mat(0xffffff, { map: n6CanvTex(32, 32, function (x) { var r = n6Rnd(71), L = ['#e6dca0', '#c9b060', '#a87a3c', '#96402c', '#7a1a1e', '#5c0e16']; for (var y = 0; y < 32; y++) for (var i = 0; i < 32; i += 2) { x.fillStyle = L[Math.max(0, Math.min(5, (y + r() * 3 - 1) / 3.2 | 0))]; x.fillRect(i, y, 2, 1); } for (i = 0; i < 7; i++) { x.fillStyle = 'rgba(90,8,18,0.7)'; x.fillRect(r() * 32 | 0, 6, 1, 10); } x.fillStyle = '#fffbe0'; x.fillRect(4, 3, 5, 2); }), emissive: 0x200804, ei: 0.5 }); G.pus.flatShading = false;
     // ---- формы: список [геометрия, x, y, z, rx, ry, rz, sx, sy, sz] -> одна сетка
     var P2 = Math.PI / 2, i, t = new THREE.Object3D(), gm = function (L) { return n6Merge(L.map(function (q) { t.position.set(q[1] || 0, q[2] || 0, q[3] || 0); t.rotation.set(q[4] || 0, q[5] || 0, q[6] || 0); t.scale.set(q[7] || 1, q[8] || 1, q[9] || 1); t.updateMatrix(); var g = q[0].index ? q[0].toNonIndexed() : q[0].clone(); g.applyMatrix4(t.matrix); return g; })); };
@@ -21876,7 +21877,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     R.gBlob = n2BlobMake(0.5); n6LastReset(R); if (mode !== 'esc') n6GoreWarm(R);
     n2.cv.style.display = 'block'; n6.ph = mode === 'esc' ? 'esc' : 'last'; n6.clockH = mode === 'esc' ? 7 : 5; n6.t = 0; if (mode !== 'esc') { Object.keys(N6_NM).forEach(function (k) { n6Model(k); }); if (n6.nmSkip) R.t = N6_H; }   /* кошмары — греем текстуры заранее */ n6.nmSkip = false;
     if (n6.amb) pcFade(n6.amb, 0.3); n6.amb = n2AmbLoop(mode === 'esc' && SND.n6EscAmb ? 'n6EscAmb' : SND.n6RingAmb ? 'n6RingAmb' : 'n5Amb', 0.6, 2.0); if (n6.hum) pcFade(n6.hum, 0.3); n6.hum = n2AmbLoop(SND.n6RingHum ? 'n6RingHum' : 'n2Hum', 0.16, 1.0);
-    n6LiftScreen(R, mode === 'esc' ? 'НУЖЕН ПАРОЛЬ' : 'ЗАКРЫТО');
+    n6LiftScreen(R, mode === 'esc' ? _L('НУЖЕН ПАРОЛЬ') : _L('ЗАКРЫТО'));
     if (mode === 'esc' && N6_OWN.escIn) N6_OWN.escIn(R);
     save.n6seg = 5; saveWrite();
   }
@@ -21892,7 +21893,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     el.btnWinMenu.addEventListener('click', function (e) { if (!n6.on) return; e.stopImmediatePropagation(); if (!n6.win7 || PL.on) return; sfx.button(); el.win.classList.add('hidden'); n6.win7 = false; n6.noteCk = false; n6LoadOwn('esc'); }, true);
   }, 0);
   setTimeout(function () {   // смерть в побеге: кнопка «С ЧЕКПОИНТА», как в побегах прошлых ночей
-    var se = showEnd; showEnd = function (kind) { var r = se.apply(this, arguments); if (kind === 'over' && n6.on && (n6.ph === 'esc' || n6.ph === 'escDead') && /^(esc|note|lift)$/.test(save.n6ck)) { END_BTNS.over[0].label = 'С ЧЕКПОИНТА'; if (el.btnRetry) el.btnRetry.textContent = 'С ЧЕКПОИНТА \u2197'; endLayout(); } return r; };
+    var se = showEnd; showEnd = function (kind) { var r = se.apply(this, arguments); if (kind === 'over' && n6.on && (n6.ph === 'esc' || n6.ph === 'escDead') && /^(esc|note|lift)$/.test(save.n6ck)) { END_BTNS.over[0].label = _L('С ЧЕКПОИНТА'); if (el.btnRetry) el.btnRetry.textContent = _L('С ЧЕКПОИНТА \u2197'); endLayout(); } return r; };
   }, 0);
   __dv.n6Win7 = function () { n6.on = true; n6.prevStage = n6.prevStage || save.stage; n6Win7(); return '7 AM'; };
   function n6RingOff() {
@@ -21910,7 +21911,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var u0 = n2Cleanup; n2Cleanup = function () { if (n2.on && n2.n6) n6RingOff(); return u0(); };
     var s0 = startScare; startScare = function (kind) { if (kind.indexOf('n6') === 0) return n6StartScare(kind.slice(2));
       if (n6.on && n6.shadows && n6.shadows.length && (kind === 'q' || kind === 'n4gold')) {   /* в сегментах на месте Золотого — Теневой: и скример его */
-        var r = n6StartScare('shadow'); setTimeout(function () { if (state.scare) { state.scare.who = 'ТЕНЕВОЙ БАДДИ'; state.scare.reason = N6_REASON.shadow || state.scare.reason; } }, 0); return r; }
+        var r = n6StartScare('shadow'); setTimeout(function () { if (state.scare) { state.scare.who = _L('ТЕНЕВОЙ БАДДИ'); state.scare.reason = N6_REASON.shadow || state.scare.reason; } }, 0); return r; }
       return s0(kind); };
   }, 0);
   function n6LiftScreen(R, s, col) { var x = R.liftScrT.userData.x; x.fillStyle = '#100404'; x.fillRect(0, 0, 64, 16); var b = bmpText(s, 1, col || '#ff4030'); x.drawImage(b, (64 - b.width) >> 1, (16 - b.height) >> 1); R.liftScrT.needsUpdate = true; }
@@ -21954,9 +21955,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     tall: { sp: 1.6, snd: ['n6StepTall', 'n4StairStep', 'n4Step'], sv: 0.45 }, small: { sp: 2.0, snd: ['n6StepSmall', 'n2ClingStep', 'n2TeaStep'], sv: 0.4 },
     gold: { sp: 0.9, snd: ['n6GoldHum', 'n5GoldStep'], sv: 0.55 }
   };
-  var N6_REASON = { skel: 'одна вспышка — и он рассыпается', crawl: 'луч его не берёт — только вспышка', claw: 'вспышка — до прыжка', rot: 'держи луч, пока не отступит',
-    brute: 'свет его не держит — уйди с его линии', spike: 'не держи луч — только короткая вспышка', hollow: 'это были не твои шаги', toon: 'заткни его вспышкой, пока не позвал',
-    tall: 'не подходи к углу — свети в лицо', small: 'настоящий — тот, у кого есть тень', gold: 'на него нельзя светить', shadow: 'не свети на него и не смотри' };
+  var N6_REASON = { skel: _L('одна вспышка — и он рассыпается'), crawl: _L('луч его не берёт — только вспышка'), claw: _L('вспышка — до прыжка'), rot: _L('держи луч, пока не отступит'),
+    brute: _L('свет его не держит — уйди с его линии'), spike: _L('не держи луч — только короткая вспышка'), hollow: _L('это были не твои шаги'), toon: _L('заткни его вспышкой, пока не позвал'),
+    tall: _L('не подходи к углу — свети в лицо'), small: _L('настоящий — тот, у кого есть тень'), gold: _L('на него нельзя светить'), shadow: _L('не свети на него и не смотри') };
   function n6CopyMake(R, k, mir) {
     var m = n6Model(k); if (!m) return null; R.root.add(m);
     if (k === 'gold') m.traverse(function (o) { if (o.isMesh) { o.material = o.material.clone(); o.material.emissive = new THREE.Color(0x6a4a10); o.material.emissiveIntensity = 0.55; } });
@@ -22202,7 +22203,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   // клавиша на экране: подпись, картинка
   function n6KeyCap(c, x, y, s, on) { c.fillStyle = '#000'; c.fillRect(x, y, 20, 20); c.fillStyle = on ? '#e8e0c8' : '#5c5850'; c.fillRect(x + 1, y + 1, 18, 16); c.fillStyle = on ? '#98907c' : '#38352f'; c.fillRect(x + 1, y + 16, 18, 3); n6Txt(c, s, x + 5, y + 2, 2, on ? '#ffffff' : '#a09a8c'); }
   function n6HudKeys(c, R, x0, BW) {   // F — вспышка (полоска — перезарядка), R — батарейка из кармана. Просьба автора: без них о клавишах не узнать
-    var ok = state.batt >= 8, rd = R.flashCd <= 0 && ok; hudBox(x0, 98, BW, 30, c); n6KeyCap(c, x0 + 6, 103, 'F', rd); n6Txt(c, 'ВСПЫШКА', x0 + 34, 105, 2, rd ? '#f0e4c0' : '#807868');
+    var ok = state.batt >= 8, rd = R.flashCd <= 0 && ok; hudBox(x0, 98, BW, 30, c); n6KeyCap(c, x0 + 6, 103, 'F', rd); n6Txt(c, _L('ВСПЫШКА'), x0 + 34, 105, 2, rd ? '#f0e4c0' : '#807868');
     var k = ok ? 1 - R.flashCd / 1.2 : 0; c.fillStyle = '#000'; c.fillRect(x0 + 34, 121, BW - 42, 3); c.fillStyle = rd ? '#fff0b0' : '#a08850'; c.fillRect(x0 + 34, 121, Math.round((BW - 42) * k), 3);
     if (R.pocket > 0) { var need = state.batt < 99, hot = state.batt < 35 && Math.floor(R.t * 3) % 2; hudBox(x0, 132, BW, 30, c); n6KeyCap(c, x0 + 6, 137, 'R', need); for (var i = 0; i < R.pocket; i++) { var bx = x0 + 36 + i * 16; c.fillStyle = hot || R.pkFl > 0 ? '#b0ffb8' : '#40c050'; c.fillRect(bx, 141, 9, 14); c.fillStyle = '#c0c0c0'; c.fillRect(bx + 2, 138, 5, 3); } n6Txt(c, '+35%', x0 + BW - 54, 140, 2, need ? '#c0f0c0' : '#708070'); }
   }
@@ -22219,8 +22220,8 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       n6SideHud(c, R, W, H);   /* как в побеге: просьба автора — один стиль у сегментов */
     } if (0) {
       var BW = 168, x0 = W - 10 - BW, lo = state.batt < 20;
-      hudBar(x0, 6, R.docked ? 'ЗАРЯДКА' : 'ФОНАРИК', state.batt / 100, Math.round(state.batt) + '%', R.docked ? '#38c060' : lo ? (Math.floor(R.t * 4) % 2 ? '#c03040' : '#601020') : '#4080d0', R.docked ? '#90f0a8' : lo ? '#ff7080' : '#80b8ff', c, BW);
-      hudBar(x0, 52, 'СТАМИНА', state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c, BW);
+      hudBar(x0, 6, R.docked ? _L('ЗАРЯДКА') : _L('ФОНАРИК'), state.batt / 100, Math.round(state.batt) + '%', R.docked ? '#38c060' : lo ? (Math.floor(R.t * 4) % 2 ? '#c03040' : '#601020') : '#4080d0', R.docked ? '#90f0a8' : lo ? '#ff7080' : '#80b8ff', c, BW);
+      hudBar(x0, 52, _L('СТАМИНА'), state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c, BW);
       n6HudKeys(c, R, x0, BW);
     }
     }
@@ -22245,7 +22246,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (D.who === 'crawl') n6CrawlAnim({ m: m }, dt, 'die'); else n6Anim({ k: D.who, m: m, st: 'die' }, dt, 'die'); n6FacePos(m, _n6h);
     var fwd = new THREE.Vector3(Math.sin(m.rotation.y), 0, Math.cos(m.rotation.y)), k = Math.min(1, D.t / 0.3), big = !!N6_FACE[D.who], dist = 2.2 - (big ? 0.85 : 1.3) * k * k; if (big) playerRoot.visible = D.t > 0.45;   /* камера у морды кошмара — Глеб её не загораживает; к скримеру он снова на месте */
     camera.fov = 60 - 18 * k; camera.updateProjectionMatrix(); camera.position.set(_n6h.x + fwd.x * dist + (Math.random() - 0.5) * 0.15 * k, _n6h.y - 0.05 + (Math.random() - 0.5) * 0.12 * k, _n6h.z + fwd.z * dist); camera.lookAt(_n6h.x, _n6h.y - 0.05, _n6h.z);
-    if (D.t > 0.45) { D.sc = true; state.hour = 6; startScare('n6' + D.who); if (state.scare) { state.scare.who = D.who === 'shadow' ? 'ТЕНЕВОЙ БАДДИ' : (N6_COPIES[D.who] || {}).name || 'КОПИЯ'; state.scare.reason = N6_REASON[D.who] || ''; } n6.ph = n6.ph === 'esc' ? 'escDead' : 'lastDead'; }
+    if (D.t > 0.45) { D.sc = true; state.hour = 6; startScare('n6' + D.who); if (state.scare) { state.scare.who = D.who === 'shadow' ? _L('ТЕНЕВОЙ БАДДИ') : (N6_COPIES[D.who] || {}).name || _L('КОПИЯ'); state.scare.reason = N6_REASON[D.who] || ''; } n6.ph = n6.ph === 'esc' ? 'escDead' : 'lastDead'; }
   }
   function n6StartScare(k) {   // как startScare: та же сцена скримера, помехи, крик — но лицо и поза — сама модель копии
     initScare(); while (scareScene.children.length > 3) scareScene.remove(scareScene.children[scareScene.children.length - 1]);
@@ -22314,17 +22315,17 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   };
   __dv.n6Last = function () { n6.on = true; n6.prevStage = n6.prevStage || save.stage; n6LoadOwn('last'); return '5 AM'; };
   __dv.n6LastSkip = function (t) { if (n6.R) n6.R.t = t; return t; };
-  __dv.n6Spawn = function (k) { var R = n6.R; if (!R) return 'нет'; var E = n6CopySpawn(R, k); return E ? k + ' ' + E.x.toFixed(1) + ',' + E.z.toFixed(1) : 'нет места'; };
+  __dv.n6Spawn = function (k) { var R = n6.R; if (!R) return 'нет'; var E = n6CopySpawn(R, k); return E ? k + ' ' + E.x.toFixed(1) + ',' + E.z.toFixed(1) : _L('нет места'); };
   __dv.n6Aim = function (x, z) { if (n6.R) n6.R.aimDbg = x == null ? null : [x, z]; return 'ok'; };
   // ===== НОЧЬ 6: 6–7 AM «КОШМАР» — то же кольцо и тот же офис, без загрузки: в 6 AM копии разбегаются, из стен лезет мясо с глазами,
   //   и за Глебом ходят трое (модели автора): Кошмарный Глеб, Кошмарный Бадди, Кошмарный Воук с двумя миньонами.
   //   Глеб — прыгун: луч ему всё равно, вспышка берёт ТОЛЬКО в приседе перед прыжком (и пока он встаёт после); вспышка не вовремя злит.
   //   Бадди — горит в луче: держать, пока не сгорит до конца; бросил раньше — срывается на бег.
   //   Воук — слеп. Отцепляет от спины двух миньонов, они рыщут и орут, увидев Глеба, — Воук бежит на крик. Ослеплённый миньон убегает обратно на спину. Ещё Воук слышит бег и щелчок вспышки.
-  N6_COPIES.ngleb = { h: 2.0, name: 'КОШМАРНЫЙ ГЛЕБ' }; N6_COPIES.nbad = { h: 2.2, name: 'КОШМАРНЫЙ БАДДИ' }; N6_COPIES.nvok = { h: 2.6, name: 'КОШМАРНЫЙ ВОУК' };
-  N6_COPIES.nmin1 = { h: 1.15, name: 'МИНЬОН' }; N6_COPIES.nmin2 = { h: 1.15, name: 'МИНЬОН' };
+  N6_COPIES.ngleb = { h: 2.0, name: _L('КОШМАРНЫЙ ГЛЕБ') }; N6_COPIES.nbad = { h: 2.2, name: _L('КОШМАРНЫЙ БАДДИ') }; N6_COPIES.nvok = { h: 2.6, name: _L('КОШМАРНЫЙ ВОУК') };
+  N6_COPIES.nmin1 = { h: 1.15, name: _L('МИНЬОН') }; N6_COPIES.nmin2 = { h: 1.15, name: _L('МИНЬОН') };
   N6_HEADMAX.ngleb = 0.35; N6_HEADMAX.nbad = 0.35; N6_HEADMAX.nvok = 0.4;
-  N6_REASON.ngleb = 'вспышка — когда он присел перед прыжком'; N6_REASON.nbad = 'держи луч, пока он не сгорит до конца'; N6_REASON.nvok = 'он слеп — гаси тех, кто смотрит за него';
+  N6_REASON.ngleb = _L('вспышка — когда он присел перед прыжком'); N6_REASON.nbad = _L('держи луч, пока он не сгорит до конца'); N6_REASON.nvok = _L('он слеп — гаси тех, кто смотрит за него');
   var N6_NM = {   // sp — обычный шаг (Глеб: шаг 1.7, бег 2.9)
     ngleb: { sp: 1.75, snd: ['n6NmGlebStep', 'n6StepClaw', 'n4TeaninScrape'], sv: 0.6 }, nbad: { sp: 2.0, snd: ['n6NmBadStep', 'n6StepBrute', 'n3MogzStep'], sv: 0.7 },
     nvok: { sp: 1.15, snd: ['n6NmVokStep', 'n6StepTall', 'n4StairStep'], sv: 0.8 }, nmin1: { sp: 2.4, snd: ['n6NmMinStep', 'n6StepSmall', 'n2TeaStep'], sv: 0.4 }, nmin2: { sp: 2.4, snd: ['n6NmMinStep', 'n6StepSmall', 'n2TeaStep'], sv: 0.4 }
@@ -22601,13 +22602,14 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   var N6_KB = { KeyQ: 'Й', KeyW: 'Ц', KeyE: 'У', KeyR: 'К', KeyT: 'Е', KeyY: 'Н', KeyU: 'Г', KeyI: 'Ш', KeyO: 'Щ', KeyP: 'З', BracketLeft: 'Х', BracketRight: 'Ъ',
     KeyA: 'Ф', KeyS: 'Ы', KeyD: 'В', KeyF: 'А', KeyG: 'П', KeyH: 'Р', KeyJ: 'О', KeyK: 'Л', KeyL: 'Д', Semicolon: 'Ж', Quote: 'Э',
     KeyZ: 'Я', KeyX: 'Ч', KeyC: 'С', KeyV: 'М', KeyB: 'И', KeyN: 'Т', KeyM: 'Ь', Comma: 'Б', Period: 'Ю', Backquote: 'Ё', Space: ' ' };
+  if (BHL.en) { N6_KB = { Space: ' ' }; 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function (q) { N6_KB['Key' + q] = q; }); }
   var N6_VOICE = [   // голос называет разные пароли разными голосами; [кто, цвет, реплика, пароль, бормотание, запись автора]
-    ['НАЗАР', '#9fd0ff', 'Глеб, это я, Назар. Пароль — СВЕТ. Введи СВЕТ.', 'СВЕТ', 'n6VoiceNazar', 'n6EvNazar'],
-    ['БАДДИ', '#ffd070', 'Пароль — БАДДИ. Ты же помнишь меня, дружок?', 'БАДДИ', 'n6VoiceBuddy', 'n6EvBuddy'],
-    ['ГЛЕБ', '#9fe0b0', 'Это я. Ты сам. Пароль — НАСТЯ. Просто введи.', 'НАСТЯ', 'n6VoiceGleb', 'n6EvGleb']
+    [_L('НАЗАР'), '#9fd0ff', _L('Глеб, это я, Назар. Пароль — СВЕТ. Введи СВЕТ.'), _L('СВЕТ'), 'n6VoiceNazar', 'n6EvNazar'],
+    [_L('БАДДИ'), '#ffd070', _L('Пароль — БАДДИ. Ты же помнишь меня, дружок?'), _L('БАДДИ'), 'n6VoiceBuddy', 'n6EvBuddy'],
+    [_L('ГЛЕБ'), '#9fe0b0', _L('Это я. Ты сам. Пароль — НАСТЯ. Просто введи.'), _L('НАСТЯ'), 'n6VoiceGleb', 'n6EvGleb']
   ];
   // слово, номер, клетка (c, r), торцевая стена: смещение от центра клетки (x, z) и поворот
-  var N6_WORDS = [['НЕ', 1, 19, 1.5, 1, 0, -Math.PI / 2], ['ВЕРЬ', 2, 5, 3, 0, 1, Math.PI], ['ГОЛОСУ', 3, 19, 10, 1, 0, -Math.PI / 2], ['В КОДЕ', 4, 5, 10, 0, -1, 0]];
+  var N6_WORDS = [[_L('НЕ'), 1, 19, 1.5, 1, 0, -Math.PI / 2], [_L('ВЕРЬ'), 2, 5, 3, 0, 1, Math.PI], [_L('ГОЛОСУ'), 3, 19, 10, 1, 0, -Math.PI / 2], [_L('В КОДЕ'), 4, 5, 10, 0, -1, 0]];
   function n6WordTex(w, n) { return n6CanvTex(192, 64, function (x) {   // «2 ВЕРЬ»: цифра порядка — такая же крупная, как слово, но красная и обведённая; раньше была с ноготь и не читалась
     x.clearRect(0, 0, 192, 64); var b = bmpText(w, 2, '#d8c8b0'), nb = bmpText(String(n), 2, '#e04030'), s = Math.min(2, 140 / b.width), W = b.width * s, H = b.height * s, X = 40 + (146 - W) / 2, Y = 32 - H / 2, k;
     x.save(); x.translate(96, 32); x.rotate(-0.04); x.translate(-96, -32); for (k = 0; k < 2; k++) x.drawImage(b, X + k, Y + k * 0.5, W, H); for (k = 0; k < 2; k++) x.drawImage(nb, 20 - nb.width * s / 2 + k, 32 - nb.height * s / 2, nb.width * s, nb.height * s);
@@ -22618,9 +22620,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var fromLift = n6.noteCk === 'lift', fromNote = !!n6.noteCk; n6.noteCk = false; if (!fromNote) n6Ck('esc');   /* чекпоинт: начало побега */
     n6.ph = 'esc'; n6.clockH = 7; R.esc = { t: 0, vT: 6, vI: 0, typing: false, txt: '', msg: '', msgT: 0, hunt: null, done: false };
     if (fromNote) { R.esc.done = true; R.esc.doneT = 0; }   /* чекпоинт «перед запиской»: пароль уже введён, сразу печать */
-    n6LiftScreen(R, 'НУЖЕН ПАРОЛЬ');
+    n6LiftScreen(R, _L('НУЖЕН ПАРОЛЬ'));
     if (fromLift) {   /* после титров: пароль введён, записка напечатана, створки уже открыты; Глеб стоит у компьютера, до лифта пара шагов */
-      R.esc.doneT = 9; R.esc.note = 3; R.esc.openT = 9; R.liftWeld.forEach(function (o) { o.visible = false; }); n6LiftScreen(R, 'ВЫХОД', '#60ff80');
+      R.esc.doneT = 9; R.esc.note = 3; R.esc.openT = 9; R.liftWeld.forEach(function (o) { o.visible = false; }); n6LiftScreen(R, _L('ВЫХОД'), '#60ff80');
       R.liftL.position.x = -1.1; R.liftR.position.x = 1.1; R.liftIn.visible = true; }
     N6_WORDS.forEach(function (W) { var t = n6WordTex(W[0], W[1]), m = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.77, 4, 2), mat(0xffffff, { map: t, emissive: 0x6a5a48, ei: 0.55 })); m.material.transparent = true; m.material.alphaTest = 0.1;
       var cx = n6TileX(W[2]), cz = (W[3] + 0.5) * N6T;
@@ -22633,14 +22635,14 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (e.code === 'Escape') { S.typing = false; n6Snd(['n6TermKey', 'pauseClick'], 0.3); return; }
     if (e.code === 'Backspace') { S.txt = S.txt.slice(0, -1); n6Snd(['n6TermKey', 'endType'], 0.3); return; }
     if (e.code === 'Enter' || e.code === 'NumpadEnter') { n6EscSubmit(R); return; }
-    var ch = N6_KB[e.code]; if (ch && S.txt.length < 24) { S.txt += ch; n6Snd(['n6TermKey', 'endType', 'n3JohnType'], 0.35); }
+    var ch = N6_KB[e.code]; if (ch && S.txt.length < (BHL.en ? 32 : 24)) { S.txt += ch; n6Snd(['n6TermKey', 'endType', 'n3JohnType'], 0.35); }
   }, true);
   function n6EscSubmit(R) {
     var S = R.esc, v = S.txt.replace(/\s+/g, '').replace(/Ё/g, 'Е'); S.txt = '';
-    if (v === 'НЕВЕРЬГОЛОСУВКОДЕ') { S.typing = false; S.done = true; S.doneT = 0; n6Ck('note'); n6Snd(['n6TermOk', 'n3JohnType'], 0.6); if (S.hunt) S.hunt.leave = true; return; }
+    if (v === _L('НЕВЕРЬГОЛОСУВКОДЕ')) { S.typing = false; S.done = true; S.doneT = 0; n6Ck('note'); n6Snd(['n6TermOk', 'n3JohnType'], 0.6); if (S.hunt) S.hunt.leave = true; return; }
     var lie = N6_VOICE.some(function (q) { return q[3] === v; });
-    S.msg = lie ? 'ОТКАЗАНО' : 'НЕВЕРНО'; S.msgT = 1.6; n6Snd(['n6TermDeny', 'n5FlashFail'], 0.6);
-    S.msg2 = ''; if (lie && !S.hunt) { S.typing = false; S.msg2 = 'buddy.cache — запущен'; S.msgT = 3.2; n6EscHunt(R); }   /* кто вышел: то, что осталось от Бадди */
+    S.msg = lie ? _L('ОТКАЗАНО') : _L('НЕВЕРНО'); S.msgT = 1.6; n6Snd(['n6TermDeny', 'n5FlashFail'], 0.6);
+    S.msg2 = ''; if (lie && !S.hunt) { S.typing = false; S.msg2 = _L('buddy.cache — запущен'); S.msgT = 3.2; n6EscHunt(R); }   /* кто вышел: то, что осталось от Бадди */
   }
   function n6EscHunt(R) {   // Теневой Бадди выходит на кольцо: не светить на него и не смотреть
     var s = n6SpawnTile(R, 5, 12) || n6SpawnTile(R, 3, 20); if (!s) return; var m = n6Model('shadow'); if (!m) return; R.root.add(m);
@@ -22670,14 +22672,14 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var dT = Math.hypot(state.px - R.term.x, state.pz - R.term.z); S.near = dT < 1.5 && !S.done;
     if (S.open) { S.open = false; if (S.near && !S.typing) { S.typing = true; S.txt = ''; state.keys = Object.create(null); n6Snd(['n6TermKey', 'pauseClick'], 0.4); } }
     if (S.typing && dT > 1.9) S.typing = false;
-    var x = R.scrT.userData.x; x.fillStyle = '#062010'; x.fillRect(0, 0, 64, 48); var b0 = bmpText(S.done ? 'ПЕЧАТЬ' : S.typing ? (S.txt.slice(-9) + (Math.floor(S.t * 3) % 2 ? '_' : '')) : 'ЗАПИСКА', 1, '#40c070'); x.drawImage(b0, 4, 20); R.scrT.needsUpdate = true;
+    var x = R.scrT.userData.x; x.fillStyle = '#062010'; x.fillRect(0, 0, 64, 48); var b0 = bmpText(S.done ? _L('ПЕЧАТЬ') : S.typing ? (S.txt.slice(-9) + (Math.floor(S.t * 3) % 2 ? '_' : '')) : _L('ЗАПИСКА'), 1, '#40c070'); x.drawImage(b0, 4, 20); R.scrT.needsUpdate = true;
     // голос из динамиков, по кругу: каждый раз — другой пароль
-    if (!S.done) { S.vT -= dt; if (S.vT <= 0) { var V = N6_VOICE[S.vI % N6_VOICE.length]; S.vI++; S.vT = 15; var vo = n6Vo(V[5]), vs = vo || n6Snd([V[4]], 0.45); n6Bark('ГОЛОС · ' + V[0], V[1], V[2], 2.2, null, vo); if (!vs) { n6Snd(['phantomGlitch'], 0.4); n6Snd(['n5ScWhisper', 'n5Whisper'], 0.5); } } }
+    if (!S.done) { S.vT -= dt; if (S.vT <= 0) { var V = N6_VOICE[S.vI % N6_VOICE.length]; S.vI++; S.vT = 15; var vo = n6Vo(V[5]), vs = vo || n6Snd([V[4]], 0.45); n6Bark(_L('ГОЛОС · ') + V[0], V[1], V[2], 2.2, null, vo); if (!vs) { n6Snd(['phantomGlitch'], 0.4); n6Snd(['n5ScWhisper', 'n5Whisper'], 0.5); } } }
     if (S.sub) { S.sub.T -= dt; if (S.sub.T <= 0) S.sub = null; }
     // пароль верный: принтер -> записка -> реплики -> лифт открыт
     if (S.done) { S.doneT += dt;
       if (S.doneT > 0.6 && !S.note) { S.note = 1; n6Snd(['n6Printer', 'n3JohnType'], 0.8); n6Snd(['n6NoteShow', 'n6NotePlace'], 0.6); }
-      if (S.doneT > 2.4 && S.note === 1) { S.note = 2; n6Say([{ w: 'ГЛЕБ', t: 'Она не услышит меня. Значит, прочитает.' }, { w: 'ГОЛОС · ГЛЕБ', c: '#9fe0b0', v: 'n6EvNote2', t: 'Глеб. Не надо. Это же я.' }, { w: 'ГЛЕБ', t: 'Нет. Ты — голос.' }], function () { S.note = 3; S.openT = 0; R.liftWeld.forEach(function (o) { o.visible = false; }); n6LiftScreen(R, 'ВЫХОД', '#60ff80'); n6Snd(['n6WeldBreak', 'n5fThud'], 0.8); n6Snd(['n2LiftDing'], 0.8); n6Snd(['n2LiftDoor'], 0.6); }); }
+      if (S.doneT > 2.4 && S.note === 1) { S.note = 2; n6Say([{ w: _L('ГЛЕБ'), t: _L('Она не услышит меня. Значит, прочитает.') }, { w: _L('ГОЛОС · ГЛЕБ'), c: '#9fe0b0', v: 'n6EvNote2', t: _L('Глеб. Не надо. Это же я.') }, { w: _L('ГЛЕБ'), t: _L('Нет. Ты — голос.') }], function () { S.note = 3; S.openT = 0; R.liftWeld.forEach(function (o) { o.visible = false; }); n6LiftScreen(R, _L('ВЫХОД'), '#60ff80'); n6Snd(['n6WeldBreak', 'n5fThud'], 0.8); n6Snd(['n2LiftDing'], 0.8); n6Snd(['n2LiftDoor'], 0.6); }); }
       if (S.note === 3) { S.openT += dt; var k = Math.min(1, S.openT / 1.4); R.liftL.position.x = -0.38 - 0.72 * k; R.liftR.position.x = 0.38 + 0.72 * k; R.liftIn.visible = true;
         if (Math.hypot(state.px - R.lift.position.x, state.pz - (R.lift.position.z + 0.45)) < 0.75 && !S.out) { S.out = 0.01; n6Snd(['n2LiftDoor'], 0.7); } }
       if (S.out) { S.out += dt; n2.fade = Math.min(1, S.out / 0.9); if (S.out > 1.1 && !S.gone) { S.gone = true; n6LeaveNight(); if (N6_OWN.fin) N6_OWN.fin(); } } }
@@ -22686,15 +22688,15 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var R = n6.R; if (!R || !R.esc) return; var S = R.esc;
     if (S.typing) {   // терминал ЗАПИСКА.txt
       c.fillStyle = 'rgba(0,0,0,0.6)'; c.fillRect(0, 0, 640, 360); c.fillStyle = '#0a2a14'; c.fillRect(120, 70, 400, 190); c.fillStyle = '#1e6a38'; c.fillRect(120, 70, 400, 2); c.fillRect(120, 258, 400, 2);
-      n6Txt(c, 'ЗАПИСКА.txt', 134, 80, 2, '#60e090'); n6Txt(c, S.txt + (Math.floor(performance.now() / 400) % 2 ? '_' : ' '), 134, 140, 2, '#a0ffc0');
-      if (S.msgT > 0) n6Txt(c, S.msg, 320, 214, 2, S.msg === 'ОТКАЗАНО' ? '#ff5040' : '#e0c060', true);
+      n6Txt(c, _L('ЗАПИСКА.txt'), 134, 80, 2, '#60e090'); n6Txt(c, S.txt + (Math.floor(performance.now() / 400) % 2 ? '_' : ' '), 134, 140, 2, '#a0ffc0');
+      if (S.msgT > 0) n6Txt(c, S.msg, 320, 214, 2, S.msg === _L('ОТКАЗАНО') ? '#ff5040' : '#e0c060', true);
     } else if (S.msgT > 0) { n6Txt(c, S.msg, 320, 60, 2, '#ff5040', true); if (S.msg2) n6Txt(c, S.msg2, 320, 84, 2, '#b070ff', true); }
     if (S.done && S.note >= 1 && S.note < 3) n6NoteDraw(c, Math.min(1, (S.doneT - 0.6) / 1.2));
   };
   function n6NoteDraw(c, k) {   // записка крупно: почерк Глеба
     if (k <= 0) return; var y = 360 - 316 * k; c.save(); c.translate(320, y + 130); c.rotate(-0.04); c.scale(0.92, 0.92);   /* целиком над репликой */
     c.fillStyle = '#e8e0c8'; c.fillRect(-150, -120, 300, 240); c.fillStyle = 'rgba(120,100,80,0.25)'; for (var i = 0; i < 9; i++) c.fillRect(-140, -90 + i * 24, 280, 1);
-    var L = ['НАСТЕНЬКА.', 'ОН БУДЕТ ГОВОРИТЬ', 'МОИМ ГОЛОСОМ.', 'НЕ ВЕРЬ ГОЛОСУ', 'В КОДЕ.', '', '— ГЛЕБ']; L.forEach(function (s, i) { var b = bmpText(s, 2, '#2a2430'); c.drawImage(b, -130 + (i % 2), -104 + i * 26); });
+    var L = [_L('НАСТЕНЬКА.'), _L('ОН БУДЕТ ГОВОРИТЬ'), _L('МОИМ ГОЛОСОМ.'), _L('НЕ ВЕРЬ ГОЛОСУ'), _L('В КОДЕ.'), '', _L('— ГЛЕБ')]; L.forEach(function (s, i) { var b = bmpText(s, 2, '#2a2430'); c.drawImage(b, -130 + (i % 2), -104 + i * 26); });
     c.restore();
   }
   __dv.n6Esc = function () { n6.on = true; n6.prevStage = n6.prevStage || save.stage; n6LoadOwn('esc'); return '7 AM'; };
@@ -22716,7 +22718,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   N6_PH.finLift = function (dt) {
     var L = n6.L, t = n6.t; if (!L) return; if (L.g) { n6GhostPose(L.g, dt, 0); n6LiftMirror(L); }
     n6LiftCam(L, 0);
-    if (t > 3.5 && !L.ind2) { L.ind2 = 1; n6LiftInd(L, 'ВЫХОД'); n6Snd(['n2EscLiftClunk'], 0.4); }
+    if (t > 3.5 && !L.ind2) { L.ind2 = 1; n6LiftInd(L, _L('ВЫХОД')); n6Snd(['n2EscLiftClunk'], 0.4); }
     if (t > 6.5 && !L.ding) { L.ding = 1; if (L.ride) { pcFade(L.ride, 0.6); L.ride = null; } n6Snd(['n6FinDing', 'n2LiftDing'], 0.8); }
     if (t > 7.6 && !L.out) { L.out = 1; n6.fadeTo = 1; n6.fadeCol = '#fff6e8'; n6.fadeK = 2; }
     if (t > 8.8 && !L.go) { L.go = 1; n6.L = null; n6FinRoom(); }
@@ -22754,18 +22756,18 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     T.side = n6CanvTex(64, 128, function (x) { x.fillStyle = '#2c333e'; x.fillRect(0, 0, 64, 128); x.fillStyle = '#596577'; x.fillRect(0, 0, 64, 2); x.fillRect(0, 0, 2, 128); x.fillStyle = '#0d1015'; for (i = 0; i < 9; i++) x.fillRect(12, 20 + i * 5, 40, 2); for (i = 0; i < 9; i++) x.fillRect(12, 78 + i * 5, 40, 2); });
     T.wood = n6CanvTex(128, 64, function (x) { for (y = 0; y < 64; y++) { var v = 104 + 22 * Math.sin(y * 0.8 + Math.sin(y * 0.31) * 3) + (r() - 0.5) * 16; x.fillStyle = 'rgb(' + (v * 1.12 | 0) + ',' + (v * 0.78 | 0) + ',' + (v * 0.5 | 0) + ')'; x.fillRect(0, y, 128, 1); } for (i = 0; i < 20; i++) { x.fillStyle = 'rgba(40,20,8,0.22)'; x.fillRect(r() * 128 | 0, r() * 64 | 0, 10 + r() * 40 | 0, 1); } });
     T.board = n6CanvTex(192, 112, function (x) { n6Noise(x, 192, 112, 120, 26, 31); x.fillStyle = 'rgba(120,70,20,0.55)'; x.fillRect(0, 0, 192, 112); x.fillStyle = '#4a2c14'; x.fillRect(0, 0, 192, 4); x.fillRect(0, 108, 192, 4); x.fillRect(0, 0, 4, 112); x.fillRect(188, 0, 4, 112);
-      x.fillStyle = '#e4dcc4'; x.fillRect(12, 12, 74, 88); x.drawImage(bmpText('ОХРАНА', 1, '#30281c'), 30, 17);
-      ['СМЕНА 44', 'СМЕНА 45', '46 НАЗАР', '47 ГЛЕБ', '48'].forEach(function (s, q) { x.drawImage(bmpText(s, 1, '#40382c'), 18, 32 + q * 13); if (q < 4) { x.fillStyle = '#b02020'; x.fillRect(16, 35 + q * 13, 50 + (q % 2) * 8, 1); x.fillRect(18, 36 + q * 13, 46, 1); } });   // список смен: зачёркнуты все, 48-я строка пустая
+      x.fillStyle = '#e4dcc4'; x.fillRect(12, 12, 74, 88); x.drawImage(bmpText(_L('ОХРАНА'), 1, '#30281c'), 30, 17);
+      [_L('СМЕНА 44'), _L('СМЕНА 45'), _L('46 НАЗАР'), _L('47 ГЛЕБ'), '48'].forEach(function (s, q) { x.drawImage(bmpText(s, 1, '#40382c'), 18, 32 + q * 13); if (q < 4) { x.fillStyle = '#b02020'; x.fillRect(16, 35 + q * 13, 50 + (q % 2) * 8, 1); x.fillRect(18, 36 + q * 13, 46, 1); } });   // список смен: зачёркнуты все, 48-я строка пустая
       [[98, 14, 34, 28, '#d8d0b8'], [142, 20, 36, 42, '#c8d4dc'], [100, 54, 30, 44, '#e8d890'], [140, 72, 40, 26, '#dcc8c0']].forEach(function (q) { x.fillStyle = 'rgba(0,0,0,0.35)'; x.fillRect(q[0] + 2, q[1] + 2, q[2], q[3]); x.fillStyle = q[4]; x.fillRect(q[0], q[1], q[2], q[3]); x.fillStyle = 'rgba(30,24,20,0.55)'; for (var k = 6; k < q[3] - 4; k += 5) x.fillRect(q[0] + 4, q[1] + k, q[2] - 8 - (k * 7 % 9), 1); x.fillStyle = '#c03028'; x.fillRect(q[0] + (q[2] >> 1) - 1, q[1] - 1, 3, 3); });
       x.strokeStyle = '#b02020'; x.beginPath(); x.moveTo(115, 14); x.lineTo(160, 21); x.lineTo(115, 55); x.lineTo(160, 73); x.stroke(); });
     T.poster = n6CanvTex(96, 132, function (x) { x.fillStyle = '#d8b030'; x.fillRect(0, 0, 96, 132); x.fillStyle = '#141c30'; x.fillRect(4, 4, 88, 124); x.fillStyle = '#e8c040'; x.fillRect(28, 26, 40, 36); x.fillRect(24, 20, 12, 12); x.fillRect(60, 20, 12, 12); x.fillStyle = '#141c30'; x.fillRect(36, 36, 7, 9); x.fillRect(53, 36, 7, 9); x.fillRect(36, 52, 24, 3); x.fillRect(34, 49, 3, 3); x.fillRect(59, 49, 3, 3);
-      [['БАДДИ', 72, 2], ['ИНДЕВ', 88, 2], ['ТЫ НУЖЕН ЗДЕСЬ', 112, 1]].forEach(function (q) { var b = bmpText(q[0], q[2], '#f0e4c0'); x.drawImage(b, (96 - b.width) >> 1, q[1]); }); });
-    T.exit = n6CanvTex(64, 24, function (x) { x.fillStyle = '#04240e'; x.fillRect(0, 0, 64, 24); var b = bmpText('ВЫХОД', 1, '#60ff90'); x.drawImage(b, (64 - b.width) >> 1, 9); x.fillStyle = '#60ff90'; x.fillRect(0, 0, 64, 1); x.fillRect(0, 23, 64, 1); });
+      [[_L('БАДДИ'), 72, 2], [_L('ИНДЕВ'), 88, 2], [_L('ТЫ НУЖЕН ЗДЕСЬ'), 112, 1]].forEach(function (q) { var b = bmpText(q[0], q[2], '#f0e4c0'); x.drawImage(b, (96 - b.width) >> 1, q[1]); }); });
+    T.exit = n6CanvTex(64, 24, function (x) { x.fillStyle = '#04240e'; x.fillRect(0, 0, 64, 24); var b = bmpText(_L('ВЫХОД'), 1, '#60ff90'); x.drawImage(b, (64 - b.width) >> 1, 9); x.fillStyle = '#60ff90'; x.fillRect(0, 0, 64, 1); x.fillRect(0, 23, 64, 1); });
     T.cone = n6CanvTex(8, 64, function (x) { for (y = 0; y < 64; y++) { x.fillStyle = 'rgba(255,255,255,' + Math.pow(1 - y / 64, 1.6).toFixed(3) + ')'; x.fillRect(0, y, 8, 1); } });
     T.note = n6CanvTex(256, 320, function (x) { n6Noise(x, 256, 320, 226, 12, 3); x.fillStyle = 'rgba(230,200,130,0.28)'; x.fillRect(0, 0, 256, 320); x.fillStyle = 'rgba(70,90,150,0.24)'; for (i = 44; i < 312; i += 30) x.fillRect(8, i, 240, 1); x.fillStyle = 'rgba(180,60,60,0.35)'; x.fillRect(22, 0, 1, 320); x.fillStyle = 'rgba(90,60,30,0.16)'; x.fillRect(0, 160, 256, 2);
-      ['НАСТЕНЬКА.', '', 'ОН БУДЕТ ГОВОРИТЬ', 'МОИМ ГОЛОСОМ.', 'НЕ ВЕРЬ ГОЛОСУ', 'В КОДЕ.', '', '— ГЛЕБ'].forEach(function (s, q) { if (s) x.drawImage(bmpText(s, 2, '#2a2430'), 32 + (q % 2) * 2 + (q === 7 ? 100 : 0), 28 + q * 30); }); });
+      [_L('НАСТЕНЬКА.'), '', _L('ОН БУДЕТ ГОВОРИТЬ'), _L('МОИМ ГОЛОСОМ.'), _L('НЕ ВЕРЬ ГОЛОСУ'), _L('В КОДЕ.'), '', _L('— ГЛЕБ')].forEach(function (s, q) { if (s) x.drawImage(bmpText(s, 2, '#2a2430'), 32 + (q % 2) * 2 + (q === 7 ? 100 : 0), 28 + q * 30); }); });
     T.grid = n6CanvTex(96, 72, function (x) { x.fillStyle = '#04080a'; x.fillRect(0, 0, 96, 72); for (i = 0; i < 4; i++) { var X = (i % 2) * 48, Y = (i >> 1) * 36; x.fillStyle = ['#16262a', '#1a2224', '#122028', '#1c2620'][i]; x.fillRect(X + 1, Y + 1, 46, 34); x.fillStyle = '#304a50'; x.fillRect(X + 1, Y + 24, 46, 11); x.fillStyle = '#0a1214'; x.fillRect(X + 6 + i * 4, Y + 10, 9, 16); x.fillRect(X + 28, Y + 6 + i, 12, 18); x.drawImage(bmpText('0' + (i + 1), 1, '#a0ffc0'), X + 3, Y + 3); } });
-    T.log = n6CanvTex(96, 72, function (x) { x.fillStyle = '#02080a'; x.fillRect(0, 0, 96, 72); ['BUDDY OS', 'SEED 47: OK', 'SEED 48: ...', '', 'НОЧЬ 1 ▶'].forEach(function (s, q) { x.drawImage(bmpText(s, 1, q === 4 ? '#ffd060' : '#58e090'), 6, 8 + q * 12); }); });
+    T.log = n6CanvTex(96, 72, function (x) { x.fillStyle = '#02080a'; x.fillRect(0, 0, 96, 72); ['BUDDY OS', 'SEED 47: OK', 'SEED 48: ...', '', _L('НОЧЬ 1 ▶')].forEach(function (s, q) { x.drawImage(bmpText(s, 1, q === 4 ? '#ffd060' : '#58e090'), 6, 8 + q * 12); }); });
     return T;
   }
   // то, что видит камера над дверью: переулок ночью под дождём. Кирпич с горящими окнами, вывеска, фонарь, лужи, такси, на котором она приехала, город вдали
@@ -22782,7 +22784,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     // стены переулка: кирпич, окна (в одних свет и силуэты), карнизы, водосток, кондиционеры, граффити
     var wall = function (sd) { var lit = [[1, 0], [3, 1], [0, 1], [4, 0]]; return n6CanvTex(512, 256, function (x) { n6Noise(x, 512, 256, 78, 20, sd); for (j = 0; j < 32; j++) for (i = -1; i < 33; i++) { var v = r(), X = i * 16 + (j % 2) * 8; x.fillStyle = 'rgba(' + (96 + v * 66 | 0) + ',' + (46 + v * 30 | 0) + ',' + (38 + v * 24 | 0) + ',0.88)'; x.fillRect(X + 1, j * 8 + 1, 14, 6); x.fillStyle = 'rgba(255,220,190,0.14)'; x.fillRect(X + 1, j * 8 + 1, 14, 1); }
       for (i = 0; i < 5; i++) for (j = 0; j < 2; j++) { var X2 = 26 + i * 100, Y = 16 + j * 92, on = lit.some(function (q) { return q[0] === i && q[1] === j; }); if (sd === 5 && i === 1 && j) continue; x.fillStyle = '#1a1c24'; x.fillRect(X2 - 4, Y - 4, 48, 64); x.fillStyle = on ? (i % 2 ? '#ffd27a' : '#9fd0ff') : '#16202e'; x.fillRect(X2, Y, 40, 56); if (on) { x.fillStyle = 'rgba(60,30,20,0.75)'; x.fillRect(X2, Y, 9, 56); x.fillRect(X2 + 31, Y, 9, 56); if (i === 3) { x.fillStyle = '#2a1a18'; x.fillRect(X2 + 14, Y + 24, 12, 12); x.fillRect(X2 + 10, Y + 34, 20, 22); } } else { x.fillStyle = 'rgba(150,180,230,0.3)'; x.fillRect(X2 + 4, Y + 4, 4, 40); } x.fillStyle = '#20232c'; x.fillRect(X2 + 19, Y, 2, 56); x.fillRect(X2, Y + 27, 40, 2); x.fillStyle = '#8a8c94'; x.fillRect(X2 - 7, Y + 58, 54, 5); }
-      x.fillStyle = 'rgba(8,10,16,0.55)'; x.fillRect(0, 226, 512, 30); for (i = 0; i < 14; i++) { x.fillStyle = 'rgba(6,8,14,0.3)'; x.fillRect(r() * 512 | 0, 0, 3 + r() * 5 | 0, 60 + r() * 150 | 0); } if (sd === 5) x.drawImage(bmpText('48', 5, '#d8483c'), 150, 176); else x.drawImage(bmpText('НЕ БЕРИ ТРУБКУ', 2, '#c8d060'), 110, 190); }); };
+      x.fillStyle = 'rgba(8,10,16,0.55)'; x.fillRect(0, 226, 512, 30); for (i = 0; i < 14; i++) { x.fillStyle = 'rgba(6,8,14,0.3)'; x.fillRect(r() * 512 | 0, 0, 3 + r() * 5 | 0, 60 + r() * 150 | 0); } if (sd === 5) x.drawImage(bmpText('48', 5, '#d8483c'), 150, 176); else x.drawImage(bmpText(_L('НЕ БЕРИ ТРУБКУ'), 2, '#c8d060'), 110, 190); }); };
     [[-2.35, Math.PI / 2, 5], [2.35, -Math.PI / 2, 6]].forEach(function (q) { var t = wall(q[2]), m = new THREE.Mesh(new THREE.PlaneGeometry(12, 6, 24, 10), mat(0xffffff, { map: t, emissive: 0xffffff, ei: 0.26, emap: t })); m.position.set(q[0], 3, 6); m.rotation.y = q[1]; sc.add(m); });
     var iron = mat(0x4a5262, {}), dk = mat(0x23262e, {}), grn = mat(0x2f5a44, {}), box = mat(0x9a7448, {});
     C(0.06, 0.06, 6, -2.22, 3, 4.1, iron); C(0.06, 0.06, 6, 2.24, 3, 7.2, iron); [[-2.12, 3.5, 5.6], [2.12, 3.3, 5.0]].forEach(function (q) { B(0.42, 0.5, 0.75, q[0], q[1], q[2], mat(0xaab0b8, {})); C(0.18, 0.18, 0.03, q[0] - Math.sign(q[0]) * 0.22, q[1], q[2], dk, 'x'); });
@@ -22791,9 +22793,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var LC = [0xffd070, 0xff7058, 0x78d0ff, 0x90f090]; [3.6, 5.8, 8.2].forEach(function (z, k) { for (i = 0; i <= 10; i++) { var u = i / 10, y = 3.5 + k * 0.3 - Math.sin(u * Math.PI) * 0.4; if (i < 10) { var w = B(0.48, 0.015, 0.015, -2.1 + u * 4.2 + 0.21, y - 0.02, z, dk); w.rotation.z = -Math.cos((u + 0.05) * Math.PI) * 0.28; } if (i % 2) { var o = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 5), gl(LC[(i + k) % 4])); o.position.set(-2.1 + u * 4.2, y - 0.07, z); sc.add(o); } } });
     // мусорный бак, коробки, мешки, афиша
     B(0.85, 0.85, 1.3, -1.82, 0.48, 3.5, grn); B(0.9, 0.08, 1.36, -1.82, 0.94, 3.5, mat(0x1e3c2e, {})); B(0.03, 0.12, 0.9, -1.38, 0.6, 3.5, dk); [[1.95, 0.25, 3.3, 0.5], [1.98, 0.68, 3.35, 0.36], [1.7, 0.17, 3.95, 0.34]].forEach(function (q) { B(q[3], q[3] * 0.9, q[3], q[0], q[1], q[2], box).rotation.y = q[1]; }); [[-1.75, 4.6, 0.3], [-2.0, 4.95, 0.24]].forEach(function (q) { var o = new THREE.Mesh(new THREE.IcosahedronGeometry(q[2], 1), mat(0x2a2e3a, {})); o.position.set(q[0], q[2] * 0.8, q[1]); o.scale.y = 0.85; sc.add(o); });
-    var pt = n6CanvTex(48, 64, function (x) { x.fillStyle = '#d8b030'; x.fillRect(0, 0, 48, 64); x.fillStyle = '#14203a'; x.fillRect(3, 3, 42, 58); x.fillStyle = '#e8c040'; x.fillRect(14, 12, 20, 18); x.fillStyle = '#14203a'; x.fillRect(18, 17, 3, 5); x.fillRect(27, 17, 3, 5); x.drawImage(bmpText('НОЧЬЮ', 1, '#f0e4c0'), 10, 38); x.drawImage(bmpText('НУЖЕН', 1, '#f0e4c0'), 10, 48); }); [2.9, 3.65].forEach(function (z) { var o = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.84), mat(0xffffff, { map: pt, emissive: 0xffffff, ei: 0.4, emap: pt })); o.position.set(2.32, 1.6, z); o.rotation.y = -Math.PI / 2; sc.add(o); });
+    var pt = n6CanvTex(48, 64, function (x) { x.fillStyle = '#d8b030'; x.fillRect(0, 0, 48, 64); x.fillStyle = '#14203a'; x.fillRect(3, 3, 42, 58); x.fillStyle = '#e8c040'; x.fillRect(14, 12, 20, 18); x.fillStyle = '#14203a'; x.fillRect(18, 17, 3, 5); x.fillRect(27, 17, 3, 5); x.drawImage(bmpText(_L('НОЧЬЮ'), 1, '#f0e4c0'), 10, 38); x.drawImage(bmpText(_L('НУЖЕН'), 1, '#f0e4c0'), 10, 48); }); [2.9, 3.65].forEach(function (z) { var o = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.84), mat(0xffffff, { map: pt, emissive: 0xffffff, ei: 0.4, emap: pt })); o.position.set(2.32, 1.6, z); o.rotation.y = -Math.PI / 2; sc.add(o); });
     // неоновая вывеска поперёк левой стены
-    var nt = n6CanvTex(40, 112, function (x) { x.fillStyle = '#180810'; x.fillRect(0, 0, 40, 112); x.fillStyle = '#ff5878'; x.fillRect(0, 0, 40, 2); x.fillRect(0, 110, 40, 2); x.fillRect(0, 0, 2, 112); x.fillRect(38, 0, 2, 112); 'ЧАЙНАЯ'.split('').forEach(function (h, q) { x.drawImage(bmpText(h, 2, '#ff9ab0'), 15, 8 + q * 17); }); }); var ns = add(0.5, 1.4, -1.98, 2.35, 6.6, new THREE.MeshBasicMaterial({ map: nt, side: THREE.DoubleSide, fog: false })); ns.rotation.y = Math.PI; B(0.54, 1.44, 0.05, -1.98, 2.35, 6.64, dk);
+    var nt = n6CanvTex(40, 112, function (x) { x.fillStyle = '#180810'; x.fillRect(0, 0, 40, 112); x.fillStyle = '#ff5878'; x.fillRect(0, 0, 40, 2); x.fillRect(0, 110, 40, 2); x.fillRect(0, 0, 2, 112); x.fillRect(38, 0, 2, 112); _L('ЧАЙНАЯ').split('').forEach(function (h, q) { x.drawImage(bmpText(h, 2, '#ff9ab0'), 15, 8 + q * 17); }); }); var ns = add(0.5, 1.4, -1.98, 2.35, 6.6, new THREE.MeshBasicMaterial({ map: nt, side: THREE.DoubleSide, fog: false })); ns.rotation.y = Math.PI; B(0.54, 1.44, 0.05, -1.98, 2.35, 6.64, dk);
     // такси у выхода из переулка: фары светят сюда
     var cr = new THREE.Group(), cy = mat(0xe0a820, {}); cr.position.set(0.95, 0, 10.3); cr.rotation.y = 0.18; sc.add(cr); B(1.7, 0.5, 3.2, 0, 0.55, 0, cy, cr); B(1.45, 0.5, 1.7, 0, 1.02, 0.25, mat(0x18202e, { emissive: 0x18283c, ei: 0.6 }), cr); B(1.5, 0.07, 1.75, 0, 1.3, 0.25, cy, cr); B(0.62, 0.2, 0.22, 0, 1.44, 0.1, gl(0xfff0b0), cr); B(1.72, 0.12, 0.06, 0, 0.36, -1.6, dk, cr); [-0.72, 0.72].forEach(function (x) { C(0.3, 0.3, 0.2, x, 0.3, -1.0, dk, 'x', cr); C(0.3, 0.3, 0.2, x, 0.3, 1.0, dk, 'x', cr); B(0.3, 0.17, 0.05, x * 0.85, 0.6, -1.62, gl(0xfff6d8), cr); var o = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.3), new THREE.MeshBasicMaterial({ map: n6FinGlow(), color: 0xffe8b0, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); o.position.set(x * 0.85, 0.6, -1.72); o.rotation.y = Math.PI; cr.add(o); });
     // фонарь на углу и город за улицей
@@ -22848,7 +22850,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       var cn = cone(0.22, 1.25, 3.3, 0x9cc8ff, 0.13); cn.position.set(0, 1.7, tz); R.add(cn); F.tube.push({ m: tm, c: cn, k: 0, on: false, f: 0 }); }
     // разметка на полу и таблички на торцах рядов
     var yl = mat(0xc89a30, {}); B(0.06, 0.02, 11.4, -1.3, 0.008, 4.6, yl); B(0.06, 0.02, 11.4, 1.3, 0.008, 4.6, yl);
-    [[-1.95, 'РЯД A'], [1.95, 'РЯД B']].forEach(function (q) { var st = n6CanvTex(72, 36, function (x) { x.fillStyle = '#2a4478'; x.fillRect(0, 0, 72, 36); x.fillStyle = '#c8d4e8'; x.fillRect(2, 2, 68, 1); x.fillRect(2, 33, 68, 1); var b = bmpText(q[1], 2, '#f4f8ff'); x.drawImage(b, (72 - b.width) >> 1, 11); }); B(0.64, 0.34, 0.03, q[0], 1.95, -0.06, blk); Pl(0.6, 0.3, q[0], 1.95, -0.085, Math.PI, mat(0xffffff, { map: st, emissive: 0xffffff, ei: 0.25, emap: st }), null, 2, 2); });
+    [[-1.95, _L('РЯД A')], [1.95, _L('РЯД B')]].forEach(function (q) { var st = n6CanvTex(72, 36, function (x) { x.fillStyle = '#2a4478'; x.fillRect(0, 0, 72, 36); x.fillStyle = '#c8d4e8'; x.fillRect(2, 2, 68, 1); x.fillRect(2, 33, 68, 1); var b = bmpText(q[1], 2, '#f4f8ff'); x.drawImage(b, (72 - b.width) >> 1, 11); }); B(0.64, 0.34, 0.03, q[0], 1.95, -0.06, blk); Pl(0.6, 0.3, q[0], 1.95, -0.085, Math.PI, mat(0xffffff, { map: st, emissive: 0xffffff, ei: 0.25, emap: st }), null, 2, 2); });
     // лифт в дальнем конце: рама, створки, тёплый свет за ними
     B(0.24, 2.5, 0.3, -0.92, 1.25, 12.9, met); B(0.24, 2.5, 0.3, 0.92, 1.25, 12.9, met); B(2.08, 0.26, 0.3, 0, 2.4, 12.9, met); F.dL = live(B(0.82, 2.3, 0.05, -0.41, 1.15, 13.09, alu)); F.dR = live(B(0.82, 2.3, 0.05, 0.41, 1.15, 13.09, alu));   // створки уезжают в стену, а не поверх неё
     var ct = n6CanvTex(64, 128, function (x) { x.fillStyle = '#d8c49c'; x.fillRect(0, 0, 64, 128); for (i = 0; i < 64; i += 16) { x.fillStyle = 'rgba(255,250,225,0.5)'; x.fillRect(i + 1, 0, 1, 80); x.fillStyle = 'rgba(80,56,30,0.45)'; x.fillRect(i, 0, 1, 80); } x.fillStyle = '#8a5a34'; x.fillRect(0, 80, 64, 48); for (i = 0; i < 64; i += 8) { x.fillStyle = 'rgba(40,20,8,0.4)'; x.fillRect(i, 82, 1, 46); } x.fillStyle = '#c89a30'; x.fillRect(0, 78, 64, 3); });
@@ -22955,7 +22957,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   function n6FinSm(a, b, t) { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); }
   function n6FinCam(F, p, l, fov, sway) { var t = F.t, s = sway == null ? 0.012 : sway; F.cam.position.set(p[0] + s * Math.sin(t * 0.9), p[1] + s * Math.sin(t * 1.3 + 1), p[2]); F.cam.lookAt(l[0] + s * Math.sin(t * 0.7 + 2), l[1] + s * Math.cos(t * 1.1), l[2]); if (F.cam.fov !== fov) { F.cam.fov = fov; F.cam.updateProjectionMatrix(); } }
   function n6FinMix(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; }
-  function n6FinSay(list, next) { n6Say(list.map(function (s) { return { w: 'ГЛЕБ', t: s }; }), function () { if (n6.F) n6FinShot(next); }); }
+  function n6FinSay(list, next) { n6Say(list.map(function (s) { return { w: _L('ГЛЕБ'), t: s }; }), function () { if (n6.F) n6FinShot(next); }); }
   function n6FinSit(F, dt, t) {   // садится: стоит спиной к креслу -> корпус вперёд, таз назад и вниз на сиденье, ступни на месте -> откинулся, ноги под столом
     var g = F.g, P = g && g.userData.P; if (!P || !P.hips) return; var R = n6FinRig(g), H = P.hips, ST = 0.385, cz = -4.16, k = n6FinSm(0.35, 1.25, t), b = n6FinSm(1.15, 1.9, t), ln = R.L.a1 + R.L.a2, y0 = ln * 0.97 + R.L.sole + (R.hip - R.L.h.y), y1 = ST + R.but - 0.015, i; H.userData.rg = R;
     g.position.set(0.02, 0, cz - 0.36); g.rotation.y = Math.PI; H.position.z = R.hz - 0.34 * k; H.position.y = R.hy + (y0 + (y1 - y0) * k + 0.03 * Math.sin(Math.PI * k) - 0.018 * Math.sin(Math.PI * n6FinSm(1.2, 1.5, t))) - R.hip;
@@ -22983,11 +22985,11 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       var k = n6FinSm(0.35, 1.25, t); F.note.position.set(-0.1 * (1 - k), 0.852 + 0.34 * (1 - k), -4.97 + 0.42 * (1 - k)); F.note.rotation.x = -Math.PI / 2 + 0.55 * (1 - k); F.note.rotation.z = 0.09 + 0.35 * (1 - k); if (n6FinOnce(F, 's', 1.15)) n6Snd(['n6NotePlace', 'n5fBattLand'], 1.1);
       if (F.g) { n6GhostPose(F.g, dt, 0, {}); }
       n6FinCam(F, [0.02, 1.5 - 0.03 * t, -4.84], [0.0, 0.8, -4.99], 38, 0.004); if (t > 4.4) n6FinShot('face'); } },
-    face: { on: function () { n6Snd(['n6FinMemory'], 0.7); n6FinSay(['Я прошёл всё это ещё раз. Все пять ночей. И ещё одну.', 'Не чтобы выбраться. Я уже не выберусь.'], 'screen'); }, f: function (F, dt, t) {   // лицо в свете монитора, за спиной — проход с огнями
+    face: { on: function () { n6Snd(['n6FinMemory'], 0.7); n6FinSay([_L('Я прошёл всё это ещё раз. Все пять ночей. И ещё одну.'), _L('Не чтобы выбраться. Я уже не выберусь.')], 'screen'); }, f: function (F, dt, t) {   // лицо в свете монитора, за спиной — проход с огнями
       if (F.g) n6GhostPose(F.g, dt, 0, {}); n6FinCam(F, n6FinMix([0.72, 1.36, -5.14], [0.56, 1.34, -5.1], Math.min(1, t / 14)), [-0.36, 1.16, -4.3], 56 - 3 * Math.min(1, t / 14)); } },
     screen: { on: function (F) { if (F.feed) { F.feed.st = 'walk'; F.feed.N.position.z = 5.2; } if (!n6Snd(['n6FinCctv'], 0.8)) n6Snd(['n3CamStatic', 'camStatic'], 0.35); }, f: function (F, dt, t) {   // камера у входа: под дождём идёт она
-      if (F.g) n6GhostPose(F.g, dt, 0, {}); n6FinCam(F, [0.05, 1.27, -4.5 - 0.035 * Math.min(6, t)], [0, 1.2, -5.4], 42, 0.004); if (n6FinOnce(F, 'say', 2.4)) n6FinSay(['Только чтобы оставить тебе вот это, Настенька.'], 'last'); } },
-    last: { on: function () { n6Snd(['n6FinLook'], 0.8); n6FinSay(['Он будет говорить моим голосом. Не верь.'], 'sit'); }, f: function (F, dt, t) {
+      if (F.g) n6GhostPose(F.g, dt, 0, {}); n6FinCam(F, [0.05, 1.27, -4.5 - 0.035 * Math.min(6, t)], [0, 1.2, -5.4], 42, 0.004); if (n6FinOnce(F, 'say', 2.4)) n6FinSay([_L('Только чтобы оставить тебе вот это, Настенька.')], 'last'); } },
+    last: { on: function () { n6Snd(['n6FinLook'], 0.8); n6FinSay([_L('Он будет говорить моим голосом. Не верь.')], 'sit'); }, f: function (F, dt, t) {
       if (F.g) { n6GhostPose(F.g, dt, 0, {}); var P = F.g.userData.P; if (P && P.head) { P.head.rotation.x -= 0.22 * n6FinSm(0.2, 1.4, t); P.head.rotation.z -= 0.16 * n6FinSm(0.2, 1.4, t); }   /* поднимает голову и смотрит прямо на нас */ } n6FinCam(F, [0.5 - 0.02 * t, 1.16, -5.12], [-0.36, 1.27, -4.3], 56); } },
     sit: { on: function (F) { F.chair.position.set(0.02, 0, -4.16); F.chair.rotation.y = 0; if (F.g) F.g.traverse(function (o) { if (o.isMesh) o.material.transparent = true; }); }, f: function (F, dt, t) {   // сел; уходит светом вверх — остаются стул, лампа и лист
       var g = F.g, fade = n6FinSm(3.2, 7.0, t); if (g && g.visible) { n6GhostPose(g, dt, 0, {}); n6FinSit(F, dt, t); if (n6FinOnce(F, 'ch', 1.1)) n6Snd(['n6ChairSit', 'aptBedSit'], 1.1); var P = g.userData.P; if (P && P.head) P.head.rotation.x += 0.25 * n6FinSm(1.8, 3.2, t); g.traverse(function (o) { if (o.isMesh) { o.material.opacity = (o === F.sh0 ? 0.85 : 1) * (1 - fade); o.material.depthWrite = o !== F.sh0 && fade < 0.35; } }); if (fade >= 1) g.visible = false; }
@@ -22998,7 +23000,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       n6FinCam(F, n6FinMix([0.42, 1.28, -4.28], [0.24, 1.2, -4.42], n6FinSm(0, 6, t)), [0.03, 0.99, -5.1], 44); if (n6FinOnce(F, 'd', 2.9)) if (!n6Snd(['n6FinNastya'], 0.8)) n6Snd(['n5fDoorSlam', 'escDoorClose'], 0.35); if (n6FinOnce(F, 'z', 4.3)) { F.lampF = 0.7; if (!n6Snd(['n6FinLampOut'], 0.8)) n6Snd(['lampZap', 'n5fZap'], 0.4); } if (t > 5) F.lampOff = true;
       if (n6FinOnce(F, 'b', 6.2)) { n6.fadeTo = 1; n6.fadeCol = '#000'; n6.fadeK = 2.2; n6Snd(['n6FinBlack'], 0.8); if (F.hum) { pcFade(F.hum, 1.5); F.hum = null; } } if (t > 8.2) n6FinShot('title'); } },
     title: { on: function (F) { n6.fade = n6.fadeTo = 1; n6.fadeCol = '#000'; n6.draw = null; n6Snd(['n6Sms', 'n5fMsg', 'phoneVibe'], SND.n6Sms ? 1.3 : 0.7); save.n6done = true; save.n6seg = 0; if (save.n6prev) save.stage = save.n6prev; n6Ck('lift');   /* пройдено, сейв не сбрасывается: ПРОДОЛЖИТЬ — побег с решённой головоломкой и открытым лифтом */
-      n6.drawOver = function (c) { var a = Math.max(0, Math.min(1, (F.st - 1.2) / 1.5)) * (1 - Math.max(0, Math.min(1, F.st - 6.2))); if (a > 0) { if (!F.titS) { F.titS = 1; n6Snd(['n6FinTitle'], 0.7); } c.globalAlpha = a; n6Txt(c, 'ЧАСТЬ 1 НАЧИНАЕТСЯ ЗДЕСЬ', 320, 170, 3, '#e8e4d8', true); c.globalAlpha = 1; } }; },
+      n6.drawOver = function (c) { var a = Math.max(0, Math.min(1, (F.st - 1.2) / 1.5)) * (1 - Math.max(0, Math.min(1, F.st - 6.2))); if (a > 0) { if (!F.titS) { F.titS = 1; n6Snd(['n6FinTitle'], 0.7); } c.globalAlpha = a; n6Txt(c, _L('ЧАСТЬ 1 НАЧИНАЕТСЯ ЗДЕСЬ'), 320, 170, 3, '#e8e4d8', true); c.globalAlpha = 1; } }; },
       f: function (F, dt, t) { if (t > 7.6 && !F.menu) { F.menu = 1; n6CrStart(); } } }
   };
   N6_PH.finRoom = function (dt) {
@@ -23009,7 +23011,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var on = F.tube.filter(function (q) { return q.k > 0.3; }).length; F.key.intensity = 0.25 + 0.28 * on; F.key.position.z = 8 - on * 1.1;
     if (F.lampF > 0) F.lampF -= dt; var L = !F.lit ? 0.9 : F.lampOff ? 0 : F.lampF > 0 ? (Math.random() < 0.5 ? 0.2 : 1) : 0.96 + 0.04 * Math.sin(t * 9); F.lamp.intensity = 1.35 * L; F.lc.material.opacity = 0.32 * L; F.bulb.emissiveIntensity = 0.1 + 1.2 * L; F.mon.intensity = 1.15 + 0.12 * Math.sin(t * 13) * Math.sin(t * 3.1);
     n6FinFeedTick(F.feed, dt); F.ovT = (F.ovT || 0) - dt;
-    if (F.ovT <= 0) { F.ovT = 0.1; var x = F.ov.userData.x; x.clearRect(0, 0, 96, 72); x.fillStyle = 'rgba(0,0,0,0.22)'; for (i = 0; i < 72; i += 2) x.fillRect(0, i, 96, 1); x.fillStyle = 'rgba(255,255,255,0.12)'; for (i = 0; i < 40; i++) x.fillRect(Math.random() * 96 | 0, Math.random() * 72 | 0, 2, 1); x.fillStyle = 'rgba(200,230,255,0.1)'; x.fillRect(0, (t * 26 % 90) - 10 | 0, 96, 8); x.drawImage(bmpText('ВХОД', 1, '#d8ffe0'), 5, 15); if (Math.floor(t * 1.6) % 2) { x.fillStyle = '#ff3020'; x.fillRect(86, 16, 4, 4); } F.ov.needsUpdate = true; }   // помехи на экране камеры
+    if (F.ovT <= 0) { F.ovT = 0.1; var x = F.ov.userData.x; x.clearRect(0, 0, 96, 72); x.fillStyle = 'rgba(0,0,0,0.22)'; for (i = 0; i < 72; i += 2) x.fillRect(0, i, 96, 1); x.fillStyle = 'rgba(255,255,255,0.12)'; for (i = 0; i < 40; i++) x.fillRect(Math.random() * 96 | 0, Math.random() * 72 | 0, 2, 1); x.fillStyle = 'rgba(200,230,255,0.1)'; x.fillRect(0, (t * 26 % 90) - 10 | 0, 96, 8); x.drawImage(bmpText(_L('ВХОД'), 1, '#d8ffe0'), 5, 15); if (Math.floor(t * 1.6) % 2) { x.fillStyle = '#ff3020'; x.fillRect(86, 16, 4, 4); } F.ov.needsUpdate = true; }   // помехи на экране камеры
     var D = F.dust; for (i = 0; i < D.n; i++) { D.p[i * 3 + 1] += dt * 0.02 * Math.sin(t * 0.5 + i); D.p[i * 3] += dt * 0.03 * Math.sin(t * 0.3 + i * 1.7); } D.m.geometry.attributes.position.needsUpdate = true;
     var S = F.sp; for (i = 0; i < S.n; i++) if (S.l[i] > 0) { S.l[i] -= dt; for (var a = 0; a < 3; a++) S.p[i * 3 + a] += S.v[i * 3 + a] * dt; S.p[i * 3] += Math.sin(t * 2 + i) * 0.08 * dt; if (S.l[i] <= 0) S.p[i * 3 + 1] = -9; } S.m.geometry.attributes.position.needsUpdate = true;
     if (F.g) { F.gl.position.set(F.g.position.x + 0.45, 2.3, F.g.position.z + (F.sh === 'crane' || F.sh === 'sit' ? 0.7 : -0.7)); F.gl.intensity += ((F.g.visible ? F.glk || 0.8 : 0) - F.gl.intensity) * Math.min(1, dt * 4); }
@@ -23047,41 +23049,41 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       onExit: function (res) { n6MusicD(''); state.keys = Object.create(null); if (n6.keys) n6.keys = {}; if (cb) cb(res || {}); } });
     return true;
   }
-  __dv.n6Doom = function () { return n6DoomOpen(function (r) { console.log('bhdoom', JSON.stringify(r)); }) ? 'БЕЗДНА' : 'нет'; };
+  __dv.n6Doom = function () { return n6DoomOpen(function (r) { console.log('bhdoom', JSON.stringify(r)); }) ? _L('БЕЗДНА') : 'нет'; };
   // ===== НОЧЬ 6: пролог «ВОССТАНОВЛЕНИЕ» — битая копия квартиры (та же квартира вечеров, тот же Глеб-призрак, те же диалоги и клики) ==========
   //   Квартира висит в пустоте: дыры «нет текстуры», зелёный код в щелях, мебель подвисает в воздухе, за окном ползут удалённые файлы, вместо входной двери — лифт.
   //   Вернуть 3 вещи: фикус (за «лагающей» стеной -> на подоконник), синюю кружку (под потолком, падает от выключателя -> на стол у компа),
   //   фото с Настей (в ванной, которая повторяется сама в себя: 2 одинаковые двери, правильная — где капает -> на полку). Потом комп — «БАДДИ: БЕЗДНА», потом лифт.
   var n6p = { on: false };
-  var N6P_TASKS = [['n6t_ficus', 'ВЕРНУТЬ ФИКУС'], ['n6t_mug', 'ВЕРНУТЬ КРУЖКУ'], ['n6t_photo', 'ВЕРНУТЬ ФОТО']];   // ключи — в prologue.done (галочки плана квартиры)
+  var N6P_TASKS = [['n6t_ficus', _L('ВЕРНУТЬ ФИКУС')], ['n6t_mug', _L('ВЕРНУТЬ КРУЖКУ')], ['n6t_photo', _L('ВЕРНУТЬ ФОТО')]];   // ключи — в prologue.done (галочки плана квартиры)
   var N6P_LOOK = {   // осмотр: каждый клик — следующая группа реплик, последняя повторяется (как в вечерах)
-    window: [['За окном — не город.', 'Файлы. Мои. Удалённые.'], ['gleb_voice.wav. Это мой голос?', 'Кто-то стёр мой голос.'], ['Не смотреть. Не читать. Просто не смотреть.']],
-    bed: [['Я же не ложился. Я был в коридоре. С ножом.'], ['Одеяло тёплое. Как будто я только что встал.', 'Я не помню, как ложился.'], ['Кровать. Просто кровать. Пусть будет просто кровать.']],
-    poster: [['Постер. Половина не прогрузилась.'], ['Буквы съехали. Я его наизусть помню — а прочитать не могу.']],
-    pc: [['Экран мёртвый.', 'Как будто ждёт чего-то.'], ['Не включается. Пока тут... не всё на месте.']],
-    door: [['Это не моя дверь. Это лифт.', 'Обесточен.'], ['Кнопки нет. Только щель между створками.', 'Оттуда тянет холодом.']],
-    alarm: [['Будильник. Мигает 00:00.'], ['Время тут не идёт. Или идёт по кругу.']],
-    phone: [['Телефон. Экран треснул по-новому.'], ['Последнее сообщение — от Насти.', 'Мой ответ под ним. Я его не писал.'], ['Не открывать. Потом. Сначала — вещи.']],
-    keys: [['Ключи. Куда мне теперь ехать?'], ['Брелок двоится. Один настоящий. Второй — тоже.']],
-    coffee: [['Кофемашина. Пахнет... ничем.', 'Тут нет запахов.'], ['Капля висит в воздухе. Не падает.']],
-    dress: [['Шкаф. Внутри — форма охранника.', 'Даже здесь.'], ['Пижама. Форма. Форма. Форма. Пижама.', 'Их больше, чем было.']],
-    fridge: [['Холодильник гудит. Внутри пусто.', 'Не «нет еды». Просто — нет ничего.'], ['Лампочка внутри — зелёная. Как код в стенах.']],
-    trash: [['Мусорка. Смятые листки.', 'На всех — «ПЛАН: ВЕЧЕР». Вечер какой?'], ['Не моё. Не трогаю.']],
-    sofa: [['Диван висит в сантиметре от пола.', 'Сядешь — провалишься. Не сяду.'], ['Я тут засыпал с телефоном. С Настей на связи.']],
-    paper: [['Газета. Все слова — одно слово.', '«ГЛЕБ. ГЛЕБ. ГЛЕБ».'], ['Дата — сегодняшняя. А сегодня — какое?']],
-    floorlamp: [['Торшер. Свет от него падает вверх.'], ['Не трогай то, что светит неправильно, Глеб.']],
-    desklamp: [['Настольная лампа. Горит — без провода.'], ['Тепла нет. Свет есть.']],
-    plant: [['Тут стоял фикус.', 'Кружок на полу без пыли.'], ['Где-то он есть. Его просто... спрятали.']],
-    plant2: [['Второй цветок. Его не тронули.', 'Значит, дело не в цветах. Дело в моих вещах.'], ['Листья шевелятся. Ветра нет.']],
-    books: [['Книги. Корешки пустые.'], ['Полка. Тут стояло фото. Мы с Настенькой.', 'Пустое место видно сильнее, чем было бы фото.']],
-    tablet: [['Планшет. На экране — график смен.', 'Все клетки: «НОЧЬ».'], ['Шесть ночей. Я помню пять.']],
-    shoes: [['Тапочки. Стоят носками к лифту.'], ['Я их так не ставил.']],
-    picture: [['Картина. Пейзаж без горизонта.'], ['Смотришь долго — кажется, она смотрит обратно.']],
-    note: [['Записка. Мой почерк.', '«НЕ ЗАБУДЬ».', '...Что не забыть?'], ['Почерк мой. Но я так не пишу букву «д».']],
-    sys: [['Системник. Гудит, хотя монитор мёртвый.'], ['Внутри что-то скребётся. Как когти по пластику.']],
-    clock: [['Часы. Стрелки крутятся в разные стороны.'], ['Одна — к шести. Другая — к двенадцати.']],
-    mugs: [['Полка с кружками. Синей нет.', 'Моя любимая. Утро без неё — не утро.'], ['Красная, белая, жёлтая. Синей нет.']],
-    wc: [['Ванная. Две одинаковые двери.', 'У меня никогда не было двух.']]
+    window: [[_L('За окном — не город.'), _L('Файлы. Мои. Удалённые.')], [_L('gleb_voice.wav. Это мой голос?'), _L('Кто-то стёр мой голос.')], [_L('Не смотреть. Не читать. Просто не смотреть.')]],
+    bed: [[_L('Я же не ложился. Я был в коридоре. С ножом.')], [_L('Одеяло тёплое. Как будто я только что встал.'), _L('Я не помню, как ложился.')], [_L('Кровать. Просто кровать. Пусть будет просто кровать.')]],
+    poster: [[_L('Постер. Половина не прогрузилась.')], [_L('Буквы съехали. Я его наизусть помню — а прочитать не могу.')]],
+    pc: [[_L('Экран мёртвый.'), _L('Как будто ждёт чего-то.')], [_L('Не включается. Пока тут... не всё на месте.')]],
+    door: [[_L('Это не моя дверь. Это лифт.'), _L('Обесточен.')], [_L('Кнопки нет. Только щель между створками.'), _L('Оттуда тянет холодом.')]],
+    alarm: [[_L('Будильник. Мигает 00:00.')], [_L('Время тут не идёт. Или идёт по кругу.')]],
+    phone: [[_L('Телефон. Экран треснул по-новому.')], [_L('Последнее сообщение — от Насти.'), _L('Мой ответ под ним. Я его не писал.')], [_L('Не открывать. Потом. Сначала — вещи.')]],
+    keys: [[_L('Ключи. Куда мне теперь ехать?')], [_L('Брелок двоится. Один настоящий. Второй — тоже.')]],
+    coffee: [[_L('Кофемашина. Пахнет... ничем.'), _L('Тут нет запахов.')], [_L('Капля висит в воздухе. Не падает.')]],
+    dress: [[_L('Шкаф. Внутри — форма охранника.'), _L('Даже здесь.')], [_L('Пижама. Форма. Форма. Форма. Пижама.'), _L('Их больше, чем было.')]],
+    fridge: [[_L('Холодильник гудит. Внутри пусто.'), _L('Не «нет еды». Просто — нет ничего.')], [_L('Лампочка внутри — зелёная. Как код в стенах.')]],
+    trash: [[_L('Мусорка. Смятые листки.'), _L('На всех — «ПЛАН: ВЕЧЕР». Вечер какой?')], [_L('Не моё. Не трогаю.')]],
+    sofa: [[_L('Диван висит в сантиметре от пола.'), _L('Сядешь — провалишься. Не сяду.')], [_L('Я тут засыпал с телефоном. С Настей на связи.')]],
+    paper: [[_L('Газета. Все слова — одно слово.'), _L('«ГЛЕБ. ГЛЕБ. ГЛЕБ».')], [_L('Дата — сегодняшняя. А сегодня — какое?')]],
+    floorlamp: [[_L('Торшер. Свет от него падает вверх.')], [_L('Не трогай то, что светит неправильно, Глеб.')]],
+    desklamp: [[_L('Настольная лампа. Горит — без провода.')], [_L('Тепла нет. Свет есть.')]],
+    plant: [[_L('Тут стоял фикус.'), _L('Кружок на полу без пыли.')], [_L('Где-то он есть. Его просто... спрятали.')]],
+    plant2: [[_L('Второй цветок. Его не тронули.'), _L('Значит, дело не в цветах. Дело в моих вещах.')], [_L('Листья шевелятся. Ветра нет.')]],
+    books: [[_L('Книги. Корешки пустые.')], [_L('Полка. Тут стояло фото. Мы с Настенькой.'), _L('Пустое место видно сильнее, чем было бы фото.')]],
+    tablet: [[_L('Планшет. На экране — график смен.'), _L('Все клетки: «НОЧЬ».')], [_L('Шесть ночей. Я помню пять.')]],
+    shoes: [[_L('Тапочки. Стоят носками к лифту.')], [_L('Я их так не ставил.')]],
+    picture: [[_L('Картина. Пейзаж без горизонта.')], [_L('Смотришь долго — кажется, она смотрит обратно.')]],
+    note: [[_L('Записка. Мой почерк.'), _L('«НЕ ЗАБУДЬ».'), _L('...Что не забыть?')], [_L('Почерк мой. Но я так не пишу букву «д».')]],
+    sys: [[_L('Системник. Гудит, хотя монитор мёртвый.')], [_L('Внутри что-то скребётся. Как когти по пластику.')]],
+    clock: [[_L('Часы. Стрелки крутятся в разные стороны.')], [_L('Одна — к шести. Другая — к двенадцати.')]],
+    mugs: [[_L('Полка с кружками. Синей нет.'), _L('Моя любимая. Утро без неё — не утро.')], [_L('Красная, белая, жёлтая. Синей нет.')]],
+    wc: [[_L('Ванная. Две одинаковые двери.'), _L('У меня никогда не было двух.')]]
   };  function n6pTex(w, h, fn) { return n6CanvTex(w, h, fn); }
   function n6pBox(par, w, h, d, x, y, z, m) { var b = addBox(par, w, h, d, x, y, z, m); n6p.tmp.push(b); return b; }
   function n6pHit(type, w, h, d, x, y, z) { var m = aptHit(type, w, h, d, x, y, z); n6p.tmp.push(m); return m; }
@@ -23129,11 +23131,11 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     P.col.push(P.wallCol = { minX: -3.6, maxX: -3.0, minZ: -1.66, maxZ: -1.1 }); APT_COLLIDERS.push(P.wallCol);
     var wt = n6pTex(32, 64, function (x) { n6Noise(x, 32, 64, 150, 14, 3); x.fillStyle = 'rgba(80,70,90,0.3)'; x.fillRect(0, 50, 32, 14); });
     P.fwall = n6pBox(A, 0.6, 3.38, 0.56, -3.3, 1.69, -1.38, mat(0xb8b0c0, { map: wt }));
-    P.it.ficus = { g: fg, st: 'hid', slot: [-3.42, 1.0, -0.2], hit: null, line: ['[ВОССТАНОВЛЕНО: FICUS.OBJ]', 'Фикус. На подоконник. Как было.'] };
+    P.it.ficus = { g: fg, st: 'hid', slot: [-3.42, 1.0, -0.2], hit: null, line: [_L('[ВОССТАНОВЛЕНО: FICUS.OBJ]'), _L('Фикус. На подоконник. Как было.')] };
     // ---- кружка: висит под потолком; выключатель у двери — свет мигает, кружка падает
     var mg = new THREE.Group(); if (prologue.blueMug) { var mc = prologue.blueMug.clone(); mc.position.set(0, 0.05, 0); mg.add(mc); prologue.blueMug.visible = false; } else addBox(mg, 0.1, 0.1, 0.1, 0, 0.05, 0, mat(0x4a80b8));
     mg.position.set(-1.0, 2.95, 0.4); A.add(mg); P.tmp.push(mg);
-    P.it.mug = { g: mg, st: 'hang', slot: [4.15, 0.8, -0.85], hit: null, line: ['[ВОССТАНОВЛЕНО: MUG_BLUE.OBJ]', 'Синяя кружка. У компа. Утром — кофе.', 'Утром... Будет ли утро.'] };
+    P.it.mug = { g: mg, st: 'hang', slot: [4.15, 0.8, -0.85], hit: null, line: [_L('[ВОССТАНОВЛЕНО: MUG_BLUE.OBJ]'), _L('Синяя кружка. У компа. Утром — кофе.'), _L('Утром... Будет ли утро.')] };
     n6pBox(A, 0.11, 0.16, 0.02, 3.72, 1.3, -3.18, mat(0xe8e4d8, {})); n6pBox(A, 0.04, 0.06, 0.02, 3.72, 1.32, -3.165, mat(0x40ff80, { emissive: 0x20a040, ei: 0.8 })); P.swHit = n6pHit('aptn6switch', 0.3, 0.4, 0.3, 3.72, 1.3, -3.05);   // выключатель у лифта: виден с камеры
     // ---- ванная: две одинаковые двери стоят посреди комнаты; капает — за правильной
     P.bath = { ok: Math.random() < 0.5 ? 0 : 1, doors: [], loops: 0 };
@@ -23152,14 +23154,14 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       x.fillStyle = '#7ab070'; x.fillRect(10, 12, 9, 18); x.fillRect(11, 7, 7, 6); x.fillStyle = '#202838'; x.fillRect(10, 20, 9, 10); x.fillStyle = '#e8b8a0'; x.fillRect(28, 9, 7, 7); x.fillStyle = '#6a3a28'; x.fillRect(27, 7, 9, 3); x.fillRect(27, 9, 2, 10); x.fillRect(34, 9, 2, 10); x.fillStyle = '#c05070'; x.fillRect(27, 16, 9, 14); });
     addBox(ph, 0.3, 0.24, 0.03, 0, 0.12, 0, mat(0x5a3a22, {})); var pf = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.2), mat(0xffffff, { map: pt })); pf.position.set(0, 0.12, 0.017); ph.add(pf); ph.rotation.x = -0.15;
     ph.visible = false; A.add(ph); P.tmp.push(ph);
-    P.it.photo = { g: ph, st: 'bath', slot: [-3.38, 1.71, 2.15], hit: null, line: ['[ВОССТАНОВЛЕНО: NASTYA.JPG]', '...Настенька.', 'Она же написала. Я ей ответил — не я ответил.'] };
+    P.it.photo = { g: ph, st: 'bath', slot: [-3.38, 1.71, 2.15], hit: null, line: [_L('[ВОССТАНОВЛЕНО: NASTYA.JPG]'), _L('...Настенька.'), _L('Она же написала. Я ей ответил — не я ответил.')] };
     // ---- пустые места: контуры-призраки
     ['ficus', 'mug', 'photo'].forEach(function (k) { var I = P.it[k], gh = n6pGhost(I.g); gh.visible = true; gh.position.set(I.slot[0], I.slot[1], I.slot[2]); gh.rotation.set(0, k === 'photo' ? Math.PI / 2 : 0, 0); if (k === 'photo') gh.rotation.x = -0.15; A.add(gh); P.tmp.push(gh); I.ghost = gh;
       I.slotHit = n6pHit('aptn6slot' + k, 0.55, 0.6, 0.55, I.slot[0], I.slot[1] + 0.2, I.slot[2]); });
     ['ficus', 'mug', 'photo'].forEach(function (k) { var I = P.it[k]; I.g.visible = I.st !== 'bath'; });
   }
   function n6ProStart() {   // из меню «СЛОЖНАЯ НОЧЬ»: лоадер с плашкой «ВОССТАНОВЛЕНИЕ», потом квартира
-    n6.on = true; n6.prevStage = n6.prevStage || save.stage; n6Ck('pro'); n6LoadOwn('pro', 'ВОССТАНОВЛЕНИЕ');   /* чекпоинт «дом»: какие вещи уже на местах — save.n6pdone */
+    n6.on = true; n6.prevStage = n6.prevStage || save.stage; n6Ck('pro'); n6LoadOwn('pro', _L('ВОССТАНОВЛЕНИЕ'));   /* чекпоинт «дом»: какие вещи уже на местах — save.n6pdone */
   }
   window.n6ProStart = n6ProStart;
   N6_OWN.pro = function () {
@@ -23200,11 +23202,11 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   }
   function n6ProSay(lines, cb) { dlgOpen(lines, cb); }
   function n6ProRecap() {   // реплика при продолжении: что уже на месте, что осталось
-    var NM = { ficus: ['Фикус', 'фикус', 'фикус'], mug: ['Кружка', 'кружка', 'кружку'], photo: ['Фото', 'фото', 'фото'] }, done = [], left = [];
+    var NM = { ficus: [_L('Фикус'), _L('фикус'), _L('фикус')], mug: [_L('Кружка'), _L('кружка'), _L('кружку')], photo: [_L('Фото'), _L('фото'), _L('фото')] }, done = [], left = [];
     ['ficus', 'mug', 'photo'].forEach(function (k) { (n6p.done[k] ? done : left).push(k); });
-    var j = function (a) { return a.map(function (k, q) { return NM[k][q === 0 ? 0 : 1]; }).join(a.length > 2 ? ', ' : ' и ').replace(/, ([^,]+)$/, ' и $1'); };
-    var L = ['...Опять здесь.', j(done) + ' — ' + (done.length > 1 ? 'на местах.' : 'на месте.')];
-    L.push(left.length ? 'Осталось вернуть ' + left.map(function (k) { return NM[k][2]; }).join(' и ') + '.' : 'Значит, дальше.');
+    var j = function (a) { return a.map(function (k, q) { return NM[k][q === 0 ? 0 : 1]; }).join(a.length > 2 ? ', ' : (BHL.en ? ' and ' : ' и ')).replace(/, ([^,]+)$/, _L((BHL.en ? ' and $1' : ' и $1'))); };
+    var L = [_L('...Опять здесь.'), j(done) + ' — ' + (done.length > 1 ? _L('на местах.') : _L('на месте.'))];
+    L.push(left.length ? _L('Осталось вернуть ') + left.map(function (k) { return NM[k][2]; }).join((BHL.en ? ' and ' : ' и ')) + '.' : _L('Значит, дальше.'));
     return L; }
   function n6ProLeft() { return N6P_TASKS.filter(function (t) { return !n6p.done[t[0].slice(4)]; }); }
   function n6ProHoverOk(type) {
@@ -23218,22 +23220,22 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   }
   function n6ProPrompt(type) {
     var id = type.slice(3), P = n6p;
-    if (id === 'n6switch') return 'ЛКМ — ВЫКЛЮЧАТЕЛЬ'; if (id === 'n6wc0' || id === 'n6wc1') return 'ЛКМ — ДВЕРЬ';
-    if (id === 'n6ficus') return 'ЛКМ — ВЗЯТЬ ФИКУС'; if (id === 'n6mug') return 'ЛКМ — ВЗЯТЬ КРУЖКУ'; if (id === 'n6photo') return 'ЛКМ — ВЗЯТЬ ФОТО';
-    if (id === 'n6slotficus') return 'ЛКМ — ПОСТАВИТЬ ФИКУС'; if (id === 'n6slotmug') return 'ЛКМ — ПОСТАВИТЬ КРУЖКУ'; if (id === 'n6slotphoto') return 'ЛКМ — ПОСТАВИТЬ ФОТО';
-    if (id === 'pc') return 'ЛКМ — КОМПЬЮТЕР';
-    if (id === 'door') return P.ph === 'liftOpen' ? 'ЛКМ — В ЛИФТ' : 'ЛКМ — ЛИФТ';
-    return 'ЛКМ — ОСМОТРЕТЬ';
+    if (id === 'n6switch') return _L('ЛКМ — ВЫКЛЮЧАТЕЛЬ'); if (id === 'n6wc0' || id === 'n6wc1') return _L('ЛКМ — ДВЕРЬ');
+    if (id === 'n6ficus') return _L('ЛКМ — ВЗЯТЬ ФИКУС'); if (id === 'n6mug') return _L('ЛКМ — ВЗЯТЬ КРУЖКУ'); if (id === 'n6photo') return _L('ЛКМ — ВЗЯТЬ ФОТО');
+    if (id === 'n6slotficus') return _L('ЛКМ — ПОСТАВИТЬ ФИКУС'); if (id === 'n6slotmug') return _L('ЛКМ — ПОСТАВИТЬ КРУЖКУ'); if (id === 'n6slotphoto') return _L('ЛКМ — ПОСТАВИТЬ ФОТО');
+    if (id === 'pc') return _L('ЛКМ — КОМПЬЮТЕР');
+    if (id === 'door') return P.ph === 'liftOpen' ? _L('ЛКМ — В ЛИФТ') : _L('ЛКМ — ЛИФТ');
+    return _L('ЛКМ — ОСМОТРЕТЬ');
   }
   function n6ProInteract(type) {
     var P = n6p, id = type.slice(3);
     if (id === 'n6switch') { P.mugFall = { t: 0, v: 0, y: P.it.mug.g.position.y }; P.it.mug.st = 'fall'; P.dark = 0.5; n6Snd(['n6Switch', 'aptLampOn'], 0.7); return; }
     if (id === 'n6wc0' || id === 'n6wc1') { n6ProBath(+id.slice(4)); return; }
     if (id === 'n6ficus' || id === 'n6mug' || id === 'n6photo') { var k = id.slice(2), I = P.it[k]; if (!I || I.st !== 'free') return; I.st = 'carry'; P.carry[k] = true; aptLater(function () { if (I.st === 'carry') I.g.visible = false; }, 260); if (I.hit) { I.hit.position.y = -50; }
-      n6Snd(['aptPickup'], 0.7); n6ProSay([k === 'ficus' ? 'Мой фикус. Живой. Вроде.' : k === 'mug' ? 'Целая. Даже не треснула.' : 'Фото. Мы с Настенькой. Я не помню, когда мы его сделали.']); return; }
+      n6Snd(['aptPickup'], 0.7); n6ProSay([k === 'ficus' ? _L('Мой фикус. Живой. Вроде.') : k === 'mug' ? _L('Целая. Даже не треснула.') : _L('Фото. Мы с Настенькой. Я не помню, когда мы его сделали.')]); return; }
     if (id.indexOf('n6slot') === 0) { var k2 = id.slice(6), I2 = P.it[k2]; if (!P.carry[k2]) return; n6ProPlace(k2);
       n6Snd(['n6Restore', 'n2ChargeFull'], 0.7); P.flashOk = 0.6;
-      var ls = I2.line.slice(); if (!n6ProLeft().length) { ls.push('...Всё на местах.', 'За дверью что-то звякнуло.'); }
+      var ls = I2.line.slice(); if (!n6ProLeft().length) { ls.push(_L('...Всё на местах.'), _L('За дверью что-то звякнуло.')); }
       n6ProSay(ls, function () { n6ProAllDone(); }); return; }
     if (id === 'pc') { n6ProPc(); return; }
     if (id === 'door') { if (P.ph === 'liftOpen') { n6ProLeave(); return; } P.look = P.look || {}; var dl = P.look.door | 0; P.look.door = dl + 1; n6ProSay(N6P_LOOK.door[Math.min(dl, 1)]); return; }
@@ -23243,7 +23245,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   // комп — по желанию, как в вечерах: щелчок, камера влетает в монитор, мини-игра, по выходу камера вылетает обратно
   function n6ProPc() {
     var P = n6p; P.look = P.look || {}; var pl = P.look.pc | 0; P.look.pc = pl + 1;
-    var ls = P.doomWon ? ['«БАДДИ: БЕЗДНА». Я её прошёл.', 'Ещё разок?..'] : pl ? ['«БАДДИ: БЕЗДНА». Опять.', 'Ладно. Ещё раз.'] : ['Комп включён. Сам.', 'На экране игра. «БАДДИ: БЕЗДНА».', 'Я такую не ставил.'];
+    var ls = P.doomWon ? [_L('«БАДДИ: БЕЗДНА». Я её прошёл.'), _L('Ещё разок?..')] : pl ? [_L('«БАДДИ: БЕЗДНА». Опять.'), _L('Ладно. Ещё раз.')] : [_L('Комп включён. Сам.'), _L('На экране игра. «БАДДИ: БЕЗДНА».'), _L('Я такую не ставил.')];
     if (!pl) n6Snd(['n6PcBoot'], 0.6);
     n6ProSay(ls, function () {
       aptSnd('aptPcClick', function () { tone(1200, 0.04, 'square', 0.03); }); state.keys = Object.create(null); state.moving = false; prologue.hover = '';
@@ -23260,10 +23262,10 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var P = n6p; prologue.pc = false; state.keys = Object.create(null); updateHud._sig = null; if (!P.on) return;
     if (n6.amb && n6.amb.g && actx && P.ambLv != null) { n6.amb.g.gain.cancelScheduledValues(0); n6.amb.g.gain.setTargetAtTime(P.ambLv, actx.currentTime, 0.4); }
     var first = res && res.win && !P.doomWon; if (res && res.win) P.doomWon = true;
-    var ls = first ? ['Бадди?..', 'Ты же... я видел, как он тебя...', '«Я всё ещё тут». Он оставил её для меня. Или кто-то за него.']
-      : res && res.win ? ['Опять до ядра. Он снова написал то же самое.']
-      : res && res.lost ? ['Убили. В игре. Хоть где-то это не по-настоящему.'] : ['Хватит. Потом.'];
-    if (!n6ProLeft().length && P.ph === 'quest') ls = ls.concat(['...А дверь? Там звякнуло.']);
+    var ls = first ? [_L('Бадди?..'), _L('Ты же... я видел, как он тебя...'), _L('«Я всё ещё тут». Он оставил её для меня. Или кто-то за него.')]
+      : res && res.win ? [_L('Опять до ядра. Он снова написал то же самое.')]
+      : res && res.lost ? [_L('Убили. В игре. Хоть где-то это не по-настоящему.')] : [_L('Хватит. Потом.')];
+    if (!n6ProLeft().length && P.ph === 'quest') ls = ls.concat([_L('...А дверь? Там звякнуло.')]);
     prologue.fly = aptFlyPose('out'); prologue.fly.after = ls; prologue.veil = 1;
     aptSnd('aptDiveOut', function () { sfx.whoosh(0.4); });
   }
@@ -23291,28 +23293,28 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (prologue.ceilL) prologue.ceilL.intensity = P.dark > 0 ? (Math.random() < 0.3 ? 0.6 : 0) : (Math.sin(t * 13) > 0.97 ? 0.15 : 0.7);
     if (P.dark > 0) P.dark -= dt;
     // пробуждение: на полу... на кровати, рывками
-    if (P.ph === 'lie' && prologue.t > 2.0 && !prologue.dlg) { P.ph = 'wake'; n6ProSay(['...Я же... там был нож.', 'Почему я опять дома.'], function () { prologue.phase = 'getup'; prologue.gu = 0; P.ph = 'getup'; }); }
+    if (P.ph === 'lie' && prologue.t > 2.0 && !prologue.dlg) { P.ph = 'wake'; n6ProSay([_L('...Я же... там был нож.'), _L('Почему я опять дома.')], function () { prologue.phase = 'getup'; prologue.gu = 0; P.ph = 'getup'; }); }
     if (P.ckSay && prologue.t > 0.9 && prologue.fade < 0.3 && !prologue.dlg) { P.ckSay = 0; n6ProSay(n6ProRecap()); }
     if (P.ph === 'quest' && !P.ckSay && !prologue.dlg && !n6ProLeft().length) n6ProAllDone();   /* восстановили с чекпоинта, а всё уже на местах */
     if (P.ph === 'getup') {   // встаёт рывками: подъём замирает и дёргается назад
       if (Math.random() < 0.012) prologue.gu = Math.max(0, prologue.gu - 0.05);
-      if (prologue.phase === 'quest') { P.ph = 'quest'; n6ProSay(P.restored ? ['...Опять здесь.', 'То, что я вернул, стоит на месте. Остальное — нет.'] : ['...', 'Это не дома.', 'Всё не на своих местах. Фикуса нет. Кружки нет. И... было фото. Где фото?']); updateHud._sig = null; } }
+      if (prologue.phase === 'quest') { P.ph = 'quest'; n6ProSay(P.restored ? [_L('...Опять здесь.'), _L('То, что я вернул, стоит на месте. Остальное — нет.')] : ['...', _L('Это не дома.'), _L('Всё не на своих местах. Фикуса нет. Кружки нет. И... было фото. Где фото?')]); updateHud._sig = null; } }
     // «лагающая» стена: подошёл — колонна уезжает в стену, за ней фикус
     if (P.fwall && P.ph === 'quest' && P.it.ficus.st === 'hid' && Math.hypot(state.px + 3.3, state.pz + 1.38) < 1.0) { P.wallGo = P.wallGo || 0.0001; }
     if (P.wallGo > 0 && P.wallGo < 1) { P.wallGo = Math.min(1, P.wallGo + dt / 1.3); P.fwall.position.x = -3.3 - 0.62 * P.wallGo + (Math.random() - 0.5) * 0.04 * (1 - P.wallGo); if (Math.random() < 0.2) n6Snd(['n6Glitch', 'phantomGlitch'], 0.25);
-      if (P.wallGo >= 1) { P.fwall.visible = false; var k0 = APT_COLLIDERS.indexOf(P.wallCol); if (k0 >= 0) APT_COLLIDERS.splice(k0, 1); P.it.ficus.st = 'free'; P.it.ficus.hit = n6pHit('aptn6ficus', 0.5, 0.8, 0.5, -3.3, 0.4, -1.38); n6ProSay(['...Стена уехала.', 'А за ней — мой фикус.']); } }
+      if (P.wallGo >= 1) { P.fwall.visible = false; var k0 = APT_COLLIDERS.indexOf(P.wallCol); if (k0 >= 0) APT_COLLIDERS.splice(k0, 1); P.it.ficus.st = 'free'; P.it.ficus.hit = n6pHit('aptn6ficus', 0.5, 0.8, 0.5, -3.3, 0.4, -1.38); n6ProSay([_L('...Стена уехала.'), _L('А за ней — мой фикус.')]); } }
     if (P.ph === 'quest' && !prologue.dlg) {
-      var Mg0 = P.it.mug; if (Mg0.st === 'hang' && !P.saidMug && Math.hypot(state.px + 1.0, state.pz - 0.4) < 1.8) { P.saidMug = true; n6ProSay(['...Кружка. Под потолком.', 'Не достать. Висит, как лампа.', 'Лампа... Может, если щёлкнуть свет?']); }
-      else if (P.it.photo.st === 'bath' && !P.saidBath && Math.hypot(state.px - 2.3, state.pz - 0.6) < 1.9) { P.saidBath = true; n6ProSay(['Ванная. Две двери. Одинаковые.', 'За одной капает. Слышно.']); }
+      var Mg0 = P.it.mug; if (Mg0.st === 'hang' && !P.saidMug && Math.hypot(state.px + 1.0, state.pz - 0.4) < 1.8) { P.saidMug = true; n6ProSay([_L('...Кружка. Под потолком.'), _L('Не достать. Висит, как лампа.'), _L('Лампа... Может, если щёлкнуть свет?')]); }
+      else if (P.it.photo.st === 'bath' && !P.saidBath && Math.hypot(state.px - 2.3, state.pz - 0.6) < 1.9) { P.saidBath = true; n6ProSay([_L('Ванная. Две двери. Одинаковые.'), _L('За одной капает. Слышно.')]); }
     }
     // кружка падает
     var Mg = P.it.mug; if (Mg.st === 'hang') { Mg.g.rotation.y += dt * 0.6; Mg.g.position.y = 2.95 + Math.sin(t * 1.3) * 0.04; }
-    if (Mg.st === 'fall') { var F = P.mugFall; F.v += 9.8 * dt; Mg.g.position.y -= F.v * dt; Mg.g.rotation.x += dt * 6; if (Mg.g.position.y <= 0.0) { Mg.g.position.y = 0; Mg.g.rotation.set(0, 0.6, 0); Mg.st = 'free'; Mg.hit = n6pHit('aptn6mug', 0.4, 0.4, 0.4, Mg.g.position.x, 0.15, Mg.g.position.z); n6Snd(['n6MugFall', 'n5fBattLand'], 0.8); n6ProSay(['Свет мигнул — и она упала.', 'Не разбилась. Здесь вообще ничего не бьётся, да?']); } }
+    if (Mg.st === 'fall') { var F = P.mugFall; F.v += 9.8 * dt; Mg.g.position.y -= F.v * dt; Mg.g.rotation.x += dt * 6; if (Mg.g.position.y <= 0.0) { Mg.g.position.y = 0; Mg.g.rotation.set(0, 0.6, 0); Mg.st = 'free'; Mg.hit = n6pHit('aptn6mug', 0.4, 0.4, 0.4, Mg.g.position.x, 0.15, Mg.g.position.z); n6Snd(['n6MugFall', 'n5fBattLand'], 0.8); n6ProSay([_L('Свет мигнул — и она упала.'), _L('Не разбилась. Здесь вообще ничего не бьётся, да?')]); } }
     // ванная: капает за правильной дверью
     var B = P.bath; if (P.it.photo.st === 'bath') { P.dripT -= dt; if (P.dripT <= 0) { P.dripT = 1.4 + Math.random() * 0.6; var dx = B.doors[B.ok].x - state.px, dd = Math.hypot(dx, 0.5 - state.pz); n6Snd(['n6Drip', 'n4Drip'], Math.max(0.15, 0.7 - dd * 0.08), Math.max(-0.9, Math.min(0.9, dx * 0.5))); } }
     B.doors.forEach(function (D, k) { if (D.open > 0) { D.open += dt; var a = D.open < 0.6 ? D.open / 0.6 : D.open < 1.6 ? 1 : Math.max(0, 1 - (D.open - 1.6) / 0.5); D.pv.rotation.y = -1.3 * a;
-      if (D.want && D.open > 0.7 && P.it.photo.st === 'bath') { P.it.photo.st = 'free'; P.carry.photo = true; P.it.photo.st = 'carry'; n6Snd(['aptPickup'], 0.7); n6ProSay(['Ванная. Моя ванная. На раковине — фото.', 'Беру.']); }
-      if (!D.want && D.open > 0.6 && !D.looped) { D.looped = true; P.flashBad = 0.5; n6Snd(['n6Glitch', 'phantomGlitch'], 0.6); B.loops++; state.px = D.x; state.pz = 1.3; n6ProSay([B.loops === 1 ? '...Это та же комната.' : B.loops === 2 ? 'Опять она. Я вышел туда, откуда вошёл.' : 'Слушай, где капает.']); B.ok = Math.random() < 0.5 ? 0 : 1; }
+      if (D.want && D.open > 0.7 && P.it.photo.st === 'bath') { P.it.photo.st = 'free'; P.carry.photo = true; P.it.photo.st = 'carry'; n6Snd(['aptPickup'], 0.7); n6ProSay([_L('Ванная. Моя ванная. На раковине — фото.'), _L('Беру.')]); }
+      if (!D.want && D.open > 0.6 && !D.looped) { D.looped = true; P.flashBad = 0.5; n6Snd(['n6Glitch', 'phantomGlitch'], 0.6); B.loops++; state.px = D.x; state.pz = 1.3; n6ProSay([B.loops === 1 ? _L('...Это та же комната.') : B.loops === 2 ? _L('Опять она. Я вышел туда, откуда вошёл.') : _L('Слушай, где капает.')]); B.ok = Math.random() < 0.5 ? 0 : 1; }
       if (D.open > 2.1) { D.open = 0; D.pv.rotation.y = 0; D.looped = false; D.inside.visible = false; B.busy = false; if (P.it.photo.st !== 'bath') B.doors.forEach(function (q) { q.hit.position.y = -50; }); /* ванная найдена: двери стоят, но не открываются */ } } });
     // ванная найдена — лишние двери больше не нужны: оседают и рассыпаются помехами, проход свободен
     if (P.it.photo.st !== 'bath' && !B.busy && !B.gone) { B.fd = (B.fd || 0) + dt; if (B.fd > 0.6 && !B.fdS) { B.fdS = true; n6Snd(['n6Glitch', 'phantomGlitch'], 0.45); }
@@ -23330,13 +23332,13 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (P.flashOk > 0) { P.flashOk -= 1 / 60; c.fillStyle = 'rgba(96,255,160,' + (P.flashOk * 0.3).toFixed(3) + ')'; c.fillRect(0, 0, W, H); }
     if (P.flashBad > 0) { P.flashBad -= 1 / 60; for (var i = 0; i < 14; i++) { c.fillStyle = Math.random() < 0.5 ? 'rgba(192,16,192,0.35)' : 'rgba(0,0,0,0.5)'; c.fillRect(0, Math.random() * H, W, 3 + Math.random() * 14); } }
     if (Math.random() < 0.015) { c.fillStyle = 'rgba(0,255,120,0.06)'; c.fillRect(0, Math.random() * H, W, 2); }
-    var carry = Object.keys(P.carry).filter(function (k) { return P.carry[k]; }); if (carry.length) { var s = 'В РУКАХ: ' + carry.map(function (k) { return { ficus: 'ФИКУС', mug: 'КРУЖКА', photo: 'ФОТО' }[k]; }).join(', '); c.drawImage(bmpText(s, 1, '#a0ffc0'), 10, H - 18); }
+    var carry = Object.keys(P.carry).filter(function (k) { return P.carry[k]; }); if (carry.length) { var s = _L('В РУКАХ: ') + carry.map(function (k) { return { ficus: _L('ФИКУС'), mug: _L('КРУЖКА'), photo: _L('ФОТО') }[k]; }).join(', '); c.drawImage(bmpText(s, 1, '#a0ffc0'), 10, H - 18); }
   }
   setTimeout(function () {   // хуки в квартиру (как у вступления ночи 5)
     var h0 = aptHoverOk; aptHoverOk = function (type) { if (n6p.on) return n6ProHoverOk(type); return h0(type); };
     var p0 = aptPromptText; aptPromptText = function (type) { if (n6p.on) return n6ProPrompt(type); return p0(type); };
     var i0 = aptInteract; aptInteract = function (h) { if (n6p.on) { aptReach(h); n6ProInteract(h.type); return; } return i0(h); };
-    var l0 = aptTaskList; aptTaskList = function () { if (n6p.on) return n6p.ph === 'liftOpen' || n6p.ph === 'liftDing' || n6p.ph === 'out' ? [['n6t_lift', 'В ЛИФТ']] : N6P_TASKS; return l0(); };
+    var l0 = aptTaskList; aptTaskList = function () { if (n6p.on) return n6p.ph === 'liftOpen' || n6p.ph === 'liftDing' || n6p.ph === 'out' ? [['n6t_lift', _L('В ЛИФТ')]] : N6P_TASKS; return l0(); };
     var pl0 = pcLaunch; pcLaunch = function () { if (n6p.on) { n6ProPcLaunch(); return; } return pl0.apply(this, arguments); };
     var g0 = prologueTick; prologueTick = function (dt) { g0(dt); if (n6p.on) n6ProTick(dt); };
     var d0 = drawPrologue; drawPrologue = function () { var r = d0.apply(this, arguments); if (n6p.on && prologue.ctx) n6ProDraw(prologue.ctx, 640, 360); return r; };
@@ -23350,7 +23352,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var e0 = n6Exit; n6Exit = function () { if (window.BHDoom && BHDoom.active()) BHDoom.stop(); if (n6p.on) { n6ProOff(); prologueCleanup(); } return e0(); };
     ['n6ficus', 'n6mug', 'n6photo', 'n6switch', 'n6wc0', 'n6wc1', 'n6slotficus', 'n6slotmug', 'n6slotphoto'].forEach(function (k) { APT_REACH_IDS[k] = 1; });
   }, 0);
-  __dv.n6Pro = function () { save.n6pro = false; save.n6pdone = null; n6.prevStage = n6.prevStage || save.stage; n6ProStart(); return 'ВОССТАНОВЛЕНИЕ'; };
+  __dv.n6Pro = function () { save.n6pro = false; save.n6pdone = null; n6.prevStage = n6.prevStage || save.stage; n6ProStart(); return _L('ВОССТАНОВЛЕНИЕ'); };
   __dv.n6ProState = function () { var P = n6p; return P.on ? { ph: P.ph, apt: prologue.phase, it: Object.keys(P.it || {}).map(function (k) { return k + ':' + P.it[k].st; }).join(' '), done: Object.keys(P.done).join(','), px: +state.px.toFixed(2), pz: +state.pz.toFixed(2), dlg: !!prologue.dlg, hover: prologue.hover } : 'выкл'; };
   // ===== НОЧЬ 6: лифт в офисе каждой ночи (дизайн-док, раздел 2) =========================================================
   //   Приезд: двери лифта в стене офиса открываются, Глеб выходит — только тогда начинается час (до этого ночь «на звонке»: время и враги стоят).
@@ -23520,7 +23522,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   // ===== НОЧЬ 6: призрак Воука — пока часы стоят и Глеб идёт к лифту (сегменты 12–5 AM) ==================================
   //   Вылетает, когда время встало, кидается душами-черепами: душа вцепилась — тянет Глеба к нему, а он подлетает сам.
   //   Отбить легко: луч фонарика лопает душу сразу, а самого отбрасывает. Дотянулся — скример. Глеб в лифте — рассеивается.
-  N6_COPIES.gvok = { h: 1.5, name: 'ПРИЗРАК ВОУКА' }; N6_REASON.gvok = 'свети на его души — и на него самого';
+  N6_COPIES.gvok = { h: 1.5, name: _L('ПРИЗРАК ВОУКА') }; N6_REASON.gvok = _L('свети на его души — и на него самого');
   var n6Gv = { on: false, fear: 0 };
   var N6_GVM = {   // sh — где начинаются руки (|x|), jy/jz — шарнир челюсти, ty — ниже этого хвост; в метрах исходной модели
     gvok: { h: 1.5, sh: 0.13, ay: 0.34, jy: 0.425, jz: 0.06, ty: 0.17, jaw: 0.35, arm: 0.28 }, soul1: { h: 0.4, sh: 0.1, ay: 0.3, jy: 0.28, jz: 0.1, ty: 0.12, jaw: 0.5, arm: 0.75 },
@@ -23667,11 +23669,11 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   //   14 отростков-миньонов не убивают: цепляются за ноги, встают поперёк прохода, бросаются под ноги и выбивают фонарь —
   //   и визжат, зовя Сгусток. Среди них — Слизень: голова, плавающая в живой слизи (как блоб из Half-Life 2), слизь растекается
   //   по коридору, упирается в стены, обволакивает ноги. Пугаются все легко: немного луча или вспышка. Приходят и уходят через порталы.
-  N6_COPIES.blob = { h: 1.5, name: 'СГУСТОК' }; N6_REASON.blob = 'в мясо к нему не лезь, а прижал — бей вспышкой';
+  N6_COPIES.blob = { h: 1.5, name: _L('СГУСТОК') }; N6_REASON.blob = _L('в мясо к нему не лезь, а прижал — бей вспышкой');
   var N6_MIN = {   // g — как двигается, r — что делает: cling — цепляется за ноги, block — встаёт поперёк, dash — бросается под ноги; h — рост, sp — скорость
     //   h — рост в метрах, подобран так, чтобы самая длинная сторона была: рука 0.9, слизень-голова 1.1, куча глаз 0.9, червь 1.4, мясной громила 1.55 в рост,
     //   человек в клетке 1.75, нога 1.4, паук 1.2, костяной 1.15; крупнее по просьбе автора: безрукий клон Глеба 1.4 в рост, безногий 0.85, кресло 1.0, клетка-паук 1.2
-    mhnd: { h: 0.46, g: 'hand', r: 'cling', sp: 2.3, nm: 'РУКА' }, mslg: { h: 0.37, g: 'slug', r: 'cling', sp: 1.7 }, meye: { h: 0.42, g: 'slug', r: 'cling', sp: 1.5 }, mwrm: { h: 0.34, g: 'worm', r: 'cling', sp: 1.6 },
+    mhnd: { h: 0.46, g: 'hand', r: 'cling', sp: 2.3, nm: _L('РУКА') }, mslg: { h: 0.37, g: 'slug', r: 'cling', sp: 1.7 }, meye: { h: 0.42, g: 'slug', r: 'cling', sp: 1.5 }, mwrm: { h: 0.34, g: 'worm', r: 'cling', sp: 1.6 },
     mfle: { h: 1.55, g: 'walk', r: 'block', sp: 1.6 }, mcag: { h: 1.75, g: 'walk', r: 'block', sp: 1.4 }, mleg: { h: 0.83, g: 'legs', r: 'block', sp: 1.7 }, mcat: { h: 1.4, g: 'walk', r: 'block', sp: 2.1 },
     mspd: { h: 0.47, g: 'legs', r: 'dash', sp: 3.1 }, mbon: { h: 0.92, g: 'legs', r: 'dash', sp: 2.7 }, mchr: { h: 1.0, g: 'legs', r: 'dash', sp: 2.5 },
     mcge: { h: 1.2, g: 'legs', r: 'dash', sp: 2.2 }, mct2: { h: 0.85, g: 'legs', r: 'dash', sp: 3.0 }
@@ -24164,11 +24166,11 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   __dv.n6Blob = function () { var R = n6.R, B = R && R.BL; if (!B) return 'нет'; return { st: B.st, x: +B.x.toFixed(1), z: +B.z.toFixed(1), d: +Math.hypot(B.x - state.px, B.z - state.pz).toFixed(1), min: R.MN.map(function (e) { return e.k + ':' + e.st; }), err: window.__n6Err || null }; };
   __dv.n6MinAt = function (k, d) { var R = n6.R; if (!R || !R.MN) return 'не в побеге'; if (k === 'hblob') return n6HbSpawn(R) ? 'hblob' : 'занят'; var a = n6AimYaw(), x = state.px + Math.sin(a) * (d || 3), z = state.pz + Math.cos(a) * (d || 3), E = n6MinMake(R, k, x, z); if (!E) return 'нет модели'; R.MN.push(E); n6Rise(R, E); return k; };
   // ---------------------------------------------------------------- HUD побега — как в прошлых побегах: где ты и что делать слева, фонарик и стамина справа, карман с батарейками внизу
-  function n6EscZone(R) { var ch = n6Ch(R.M, state.px, state.pz); return ch === 'O' ? 'ОФИС' : ch === 'K' ? 'КЛАДОВАЯ' : ch === 'a' || ch === 'b' || ch === 'c' ? 'ТУПИК' : R.BL && n6BlobOk(R, state.px, state.pz) ? 'ГНЕЗДО' : 'КОРИДОР'; }
+  function n6EscZone(R) { var ch = n6Ch(R.M, state.px, state.pz); return ch === 'O' ? _L('ОФИС') : ch === 'K' ? _L('КЛАДОВАЯ') : ch === 'a' || ch === 'b' || ch === 'c' ? _L('ТУПИК') : R.BL && n6BlobOk(R, state.px, state.pz) ? _L('ГНЕЗДО') : _L('КОРИДОР'); }
   function n6EscHud(c, R, W, H) {
     var S = R.esc;
-    var zn = n6EscZone(R), rw = bmpWidth(zn, 3) + 18; hudBox(6, 6, rw, 36, c); c.drawImage(bmpText(zn, 3, zn === 'ГНЕЗДО' ? '#ff8070' : '#f4e0a0'), 15, 14);
-    var ob = !S ? '' : S.out ? '' : S.note === 3 ? 'ЗАЙТИ В ЛИФТ' : S.done ? (S.note ? '' : 'ЗАПИСКА ПЕЧАТАЕТСЯ') : S.wn >= 4 ? 'ВВЕСТИ ПАРОЛЬ НА КОМПЬЮТЕРЕ' : S.wn ? 'СЛОВА НА СТЕНАХ: ' + S.wn + ' / 4' : 'ЛИФТ ЗАПЕРТ — НУЖЕН ПАРОЛЬ';
+    var zn = n6EscZone(R), rw = bmpWidth(zn, 3) + 18; hudBox(6, 6, rw, 36, c); c.drawImage(bmpText(zn, 3, zn === _L('ГНЕЗДО') ? '#ff8070' : '#f4e0a0'), 15, 14);
+    var ob = !S ? '' : S.out ? '' : S.note === 3 ? _L('ЗАЙТИ В ЛИФТ') : S.done ? (S.note ? '' : _L('ЗАПИСКА ПЕЧАТАЕТСЯ')) : S.wn >= 4 ? _L('ВВЕСТИ ПАРОЛЬ НА КОМПЬЮТЕРЕ') : S.wn ? _L('СЛОВА НА СТЕНАХ: ') + S.wn + ' / 4' : _L('ЛИФТ ЗАПЕРТ — НУЖЕН ПАРОЛЬ');
     if (ob) { var ow = bmpWidth(ob, 2) + 22; hudBox(6, 58, ow, 30, c); c.drawImage(bmpText(ob, 2, '#f4e0a0'), 17, 64); }
     n6SideHud(c, R, W, H);
   }
@@ -24176,9 +24178,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   function n6SideHud(c, R, W, H) {
     var S = R.esc; if (R.invFl > 0) R.invFl -= n2.dt || 0.016;
     var lo = state.batt < 20, dk = R.docked && R.mode !== 'esc';
-    hudBar(W - 316, 6, dk ? 'ЗАРЯДКА' : 'ФОНАРИК', Math.max(0, state.batt) / 100, Math.round(Math.max(0, state.batt)) + '%', dk ? '#38c060' : lo ? (Math.floor(R.t * 4) % 2 ? '#c03040' : '#601020') : '#4080d0', dk ? '#90f0a8' : lo ? '#ff7080' : '#88b8ff', c);
-    hudBar(W - 160, 6, 'СТАМИНА', state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted || R.cling ? '#c03040' : '#d0a830', state.exhausted || R.cling ? '#ff7080' : '#f0d870', c);
-    var BW = 150, x0 = W - 6 - BW, ok = state.batt >= 8, rd = R.flashCd <= 0 && ok; hudBox(x0, 56, BW, 30, c); n6KeyCap(c, x0 + 6, 61, 'F', rd); n6Txt(c, 'ВСПЫШКА', x0 + 34, 63, 2, rd ? '#f0e4c0' : '#807868');
+    hudBar(W - 316, 6, dk ? _L('ЗАРЯДКА') : _L('ФОНАРИК'), Math.max(0, state.batt) / 100, Math.round(Math.max(0, state.batt)) + '%', dk ? '#38c060' : lo ? (Math.floor(R.t * 4) % 2 ? '#c03040' : '#601020') : '#4080d0', dk ? '#90f0a8' : lo ? '#ff7080' : '#88b8ff', c);
+    hudBar(W - 160, 6, _L('СТАМИНА'), state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted || R.cling ? '#c03040' : '#d0a830', state.exhausted || R.cling ? '#ff7080' : '#f0d870', c);
+    var BW = 150, x0 = W - 6 - BW, ok = state.batt >= 8, rd = R.flashCd <= 0 && ok; hudBox(x0, 56, BW, 30, c); n6KeyCap(c, x0 + 6, 61, 'F', rd); n6Txt(c, _L('ВСПЫШКА'), x0 + 34, 63, 2, rd ? '#f0e4c0' : '#807868');
     var k = ok ? 1 - R.flashCd / 1.2 : 0; c.fillStyle = '#000'; c.fillRect(x0 + 34, 79, BW - 42, 3); c.fillStyle = rd ? '#fff0b0' : '#a08850'; c.fillRect(x0 + 34, 79, Math.round((BW - 42) * k), 3);
     if (!n6.dlg && !(S && (S.typing || S.out))) {   // карман: батарейки — ЛКМ по кнопке или R
       var B = ESC_INV_BTN, n = R.pocket | 0, act = n > 0 && state.batt < 99.5, fl = (R.invFl > 0 && Math.floor(R.invFl * 10) % 2 === 0) || (R.pkFl > 0 && Math.floor(R.pkFl * 10) % 2 === 0);
@@ -24188,7 +24190,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       c.drawImage(bmpText('x' + n, 2, n > 0 ? '#ffffff' : '#707070'), B[0] + 38, B[1] + 9);
       if (act) { c.fillStyle = Math.floor(R.t * 2.5) % 2 ? '#ffe890' : '#c0a040'; c.fillRect(B[0] + B[2] - 24, B[1] + 6, 18, 18); c.drawImage(bmpText('R', 2, '#000000'), B[0] + B[2] - 15 - (bmpWidth('R', 2) >> 1), B[1] + 9); }
     }
-    if (R.cling && Math.floor(R.t * 3) % 2 === 0) { var ct = 'НА НОГЕ!'; hudBox(634 - bmpWidth(ct, 2) - 18, 90, bmpWidth(ct, 2) + 18, 26, c); c.drawImage(bmpText(ct, 2, '#ff6050'), 643 - bmpWidth(ct, 2) - 18, 96); }
+    if (R.cling && Math.floor(R.t * 3) % 2 === 0) { var ct = _L('НА НОГЕ!'); hudBox(634 - bmpWidth(ct, 2) - 18, 90, bmpWidth(ct, 2) + 18, 26, c); c.drawImage(bmpText(ct, 2, '#ff6050'), 643 - bmpWidth(ct, 2) - 18, 96); }
     if (R.BL && R.BL.st !== 'off' && !n2.dead) { var dd = Math.hypot(R.BL.x - state.px, R.BL.z - state.pz), kk = Math.max(0, 1 - dd / 6); if (kk > 0.05) { var a2 = (0.12 + 0.12 * Math.sin(R.t * 9)) * kk; c.fillStyle = 'rgba(140,0,10,' + (Math.ceil(a2 * 20) / 20) + ')'; c.fillRect(0, 0, W, 10); c.fillRect(0, H - 10, W, 10); c.fillRect(0, 0, 10, H); c.fillRect(W - 10, 0, 10, H); } }
   }
   // ---------------------------------------------------------------- к лифту от призрака: фонарик, стамина и шкалы ночи тратятся как обычно (время и враги — стоят)
@@ -24311,9 +24313,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   }
   function n6ChgSay(R, C) {   // Глеб понимает, почему не заряжается: каждая фраза — один раз за прохождение
     var S = R.esc, k = save.n6chS | 0, q = null; if (!S || S.done || n6.dlg || n6.bark) return;
-    if (C === R.chgKO) { if (!(k & 4)) q = [4, k & 1 ? 'И здесь вырвано. Оно и ток жрёт.' : 'Провода вырваны. Оно и ток жрёт.']; }
-    else if (!(k & 1)) q = [1, 'Провод вырван. Мясо уползло в стену и утянуло его с собой.']; else if (!(k & 2)) q = [2, 'Комп тоже без розетки. А горит.'];
-    if (q) { save.n6chS = k | q[0]; saveWrite(); n6Bark('ГЛЕБ', null, q[1], 1.8); }
+    if (C === R.chgKO) { if (!(k & 4)) q = [4, k & 1 ? _L('И здесь вырвано. Оно и ток жрёт.') : _L('Провода вырваны. Оно и ток жрёт.')]; }
+    else if (!(k & 1)) q = [1, _L('Провод вырван. Мясо уползло в стену и утянуло его с собой.')]; else if (!(k & 2)) q = [2, _L('Комп тоже без розетки. А горит.')];
+    if (q) { save.n6chS = k | q[0]; saveWrite(); n6Bark(_L('ГЛЕБ'), null, q[1], 1.8); }
   }
   var _n6cw = new THREE.Vector3();
   function n6ChgClick(R, e) {   // терминал стоит вплотную: клик именно по зарядке — это зарядка, а не терминал
@@ -24352,9 +24354,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   N6_ESCTICK = (function (f) { return function (dt) { f(dt); var R = n6.R, S = R && R.esc; if (!S || S.done || n2.dead || S.typing) return;
     S.ws = S.ws || [0, 0, 0, 0]; S.wn = S.wn || 0;
     N6_WORDS.forEach(function (W, i) { if (S.ws[i]) return; var cx = n6TileX(W[2]), cz = (W[3] + 0.5) * N6T, x = cx + W[4] * (N6T / 2 - 0.3), z = cz + W[5] * (N6T / 2 - 0.3); if (Math.hypot(x - state.px, z - state.pz) > 2.3 || !n6Los(R.M, state.px, state.pz, x, z)) return;
-      S.ws[i] = 1; S.wn++; n6Snd(S.wn >= 4 ? ['n6WordAll', 'n6WordFound', 'n6NoteShow'] : ['n6WordFound', 'n6NoteShow'], 0.6); if (S.wn === 1) S.wq = [8, 'Мой почерк. И цифра рядом.']; else if (S.wn === 4) S.wq = [16, 'Все четыре. По цифрам — и к компьютеру.']; });
-    if (!S.wq && !S.wn && S.t > 9 && !(save.n6chS & 32)) S.wq = [32, 'Пароль... Я бы его где-нибудь нацарапал. Подальше отсюда.'];
-    if (S.wq && !n6.bark && !n6.dlg) { var q = S.wq; S.wq = null; if (!((save.n6chS | 0) & q[0])) { save.n6chS = (save.n6chS | 0) | q[0]; saveWrite(); S.vT = Math.max(S.vT, 6); n6Bark('ГЛЕБ', null, q[1], 1.8); } }
+      S.ws[i] = 1; S.wn++; n6Snd(S.wn >= 4 ? ['n6WordAll', 'n6WordFound', 'n6NoteShow'] : ['n6WordFound', 'n6NoteShow'], 0.6); if (S.wn === 1) S.wq = [8, _L('Мой почерк. И цифра рядом.')]; else if (S.wn === 4) S.wq = [16, _L('Все четыре. По цифрам — и к компьютеру.')]; });
+    if (!S.wq && !S.wn && S.t > 9 && !(save.n6chS & 32)) S.wq = [32, _L('Пароль... Я бы его где-нибудь нацарапал. Подальше отсюда.')];
+    if (S.wq && !n6.bark && !n6.dlg) { var q = S.wq; S.wq = null; if (!((save.n6chS | 0) & q[0])) { save.n6chS = (save.n6chS | 0) | q[0]; saveWrite(); S.vT = Math.max(S.vT, 6); n6Bark(_L('ГЛЕБ'), null, q[1], 1.8); } }
   }; })(N6_ESCTICK);
   // ===== ночь 4: ещё пять призраков — Слепой брат, Магний Сахур, Прилипала, Мимик и кошки ======================================================
   //   Это РЕСКИНЫ: место, шанс, время, пакость и жизнь — у того же призрака, чей облик заменён (slot). Меняются только тело, анимация и звуки, баланс ночи прежний.
@@ -24536,7 +24538,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   }, 0);
   // ===== «ЭКСТРА»: архив персонажей и скримеров. Пункт меню открывается после ночи 6 (save.n6done). Сейв не трогает ==============================
   //   Экран — свой (n6OwnOn): сцена с подставкой слева, интерфейс поверх на холсте 640x360. Модель крутится ТОЛЬКО влево-вправо (мышь, стрелки, A/D).
-  var N6X_SEC = ['НОЧЬ 1', 'НОЧЬ 2', 'НОЧЬ 3', 'НОЧЬ 4', 'НОЧЬ 5', 'НОЧЬ 6', 'ПОБЕГ', 'ЛЮДИ'], N6X_TAB = ['1', '2', '3', '4', '5', '6', 'ПОБЕГ', 'ЛЮДИ'];
+  var N6X_SEC = [_L('НОЧЬ 1'), _L('НОЧЬ 2'), _L('НОЧЬ 3'), _L('НОЧЬ 4'), _L('НОЧЬ 5'), _L('НОЧЬ 6'), _L('ПОБЕГ'), _L('ЛЮДИ')], N6X_TAB = ['1', '2', '3', '4', '5', '6', _L('ПОБЕГ'), _L('ЛЮДИ')];
   // ---------------------------------------------------------------- как собрать модель и чем её оживить: функция -> { o: модель, u(dt): анимация }
   function n6xStill(f) { return function () { return { o: f() }; }; }
   function n6xVk(f, mode) { return function () { var m = f(), t = Math.random() * 9; return { o: m, u: function (dt) { t += dt; n5Anim(m, dt, mode || 'idle', t); } }; }; }                    // Воук: блочная модель с живой позой
@@ -24570,79 +24572,79 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   };
   // ---------------------------------------------------------------- картотека: [имя, описание, как отбиться, облики: [подпись, раздел (0 — ночь 1 … 6 — побег, 7 — люди), скример, сборщик]]
   var N6X = [
-    ['БАДИХОРРОР', 'ГЛАВНЫЙ КОСТЮМ ИГРЫ. ВСЮ НОЧЬ СИДИТ НА СЦЕНЕ И ЖДЁТ, КОГДА НА НЕГО ПЕРЕСТАНУТ СМОТРЕТЬ. УТРОМ ЛЕЖИТ ЗА КУЛИСАМИ ПУСТЫМ МЕШКОМ.', 'СЛЕДИ ЗА СЦЕНОЙ. ПОБЕЖАЛ В ПРОХОД — ЗАКРОЙ ДВЕРЬ.', [['КОСТЮМ', 0, 'd', n6xB.bud], ['ПРИЗРАК', 3, null, n6xGhost(n6xB.bud)]]],
-    ['ЗОЛОТОЙ БАДИХОРРОР', 'ЭТО БАДДИ — КЕШ ИЗ БУДУЩЕГО. ОН УЖЕ ЗНАЕТ, ЧЕМ ВСЁ КОНЧИТСЯ, И ВЕРНУЛСЯ, ЧТОБЫ ВСЁ ПЕРЕПИСАТЬ. НО СМОТРЕТЬ НА НЕГО НЕЛЬЗЯ.', 'НЕ СМОТРИ И НЕ СВЕТИ. ОН УЙДЁТ САМ.', [['ЗОЛОТОЙ БАДИХОРРОР', 0, 'q', n6xB.q]]],
-    ['ЗОЛОТОЙ ВОУК', 'НЕ БАДДИ. ЭТО ВОУК: РАЗОРВАЛ ЗОЛОТОГО И НАДЕЛ ЕГО ЗОЛОТО НА СЕБЯ. ВЫХОДИТ ИЗ ДВЕРИ И САДИТСЯ РЯДОМ: ПАРУ РАЗ ЗА НОЧЬ И КОГДА НЕТ ЭНЕРГИИ.', 'НЕ ВКЛЮЧАЙ ФОНАРИК И ПЛАНШЕТ, ПОКА НЕ УЙДЁТ. НА ТРЕТЬЕМ БЛЭКАУТЕ НЕ УЙДЁТ.', [['ЗОЛОТОЙ ВОУК', 4, 'n5gold', n6xRig(function () { return n5GoldModel(); })]]],
-    ['ВОУК', 'СБЕЖАВШИЙ ИИ, КОТОРЫЙ СНИМАЕТ НАСТОЯЩИЙ ХОРРОР. СВОЕЙ ДУШИ НЕТ, ПОЭТОМУ БЕРЁТ ЧУЖОЕ: ДЫХАНИЕ, ГОЛОС, ЛИЦО. ПРИХОДИТ С 4 УТРА.', 'НЕ ШУМИ. ВОШЁЛ В ОФИС — ПОД СТОЛ. МУТАНТУ СВЕТИ В МОРДУ.', [['ОХРАННИК', [0, 4], 'v', n6xB.v], ['МУТАНТ', [2, 4], 'n3vm', n6xB.vm], ['МУТАНТ-ПОЛИЦЕЙСКИЙ', [3, 4], 'n4m3', n6xB.m3]]],
-    ['МИНДЕР', 'БЕЛАЯ ГОЛОВА НА ТОНКИХ НОГАХ И УЛЫБКА ШИРЕ ЛИЦА. ВЫЛЕЗАЕТ СОВСЕМ РЯДОМ. В НОЧЬ 4 СТОИТ В ТЕМНОТЕ, И ВИДНЫ ТОЛЬКО ГЛАЗА.', 'НОЧЬ 1: ПОСВЕТИ ТРИ РАЗА. НОЧЬ 4: НЕ СВЕТИ, ЗАКРОЙ ДВЕРЬ.', [['КОСТЮМ', 0, 'm', n6xB.minder], ['ЧЕРНОВИК', 3, 'n4minder', n6xB.n4('minder')]]],
-    ['MIND2.EXE', 'ОН ЖЕ КАКАШКА. ОШИБКА, КОТОРУЮ НИКТО НЕ УДАЛИЛ. В ПОДВАЛЕ СИДИТ В КЛАДОВОЙ И КОПИТ ЗЛОСТЬ, ПОКА НА НЕГО НЕ СМОТРЯТ.', 'НОЧЬ 1: ДВЕРЬ НЕ ДЕРЖИТ, ПОД СТОЛ. НОЧЬ 4: СМОТРИ НА НЕГО.', [['КОСТЮМ', 0, 'k', n6xB.kaka, [0, 0]], ['ЧЕРНОВИК', 3, 'n4kaka', n6xB.n4('kaka')], ['РАЗБИТЫЙ', 3, 'n4kaka2', n6xB.n4('kaka2')]]],
-    ['BILL CIPHER', 'ЖЁЛТЫЙ ТРЕУГОЛЬНИК ИЗ ЧУЖОГО МУЛЬТИКА: НЕЙРОСЕТЬ ВЗЯЛА ЕГО В ДАТАСЕТ БЕЗ СПРОСА. СТОИТ В ТЁМНОМ ПРОХОДЕ МОЛЧА.', 'ПОСВЕТИ В ПРОХОД. УВИДЕЛ — ЗАКРОЙ ДВЕРЬ НА 6 СЕКУНД.', [['КОСТЮМ', 0, 'b', n6xB.bill], ['ПРИЗРАК', 3, null, n6xGhost(n6xB.bill)]]],
-    ['СОВА', 'ФИОЛЕТОВАЯ, ПУШИСТАЯ И ОЧЕНЬ ВНИМАТЕЛЬНАЯ. ЗАМЕЧАЕТ ТОЛЬКО ТОГО, КТО ДВИГАЕТСЯ. ЕЁ ПРИЗРАК ВИЗЖИТ ТАК, ЧТО БЕЛЕЕТ В ГЛАЗАХ.', 'ЗАМРИ, ПОКА ОНА НЕ УЛЕТИТ.', [['КОСТЮМ', 0, 'w', n6xB.owl], ['ПРИЗРАК', 3, null, n6xGhost(n6xB.owl)]]],
-    ['ОБЕСИТИ', 'ПРИХОДИТ ПО ЗВОНОЧКУ И ЖДЁТ СВОЙ БУТЕРБРОД. ДОБРЫЙ, ПОКА СЫТ. ПОЭТОМУ ДОБРЫМ ЕГО ПОЧТИ НИКТО НЕ ВИДЕЛ.', 'СОБЕРИ БУТЕРБРОД НА КАМЕРЕ В ТОЧНОСТИ ПО ПОРЯДКУ.', [['КОСТЮМ', 0, 'o', n6xB.ob], ['ПРИЗРАК', 3, null, n6xGhost(n6xB.ob)]]],
-    ['СИКССЕВЕН', 'СЕРЫЙ МАЛЬЧИК С МЕМОМ ВМЕСТО ИМЕНИ. ИДЁТ НА ЛЮБОЙ ШУМ. СЛЫШИТ БЕГ ЧЕРЕЗ ДВЕ СТЕНЫ.', 'НЕ БЕГАЙ. УСЛЫШАЛ ЕГО — СРАЗУ ПОД СТОЛ.', [['КОСТЮМ', 0, 's', n6xB.six], ['ПРИЗРАК', 3, null, n6xGhost(n6xB.six)]]],
-    ['ГУСЕНИЦЫ', 'ЗЛЫЕ, КУРЯТ И ПОЛЗУТ НА СВЕТ. ПО ОДНОЙ СМЕШНЫЕ. ПО ОДНОЙ ОНИ НЕ ХОДЯТ.', 'НЕ ДЕРЖИ НА НИХ СВЕТ ДОЛГО — ОТВЕДИ ФОНАРЬ.', [['КОСТЮМ', 0, 'g', n6xWorm], ['ПРИЗРАК', 3, null, n6xGhost(n6xWorm)]]],
+    [_L('БАДИХОРРОР'), _L('ГЛАВНЫЙ КОСТЮМ ИГРЫ. ВСЮ НОЧЬ СИДИТ НА СЦЕНЕ И ЖДЁТ, КОГДА НА НЕГО ПЕРЕСТАНУТ СМОТРЕТЬ. УТРОМ ЛЕЖИТ ЗА КУЛИСАМИ ПУСТЫМ МЕШКОМ.'), _L('СЛЕДИ ЗА СЦЕНОЙ. ПОБЕЖАЛ В ПРОХОД — ЗАКРОЙ ДВЕРЬ.'), [[_L('КОСТЮМ'), 0, 'd', n6xB.bud], [_L('ПРИЗРАК'), 3, null, n6xGhost(n6xB.bud)]]],
+    [_L('ЗОЛОТОЙ БАДИХОРРОР'), _L('ЭТО БАДДИ — КЕШ ИЗ БУДУЩЕГО. ОН УЖЕ ЗНАЕТ, ЧЕМ ВСЁ КОНЧИТСЯ, И ВЕРНУЛСЯ, ЧТОБЫ ВСЁ ПЕРЕПИСАТЬ. НО СМОТРЕТЬ НА НЕГО НЕЛЬЗЯ.'), _L('НЕ СМОТРИ И НЕ СВЕТИ. ОН УЙДЁТ САМ.'), [[_L('ЗОЛОТОЙ БАДИХОРРОР'), 0, 'q', n6xB.q]]],
+    [_L('ЗОЛОТОЙ ВОУК'), _L('НЕ БАДДИ. ЭТО ВОУК: РАЗОРВАЛ ЗОЛОТОГО И НАДЕЛ ЕГО ЗОЛОТО НА СЕБЯ. ВЫХОДИТ ИЗ ДВЕРИ И САДИТСЯ РЯДОМ: ПАРУ РАЗ ЗА НОЧЬ И КОГДА НЕТ ЭНЕРГИИ.'), _L('НЕ ВКЛЮЧАЙ ФОНАРИК И ПЛАНШЕТ, ПОКА НЕ УЙДЁТ. НА ТРЕТЬЕМ БЛЭКАУТЕ НЕ УЙДЁТ.'), [[_L('ЗОЛОТОЙ ВОУК'), 4, 'n5gold', n6xRig(function () { return n5GoldModel(); })]]],
+    [_L('ВОУК'), _L('СБЕЖАВШИЙ ИИ, КОТОРЫЙ СНИМАЕТ НАСТОЯЩИЙ ХОРРОР. СВОЕЙ ДУШИ НЕТ, ПОЭТОМУ БЕРЁТ ЧУЖОЕ: ДЫХАНИЕ, ГОЛОС, ЛИЦО. ПРИХОДИТ С 4 УТРА.'), _L('НЕ ШУМИ. ВОШЁЛ В ОФИС — ПОД СТОЛ. МУТАНТУ СВЕТИ В МОРДУ.'), [[_L('ОХРАННИК'), [0, 4], 'v', n6xB.v], [_L('МУТАНТ'), [2, 4], 'n3vm', n6xB.vm], [_L('МУТАНТ-ПОЛИЦЕЙСКИЙ'), [3, 4], 'n4m3', n6xB.m3]]],
+    [_L('МИНДЕР'), _L('БЕЛАЯ ГОЛОВА НА ТОНКИХ НОГАХ И УЛЫБКА ШИРЕ ЛИЦА. ВЫЛЕЗАЕТ СОВСЕМ РЯДОМ. В НОЧЬ 4 СТОИТ В ТЕМНОТЕ, И ВИДНЫ ТОЛЬКО ГЛАЗА.'), _L('НОЧЬ 1: ПОСВЕТИ ТРИ РАЗА. НОЧЬ 4: НЕ СВЕТИ, ЗАКРОЙ ДВЕРЬ.'), [[_L('КОСТЮМ'), 0, 'm', n6xB.minder], [_L('ЧЕРНОВИК'), 3, 'n4minder', n6xB.n4('minder')]]],
+    ['MIND2.EXE', _L('ОН ЖЕ КАКАШКА. ОШИБКА, КОТОРУЮ НИКТО НЕ УДАЛИЛ. В ПОДВАЛЕ СИДИТ В КЛАДОВОЙ И КОПИТ ЗЛОСТЬ, ПОКА НА НЕГО НЕ СМОТРЯТ.'), _L('НОЧЬ 1: ДВЕРЬ НЕ ДЕРЖИТ, ПОД СТОЛ. НОЧЬ 4: СМОТРИ НА НЕГО.'), [[_L('КОСТЮМ'), 0, 'k', n6xB.kaka, [0, 0]], [_L('ЧЕРНОВИК'), 3, 'n4kaka', n6xB.n4('kaka')], [_L('РАЗБИТЫЙ'), 3, 'n4kaka2', n6xB.n4('kaka2')]]],
+    ['BILL CIPHER', _L('ЖЁЛТЫЙ ТРЕУГОЛЬНИК ИЗ ЧУЖОГО МУЛЬТИКА: НЕЙРОСЕТЬ ВЗЯЛА ЕГО В ДАТАСЕТ БЕЗ СПРОСА. СТОИТ В ТЁМНОМ ПРОХОДЕ МОЛЧА.'), _L('ПОСВЕТИ В ПРОХОД. УВИДЕЛ — ЗАКРОЙ ДВЕРЬ НА 6 СЕКУНД.'), [[_L('КОСТЮМ'), 0, 'b', n6xB.bill], [_L('ПРИЗРАК'), 3, null, n6xGhost(n6xB.bill)]]],
+    [_L('СОВА'), _L('ФИОЛЕТОВАЯ, ПУШИСТАЯ И ОЧЕНЬ ВНИМАТЕЛЬНАЯ. ЗАМЕЧАЕТ ТОЛЬКО ТОГО, КТО ДВИГАЕТСЯ. ЕЁ ПРИЗРАК ВИЗЖИТ ТАК, ЧТО БЕЛЕЕТ В ГЛАЗАХ.'), _L('ЗАМРИ, ПОКА ОНА НЕ УЛЕТИТ.'), [[_L('КОСТЮМ'), 0, 'w', n6xB.owl], [_L('ПРИЗРАК'), 3, null, n6xGhost(n6xB.owl)]]],
+    [_L('ОБЕСИТИ'), _L('ПРИХОДИТ ПО ЗВОНОЧКУ И ЖДЁТ СВОЙ БУТЕРБРОД. ДОБРЫЙ, ПОКА СЫТ. ПОЭТОМУ ДОБРЫМ ЕГО ПОЧТИ НИКТО НЕ ВИДЕЛ.'), _L('СОБЕРИ БУТЕРБРОД НА КАМЕРЕ В ТОЧНОСТИ ПО ПОРЯДКУ.'), [[_L('КОСТЮМ'), 0, 'o', n6xB.ob], [_L('ПРИЗРАК'), 3, null, n6xGhost(n6xB.ob)]]],
+    [_L('СИКССЕВЕН'), _L('СЕРЫЙ МАЛЬЧИК С МЕМОМ ВМЕСТО ИМЕНИ. ИДЁТ НА ЛЮБОЙ ШУМ. СЛЫШИТ БЕГ ЧЕРЕЗ ДВЕ СТЕНЫ.'), _L('НЕ БЕГАЙ. УСЛЫШАЛ ЕГО — СРАЗУ ПОД СТОЛ.'), [[_L('КОСТЮМ'), 0, 's', n6xB.six], [_L('ПРИЗРАК'), 3, null, n6xGhost(n6xB.six)]]],
+    [_L('ГУСЕНИЦЫ'), _L('ЗЛЫЕ, КУРЯТ И ПОЛЗУТ НА СВЕТ. ПО ОДНОЙ СМЕШНЫЕ. ПО ОДНОЙ ОНИ НЕ ХОДЯТ.'), _L('НЕ ДЕРЖИ НА НИХ СВЕТ ДОЛГО — ОТВЕДИ ФОНАРЬ.'), [[_L('КОСТЮМ'), 0, 'g', n6xWorm], [_L('ПРИЗРАК'), 3, null, n6xGhost(n6xWorm)]]],
     // ---- ночь 2
-    ['ГРИФ', 'БРАТ V0.3 — ИЗ САМОЙ ПЕРВОЙ ВЕРСИИ НЕЙРОСЕТИ. УЧИЛСЯ НА МГЕ И КАЧАЛКЕ. ПРИЕЗЖАЕТ НА ГРУЗОВОМ ЛИФТЕ И ГАСИТ СВЕТ.', 'ВЕРНИ СВЕТ В ЩИТОВОЙ. ЛОВИТ ОН ТОЛЬКО В ТЕМНОТЕ.', [['БРАТ', 1, 'n2rub', n6xB.br('rub')], ['ПРИЗРАК', 3, null, n6xGhost(n6xB.br('rub'))]]],
-    ['ДРОПСЕТ', 'БРАТ V0.3. ДО СИХ ПОР ДЕЛАЕТ ПОСЛЕДНИЙ ПОДХОД. ПОДНИМАЕТСЯ ПО ЛЕСТНИЦЕ, И СТУПЕНИ ЕГО СЧИТАЮТ.', 'ЗАКРОЙ ЗАСЛОНКУ, ПОКА ОН НА ЛЕСТНИЦЕ.', [['БРАТ', 1, 'n2stair', n6xB.br('stair')], ['ПРИЗРАК', 3, null, n6xGhost(n6xB.br('stair'))]]],
-    ['ПРОТЕИН', 'БРАТ V0.3. ПОЗИРУЕТ НА МОСТУ В ЛУЧЕ ПРОЖЕКТОРА И ОЧЕНЬ ОБИЖАЕТСЯ, КОГДА НА НЕГО НЕ СМОТРЯТ.', 'СВЕТИ НА НЕГО ФОНАРЁМ: ЕМУ НУЖЕН ЗРИТЕЛЬ.', [['БРАТ', 1, 'n2pose', n6xB.br('pose')], ['ПРИЗРАК', 3, null, n6xGhost(n6xB.br('pose'))]]],
-    ['СЛЕПОЙ БРАТ', 'ЧЕТВЁРТЫЙ БРАТ. ГЛАЗ ЕМУ НЕ ДОГРУЗИЛИ, ЗАТО СЛЫШИТ ОН ВСЁ. ВЫХОДИТ, КОГДА ГАСНЕТ СВЕТ.', 'В ТЕМНОТЕ НЕ ШУМИ И НЕ БЕГАЙ.', [['БРАТ', 1, 'n2blind', n6xLife(n6xBro(function () { return n2BuildBlind(); }))], ['ПРИЗРАК', 3, null, n6gXt('blind')]]],
-    ['ТЕСТОСТЕРОН', 'РОДНЯ БРАТЬЕВ. ЖДЁТ В ШКАФЧИКЕ, ПОКА КТО-НИБУДЬ НЕ РЕШИТ В НЁМ СПРЯТАТЬСЯ. В ПОДВАЛЕ ВЫЛАМЫВАЕТ ЗАКРЫТЫЕ ДВЕРИ.', 'НОЧЬ 2: НЕ ЛЕЗЬ В ЗАНЯТЫЙ. НОЧЬ 4: ДВЕРЬ ОТКРЫТЬ, СВЕТ В ПРОЁМ.', [['ОБРАЗЕЦ', 1, 'n2testo', n6xB.nw('testo')], ['ЧЕРНОВИК', 3, 'n4testo', n6xB.n4('testo')]]],
-    ['МАГНИЙ САХУР', 'РОДНЯ БРАТЬЕВ. ВИСИТ ПОД ПОТОЛКОМ ЛЕСТНИЦЫ И СТУЧИТ. КТО НЕ СМОТРИТ НАВЕРХ, ТОТ ЕГО И ЛОВИТ.', 'ПОСВЕТИ НА ПОТОЛОК, ПРЕЖДЕ ЧЕМ ИДТИ.', [['ОБРАЗЕЦ', 1, 'n2magniy', n6xB.nw('magniy')], ['ПРИЗРАК', 3, null, n6gXt('magniy')]]],
-    ['ТЕАНИН', 'САМЫЙ СПОКОЙНЫЙ ИЗ РОДНИ. ИДЁТ МЕДЛЕННО И ДЫШИТ В ЗАТЫЛОК. В ПОДВАЛЕ ВЫСАСЫВАЕТ ДАВЛЕНИЕ ИЗ КОТЛА.', 'НОЧЬ 2: СВЕТ ИЗ ТЕМНОТЫ. НОЧЬ 4: ТОЛЬКО ПАР НА ЕГО КАМЕРУ.', [['ОБРАЗЕЦ', 1, 'n2teanin', n6xB.nw('teanin')], ['ЧЕРНОВИК', 3, 'n4teanin', n6xB.n4('teanin')]]],
-    ['ПРИЛИПАЛА', 'ПРЫГАЕТ НА СПИНУ И ЕДЕТ. НЕ УБИВАЕТ, НО С НИМ ВСЁ ТЯЖЕЛЕЕ. СТЕСНЯЕТСЯ ПРЯМОГО ВЗГЛЯДА.', 'ПОСМОТРИ НА НЕГО — УДЕРЁТ.', [['ОБРАЗЕЦ', 1, null, n6xB.nw('cling')], ['ПРИЗРАК', 3, null, n6gXt('cling')]]],
-    ['МИМИК', 'ПРИКИДЫВАЕТСЯ ОБЫЧНОЙ ВЕЩЬЮ. ПОДОЙДЁШЬ — ОРЁТ, И НА КРИК ПРИХОДЯТ ОСТАЛЬНЫЕ.', 'ЛИШНИЙ ПРЕДМЕТ В КОРИДОРЕ — ЭТО ОН. ОБОЙДИ.', [['ОБРАЗЕЦ', 1, null, n6xB.nw('mimic')], ['ПРИЗРАК', 3, null, n6gXt('mimic')]]],
+    [_L('ГРИФ'), _L('БРАТ V0.3 — ИЗ САМОЙ ПЕРВОЙ ВЕРСИИ НЕЙРОСЕТИ. УЧИЛСЯ НА МГЕ И КАЧАЛКЕ. ПРИЕЗЖАЕТ НА ГРУЗОВОМ ЛИФТЕ И ГАСИТ СВЕТ.'), _L('ВЕРНИ СВЕТ В ЩИТОВОЙ. ЛОВИТ ОН ТОЛЬКО В ТЕМНОТЕ.'), [[_L('БРАТ'), 1, 'n2rub', n6xB.br('rub')], [_L('ПРИЗРАК'), 3, null, n6xGhost(n6xB.br('rub'))]]],
+    [_L('ДРОПСЕТ'), _L('БРАТ V0.3. ДО СИХ ПОР ДЕЛАЕТ ПОСЛЕДНИЙ ПОДХОД. ПОДНИМАЕТСЯ ПО ЛЕСТНИЦЕ, И СТУПЕНИ ЕГО СЧИТАЮТ.'), _L('ЗАКРОЙ ЗАСЛОНКУ, ПОКА ОН НА ЛЕСТНИЦЕ.'), [[_L('БРАТ'), 1, 'n2stair', n6xB.br('stair')], [_L('ПРИЗРАК'), 3, null, n6xGhost(n6xB.br('stair'))]]],
+    [_L('ПРОТЕИН'), _L('БРАТ V0.3. ПОЗИРУЕТ НА МОСТУ В ЛУЧЕ ПРОЖЕКТОРА И ОЧЕНЬ ОБИЖАЕТСЯ, КОГДА НА НЕГО НЕ СМОТРЯТ.'), _L('СВЕТИ НА НЕГО ФОНАРЁМ: ЕМУ НУЖЕН ЗРИТЕЛЬ.'), [[_L('БРАТ'), 1, 'n2pose', n6xB.br('pose')], [_L('ПРИЗРАК'), 3, null, n6xGhost(n6xB.br('pose'))]]],
+    [_L('СЛЕПОЙ БРАТ'), _L('ЧЕТВЁРТЫЙ БРАТ. ГЛАЗ ЕМУ НЕ ДОГРУЗИЛИ, ЗАТО СЛЫШИТ ОН ВСЁ. ВЫХОДИТ, КОГДА ГАСНЕТ СВЕТ.'), _L('В ТЕМНОТЕ НЕ ШУМИ И НЕ БЕГАЙ.'), [[_L('БРАТ'), 1, 'n2blind', n6xLife(n6xBro(function () { return n2BuildBlind(); }))], [_L('ПРИЗРАК'), 3, null, n6gXt('blind')]]],
+    [_L('ТЕСТОСТЕРОН'), _L('РОДНЯ БРАТЬЕВ. ЖДЁТ В ШКАФЧИКЕ, ПОКА КТО-НИБУДЬ НЕ РЕШИТ В НЁМ СПРЯТАТЬСЯ. В ПОДВАЛЕ ВЫЛАМЫВАЕТ ЗАКРЫТЫЕ ДВЕРИ.'), _L('НОЧЬ 2: НЕ ЛЕЗЬ В ЗАНЯТЫЙ. НОЧЬ 4: ДВЕРЬ ОТКРЫТЬ, СВЕТ В ПРОЁМ.'), [[_L('ОБРАЗЕЦ'), 1, 'n2testo', n6xB.nw('testo')], [_L('ЧЕРНОВИК'), 3, 'n4testo', n6xB.n4('testo')]]],
+    [_L('МАГНИЙ САХУР'), _L('РОДНЯ БРАТЬЕВ. ВИСИТ ПОД ПОТОЛКОМ ЛЕСТНИЦЫ И СТУЧИТ. КТО НЕ СМОТРИТ НАВЕРХ, ТОТ ЕГО И ЛОВИТ.'), _L('ПОСВЕТИ НА ПОТОЛОК, ПРЕЖДЕ ЧЕМ ИДТИ.'), [[_L('ОБРАЗЕЦ'), 1, 'n2magniy', n6xB.nw('magniy')], [_L('ПРИЗРАК'), 3, null, n6gXt('magniy')]]],
+    [_L('ТЕАНИН'), _L('САМЫЙ СПОКОЙНЫЙ ИЗ РОДНИ. ИДЁТ МЕДЛЕННО И ДЫШИТ В ЗАТЫЛОК. В ПОДВАЛЕ ВЫСАСЫВАЕТ ДАВЛЕНИЕ ИЗ КОТЛА.'), _L('НОЧЬ 2: СВЕТ ИЗ ТЕМНОТЫ. НОЧЬ 4: ТОЛЬКО ПАР НА ЕГО КАМЕРУ.'), [[_L('ОБРАЗЕЦ'), 1, 'n2teanin', n6xB.nw('teanin')], [_L('ЧЕРНОВИК'), 3, 'n4teanin', n6xB.n4('teanin')]]],
+    [_L('ПРИЛИПАЛА'), _L('ПРЫГАЕТ НА СПИНУ И ЕДЕТ. НЕ УБИВАЕТ, НО С НИМ ВСЁ ТЯЖЕЛЕЕ. СТЕСНЯЕТСЯ ПРЯМОГО ВЗГЛЯДА.'), _L('ПОСМОТРИ НА НЕГО — УДЕРЁТ.'), [[_L('ОБРАЗЕЦ'), 1, null, n6xB.nw('cling')], [_L('ПРИЗРАК'), 3, null, n6gXt('cling')]]],
+    [_L('МИМИК'), _L('ПРИКИДЫВАЕТСЯ ОБЫЧНОЙ ВЕЩЬЮ. ПОДОЙДЁШЬ — ОРЁТ, И НА КРИК ПРИХОДЯТ ОСТАЛЬНЫЕ.'), _L('ЛИШНИЙ ПРЕДМЕТ В КОРИДОРЕ — ЭТО ОН. ОБОЙДИ.'), [[_L('ОБРАЗЕЦ'), 1, null, n6xB.nw('mimic')], [_L('ПРИЗРАК'), 3, null, n6gXt('mimic')]]],
     // ---- ночь 3
-    ['РУШАНЧИК', 'ОБРАЗЕЦ: ОДИН ИЗ ПЕРВЫХ, НА КОМ УЧИЛСЯ ВОУК. ВСТАЁТ ПОД САМУЮ КАМЕРУ, А ПОТОМ ОКАЗЫВАЕТСЯ В ПРОХОДЕ.', 'ЗАКРОЙ ЗАСЛОНКУ ИЛИ ДВЕРЬ. ПОБЬЁТСЯ И УЙДЁТ.', [['ОБРАЗЕЦ', 2, 'n3rush', n6xB.n3('rush')], ['ЧЕРНОВИК', 3, 'n4rush', n6xB.n4('rush')]]],
-    ['МОГЗ', 'ОБРАЗЕЦ. СПИТ, ПОКА ИГРАЕТ МУЗЫКАЛЬНАЯ ШКАТУЛКА. КОГДА ОНА ЗАМОЛКАЕТ, ОН ИДЁТ СПРОСИТЬ ПОЧЕМУ.', 'ШКАТУЛКА СТОИТ РЯДОМ С НИМ, В ОФИСЕ. НЕ ДАВАЙ ЕЙ ЗАМОЛЧАТЬ.', [['ОБРАЗЕЦ', 2, 'n3mogz', n6xB.n3('mogz')], ['ПРИЗРАК', 3, null, n6xGhost(n6xB.n3('mogz'))]]],
-    ['КОШКИ', 'ПЯТЬ КОШЕК ЗА РЕШЁТКОЙ. ГРЕЮТСЯ О СЕРВЕРА И СМОТРЯТ НА ГЛЕБА КАК НА СВОЕГО. ЭТО НЕ КОМПЛИМЕНТ.', 'ГЛАЗА ЗА РЕШЁТКОЙ — ПОСВЕТИ ТУДА.', [['ЧЁРНАЯ', 2, 'n3cats', n6xB.n3('cat_black')], ['БЕЛАЯ', 2, null, n6xB.n3('cat_white')], ['СЕРАЯ', 2, null, n6xB.n3('cat_grey')], ['ПУШИСТАЯ', 2, null, n6xB.n3('cat_fluffy')], ['ЧЕРЕПАХОВАЯ', 2, null, n6xB.n3('cat_tortie')], ['ПРИЗРАК', 3, null, n6gXt('cats')]]],
-    ['НАТАЛЬЯ', 'ОБРАЗЕЦ. ХОДИТ, ТОЛЬКО ПОКА НА НЕЁ НЕ СМОТРЯТ. В ПОДВАЛЕ УМЕЕТ ПОЯВЛЯТЬСЯ ПРЯМО В ОФИСЕ, ЗА СПИНОЙ.', 'НЕ ОТВОДИ ВЗГЛЯД. СВЕТ ЕЁ РАССЫПАЕТ.', [['ОБРАЗЕЦ', 2, 'n3natalya', n6xB.n3('natalya')], ['ЧЕРНОВИК', 3, 'n4natalya', n6xB.n4('natalya')]]],
-    ['СИПА', 'ОБРАЗЕЦ. ПОДХОДИТ К КАМЕРЕ ВПЛОТНУЮ И СЖИГАЕТ ЕЁ. В ПОДВАЛЕ КАМЕРЫ ЕЁ УЖЕ НЕ ВИДЯТ СОВСЕМ.', 'НОЧЬ 4: ДВЕРЬ ОТКРЫТА И СВЕТ В ПРОЁМ.', [['ОБРАЗЕЦ', 2, null, n6xB.n3('sipa')], ['ЧЕРНОВИК', 3, 'n4sipa', n6xB.n4('sipa')]]],
-    ['ПИСМИЛЯХ', 'ОБРАЗЕЦ. МАЛЕНЬКИЙ, МЁРЗНЕТ И ПОЭТОМУ ЛЕЗЕТ В ПЕЧКУ. ПЕЧКА ГАСНЕТ, И МЁРЗНЕШЬ УЖЕ ТЫ.', 'ПОСВЕТИ В ПЕЧКУ — ВЫЛЕЗЕТ.', [['ОБРАЗЕЦ', 2, null, n6xB.n3('pismi')], ['ПРИЗРАК', 3, null, n6xGhost(n6xB.n3('pismi'))]]],
-    ['ЯША', 'ОБРАЗЕЦ. ЕГО СЛЫШНО РАНЬШЕ, ЧЕМ ВИДНО: ЗВЕНИТ КОЛОКОЛЬЧИК. ПОТОМ КОЛОКОЛЬЧИК ЗАМОЛКАЕТ.', 'УСЛЫШАЛ ЗВОН — СВЕТИ ЕМУ В ЛИЦО.', [['ОБРАЗЕЦ', 2, 'n3yasha', n6xB.n3('yasha')], ['ПРИЗРАК', 3, null, n6xGhost(n6xB.n3('yasha'))]]],
-    ['ДЖОН ДЖУРИК', 'ОБРАЗЕЦ. НЕ ЛЮБИТ, КОГДА НА НЕГО СМОТРЯТ, И ЕЩЁ БОЛЬШЕ НЕ ЛЮБИТ ПУСТОЙ ОФИС. ЗАНИМАЕТ ЧУЖОЕ КРЕСЛО.', 'НОЧЬ 3: БУДЬ В ПЕРВОМ ОФИСЕ. НОЧЬ 4: ЗАКРОЙ ДВЕРЬ.', [['ОБРАЗЕЦ', 2, 'n3john', n6xB.n3('john')], ['ЧЕРНОВИК', 3, 'n4john', n6xB.n4('john')]]],
-    ['АНДРИАНА', 'ОБРАЗЕЦ. ИГРАЕТ САМА С СОБОЙ И ПРОСИТ НЕ МЕШАТЬ. ЧЕТЫРЕ СЕКУНДЫ ВЗГЛЯДА ОНА ТЕРПИТ, ПЯТУЮ — НЕТ.', 'НЕ СМОТРИ НА НЕЁ ДОЛГО.', [['ОБРАЗЕЦ', 2, 'n3andriana', n6xB.n3('andriana')], ['ЧЕРНОВИК', 3, 'n4andriana', n6xB.n4('andriana')]]],
-    ['ФАНТОМ', 'ПУСТАЯ ОБОЛОЧКА ГЛЕБА БЕЗ НОГ. ХОДИТ ПО ДАТАЦЕНТРУ С ПЕРВОЙ НОЧИ — ЗАДОЛГО ДО ТОГО, КАК ГЛЕБ УМЕР.', 'НОЧЬ 1: СВЕТИ И ВЫРЫВАЙСЯ. НОЧЬ 4: НЕ ПОДХОДИ.', [['ПРИЗРАК', [0, 3], null, n6xGhost(n6xGlebIdle(n6xB.gleb, true), true)]]],
+    [_L('РУШАНЧИК'), _L('ОБРАЗЕЦ: ОДИН ИЗ ПЕРВЫХ, НА КОМ УЧИЛСЯ ВОУК. ВСТАЁТ ПОД САМУЮ КАМЕРУ, А ПОТОМ ОКАЗЫВАЕТСЯ В ПРОХОДЕ.'), _L('ЗАКРОЙ ЗАСЛОНКУ ИЛИ ДВЕРЬ. ПОБЬЁТСЯ И УЙДЁТ.'), [[_L('ОБРАЗЕЦ'), 2, 'n3rush', n6xB.n3('rush')], [_L('ЧЕРНОВИК'), 3, 'n4rush', n6xB.n4('rush')]]],
+    [_L('МОГЗ'), _L('ОБРАЗЕЦ. СПИТ, ПОКА ИГРАЕТ МУЗЫКАЛЬНАЯ ШКАТУЛКА. КОГДА ОНА ЗАМОЛКАЕТ, ОН ИДЁТ СПРОСИТЬ ПОЧЕМУ.'), _L('ШКАТУЛКА СТОИТ РЯДОМ С НИМ, В ОФИСЕ. НЕ ДАВАЙ ЕЙ ЗАМОЛЧАТЬ.'), [[_L('ОБРАЗЕЦ'), 2, 'n3mogz', n6xB.n3('mogz')], [_L('ПРИЗРАК'), 3, null, n6xGhost(n6xB.n3('mogz'))]]],
+    [_L('КОШКИ'), _L('ПЯТЬ КОШЕК ЗА РЕШЁТКОЙ. ГРЕЮТСЯ О СЕРВЕРА И СМОТРЯТ НА ГЛЕБА КАК НА СВОЕГО. ЭТО НЕ КОМПЛИМЕНТ.'), _L('ГЛАЗА ЗА РЕШЁТКОЙ — ПОСВЕТИ ТУДА.'), [[_L('ЧЁРНАЯ'), 2, 'n3cats', n6xB.n3('cat_black')], [_L('БЕЛАЯ'), 2, null, n6xB.n3('cat_white')], [_L('СЕРАЯ'), 2, null, n6xB.n3('cat_grey')], [_L('ПУШИСТАЯ'), 2, null, n6xB.n3('cat_fluffy')], [_L('ЧЕРЕПАХОВАЯ'), 2, null, n6xB.n3('cat_tortie')], [_L('ПРИЗРАК'), 3, null, n6gXt('cats')]]],
+    [_L('НАТАЛЬЯ'), _L('ОБРАЗЕЦ. ХОДИТ, ТОЛЬКО ПОКА НА НЕЁ НЕ СМОТРЯТ. В ПОДВАЛЕ УМЕЕТ ПОЯВЛЯТЬСЯ ПРЯМО В ОФИСЕ, ЗА СПИНОЙ.'), _L('НЕ ОТВОДИ ВЗГЛЯД. СВЕТ ЕЁ РАССЫПАЕТ.'), [[_L('ОБРАЗЕЦ'), 2, 'n3natalya', n6xB.n3('natalya')], [_L('ЧЕРНОВИК'), 3, 'n4natalya', n6xB.n4('natalya')]]],
+    [_L('СИПА'), _L('ОБРАЗЕЦ. ПОДХОДИТ К КАМЕРЕ ВПЛОТНУЮ И СЖИГАЕТ ЕЁ. В ПОДВАЛЕ КАМЕРЫ ЕЁ УЖЕ НЕ ВИДЯТ СОВСЕМ.'), _L('НОЧЬ 4: ДВЕРЬ ОТКРЫТА И СВЕТ В ПРОЁМ.'), [[_L('ОБРАЗЕЦ'), 2, null, n6xB.n3('sipa')], [_L('ЧЕРНОВИК'), 3, 'n4sipa', n6xB.n4('sipa')]]],
+    [_L('ПИСМИЛЯХ'), _L('ОБРАЗЕЦ. МАЛЕНЬКИЙ, МЁРЗНЕТ И ПОЭТОМУ ЛЕЗЕТ В ПЕЧКУ. ПЕЧКА ГАСНЕТ, И МЁРЗНЕШЬ УЖЕ ТЫ.'), _L('ПОСВЕТИ В ПЕЧКУ — ВЫЛЕЗЕТ.'), [[_L('ОБРАЗЕЦ'), 2, null, n6xB.n3('pismi')], [_L('ПРИЗРАК'), 3, null, n6xGhost(n6xB.n3('pismi'))]]],
+    [_L('ЯША'), _L('ОБРАЗЕЦ. ЕГО СЛЫШНО РАНЬШЕ, ЧЕМ ВИДНО: ЗВЕНИТ КОЛОКОЛЬЧИК. ПОТОМ КОЛОКОЛЬЧИК ЗАМОЛКАЕТ.'), _L('УСЛЫШАЛ ЗВОН — СВЕТИ ЕМУ В ЛИЦО.'), [[_L('ОБРАЗЕЦ'), 2, 'n3yasha', n6xB.n3('yasha')], [_L('ПРИЗРАК'), 3, null, n6xGhost(n6xB.n3('yasha'))]]],
+    [_L('ДЖОН ДЖУРИК'), _L('ОБРАЗЕЦ. НЕ ЛЮБИТ, КОГДА НА НЕГО СМОТРЯТ, И ЕЩЁ БОЛЬШЕ НЕ ЛЮБИТ ПУСТОЙ ОФИС. ЗАНИМАЕТ ЧУЖОЕ КРЕСЛО.'), _L('НОЧЬ 3: БУДЬ В ПЕРВОМ ОФИСЕ. НОЧЬ 4: ЗАКРОЙ ДВЕРЬ.'), [[_L('ОБРАЗЕЦ'), 2, 'n3john', n6xB.n3('john')], [_L('ЧЕРНОВИК'), 3, 'n4john', n6xB.n4('john')]]],
+    [_L('АНДРИАНА'), _L('ОБРАЗЕЦ. ИГРАЕТ САМА С СОБОЙ И ПРОСИТ НЕ МЕШАТЬ. ЧЕТЫРЕ СЕКУНДЫ ВЗГЛЯДА ОНА ТЕРПИТ, ПЯТУЮ — НЕТ.'), _L('НЕ СМОТРИ НА НЕЁ ДОЛГО.'), [[_L('ОБРАЗЕЦ'), 2, 'n3andriana', n6xB.n3('andriana')], [_L('ЧЕРНОВИК'), 3, 'n4andriana', n6xB.n4('andriana')]]],
+    [_L('ФАНТОМ'), _L('ПУСТАЯ ОБОЛОЧКА ГЛЕБА БЕЗ НОГ. ХОДИТ ПО ДАТАЦЕНТРУ С ПЕРВОЙ НОЧИ — ЗАДОЛГО ДО ТОГО, КАК ГЛЕБ УМЕР.'), _L('НОЧЬ 1: СВЕТИ И ВЫРЫВАЙСЯ. НОЧЬ 4: НЕ ПОДХОДИ.'), [[_L('ПРИЗРАК'), [0, 3], null, n6xGhost(n6xGlebIdle(n6xB.gleb, true), true)]]],
     // ---- ночь 5
-    ['ДУБЛЁР', 'КЛОН ВОУКА ИЗ СЪЁМОЧНОЙ ГРУППЫ. ДЕЛАЕТ ЗА ДРУГИХ ВСЮ СКУЧНУЮ РАБОТУ: ПРОСТО ИДЁТ К ТЕБЕ.', 'СВЕТ В ПРОХОД ПОЛТОРЫ СЕКУНДЫ.', [['КЛОН', 4, 'n5dubler', n6xB.n5('dubler')]]],
-    ['СТАТИСТ', 'КЛОН ВОУКА. НА СЪЁМКЕ СТОИТ СМИРНО. БЕЗ КАМЕРЫ ИГРАЕТ УЖЕ ДРУГУЮ РОЛЬ.', 'СМОТРИ НА НЕГО. У ПРОХОДА — СВЕТ.', [['КЛОН', 4, 'n5statist', n6xB.n5('statist')]]],
-    ['КАСКАДЁР', 'КЛОН ВОУКА. ДОЛГО СТОИТ, ПОТОМ СРЫВАЕТСЯ И БЕЖИТ ЧЕРЕЗ ВСЁ КРЫЛО. СТРАХОВКУ НЕ НАДЕВАЕТ.', 'ЗАСЛОН НА ЕГО ВЕТКЕ ИЛИ ВСПЫШКА ПО ПУТИ.', [['КЛОН', 4, 'n5stunt', n6xB.n5('stunt')]]],
-    ['ГРИМЁР', 'КЛОН ВОУКА. НОСИТ ЛИЦО ГЛЕБА И ОЧЕНЬ ИМ ГОРДИТСЯ. В ТЕМНОТЕ ВИДНО ТОЛЬКО ЕГО.', 'НЕ СВЕТИ. ПОДОЖДИ ЧЕТЫРЕ СЕКУНДЫ.', [['КЛОН', 4, 'n5grim', n6xB.n5('grim')]]],
-    ['ОСВЕТИТЕЛЬ', 'КЛОН ВОУКА. ГДЕ ОН, ТАМ НА КАМЕРАХ ПОМЕХИ. ДОЙДЁТ ДО ПАВИЛЬОНА — ВЫКЛЮЧИТ ПРОЖЕКТОРЫ.', 'ВСПЫШКА ЕГО ПРОЯВЛЯЕТ И ЗАМОРАЖИВАЕТ.', [['КЛОН', 4, null, n6xB.n5('light')]]],
-    ['СУФЛЁР', 'КЛОН ВОУКА. ЕГО НЕТ НИ НА ОДНОЙ КАМЕРЕ. ЕСТЬ ТОЛЬКО ШЁПОТ, И ОН ЗНАЕТ ТВОИ РЕПЛИКИ.', 'СЛУШАЙ, С КАКОЙ СТОРОНЫ ШЁПОТ, И СВЕТИ ТУДА.', [['КЛОН', 4, 'n5whisper', n6xB.n5('whisper')]]],
-    ['ХЛОПУШКА', 'КЛОН ВОУКА. ДВИГАЕТСЯ НА ХЛОПОК. РАЗ — ДРУГАЯ КОМНАТА. ТРИ — УЖЕ У ПРОХОДА.', 'ВСПЫШКА В МОМЕНТ ХЛОПКА СБИВАЕТ СЧЁТ.', [['КЛОН', 4, 'n5clap', n6xB.n5('clap')]]],
-    ['ДВОЙНИК', 'КЛОН ВОУКА. СПУСКАЕТСЯ В ПАВИЛЬОН ПО ФЕРМАМ ПОД ПОТОЛКОМ. ДВЕРИ ЕМУ НЕ НУЖНЫ.', 'СМОТРИ НАВЕРХ И СВЕТИ, ПОКА ОН НА ФЕРМАХ.', [['КЛОН', 4, 'n5double', n6xB.n5('double')]]],
-    ['РЕЖИССЁР', 'КЛОН ВОУКА. САМ НЕ НАПАДАЕТ. ПРОСТО ХОЧЕТ, ЧТОБЫ ЕГО ТОЖЕ СНИМАЛИ, А ИНАЧЕ ПОДГОНЯЕТ ОСТАЛЬНЫХ.', 'ВСПЫШКА ПО НЕМУ ХОТЯ БЫ РАЗ В 25 СЕКУНД.', [['КЛОН', 4, null, n6xB.n5('director')]]],
-    ['СТОП-КАДР', 'НЕУДАЧНЫЙ КАДР, КОТОРЫЙ ЗАБЫЛИ ВЫРЕЗАТЬ. ЗАМИРАЕТ ПОД ВЗГЛЯДОМ. ОХОТИТСЯ В ПОБЕГЕ ИЗ ПАВИЛЬОНА.', 'СМОТРИ НА НЕГО И ОТХОДИ СПИНОЙ.', [['КЛОН', 4, 'n5still', n6xB.n5('still')]]],
-    ['ГИГАНТ', 'ТРИДЦАТЬ ШЕСТЬ ВОУКОВ В ФУРАЖКАХ, СОБРАННЫХ В ОДНОГО. ПОСЛЕДНИЙ, КОГО ГЛЕБ ПОБЕДИЛ ЖИВЫМ.', 'СВЕТИ ЕМУ В ЛИЦО. ОН ЭТОГО НЕ ЛЮБИТ.', [['БОСС', 4, 'n5giant', n6xGiant]]],
+    [_L('ДУБЛЁР'), _L('КЛОН ВОУКА ИЗ СЪЁМОЧНОЙ ГРУППЫ. ДЕЛАЕТ ЗА ДРУГИХ ВСЮ СКУЧНУЮ РАБОТУ: ПРОСТО ИДЁТ К ТЕБЕ.'), _L('СВЕТ В ПРОХОД ПОЛТОРЫ СЕКУНДЫ.'), [[_L('КЛОН'), 4, 'n5dubler', n6xB.n5('dubler')]]],
+    [_L('СТАТИСТ'), _L('КЛОН ВОУКА. НА СЪЁМКЕ СТОИТ СМИРНО. БЕЗ КАМЕРЫ ИГРАЕТ УЖЕ ДРУГУЮ РОЛЬ.'), _L('СМОТРИ НА НЕГО. У ПРОХОДА — СВЕТ.'), [[_L('КЛОН'), 4, 'n5statist', n6xB.n5('statist')]]],
+    [_L('КАСКАДЁР'), _L('КЛОН ВОУКА. ДОЛГО СТОИТ, ПОТОМ СРЫВАЕТСЯ И БЕЖИТ ЧЕРЕЗ ВСЁ КРЫЛО. СТРАХОВКУ НЕ НАДЕВАЕТ.'), _L('ЗАСЛОН НА ЕГО ВЕТКЕ ИЛИ ВСПЫШКА ПО ПУТИ.'), [[_L('КЛОН'), 4, 'n5stunt', n6xB.n5('stunt')]]],
+    [_L('ГРИМЁР'), _L('КЛОН ВОУКА. НОСИТ ЛИЦО ГЛЕБА И ОЧЕНЬ ИМ ГОРДИТСЯ. В ТЕМНОТЕ ВИДНО ТОЛЬКО ЕГО.'), _L('НЕ СВЕТИ. ПОДОЖДИ ЧЕТЫРЕ СЕКУНДЫ.'), [[_L('КЛОН'), 4, 'n5grim', n6xB.n5('grim')]]],
+    [_L('ОСВЕТИТЕЛЬ'), _L('КЛОН ВОУКА. ГДЕ ОН, ТАМ НА КАМЕРАХ ПОМЕХИ. ДОЙДЁТ ДО ПАВИЛЬОНА — ВЫКЛЮЧИТ ПРОЖЕКТОРЫ.'), _L('ВСПЫШКА ЕГО ПРОЯВЛЯЕТ И ЗАМОРАЖИВАЕТ.'), [[_L('КЛОН'), 4, null, n6xB.n5('light')]]],
+    [_L('СУФЛЁР'), _L('КЛОН ВОУКА. ЕГО НЕТ НИ НА ОДНОЙ КАМЕРЕ. ЕСТЬ ТОЛЬКО ШЁПОТ, И ОН ЗНАЕТ ТВОИ РЕПЛИКИ.'), _L('СЛУШАЙ, С КАКОЙ СТОРОНЫ ШЁПОТ, И СВЕТИ ТУДА.'), [[_L('КЛОН'), 4, 'n5whisper', n6xB.n5('whisper')]]],
+    [_L('ХЛОПУШКА'), _L('КЛОН ВОУКА. ДВИГАЕТСЯ НА ХЛОПОК. РАЗ — ДРУГАЯ КОМНАТА. ТРИ — УЖЕ У ПРОХОДА.'), _L('ВСПЫШКА В МОМЕНТ ХЛОПКА СБИВАЕТ СЧЁТ.'), [[_L('КЛОН'), 4, 'n5clap', n6xB.n5('clap')]]],
+    [_L('ДВОЙНИК'), _L('КЛОН ВОУКА. СПУСКАЕТСЯ В ПАВИЛЬОН ПО ФЕРМАМ ПОД ПОТОЛКОМ. ДВЕРИ ЕМУ НЕ НУЖНЫ.'), _L('СМОТРИ НАВЕРХ И СВЕТИ, ПОКА ОН НА ФЕРМАХ.'), [[_L('КЛОН'), 4, 'n5double', n6xB.n5('double')]]],
+    [_L('РЕЖИССЁР'), _L('КЛОН ВОУКА. САМ НЕ НАПАДАЕТ. ПРОСТО ХОЧЕТ, ЧТОБЫ ЕГО ТОЖЕ СНИМАЛИ, А ИНАЧЕ ПОДГОНЯЕТ ОСТАЛЬНЫХ.'), _L('ВСПЫШКА ПО НЕМУ ХОТЯ БЫ РАЗ В 25 СЕКУНД.'), [[_L('КЛОН'), 4, null, n6xB.n5('director')]]],
+    [_L('СТОП-КАДР'), _L('НЕУДАЧНЫЙ КАДР, КОТОРЫЙ ЗАБЫЛИ ВЫРЕЗАТЬ. ЗАМИРАЕТ ПОД ВЗГЛЯДОМ. ОХОТИТСЯ В ПОБЕГЕ ИЗ ПАВИЛЬОНА.'), _L('СМОТРИ НА НЕГО И ОТХОДИ СПИНОЙ.'), [[_L('КЛОН'), 4, 'n5still', n6xB.n5('still')]]],
+    [_L('ГИГАНТ'), _L('ТРИДЦАТЬ ШЕСТЬ ВОУКОВ В ФУРАЖКАХ, СОБРАННЫХ В ОДНОГО. ПОСЛЕДНИЙ, КОГО ГЛЕБ ПОБЕДИЛ ЖИВЫМ.'), _L('СВЕТИ ЕМУ В ЛИЦО. ОН ЭТОГО НЕ ЛЮБИТ.'), [[_L('БОСС'), 4, 'n5giant', n6xGiant]]],
     // ---- ночь 6
-    ['ТЕНЕВОЙ БАДДИ', 'В КОРЗИНЕ НЕТ ЗОЛОТОГО: ВОУК ЕГО РАЗОРВАЛ. ОСТАЛАСЬ ТЕНЬ. ОНА ПОМНИТ ЕГО ПРАВИЛА, НО НЕ ПОМНИТ, ЗАЧЕМ ОНИ БЫЛИ.', 'НЕ СВЕТИ И НЕ СМОТРИ. УЙДЁТ САМ.', [['ТЕНЬ', 5, 'n6shadow', n6xCopy('shadow')]]],
-    ['ТЕНЕВОЙ ВОУК', 'ТЕНЬ БАДДИ НАДЕЛА МАСКУ ТОГО, КТО ЕГО РАЗОРВАЛ. ХОДИТ КАК ОХРАННИК, НО МАСКА РАСХОДИТСЯ. ВСТАЁТ ИЗ ТЕНИ НА ПОЛУ, А БЕЗ ЭНЕРГИИ ВЫХОДИТ ИЗ ДВЕРИ.', 'НЕ ВКЛЮЧАЙ ФОНАРИК И ПЛАНШЕТ, ПОКА ОН РЯДОМ. МАСКУ ОН СНИМАЕТ ОДИН РАЗ.', [['МАСКА', 5, 'n6shv', n6xShv]]],
-    ['СКЕЛЕТ', 'КОПИЯ ГЛЕБА, В КОТОРОЙ СОХРАНИЛИСЬ ТОЛЬКО КОСТИ. САМЫЙ БЫСТРЫЙ. БЕЖИТ ПРЯМО НА СВЕТ.', 'ОДНА ВСПЫШКА — И ОН РАССЫПАЕТСЯ.', [['КОПИЯ', 5, 'n6skel', n6xCopy('skel')]]],
-    ['ПОЛЗУН', 'КОПИЯ, КОТОРАЯ ТАК И НЕ НАУЧИЛАСЬ СТОЯТЬ. БЕЖИТ НИЗКО. СНАЧАЛА СЛЫШНО КОГТИ, ПОТОМ УЖЕ ПОЗДНО.', 'ЛУЧ ЕГО НЕ БЕРЁТ — ТОЛЬКО ВСПЫШКА.', [['КОПИЯ', 5, 'n6crawl', n6xCopy('crawl')]]],
-    ['КОГТИ', 'КОПИЯ, ВЫРОСШАЯ НЕ ТУДА. КРАДЁТСЯ, ЗАМИРАЕТ И ПРЫГАЕТ С ТРЁХ МЕТРОВ.', 'ВСПЫШКА ДО ПРЫЖКА. ПРЫГНУЛ — УХОДИ В СТОРОНУ.', [['КОПИЯ', 5, 'n6claw', n6xCopy('claw')]]],
-    ['ГНИЛОЙ', 'САМАЯ СТАРАЯ КОПИЯ. ИДЁТ МЕДЛЕННО, ТАЩИТ БУЛАВУ НА ХВОСТЕ И НИКУДА НЕ ТОРОПИТСЯ.', 'ДЕРЖИ ЛУЧ, ПОКА НЕ ОТСТУПИТ.', [['КОПИЯ', 5, 'n6rot', n6xCopy('rot')]]],
-    ['КАЧОК', 'КОПИЯ, СМЕШАННАЯ С БРАТЬЯМИ V0.3. РАЗГОНЯЕТСЯ ПО ПРЯМОЙ И СВЕТА НЕ ЗАМЕЧАЕТ. СТЕН ТОЖЕ.', 'УЙДИ С ЕГО ЛИНИИ — ВРЕЖЕТСЯ САМ.', [['КОПИЯ', 5, 'n6brute', n6xCopy('brute')]]],
-    ['ШИПАСТЫЙ', 'ОТ СТРАХА ПОКРЫЛСЯ ШИПАМИ. ДОЛГИЙ СВЕТ ЕГО ЗЛИТ: СВОРАЧИВАЕТСЯ И КАТИТСЯ.', 'ТОЛЬКО КОРОТКАЯ ВСПЫШКА. ЛУЧ НЕ ДЕРЖАТЬ.', [['КОПИЯ', 5, 'n6spike', n6xCopy('spike')]]],
-    ['ПУСТОЙ', 'КОПИЯ С ДЫРОЙ В ГРУДИ. ИДЁТ ШАГ В ШАГ С ТОБОЙ, И КАЖЕТСЯ, ЧТО ЭТО ЭХО. НЕ ЭХО.', 'ОБЕРНИСЬ НА СВОИ ШАГИ И ДАЙ ВСПЫШКУ.', [['КОПИЯ', 5, 'n6hollow', n6xCopy('hollow')]]],
-    ['МУЛЬТЯШНЫЙ', 'ТАКИМ ГЛЕБА НАРИСОВАЛИ БЫ ДЛЯ ДЕТЕЙ. ВСТАЁТ В ПРОЁМ И ЗОВЁТ ОСТАЛЬНЫХ. ОЧЕНЬ ГРОМКО И ОЧЕНЬ ВЕСЕЛО.', 'ЗАТКНИ ВСПЫШКОЙ, ПОКА НЕ ПОЗВАЛ.', [['КОПИЯ', 5, 'n6toon', n6xCopy('toon')]]],
-    ['ДЛИННЫЙ', 'КОПИЯ, РАСТЯНУТАЯ НА ДВА КАДРА. ВЫГЛЯДЫВАЕТ ИЗ-ЗА УГЛА И ТЯНЕТСЯ РУКАМИ В ПРОЁМ.', 'К УГЛУ НЕ ПОДХОДИ. СВЕТИ В ЛИЦО.', [['КОПИЯ', 5, 'n6tall', n6xCopy('tall')]]],
-    ['МАЛОЙ', 'САМАЯ МЛАДШАЯ КОПИЯ. ПРИВОДИТ С СОБОЙ ДВА МИРАЖА И ПРЯЧЕТСЯ СРЕДИ НИХ.', 'НАСТОЯЩИЙ — ТОТ, У КОГО ЕСТЬ ТЕНЬ.', [['КОПИЯ', 5, 'n6small', n6xCopy('small')]]],
-    ['ЗОЛОТОЙ ГЛЕБ', 'ВОУК ПРИМЕРИЛ НА ГЛЕБА ЗОЛОТУЮ ОБОЛОЧКУ. НЕ ПОДОШЛА, НО ПРАВИЛА У НЕЁ ОСТАЛИСЬ.', 'ВЫКЛЮЧИ ФОНАРЬ И НЕ СМОТРИ, ПОКА ПРОХОДИТ.', [['КОПИЯ', 5, 'n6gold', n6xCopy('gold')]]],
-    ['КОШМАРНЫЙ ГЛЕБ', 'ПОСЛЕДНИЙ ЧАС. ТАКИМ ГЛЕБ ВИДИТ СЕБЯ САМ: ОХРАННИК, КОТОРЫЙ ПЯТЬ НОЧЕЙ УХОДИЛ И ТАК И НЕ УШЁЛ.', 'НЕ ДАЙ ЕМУ ПОДОЙТИ. ОШИБОК ОН НЕ ПРОЩАЕТ.', [['КОШМАР', 5, 'n6ngleb', n6xCopy('ngleb')]]],
-    ['КОШМАРНЫЙ БАДДИ', 'ДРУГ, КОТОРЫЙ УЧИЛ УВОРАЧИВАТЬСЯ. В КОШМАРЕ ОН УЧИТ ПОПАДАТЬ.', 'СЛУШАЙ ШАГИ И НЕ ТРАТЬ СВЕТ ЗРЯ.', [['КОШМАР', 5, 'n6nbad', n6xCopy('nbad')]]],
-    ['КОШМАРНЫЙ ВОУК', 'РЕЖИССЁР В СВОЁМ ЛЮБИМОМ КАДРЕ. ЗДЕСЬ ОН НЕ ПРИТВОРЯЕТСЯ НИ ОХРАННИКОМ, НИ ЧЕЛОВЕКОМ.', 'ДОЖИВИ ДО 7 УТРА.', [['КОШМАР', 5, 'n6nvok', n6xCopy('nvok')]]],
-    ['КОШМАРИКИ', 'ОБРЕЗКИ КОШМАРОВ. МЕЛКИЕ, ШУСТРЫЕ И ВСЕГДА ВДВОЁМ.', 'ВСПЫШКА.', [['ПЕРВЫЙ', 5, null, n6xCopy('nmin1')], ['ВТОРОЙ', 5, null, n6xCopy('nmin2')]]],
-    ['ПРИЗРАК ВОУКА', 'ТО, ЧТО ОСТАЛОСЬ ОТ ВОУКА В КОРЗИНЕ. ПРИЛЕТАЕТ, КОГДА ВСТАЮТ ЧАСЫ, И ШВЫРЯЕТ В ГЛЕБА ЧУЖИЕ ДУШИ, ПОКА ТОТ ИДЁТ К ЛИФТУ.', 'ЛУЧ ЛОПАЕТ ДУШИ И ОТБРАСЫВАЕТ ЕГО САМОГО.', [['ПРИЗРАК', 5, 'n6gvok', n6xUp(n6xGv('gvok'), 0.34, 1.5)]]],
-    ['ДУШИ', 'ЧЕРЕПА, КОТОРЫМИ КИДАЕТСЯ ПРИЗРАК ВОУКА. КАЖДАЯ КОГДА-ТО СИДЕЛА НА ТВОЁМ МЕСТЕ.', 'ЛУЧ ЛОПАЕТ ИХ СРАЗУ.', [['ПЕРВАЯ', 5, null, n6xGv('soul1')], ['ВТОРАЯ', 5, null, n6xGv('soul2')], ['ТРЕТЬЯ', 5, null, n6xGv('soul3')], ['ЧЕТВЁРТАЯ', 5, null, n6xGv('soul4')]]],
+    [_L('ТЕНЕВОЙ БАДДИ'), _L('В КОРЗИНЕ НЕТ ЗОЛОТОГО: ВОУК ЕГО РАЗОРВАЛ. ОСТАЛАСЬ ТЕНЬ. ОНА ПОМНИТ ЕГО ПРАВИЛА, НО НЕ ПОМНИТ, ЗАЧЕМ ОНИ БЫЛИ.'), _L('НЕ СВЕТИ И НЕ СМОТРИ. УЙДЁТ САМ.'), [[_L('ТЕНЬ'), 5, 'n6shadow', n6xCopy('shadow')]]],
+    [_L('ТЕНЕВОЙ ВОУК'), _L('ТЕНЬ БАДДИ НАДЕЛА МАСКУ ТОГО, КТО ЕГО РАЗОРВАЛ. ХОДИТ КАК ОХРАННИК, НО МАСКА РАСХОДИТСЯ. ВСТАЁТ ИЗ ТЕНИ НА ПОЛУ, А БЕЗ ЭНЕРГИИ ВЫХОДИТ ИЗ ДВЕРИ.'), _L('НЕ ВКЛЮЧАЙ ФОНАРИК И ПЛАНШЕТ, ПОКА ОН РЯДОМ. МАСКУ ОН СНИМАЕТ ОДИН РАЗ.'), [[_L('МАСКА'), 5, 'n6shv', n6xShv]]],
+    [_L('СКЕЛЕТ'), _L('КОПИЯ ГЛЕБА, В КОТОРОЙ СОХРАНИЛИСЬ ТОЛЬКО КОСТИ. САМЫЙ БЫСТРЫЙ. БЕЖИТ ПРЯМО НА СВЕТ.'), _L('ОДНА ВСПЫШКА — И ОН РАССЫПАЕТСЯ.'), [[_L('КОПИЯ'), 5, 'n6skel', n6xCopy('skel')]]],
+    [_L('ПОЛЗУН'), _L('КОПИЯ, КОТОРАЯ ТАК И НЕ НАУЧИЛАСЬ СТОЯТЬ. БЕЖИТ НИЗКО. СНАЧАЛА СЛЫШНО КОГТИ, ПОТОМ УЖЕ ПОЗДНО.'), _L('ЛУЧ ЕГО НЕ БЕРЁТ — ТОЛЬКО ВСПЫШКА.'), [[_L('КОПИЯ'), 5, 'n6crawl', n6xCopy('crawl')]]],
+    [_L('КОГТИ'), _L('КОПИЯ, ВЫРОСШАЯ НЕ ТУДА. КРАДЁТСЯ, ЗАМИРАЕТ И ПРЫГАЕТ С ТРЁХ МЕТРОВ.'), _L('ВСПЫШКА ДО ПРЫЖКА. ПРЫГНУЛ — УХОДИ В СТОРОНУ.'), [[_L('КОПИЯ'), 5, 'n6claw', n6xCopy('claw')]]],
+    [_L('ГНИЛОЙ'), _L('САМАЯ СТАРАЯ КОПИЯ. ИДЁТ МЕДЛЕННО, ТАЩИТ БУЛАВУ НА ХВОСТЕ И НИКУДА НЕ ТОРОПИТСЯ.'), _L('ДЕРЖИ ЛУЧ, ПОКА НЕ ОТСТУПИТ.'), [[_L('КОПИЯ'), 5, 'n6rot', n6xCopy('rot')]]],
+    [_L('КАЧОК'), _L('КОПИЯ, СМЕШАННАЯ С БРАТЬЯМИ V0.3. РАЗГОНЯЕТСЯ ПО ПРЯМОЙ И СВЕТА НЕ ЗАМЕЧАЕТ. СТЕН ТОЖЕ.'), _L('УЙДИ С ЕГО ЛИНИИ — ВРЕЖЕТСЯ САМ.'), [[_L('КОПИЯ'), 5, 'n6brute', n6xCopy('brute')]]],
+    [_L('ШИПАСТЫЙ'), _L('ОТ СТРАХА ПОКРЫЛСЯ ШИПАМИ. ДОЛГИЙ СВЕТ ЕГО ЗЛИТ: СВОРАЧИВАЕТСЯ И КАТИТСЯ.'), _L('ТОЛЬКО КОРОТКАЯ ВСПЫШКА. ЛУЧ НЕ ДЕРЖАТЬ.'), [[_L('КОПИЯ'), 5, 'n6spike', n6xCopy('spike')]]],
+    [_L('ПУСТОЙ'), _L('КОПИЯ С ДЫРОЙ В ГРУДИ. ИДЁТ ШАГ В ШАГ С ТОБОЙ, И КАЖЕТСЯ, ЧТО ЭТО ЭХО. НЕ ЭХО.'), _L('ОБЕРНИСЬ НА СВОИ ШАГИ И ДАЙ ВСПЫШКУ.'), [[_L('КОПИЯ'), 5, 'n6hollow', n6xCopy('hollow')]]],
+    [_L('МУЛЬТЯШНЫЙ'), _L('ТАКИМ ГЛЕБА НАРИСОВАЛИ БЫ ДЛЯ ДЕТЕЙ. ВСТАЁТ В ПРОЁМ И ЗОВЁТ ОСТАЛЬНЫХ. ОЧЕНЬ ГРОМКО И ОЧЕНЬ ВЕСЕЛО.'), _L('ЗАТКНИ ВСПЫШКОЙ, ПОКА НЕ ПОЗВАЛ.'), [[_L('КОПИЯ'), 5, 'n6toon', n6xCopy('toon')]]],
+    [_L('ДЛИННЫЙ'), _L('КОПИЯ, РАСТЯНУТАЯ НА ДВА КАДРА. ВЫГЛЯДЫВАЕТ ИЗ-ЗА УГЛА И ТЯНЕТСЯ РУКАМИ В ПРОЁМ.'), _L('К УГЛУ НЕ ПОДХОДИ. СВЕТИ В ЛИЦО.'), [[_L('КОПИЯ'), 5, 'n6tall', n6xCopy('tall')]]],
+    [_L('МАЛОЙ'), _L('САМАЯ МЛАДШАЯ КОПИЯ. ПРИВОДИТ С СОБОЙ ДВА МИРАЖА И ПРЯЧЕТСЯ СРЕДИ НИХ.'), _L('НАСТОЯЩИЙ — ТОТ, У КОГО ЕСТЬ ТЕНЬ.'), [[_L('КОПИЯ'), 5, 'n6small', n6xCopy('small')]]],
+    [_L('ЗОЛОТОЙ ГЛЕБ'), _L('ВОУК ПРИМЕРИЛ НА ГЛЕБА ЗОЛОТУЮ ОБОЛОЧКУ. НЕ ПОДОШЛА, НО ПРАВИЛА У НЕЁ ОСТАЛИСЬ.'), _L('ВЫКЛЮЧИ ФОНАРЬ И НЕ СМОТРИ, ПОКА ПРОХОДИТ.'), [[_L('КОПИЯ'), 5, 'n6gold', n6xCopy('gold')]]],
+    [_L('КОШМАРНЫЙ ГЛЕБ'), _L('ПОСЛЕДНИЙ ЧАС. ТАКИМ ГЛЕБ ВИДИТ СЕБЯ САМ: ОХРАННИК, КОТОРЫЙ ПЯТЬ НОЧЕЙ УХОДИЛ И ТАК И НЕ УШЁЛ.'), _L('НЕ ДАЙ ЕМУ ПОДОЙТИ. ОШИБОК ОН НЕ ПРОЩАЕТ.'), [[_L('КОШМАР'), 5, 'n6ngleb', n6xCopy('ngleb')]]],
+    [_L('КОШМАРНЫЙ БАДДИ'), _L('ДРУГ, КОТОРЫЙ УЧИЛ УВОРАЧИВАТЬСЯ. В КОШМАРЕ ОН УЧИТ ПОПАДАТЬ.'), _L('СЛУШАЙ ШАГИ И НЕ ТРАТЬ СВЕТ ЗРЯ.'), [[_L('КОШМАР'), 5, 'n6nbad', n6xCopy('nbad')]]],
+    [_L('КОШМАРНЫЙ ВОУК'), _L('РЕЖИССЁР В СВОЁМ ЛЮБИМОМ КАДРЕ. ЗДЕСЬ ОН НЕ ПРИТВОРЯЕТСЯ НИ ОХРАННИКОМ, НИ ЧЕЛОВЕКОМ.'), _L('ДОЖИВИ ДО 7 УТРА.'), [[_L('КОШМАР'), 5, 'n6nvok', n6xCopy('nvok')]]],
+    [_L('КОШМАРИКИ'), _L('ОБРЕЗКИ КОШМАРОВ. МЕЛКИЕ, ШУСТРЫЕ И ВСЕГДА ВДВОЁМ.'), _L('ВСПЫШКА.'), [[_L('ПЕРВЫЙ'), 5, null, n6xCopy('nmin1')], [_L('ВТОРОЙ'), 5, null, n6xCopy('nmin2')]]],
+    [_L('ПРИЗРАК ВОУКА'), _L('ТО, ЧТО ОСТАЛОСЬ ОТ ВОУКА В КОРЗИНЕ. ПРИЛЕТАЕТ, КОГДА ВСТАЮТ ЧАСЫ, И ШВЫРЯЕТ В ГЛЕБА ЧУЖИЕ ДУШИ, ПОКА ТОТ ИДЁТ К ЛИФТУ.'), _L('ЛУЧ ЛОПАЕТ ДУШИ И ОТБРАСЫВАЕТ ЕГО САМОГО.'), [[_L('ПРИЗРАК'), 5, 'n6gvok', n6xUp(n6xGv('gvok'), 0.34, 1.5)]]],
+    [_L('ДУШИ'), _L('ЧЕРЕПА, КОТОРЫМИ КИДАЕТСЯ ПРИЗРАК ВОУКА. КАЖДАЯ КОГДА-ТО СИДЕЛА НА ТВОЁМ МЕСТЕ.'), _L('ЛУЧ ЛОПАЕТ ИХ СРАЗУ.'), [[_L('ПЕРВАЯ'), 5, null, n6xGv('soul1')], [_L('ВТОРАЯ'), 5, null, n6xGv('soul2')], [_L('ТРЕТЬЯ'), 5, null, n6xGv('soul3')], [_L('ЧЕТВЁРТАЯ'), 5, null, n6xGv('soul4')]]],
     // ---- побег из ночи 6
-    ['СГУСТОК', 'ВСЁ, ЧТО ВОУК ВЫРЕЗАЛ ИЗ СОРОКА СЕМИ ОХРАННИКОВ, СРОСЛОСЬ В ОДНО. ТРИ ЛИЦА, И НИ ОДНО НЕ ПОМНИТ ИМЕНИ.', 'НЕ ОСТАНАВЛИВАЙСЯ. СВЕТ ЕГО ТОЛЬКО ЗАДЕРЖИТ.', [['МОНСТР', 6, 'n6blob', n6xMin('mcrb', 1.5, true)]]],
-    ['СЛИЗЕНЬ', 'ГОЛОВА В КРАСНОЙ СЛИЗИ. ПОДРАЖАЕТ СГУСТКУ, НО УБИВАТЬ НЕ УМЕЕТ: ОБВОЛАКИВАЕТ НОГИ И ДЕРЖИТ.', 'СВЕТИ — УПОЛЗЁТ В ПОРТАЛ.', [['МИНЬОН', 6, null, n6xSlime]]],
-    ['ЦЕПЛЯЮТСЯ', 'ОТРЕЗАННОЕ, НО НЕ ВЫКЛЮЧЕННОЕ. ХВАТАЮТ ЗА НОГИ И ТЯНУТ НАЗАД, К СГУСТКУ.', 'СБРОСЬ СВЕТОМ И БЕГИ ДАЛЬШЕ.', [['РУКА', 6, null, n6xMin('mhnd')], ['СЛИЗЕНЬ-ГОЛОВА', 6, null, n6xMin('mslg')], ['КУЧА ГЛАЗ', 6, null, n6xMin('meye')], ['ЧЕРВЬ', 6, null, n6xMin('mwrm')]]],
-    ['ВСТАЮТ НА ПУТИ', 'ИМ НЕ НУЖНО ТЕБЯ ЛОВИТЬ. ДОСТАТОЧНО ВСТАТЬ ПОПЕРЁК КОРИДОРА, ПОКА СГУСТОК БЛИЗКО.', 'ВСПЫШКА ИХ РАЗДВИГАЕТ.', [['МЯСНОЙ ГРОМИЛА', 6, null, n6xMin('mfle')], ['ЧЕЛОВЕК В КЛЕТКЕ', 6, null, n6xMin('mcag')], ['НОГА', 6, null, n6xMin('mleg')], ['БЕЗРУКИЙ КЛОН', 6, null, n6xMin('mcat')]]],
-    ['БРОСАЮТСЯ', 'САМЫЕ БЫСТРЫЕ ИЗ МИНЬОНОВ. КИДАЮТСЯ ПОД НОГИ И СБИВАЮТ БЕГ.', 'УСЛЫШАЛ РЫВОК — В СТОРОНУ.', [['ПАУК', 6, null, n6xMin('mspd')], ['КОСТЯНОЙ', 6, null, n6xMin('mbon')], ['КРЕСЛО', 6, null, n6xMin('mchr')], ['КЛЕТКА-ПАУК', 6, null, n6xMin('mcge')], ['БЕЗНОГИЙ КЛОН', 6, null, n6xMin('mct2')]]],
+    [_L('СГУСТОК'), _L('ВСЁ, ЧТО ВОУК ВЫРЕЗАЛ ИЗ СОРОКА СЕМИ ОХРАННИКОВ, СРОСЛОСЬ В ОДНО. ТРИ ЛИЦА, И НИ ОДНО НЕ ПОМНИТ ИМЕНИ.'), _L('НЕ ОСТАНАВЛИВАЙСЯ. СВЕТ ЕГО ТОЛЬКО ЗАДЕРЖИТ.'), [[_L('МОНСТР'), 6, 'n6blob', n6xMin('mcrb', 1.5, true)]]],
+    [_L('СЛИЗЕНЬ'), _L('ГОЛОВА В КРАСНОЙ СЛИЗИ. ПОДРАЖАЕТ СГУСТКУ, НО УБИВАТЬ НЕ УМЕЕТ: ОБВОЛАКИВАЕТ НОГИ И ДЕРЖИТ.'), _L('СВЕТИ — УПОЛЗЁТ В ПОРТАЛ.'), [[_L('МИНЬОН'), 6, null, n6xSlime]]],
+    [_L('ЦЕПЛЯЮТСЯ'), _L('ОТРЕЗАННОЕ, НО НЕ ВЫКЛЮЧЕННОЕ. ХВАТАЮТ ЗА НОГИ И ТЯНУТ НАЗАД, К СГУСТКУ.'), _L('СБРОСЬ СВЕТОМ И БЕГИ ДАЛЬШЕ.'), [[_L('РУКА'), 6, null, n6xMin('mhnd')], [_L('СЛИЗЕНЬ-ГОЛОВА'), 6, null, n6xMin('mslg')], [_L('КУЧА ГЛАЗ'), 6, null, n6xMin('meye')], [_L('ЧЕРВЬ'), 6, null, n6xMin('mwrm')]]],
+    [_L('ВСТАЮТ НА ПУТИ'), _L('ИМ НЕ НУЖНО ТЕБЯ ЛОВИТЬ. ДОСТАТОЧНО ВСТАТЬ ПОПЕРЁК КОРИДОРА, ПОКА СГУСТОК БЛИЗКО.'), _L('ВСПЫШКА ИХ РАЗДВИГАЕТ.'), [[_L('МЯСНОЙ ГРОМИЛА'), 6, null, n6xMin('mfle')], [_L('ЧЕЛОВЕК В КЛЕТКЕ'), 6, null, n6xMin('mcag')], [_L('НОГА'), 6, null, n6xMin('mleg')], [_L('БЕЗРУКИЙ КЛОН'), 6, null, n6xMin('mcat')]]],
+    [_L('БРОСАЮТСЯ'), _L('САМЫЕ БЫСТРЫЕ ИЗ МИНЬОНОВ. КИДАЮТСЯ ПОД НОГИ И СБИВАЮТ БЕГ.'), _L('УСЛЫШАЛ РЫВОК — В СТОРОНУ.'), [[_L('ПАУК'), 6, null, n6xMin('mspd')], [_L('КОСТЯНОЙ'), 6, null, n6xMin('mbon')], [_L('КРЕСЛО'), 6, null, n6xMin('mchr')], [_L('КЛЕТКА-ПАУК'), 6, null, n6xMin('mcge')], [_L('БЕЗНОГИЙ КЛОН'), 6, null, n6xMin('mct2')]]],
     // ---- люди
-    ['ГЛЕБ', 'НОЧНОЙ ОХРАННИК, СОРОК СЕДЬМОЙ ОБРАЗЕЦ. ШУТИТ, ЧТОБЫ НЕ БОЯТЬСЯ, И БЕРЕЖЁТ ТАПОЧКИ НАСТЕНЬКИ. ПРОШЁЛ ВСЁ ДВАЖДЫ, ЧТОБЫ ОСТАВИТЬ ЕЙ ЗАПИСКУ.', '', [['ОХРАННИК', 7, null, n6xB.gleb], ['ПОСЛЕ СМЕНЫ', 7, null, function () { var g = n6GlebBuild(); return { o: g, u: function (dt) { n6GhostPose(g, dt, 0, {}); } }; }]]],
-    ['НАСТЕНЬКА', 'СКАЗАЛА, ЧТО ГЛЕБ — ЧЕЛОВЕК БЕЗ БУДУЩЕГО. ПЯТЬ ДНЕЙ ПИСАЛА ЕМУ И ВОЛНОВАЛАСЬ. ПОТОМ ПРИШЛО «ПОМОГИ МНЕ», И ОНА ПОЕХАЛА. ОТСЮДА НАЧИНАЕТСЯ ЧАСТЬ 1.', '', [['У ВХОДА', 7, null, n6xLife(function () { var N = N5Fin.nastya(1.6), m = mat(0xffffff, { map: N.userData.mat.map }), t = 0; m.side = THREE.DoubleSide; N.traverse(function (o) { if (o.isMesh) o.material = m; }); return { o: N, u: function (dt) { t += dt; n5fNasIdle(N, dt, t); } }; })]]]
+    [_L('ГЛЕБ'), _L('НОЧНОЙ ОХРАННИК, СОРОК СЕДЬМОЙ ОБРАЗЕЦ. ШУТИТ, ЧТОБЫ НЕ БОЯТЬСЯ, И БЕРЕЖЁТ ТАПОЧКИ НАСТЕНЬКИ. ПРОШЁЛ ВСЁ ДВАЖДЫ, ЧТОБЫ ОСТАВИТЬ ЕЙ ЗАПИСКУ.'), '', [[_L('ОХРАННИК'), 7, null, n6xB.gleb], [_L('ПОСЛЕ СМЕНЫ'), 7, null, function () { var g = n6GlebBuild(); return { o: g, u: function (dt) { n6GhostPose(g, dt, 0, {}); } }; }]]],
+    [_L('НАСТЕНЬКА'), _L('СКАЗАЛА, ЧТО ГЛЕБ — ЧЕЛОВЕК БЕЗ БУДУЩЕГО. ПЯТЬ ДНЕЙ ПИСАЛА ЕМУ И ВОЛНОВАЛАСЬ. ПОТОМ ПРИШЛО «ПОМОГИ МНЕ», И ОНА ПОЕХАЛА. ОТСЮДА НАЧИНАЕТСЯ ЧАСТЬ 1.'), '', [[_L('У ВХОДА'), 7, null, n6xLife(function () { var N = N5Fin.nastya(1.6), m = mat(0xffffff, { map: N.userData.mat.map }), t = 0; m.side = THREE.DoubleSide; N.traverse(function (o) { if (o.isMesh) o.material = m; }); return { o: N, u: function (dt) { t += dt; n5fNasIdle(N, dt, t); } }; })]]]
   ];
   // ---------------------------------------------------------------- витрина: одна сцена на «Экстра» и титры
   function n6xBox(o) {   // настоящие размеры в текущей позе (у моделей со скелетом — по костям)
@@ -24650,7 +24652,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     o.traverse(function (m) { if (!m.isMesh || !m.visible || m.userData.nb || !m.geometry.attributes.position) return; var P = m.geometry.attributes.position, st = Math.max(1, Math.floor(P.count / 500)); for (var i = 0; i < P.count; i += st) { if (m.isSkinnedMesh && m.skeleton) m.boneTransform(i, v); else v.fromBufferAttribute(P, i); v.applyMatrix4(m.matrixWorld); b.expandByPoint(v); } });
     return b;
   }
-  N6X.forEach(function (Q) { Q[3].forEach(function (f, i) { if (i && f[0] === 'ПРИЗРАК' && Q[0] !== 'КОШКИ') f.ref = Q[3][0]; }); });
+  N6X.forEach(function (Q) { Q[3].forEach(function (f, i) { if (i && f[0] === _L('ПРИЗРАК') && Q[0] !== _L('КОШКИ')) f.ref = Q[3][0]; }); });
   function n6xCtr(o) {   // середина самого тела: медиана поверхности. По середине габаритов длинные руки оттягивали модель к краю круга
     var X = [], Z = [], a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), v = new THREE.Vector3(); o.updateMatrixWorld(true);
     o.traverse(function (m) { if (!m.isMesh || !m.visible || m.userData.nb || !m.geometry.attributes.position) return; var P = m.geometry.attributes.position, I = m.geometry.index, n = Math.floor((I ? I.count : P.count) / 3), st = Math.max(1, Math.floor(n / 220)), get = function (i, q) { i = I ? I.getX(i) : i; if (m.isSkinnedMesh && m.skeleton) m.boneTransform(i, q); else q.fromBufferAttribute(P, i); q.applyMatrix4(m.matrixWorld); };
@@ -24761,7 +24763,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var two = ch < 80, ph = two ? 44 : 60, ny = Y + 3 + ph, nh = ch - 4 - ph, L, sub = '', i;
     c.fillStyle = hv ? '#3a1614' : '#0c0e16'; c.fillRect(X, Y, 72, ch); if (e.f.th) c.drawImage(e.f.th, 0, two ? 2 : 0, 64, ph, X + 4, Y + 3, 64, ph); else { i = Math.floor(S.t * 4) % 4; n6Txt(c, '...'.slice(0, i), X + 20, Y + (ph >> 1) - 4, 2, '#50566a'); }
     c.fillStyle = hv ? '#6e1a14' : '#161a26'; c.fillRect(X + 1, ny, 70, nh); c.fillStyle = hv ? '#ff6a50' : '#2a3040'; c.fillRect(X + 1, ny, 70, 1);
-    L = n6xName(e.Q[0]); if (S.tab && L.length < 2 && S.it.filter(function (q) { return q.Q === e.Q; }).length > 1) sub = e.f[0].replace('МУТАНТ-', ''); if (sub) L.push(sub);
+    L = n6xName(e.Q[0]); if (S.tab && L.length < 2 && S.it.filter(function (q) { return q.Q === e.Q; }).length > 1) sub = e.f[0].replace(_L('МУТАНТ-'), '').trim(); if (sub) L.push(sub);
     L.forEach(function (s, q) { n6xMid(c, s, X + 36, ny + (L.length > 1 ? 2 + q * 9 : (nh - 6) >> 1), 1, q && sub ? '#ff9a7c' : hv ? '#ffffff' : '#d0d4e0'); });
     c.fillStyle = hv ? '#ff6a50' : '#363c4e'; c.fillRect(X, Y, 72, 1); c.fillRect(X, Y + ch - 1, 72, 1); c.fillRect(X, Y, 1, ch); c.fillRect(X + 71, Y, 1, ch);
     if (S.tab) { c.fillStyle = hv ? '#c0302a' : 'rgba(120,10,8,0.85)'; c.fillRect(X + 56, Y + 4, 12, 12); cnArr(c, X + 58, Y + 7, 1, '#ffffff'); }
@@ -24773,7 +24775,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     c.fillStyle = '#120203'; c.fillRect(x, y, w, h); for (r = 0; r < 5; r++) { c.fillStyle = ['#2a0506', '#430809', '#5e0c0b', '#430809', '#2a0506'][r]; c.fillRect(x + 3, y + 3 + Math.round(r * (h - 6) / 5), w - 6, Math.ceil((h - 6) / 5)); } if (o > 0.05) { c.globalAlpha = o * 0.55; c.fillStyle = '#d02414'; c.fillRect(x + 3, y + 3, w - 6, h - 6); c.globalAlpha = 1; }
     for (i = 0; i < Math.floor((w - 8) / 10); i++) for (r = 0; r < L; r++) { var tw = Math.max(1, Math.round(8 * (1 - r / L))), tx = x + 5 + i * 10 + ((8 - tw) >> 1), l2 = i % 3 === 1 ? 1 : 0; c.fillStyle = r < 2 ? '#a89a7c' : '#f2e8cc'; c.fillRect(tx, y + 3 + r, tw, 1); c.fillRect(tx, y + h - 4 - r, tw, 1); if (l2 && r === L - 1) { c.fillRect(tx, y + 3 + L, 1, 1); c.fillRect(tx, y + h - 4 - L, 1, 1); } }
     c.fillStyle = hv ? '#ff7a58' : '#b02a1c'; c.fillRect(x + 2, y, w - 4, 2); c.fillRect(x, y + 2, 2, h - 4); c.fillStyle = hv ? '#c03a26' : '#5c120e'; c.fillRect(x + 2, y + h - 2, w - 4, 2); c.fillRect(x + w - 2, y + 2, 2, h - 4);
-    var s = 'СКРИМЕР', sw = bmpWidth(s, 2), jx = hv ? Math.round((Math.random() - 0.5) * 2) : 0, jy = hv ? Math.round((Math.random() - 0.5) * 2) : 0, bx = x + ((w - sw) >> 1), by = y + (h >> 1) - 7; c.fillStyle = 'rgba(10,0,0,0.78)'; c.fillRect(bx - 24, by - 2, sw + 48, 18);
+    var s = _L('СКРИМЕР'), sw = bmpWidth(s, 2), jx = hv ? Math.round((Math.random() - 0.5) * 2) : 0, jy = hv ? Math.round((Math.random() - 0.5) * 2) : 0, bx = x + ((w - sw) >> 1), by = y + (h >> 1) - 7; c.fillStyle = 'rgba(10,0,0,0.78)'; c.fillRect(bx - 24, by - 2, sw + 48, 18);
     n6Txt(c, s, bx + 2, by + 2, 2, '#000000'); n6Txt(c, s, bx + jx, by + jy, 2, hv ? '#ffffff' : '#ffb49a');
     [bx - 18, bx + sw + 4].forEach(function (ex, k) { c.fillStyle = hv ? '#ffe060' : p > 0.12 ? '#ff4a2c' : '#4a0c08'; for (q = 0; q < 4; q++) { var a = k ? 3 - q : q; c.fillRect(ex + q * 3, by + 2 + a * 2, 3, 9 - a * 2); } c.fillStyle = '#160203'; c.fillRect(ex + 5, by + 6, 2, 4); });
   }
@@ -24781,28 +24783,28 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var S = n6.X; if (!S) return; S.hot = [];
     if (S.pg === 'cnres') return cnResDraw(c);
     if (S.pg === 'list' || S.pg === 'cn') {
-      c.fillStyle = S.pg === 'cn' ? 'rgba(4,4,10,0.72)' : 'rgba(4,4,10,0.55)'; c.fillRect(0, 0, 640, 360); c.fillStyle = 'rgba(8,8,14,0.72)'; c.fillRect(0, 0, 640, 36); n6Txt(c, 'ЭКСТРА', 21, 11, 3, '#4a0c08'); n6Txt(c, 'ЭКСТРА', 19, 9, 3, '#ff5a40');
-      [['ПЕРСОНАЖИ', 138, 124], ['СКРИМЕРЫ', 267, 112], ['КАСТОМ НАЙТ', 384, 148]].forEach(function (b, i) { n6xBtn(c, S, b[0], b[1], 8, b[2], S.tab === i, function () { n6xSnd('n6XTab'); if (i === 2) return cnOpen(); if (S.pg === 'cn') saveWrite(); S.tab = i; n6xList(); }); }); n6xBtn(c, S, 'МЕНЮ', 558, 8, 64, false, S.pg === 'cn' ? cnQuit : n6xExit); if (S.pg === 'cn') return cnDraw(c);
-      c.fillStyle = '#7a1c16'; c.fillRect(0, 36, 640, 1); n6Txt(c, 'НОЧЬ', 21, 45, 2, '#8a8fa0'); var x = 76; N6X_TAB.forEach(function (s, i) { var w = i < 6 ? 28 : i < 7 ? 76 : 64; n6xBtn(c, S, s, x, 41, w, S.sec === i, function () { S.sec = i; n6xSnd('n6XTab'); n6xList(); }); x += w + 5 + (i === 5 ? 10 : 0); });
+      c.fillStyle = S.pg === 'cn' ? 'rgba(4,4,10,0.72)' : 'rgba(4,4,10,0.55)'; c.fillRect(0, 0, 640, 360); c.fillStyle = 'rgba(8,8,14,0.72)'; c.fillRect(0, 0, 640, 36); n6Txt(c, _L('ЭКСТРА'), 21, 11, 3, '#4a0c08'); n6Txt(c, _L('ЭКСТРА'), 19, 9, 3, '#ff5a40');
+      [[_L('ПЕРСОНАЖИ'), 138, 124], [_L('СКРИМЕРЫ'), 267, 112], [_L('КАСТОМ НАЙТ'), 384, 148]].forEach(function (b, i) { n6xBtn(c, S, b[0], b[1], 8, b[2], S.tab === i, function () { n6xSnd('n6XTab'); if (i === 2) return cnOpen(); if (S.pg === 'cn') saveWrite(); S.tab = i; n6xList(); }); }); n6xBtn(c, S, _L('МЕНЮ'), 558, 8, 64, false, S.pg === 'cn' ? cnQuit : n6xExit); if (S.pg === 'cn') return cnDraw(c);
+      c.fillStyle = '#7a1c16'; c.fillRect(0, 36, 640, 1); n6Txt(c, _L('НОЧЬ'), 21, 45, 2, '#8a8fa0'); var x = 76; N6X_TAB.forEach(function (s, i) { var w = i < 6 ? 28 : i < 7 ? 76 : 64; n6xBtn(c, S, s, x, 41, w, S.sec === i, function () { S.sec = i; n6xSnd('n6XTab'); n6xList(); }); x += w + 5 + (i === 5 ? 10 : 0); });
       var hvE = null, rows = Math.ceil(S.it.length / 8), gy = 70, ch = rows > 3 ? 68 : 84;   /* четыре ряда (ночь 4) — карточки ниже, чтобы влезли все */ S.it.forEach(function (e, i) {
         var X = 19 + (i % 8) * 76, Y = gy + Math.floor(i / 8) * (ch + 4), id = S.hot.length, hv = S.hv === id || S.sel === i; S.hot.push({ x: X, y: Y, w: 72, h: ch, f: function () { n6xPick(i); } }); n6xCard(c, S, e, X, Y, ch, hv); if (hv) hvE = [e, X, Y]; });
       if (hvE) { var cp = Math.round(1 + Math.sin(S.t * 7)); n6xCorner(c, hvE[1] - 1 - cp, hvE[2] - 1 - cp, 74 + cp * 2, ch + 2 + cp * 2, '#ffb090'); hvE = hvE[0]; }
-      if (!S.it.length) n6Txt(c, 'ЗДЕСЬ СКРИМЕРОВ НЕТ', 320, 190, 2, '#6a7086', true); var sn = N6X_SEC[S.sec] + ' · ' + S.it.length; n6Txt(c, sn, 622 - bmpWidth(sn, 1), 44, 1, '#c0c4d0'); var hs = !hvE ? 'ВЫБЕРИ КАРТОЧКУ' : S.tab ? 'ПОКАЗАТЬ СКРИМЕР' : hvE.Q[3].length > 1 ? 'ОБЛИКОВ: ' + hvE.Q[3].length : 'ОДИН ОБЛИК'; n6Txt(c, hs, 622 - bmpWidth(hs, 1), 56, 1, hvE ? '#ff9a7c' : '#7a8096');
+      if (!S.it.length) n6Txt(c, _L('ЗДЕСЬ СКРИМЕРОВ НЕТ'), 320, 190, 2, '#6a7086', true); var sn = N6X_SEC[S.sec] + ' · ' + S.it.length; n6Txt(c, sn, 622 - bmpWidth(sn, 1), 44, 1, '#c0c4d0'); var hs = !hvE ? _L('ВЫБЕРИ КАРТОЧКУ') : S.tab ? _L('ПОКАЗАТЬ СКРИМЕР') : hvE.Q[3].length > 1 ? _L('ОБЛИКОВ: ') + hvE.Q[3].length : _L('ОДИН ОБЛИК'); n6Txt(c, hs, 622 - bmpWidth(hs, 1), 56, 1, hvE ? '#ff9a7c' : '#7a8096');
       if (rows < 4 && hvE) { var hn = hvE.Q[0] + (S.tab ? ' · ' + hvE.f[0] : ''), ht = n6xWrap(S.tab ? '' : hvE.Q[2] || hvE.Q[1], 96)[0] || ''; c.fillStyle = 'rgba(10,8,14,0.9)'; c.fillRect(19, 338, 603, 18); c.fillStyle = '#7a1c16'; c.fillRect(19, 338, 2, 18); n6Txt(c, hn, 27, 343, 1, '#ff9a7c'); n6Txt(c, ht, 35 + bmpWidth(hn, 1), 343, 1, '#b8bccc'); } n6xFx(c, S); return;
     }
     var Q = S.Q, f = Q[3][S.fi], n = Q[3].length, px = 322, pw = 304, y0; c.fillStyle = 'rgba(6,7,12,0.88)'; c.fillRect(px - 8, 0, 640 - px + 8, 360); c.fillStyle = '#7a1c16'; c.fillRect(px - 9, 0, 1, 360);
     var bs = Q[0].length > 16 ? 2 : 3, S6 = {}; n6Txt(c, Q[0], px + 2, 16, bs, '#4a0c08'); n6Txt(c, Q[0], px, 14, bs, '#ff5a40'); n6Txt(c, (n < 2 ? '' : [].concat(f[1]).map(function (q, i) { return i ? q + 1 : N6X_SEC[q]; }).join(', ') + ' · ') + (f[0] === Q[0] ? '' : f[0]), px, 42, 1, '#a8aec2'); c.fillStyle = '#5a1410'; c.fillRect(px, 54, pw, 1);
     y0 = 63; var tl = Math.max(0, Math.floor((S.t - (S.typ || 0)) * 170)), tp = function (s) { var r = s.slice(0, tl); tl = Math.max(0, tl - s.length); return r; }; n6xWrap(Q[1], 25).forEach(function (s) { n6Txt(c, tp(s), px, y0, 2, '#d8d4c8'); y0 += 17; });
-    if (Q[2]) { y0 += 8; n6Txt(c, 'КАК ОТБИТЬСЯ', px, y0, 1, '#ff8a60'); y0 += 12; n6xWrap(Q[2], 25).forEach(function (s) { n6Txt(c, tp(s), px, y0, 2, '#f0d890'); y0 += 17; }); } S.y0 = y0;
+    if (Q[2]) { y0 += 8; n6Txt(c, _L('КАК ОТБИТЬСЯ'), px, y0, 1, '#ff8a60'); y0 += 12; n6xWrap(Q[2], 25).forEach(function (s) { n6Txt(c, tp(s), px, y0, 2, '#f0d890'); y0 += 17; }); } S.y0 = y0;
     Q[3].forEach(function (q) { [].concat(q[1]).forEach(function (z) { S6[z] = 1; }); }); for (var z6 = 0; z6 < 6; z6++) if (n6xInN(Q, z6)) S6[z6] = 1;   // где встречается: ночи, где есть хоть один его облик
-    if (!S6[7]) { n6Txt(c, 'ВСТРЕЧАЕТСЯ', px, 288, 1, '#8a90a6'); for (var k6 = 0; k6 < 7; k6++) { var w6 = k6 < 6 ? 15 : 41, x6 = px + 76 + k6 * 18; c.fillStyle = S6[k6] ? '#7e1814' : '#12151f'; c.fillRect(x6, 284, w6, 15); c.fillStyle = S6[k6] ? '#ff7a60' : '#262b3a'; c.fillRect(x6, 284, w6, 1); c.fillRect(x6, 298, w6, 1); c.fillRect(x6, 284, 1, 15); c.fillRect(x6 + w6 - 1, 284, 1, 15); n6xMid(c, N6X_TAB[k6], x6 + w6 / 2, 288, 1, S6[k6] ? '#fff4e0' : '#4a5064'); } }
-    n6xBtn(c, S, 'НАЗАД', 540, 332, 82, false, n6xBack); var ni = S.it.map(function (e) { return e.Q; }).indexOf(Q); if (S.it.length > 1 && ni >= 0) { cnHot(c, S, 540, 307, 22, 20, -1, function () { n6xNear(-1); }); cnHot(c, S, 600, 307, 22, 20, 1, function () { n6xNear(1); }); n6xMid(c, (ni + 1) + '/' + S.it.length, 581, 314, 1, '#c0c4d4'); } if (f[2]) n6xJaw(c, S, px, 322, 168, 32, function () { n6xScare(f[2]); });
-    if (n > 1) { c.fillStyle = 'rgba(6,7,12,0.7)'; c.fillRect(36, 316, 240, 36); n6xBtn(c, S, '▶', 256, 324, 24, false, function () { n6xSnd('n6XForm'); n6xForm(S.fi + 1); }); c.save(); c.translate(312, 0); c.scale(-1, 1); var i0 = S.hot.length; n6xBtn(c, S, '▶', 256, 324, 24, false, function () { n6xSnd('n6XForm'); n6xForm(S.fi - 1); }); c.restore(); S.hot[i0].x = 32; n6xMid(c, f[0], 156, f[0].length > 15 ? 325 : 321, f[0].length > 15 ? 1 : 2, '#f0ece0'); n6xMid(c, 'ОБЛИК ' + (S.fi + 1) + '/' + n, 156, 341, 1, '#a0a6ba'); }
-    if (!f.v) n6Txt(c, 'ФАЙЛ ПОВРЕЖДЁН', 156, 170, 2, '#6a7086', true); n6xFx(c, S);
+    if (!S6[7]) { n6Txt(c, _L('ВСТРЕЧАЕТСЯ'), px, 288, 1, '#8a90a6'); for (var k6 = 0; k6 < 7; k6++) { var w6 = k6 < 6 ? 15 : 41, x6 = px + 76 + k6 * 18; c.fillStyle = S6[k6] ? '#7e1814' : '#12151f'; c.fillRect(x6, 284, w6, 15); c.fillStyle = S6[k6] ? '#ff7a60' : '#262b3a'; c.fillRect(x6, 284, w6, 1); c.fillRect(x6, 298, w6, 1); c.fillRect(x6, 284, 1, 15); c.fillRect(x6 + w6 - 1, 284, 1, 15); n6xMid(c, N6X_TAB[k6], x6 + w6 / 2, 288, 1, S6[k6] ? '#fff4e0' : '#4a5064'); } }
+    n6xBtn(c, S, _L('НАЗАД'), 540, 332, 82, false, n6xBack); var ni = S.it.map(function (e) { return e.Q; }).indexOf(Q); if (S.it.length > 1 && ni >= 0) { cnHot(c, S, 540, 307, 22, 20, -1, function () { n6xNear(-1); }); cnHot(c, S, 600, 307, 22, 20, 1, function () { n6xNear(1); }); n6xMid(c, (ni + 1) + '/' + S.it.length, 581, 314, 1, '#c0c4d4'); } if (f[2]) n6xJaw(c, S, px, 322, 168, 32, function () { n6xScare(f[2]); });
+    if (n > 1) { c.fillStyle = 'rgba(6,7,12,0.7)'; c.fillRect(36, 316, 240, 36); n6xBtn(c, S, '▶', 256, 324, 24, false, function () { n6xSnd('n6XForm'); n6xForm(S.fi + 1); }); c.save(); c.translate(312, 0); c.scale(-1, 1); var i0 = S.hot.length; n6xBtn(c, S, '▶', 256, 324, 24, false, function () { n6xSnd('n6XForm'); n6xForm(S.fi - 1); }); c.restore(); S.hot[i0].x = 32; n6xMid(c, f[0], 156, f[0].length > 15 ? 325 : 321, f[0].length > 15 ? 1 : 2, '#f0ece0'); n6xMid(c, _L('ОБЛИК ') + (S.fi + 1) + '/' + n, 156, 341, 1, '#a0a6ba'); }
+    if (!f.v) n6Txt(c, _L('ФАЙЛ ПОВРЕЖДЁН'), 156, 170, 2, '#6a7086', true); n6xFx(c, S);
   }
   // ---------------------------------------------------------------- меню: пункт «ЭКСТРА», две звезды рядом, конец скримера без GAME OVER
   setTimeout(function () {
-    var mr = mnRows; mnRows = function () { var R = mr(); if (MN.vol || !save.n6done || R[0].id === 'sl') return R; var i = 0; while (i < R.length && R[i].id !== 'fs') i++; R.splice(i, 0, { id: 'extra', label: 'ЭКСТРА', disabled: false, x: MN.LX, y: 0, w: 44 + bmpWidth('ЭКСТРА', 3), h: 26 }); R.forEach(function (r, q) { r.y = 178 + q * 28; }); return R; };
+    var mr = mnRows; mnRows = function () { var R = mr(); if (MN.vol || !save.n6done || R[0].id === 'sl') return R; var i = 0; while (i < R.length && R[i].id !== 'fs') i++; R.splice(i, 0, { id: 'extra', label: _L('ЭКСТРА'), disabled: false, x: MN.LX, y: 0, w: 44 + bmpWidth(_L('ЭКСТРА'), 3), h: 26 }); R.forEach(function (r, q) { r.y = 178 + q * 28; }); return R; };
     var ma = mnAct; mnAct = function (id) { if (id === 'extra') { if (PL.on || !MN.on || !save.n6done) return; try { resumeAudio(); pzPlay('pauseClick'); } catch (e) {} n6xStart(); return; } var r = ma(id); if (id === 'back' && !MN.vol) { var k = MN.items.map(function (q) { return q.id; }).indexOf('vol'); if (k >= 0) MN.sel = k; } return r; };
     var fs = finishScare; finishScare = function () { if (n6.X && n6.X.sc0) return n6xScareEnd(); return fs.apply(this, arguments); };
     mnStar = function (c, x, y, on) {   // звезда с гранями и мягким свечением; вторая (ночь 6) — рядом, на одной линии, а не поверх первой
@@ -24813,7 +24815,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       c.restore();
     };
   }, 0);
-  __dv.n6Extra = function () { save.n6done = true; n6xStart(); return 'экстра'; };   // отладка
+  __dv.n6Extra = function () { save.n6done = true; n6xStart(); return _L('экстра'); };   // отладка
   // ===== «ЭКСТРА»: живые позы для витрины. Костюмы ночи 1 играют СВОИ анимации из игры (состояние врага подменяется на один кадр и возвращается) ======
   function n6xGm(build, key, st, anim, post, sz) {   // st() — [объект состояния врага, поля на этот кадр]; post — поправка поверх позы
     return function () { var m = build(), t = Math.random() * 9, keepK = {};
@@ -24907,12 +24909,12 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   }
   function n6xCorner(c, x, y, w, h, col) { c.fillStyle = col; [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]].forEach(function (q) { c.fillRect(q[2] > 0 ? q[0] : q[0] - 9, q[3] > 0 ? q[1] : q[1] - 2, 9, 2); c.fillRect(q[2] > 0 ? q[0] : q[0] - 2, q[3] > 0 ? q[1] : q[1] - 9, 2, 9); }); }   // уголки прицела вокруг карточки
   // ===== НОЧЬ 6: титры после «ЧАСТЬ 1 НАЧИНАЕТСЯ ЗДЕСЬ». Слева ползёт текст, справа по очереди выходят на подставку те, кто был этой ночью =========
-  var N6_CREDITS = ['@', '', '', '', '', '', '', '!НОЧЬ 6 · КОРЗИНА', '', '', '!В РОЛЯХ', '', 'ГЛЕБ — ПОСЛЕ СМЕНЫ', 'ВОУК — ПРИЗРАК', 'НАСТЕНЬКА — ПОД ДОЖДЁМ', '', '', '!КОПИИ ГЛЕБА', '', 'СКЕЛЕТ', 'ПОЛЗУН', 'КОГТИ', 'ГНИЛОЙ', 'КАЧОК', 'ШИПАСТЫЙ', 'ПУСТОЙ', 'МУЛЬТЯШНЫЙ', 'ДЛИННЫЙ', 'МАЛОЙ', 'ЗОЛОТОЙ ГЛЕБ', '', '', '!ВМЕСТО ЗОЛОТОГО', '', 'ТЕНЕВОЙ БАДДИ', 'ТЕНЕВОЙ ВОУК', '', '',
-    '!ПОСЛЕДНИЙ ЧАС', '', 'КОШМАРНЫЙ ГЛЕБ', 'КОШМАРНЫЙ БАДДИ', 'КОШМАРНЫЙ ВОУК', '', '', '!ПОБЕГ', '', 'СГУСТОК', 'СЛИЗЕНЬ', 'И ВСЕ, КОГО ИЗ НЕГО', 'НЕ УСПЕЛИ ДОСТАТЬ', '', '', '!НОЧИ 1-5 ВЕРНУЛИ', '', 'КОСТЮМЫ', 'БРАТЬЯ V0.3', 'ОБРАЗЦЫ', 'ЧЕРНОВИКИ', 'СЪЁМОЧНАЯ ГРУППА', '', '', '!СЦЕНАРИЙ', '', 'ПРОЧИТАН ЗАРАНЕЕ', '', '', '!ЗАПИСКА', '', 'ГЛЕБ', '', '', '!ПРОЧТЁТ', '', 'НАСТЕНЬКА', '', '', 'БАДДИ ИНДЕВ КОМПАНИ', 'ИЩЕТ НОЧНОГО ОХРАННИКА', 'ОПЫТ НЕ ВАЖЕН', '', '', '', '#СПАСИБО, ЧТО ИГРАЛИ', '', '', '', '', '#КОНЕЦ'];
-  var N6_CRCAST = ['ГЛЕБ', 'ПРИЗРАК ВОУКА', 'ТЕНЕВОЙ БАДДИ', 'ТЕНЕВОЙ ВОУК', 'СКЕЛЕТ', 'КОГТИ', 'КАЧОК', 'МУЛЬТЯШНЫЙ', 'ДЛИННЫЙ', 'ЗОЛОТОЙ ГЛЕБ', 'КОШМАРНЫЙ ГЛЕБ', 'КОШМАРНЫЙ БАДДИ', 'КОШМАРНЫЙ ВОУК', 'СГУСТОК', 'НАСТЕНЬКА'];
+  var N6_CREDITS = ['@', '', '', '', '', '', '', _L('!НОЧЬ 6 · КОРЗИНА'), '', '', _L('!В РОЛЯХ'), '', _L('ГЛЕБ — ПОСЛЕ СМЕНЫ'), _L('ВОУК — ПРИЗРАК'), _L('НАСТЕНЬКА — ПОД ДОЖДЁМ'), '', '', _L('!КОПИИ ГЛЕБА'), '', _L('СКЕЛЕТ'), _L('ПОЛЗУН'), _L('КОГТИ'), _L('ГНИЛОЙ'), _L('КАЧОК'), _L('ШИПАСТЫЙ'), _L('ПУСТОЙ'), _L('МУЛЬТЯШНЫЙ'), _L('ДЛИННЫЙ'), _L('МАЛОЙ'), _L('ЗОЛОТОЙ ГЛЕБ'), '', '', _L('!ВМЕСТО ЗОЛОТОГО'), '', _L('ТЕНЕВОЙ БАДДИ'), _L('ТЕНЕВОЙ ВОУК'), '', '',
+    _L('!ПОСЛЕДНИЙ ЧАС'), '', _L('КОШМАРНЫЙ ГЛЕБ'), _L('КОШМАРНЫЙ БАДДИ'), _L('КОШМАРНЫЙ ВОУК'), '', '', _L('!ПОБЕГ'), '', _L('СГУСТОК'), _L('СЛИЗЕНЬ'), _L('И ВСЕ, КОГО ИЗ НЕГО'), _L('НЕ УСПЕЛИ ДОСТАТЬ'), '', '', _L('!НОЧИ 1-5 ВЕРНУЛИ'), '', _L('КОСТЮМЫ'), _L('БРАТЬЯ V0.3'), _L('ОБРАЗЦЫ'), _L('ЧЕРНОВИКИ'), _L('СЪЁМОЧНАЯ ГРУППА'), '', '', _L('!СЦЕНАРИЙ'), '', _L('ПРОЧИТАН ЗАРАНЕЕ'), '', '', _L('!ЗАПИСКА'), '', _L('ГЛЕБ'), '', '', _L('!ПРОЧТЁТ'), '', _L('НАСТЕНЬКА'), '', '', _L('БАДДИ ИНДЕВ КОМПАНИ'), _L('ИЩЕТ НОЧНОГО ОХРАННИКА'), _L('ОПЫТ НЕ ВАЖЕН'), '', '', '', _L('#СПАСИБО, ЧТО ИГРАЛИ'), '', '', '', '', _L('#КОНЕЦ')];
+  var N6_CRCAST = [_L('ГЛЕБ'), _L('ПРИЗРАК ВОУКА'), _L('ТЕНЕВОЙ БАДДИ'), _L('ТЕНЕВОЙ ВОУК'), _L('СКЕЛЕТ'), _L('КОГТИ'), _L('КАЧОК'), _L('МУЛЬТЯШНЫЙ'), _L('ДЛИННЫЙ'), _L('ЗОЛОТОЙ ГЛЕБ'), _L('КОШМАРНЫЙ ГЛЕБ'), _L('КОШМАРНЫЙ БАДДИ'), _L('КОШМАРНЫЙ ВОУК'), _L('СГУСТОК'), _L('НАСТЕНЬКА')];
   function n6CrStart() {
     if (n6.F && n6.F.hum) { pcFade(n6.F.hum, 0.3); } n6.F = null; var S = n6.CR = n6xStage({ yaw: 0.3 }, true); S.y = 0; S.t = 0; S.i = -1; S.ct = 99; S.end = 0; S.h = N6_CREDITS.length * 22 + 360;
-    S.list = N6_CRCAST.map(function (nm) { var Q = N6X.filter(function (q) { return q[0] === nm; })[0]; return [nm, Q && (nm === 'ГЛЕБ' ? Q[3][1] : Q[3][0])]; }).filter(function (q) { if (!q[1]) console.warn('n6 credits: нет модели', q[0]); return q[1]; });
+    S.list = N6_CRCAST.map(function (nm) { var Q = N6X.filter(function (q) { return q[0] === nm; })[0]; return [nm, Q && (nm === _L('ГЛЕБ') ? Q[3][1] : Q[3][0])]; }).filter(function (q) { if (!q[1]) console.warn('n6 credits: нет модели', q[0]); return q[1]; });
     S.cam.setViewOffset(640, 360, -160, 0, 640, 360); n6OwnOn(S.sc, S.cam); n6.ph = 'credits'; n6.fade = 1; n6.fadeTo = 0; n6.fadeCol = '#000'; n6.fadeK = 1.5; n6.draw = n6CrDraw; n6.drawOver = null; S.k = 0;
     n6.onKey = function (e) { n6CrPress(); }; var k = ['n6CreditsMus', 'n5fCredits', 'menuTheme'].filter(function (q) { return SND[q] && sndBuf[SND[q].f]; })[0]; n6.mus = k ? n2AmbLoop(k, 1.0, k === 'n6CreditsMus' ? 0.05 : 3) : null; S.sp = k === 'n6CreditsMus' && n6.mus ? S.h / (n6.mus.dur * 2 - 6) : 27;   /* прокрутка ровно под два круга трека */
   }
@@ -24929,17 +24931,17 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     S.yaw += dt * 0.55; if (S.f && S.f.v) { S.f.v.u(dt); S.f.v.g.rotation.y = S.yaw; } S.ped.rotation.y = S.yaw;
   };
   function n6CrHint(c, u, t) {   // как в титрах ночи 5: что теперь можно выйти
-    if (!(u > 0)) return; c.globalAlpha = Math.min(1, u / 1.2) * (0.55 + 0.45 * Math.sin(t * 2.6)); n6Txt(c, 'НАЖМИТЕ ЛЮБУЮ КНОПКУ,', 166, 296, 2, '#a8a090', true); n6Txt(c, 'ЧТОБЫ ВЫЙТИ В МЕНЮ', 166, 316, 2, '#a8a090', true); c.globalAlpha = 1;
+    if (!(u > 0)) return; c.globalAlpha = Math.min(1, u / 1.2) * (0.55 + 0.45 * Math.sin(t * 2.6)); n6Txt(c, _L('НАЖМИТЕ ЛЮБУЮ КНОПКУ,'), 166, 296, 2, '#a8a090', true); n6Txt(c, _L('ЧТОБЫ ВЫЙТИ В МЕНЮ'), 166, 316, 2, '#a8a090', true); c.globalAlpha = 1;
   }
   function n6CrDraw(c) {
     var S = n6.CR; if (!S) return; var y0 = 372 - S.y, n = N6_CREDITS.length; if (S.k < 0.98) { c.fillStyle = 'rgba(0,0,0,' + (1 - S.k).toFixed(3) + ')'; c.fillRect(0, 0, 640, 360); }   /* гаснет весь экран разом, текст — поверх */
     c.fillStyle = 'rgba(4,3,9,0.72)'; c.fillRect(0, 0, 312, 360); for (var i = 0; i < 24; i++) { c.fillStyle = 'rgba(4,3,9,' + (0.72 * (1 - (i + 1) / 25)).toFixed(3) + ')'; c.fillRect(312 + i * 4, 0, 4, 360); }
     N6_CREDITS.forEach(function (l, q) { if (!l) return; var y = Math.round(y0 + q * 22), b = l[0] === '#', h = l[0] === '!', s = b || h ? l.slice(1) : l; if (l === '@') { if (y > -150 && y < 364 && UA.im.logo) { c.globalAlpha = Math.max(0, Math.min(1, (y + 130) / 60)); c.drawImage(UA.im.logo, 2, y); c.globalAlpha = 1; } return; } if (q === n - 1) y = Math.max(y, 168); if (y < -24 || y > 364) return; var sc = b && bmpWidth(s, 3) <= 312 ? 3 : 2; c.globalAlpha = Math.max(0, Math.min(1, y / 40, (356 - y) / 40)); n6Txt(c, s, 166, y, sc, b ? '#f2ecd0' : h ? '#ff6a50' : '#c8c0b0', true); c.globalAlpha = 1; });
     if (S.i >= 0 && !(S.end > 0)) { c.globalAlpha = S.k; n6Txt(c, S.list[S.i][0], 482, 330, 2, '#f0ece0', true); c.globalAlpha = 1; }
-    if (S.end > 1.5) { c.globalAlpha = Math.min(1, S.end - 1.5) * (0.6 + 0.4 * Math.sin(S.t * 3)); n6Txt(c, 'В МЕНЮ ОТКРЫЛОСЬ «ЭКСТРА»', 166, 226, 1, '#ffd860', true); c.globalAlpha = 1; }
+    if (S.end > 1.5) { c.globalAlpha = Math.min(1, S.end - 1.5) * (0.6 + 0.4 * Math.sin(S.t * 3)); n6Txt(c, _L('В МЕНЮ ОТКРЫЛОСЬ «ЭКСТРА»'), 166, 226, 1, '#ffd860', true); c.globalAlpha = 1; }
     n6CrHint(c, S.end - 2.6, S.t);
   }
-  __dv.n6Cred = function () { n6.on = true; n6CrStart(); return 'титры'; };   // отладка
+  __dv.n6Cred = function () { n6.on = true; n6CrStart(); return _L('титры'); };   // отладка
   // ===== КАСТОМ НАЙТ (вкладка «ЭКСТРЫ») — устроен как в первой части: у каждой ночи свой состав, у каждого врага ИИ 0–20 и час выхода ==============
   //   Врагов не переписываем: функции ночей 1–5 обёрнуты, и пока кастом не запущен (cnC === null), обёртки сразу вызывают оригинал без изменений.
   //   ИИ — множитель времени врага: 0 — его нет, 10 — как в обычной ночи, 20 — вдвое чаще. Час выхода позже настоящего — ждёт; раньше — враг считает, что его час уже настал.
@@ -24947,15 +24949,15 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   var CN_H = ['12 AM', '1 AM', '2 AM', '3 AM', '4 AM', '5 AM'];
   // состав: [ключ, подпись, имя в картотеке «Экстры»]
   var CN_R = {
-    1: [['buddy', 'БАДИХОРРОР', 'БАДИХОРРОР'], ['kaka', 'MIND2.EXE', 'MIND2.EXE'], ['bill', 'BILL CIPHER', 'BILL CIPHER'], ['minder', 'МИНДЕР', 'МИНДЕР'], ['phantom', 'ФАНТОМ', 'ФАНТОМ'], ['ob', 'ОБЕСИТИ', 'ОБЕСИТИ'], ['worm', 'ГУСЕНИЦЫ', 'ГУСЕНИЦЫ'], ['owl', 'СОВА', 'СОВА'], ['voke', 'ВОУК', 'ВОУК'], ['six', 'СИКССЕВЕН', 'СИКССЕВЕН'], ['gold', 'ЗОЛОТОЙ', 'ЗОЛОТОЙ БАДИХОРРОР']],
-    2: [['rub', 'ГРИФ', 'ГРИФ'], ['stair', 'ДРОПСЕТ', 'ДРОПСЕТ'], ['pose', 'ПРОТЕИН', 'ПРОТЕИН'], ['blind', 'СЛЕПОЙ БРАТ', 'СЛЕПОЙ БРАТ'], ['testo', 'ТЕСТО- СТЕРОН', 'ТЕСТОСТЕРОН'], ['magniy', 'МАГНИЙ', 'МАГНИЙ САХУР'], ['teanin', 'ТЕАНИН', 'ТЕАНИН'], ['cling', 'ПРИЛИПАЛА', 'ПРИЛИПАЛА'], ['mimic', 'МИМИК', 'МИМИК'], ['voke', 'ВОУК', 'ВОУК'], ['gold', 'ЗОЛОТОЙ', 'ЗОЛОТОЙ БАДИХОРРОР']],
-    3: [['rush', 'РУШАНЧИК', 'РУШАНЧИК'], ['mogz', 'МОГЗ', 'МОГЗ'], ['cats', 'КОШКИ', 'КОШКИ'], ['sipa', 'СИПА', 'СИПА'], ['natalya', 'НАТАЛЬЯ', 'НАТАЛЬЯ'], ['yasha', 'ЯША', 'ЯША'], ['pismi', 'ПИСМИЛЯХ', 'ПИСМИЛЯХ'], ['john', 'ДЖОН', 'ДЖОН ДЖУРИК'], ['andriana', 'АНДРИАНА', 'АНДРИАНА'], ['voke', 'ВОУК', 'ВОУК'], ['gold', 'ЗОЛОТОЙ', 'ЗОЛОТОЙ БАДИХОРРОР']],
-    4: [['kaka', 'MIND2.EXE', 'MIND2.EXE'], ['rush', 'РУШАНЧИК', 'РУШАНЧИК'], ['testo', 'ТЕСТО- СТЕРОН', 'ТЕСТОСТЕРОН'], ['minder', 'МИНДЕР', 'МИНДЕР'], ['john', 'ДЖОН', 'ДЖОН ДЖУРИК'], ['teanin', 'ТЕАНИН', 'ТЕАНИН'], ['natalya', 'НАТАЛЬЯ', 'НАТАЛЬЯ'], ['sipa', 'СИПА', 'СИПА'], ['andriana', 'АНДРИАНА', 'АНДРИАНА'], ['ghosts', 'ПРИЗРАКИ', 'ФАНТОМ'], ['voke', 'ВОУК', 'ВОУК'], ['gold', 'ЗОЛОТОЙ', 'ЗОЛОТОЙ БАДИХОРРОР']],
-    5: [['dubler', 'ДУБЛЁР', 'ДУБЛЁР'], ['statist', 'СТАТИСТ', 'СТАТИСТ'], ['stunt', 'КАСКАДЁР', 'КАСКАДЁР'], ['grim', 'ГРИМЁР', 'ГРИМЁР'], ['light', 'ОСВЕТИТЕЛЬ', 'ОСВЕТИТЕЛЬ'], ['whisper', 'СУФЛЁР', 'СУФЛЁР'], ['clap', 'ХЛОПУШКА', 'ХЛОПУШКА'], ['double', 'ДВОЙНИК', 'ДВОЙНИК'], ['director', 'РЕЖИССЁР', 'РЕЖИССЁР'], ['voke', 'ВОУК', 'ВОУК'], ['gold', 'ЗОЛОТОЙ ВОУК', 'ЗОЛОТОЙ ВОУК']],
-    6: [['skel', 'СКЕЛЕТ', 'СКЕЛЕТ'], ['crawl', 'ПОЛЗУН', 'ПОЛЗУН'], ['claw', 'КОГТИ', 'КОГТИ'], ['rot', 'ГНИЛОЙ', 'ГНИЛОЙ'], ['brute', 'КАЧОК', 'КАЧОК'], ['spike', 'ШИПАСТЫЙ', 'ШИПАСТЫЙ'], ['hollow', 'ПУСТОЙ', 'ПУСТОЙ'], ['toon', 'МУЛЬТЯШНЫЙ', 'МУЛЬТЯШНЫЙ'], ['tall', 'ДЛИННЫЙ', 'ДЛИННЫЙ'], ['small', 'МАЛОЙ', 'МАЛОЙ'], ['gold', 'ЗОЛОТОЙ ГЛЕБ', 'ЗОЛОТОЙ ГЛЕБ'], ['ngleb', 'КОШМАРНЫЙ ГЛЕБ', 'КОШМАРНЫЙ ГЛЕБ'], ['nbad', 'КОШМАРНЫЙ БАДДИ', 'КОШМАРНЫЙ БАДДИ'], ['nvok', 'КОШМАРНЫЙ ВОУК', 'КОШМАРНЫЙ ВОУК']]
+    1: [['buddy', _L('БАДИХОРРОР'), _L('БАДИХОРРОР')], ['kaka', 'MIND2.EXE', 'MIND2.EXE'], ['bill', 'BILL CIPHER', 'BILL CIPHER'], ['minder', _L('МИНДЕР'), _L('МИНДЕР')], ['phantom', _L('ФАНТОМ'), _L('ФАНТОМ')], ['ob', _L('ОБЕСИТИ'), _L('ОБЕСИТИ')], ['worm', _L('ГУСЕНИЦЫ'), _L('ГУСЕНИЦЫ')], ['owl', _L('СОВА'), _L('СОВА')], ['voke', _L('ВОУК'), _L('ВОУК')], ['six', _L('СИКССЕВЕН'), _L('СИКССЕВЕН')], ['gold', _L('ЗОЛОТОЙ'), _L('ЗОЛОТОЙ БАДИХОРРОР')]],
+    2: [['rub', _L('ГРИФ'), _L('ГРИФ')], ['stair', _L('ДРОПСЕТ'), _L('ДРОПСЕТ')], ['pose', _L('ПРОТЕИН'), _L('ПРОТЕИН')], ['blind', _L('СЛЕПОЙ БРАТ'), _L('СЛЕПОЙ БРАТ')], ['testo', _L('ТЕСТО- СТЕРОН'), _L('ТЕСТОСТЕРОН')], ['magniy', _L('МАГНИЙ'), _L('МАГНИЙ САХУР')], ['teanin', _L('ТЕАНИН'), _L('ТЕАНИН')], ['cling', _L('ПРИЛИПАЛА'), _L('ПРИЛИПАЛА')], ['mimic', _L('МИМИК'), _L('МИМИК')], ['voke', _L('ВОУК'), _L('ВОУК')], ['gold', _L('ЗОЛОТОЙ'), _L('ЗОЛОТОЙ БАДИХОРРОР')]],
+    3: [['rush', _L('РУШАНЧИК'), _L('РУШАНЧИК')], ['mogz', _L('МОГЗ'), _L('МОГЗ')], ['cats', _L('КОШКИ'), _L('КОШКИ')], ['sipa', _L('СИПА'), _L('СИПА')], ['natalya', _L('НАТАЛЬЯ'), _L('НАТАЛЬЯ')], ['yasha', _L('ЯША'), _L('ЯША')], ['pismi', _L('ПИСМИЛЯХ'), _L('ПИСМИЛЯХ')], ['john', _L('ДЖОН'), _L('ДЖОН ДЖУРИК')], ['andriana', _L('АНДРИАНА'), _L('АНДРИАНА')], ['voke', _L('ВОУК'), _L('ВОУК')], ['gold', _L('ЗОЛОТОЙ'), _L('ЗОЛОТОЙ БАДИХОРРОР')]],
+    4: [['kaka', 'MIND2.EXE', 'MIND2.EXE'], ['rush', _L('РУШАНЧИК'), _L('РУШАНЧИК')], ['testo', _L('ТЕСТО- СТЕРОН'), _L('ТЕСТОСТЕРОН')], ['minder', _L('МИНДЕР'), _L('МИНДЕР')], ['john', _L('ДЖОН'), _L('ДЖОН ДЖУРИК')], ['teanin', _L('ТЕАНИН'), _L('ТЕАНИН')], ['natalya', _L('НАТАЛЬЯ'), _L('НАТАЛЬЯ')], ['sipa', _L('СИПА'), _L('СИПА')], ['andriana', _L('АНДРИАНА'), _L('АНДРИАНА')], ['ghosts', _L('ПРИЗРАКИ'), _L('ФАНТОМ')], ['voke', _L('ВОУК'), _L('ВОУК')], ['gold', _L('ЗОЛОТОЙ'), _L('ЗОЛОТОЙ БАДИХОРРОР')]],
+    5: [['dubler', _L('ДУБЛЁР'), _L('ДУБЛЁР')], ['statist', _L('СТАТИСТ'), _L('СТАТИСТ')], ['stunt', _L('КАСКАДЁР'), _L('КАСКАДЁР')], ['grim', _L('ГРИМЁР'), _L('ГРИМЁР')], ['light', _L('ОСВЕТИТЕЛЬ'), _L('ОСВЕТИТЕЛЬ')], ['whisper', _L('СУФЛЁР'), _L('СУФЛЁР')], ['clap', _L('ХЛОПУШКА'), _L('ХЛОПУШКА')], ['double', _L('ДВОЙНИК'), _L('ДВОЙНИК')], ['director', _L('РЕЖИССЁР'), _L('РЕЖИССЁР')], ['voke', _L('ВОУК'), _L('ВОУК')], ['gold', _L('ЗОЛОТОЙ ВОУК'), _L('ЗОЛОТОЙ ВОУК')]],
+    6: [['skel', _L('СКЕЛЕТ'), _L('СКЕЛЕТ')], ['crawl', _L('ПОЛЗУН'), _L('ПОЛЗУН')], ['claw', _L('КОГТИ'), _L('КОГТИ')], ['rot', _L('ГНИЛОЙ'), _L('ГНИЛОЙ')], ['brute', _L('КАЧОК'), _L('КАЧОК')], ['spike', _L('ШИПАСТЫЙ'), _L('ШИПАСТЫЙ')], ['hollow', _L('ПУСТОЙ'), _L('ПУСТОЙ')], ['toon', _L('МУЛЬТЯШНЫЙ'), _L('МУЛЬТЯШНЫЙ')], ['tall', _L('ДЛИННЫЙ'), _L('ДЛИННЫЙ')], ['small', _L('МАЛОЙ'), _L('МАЛОЙ')], ['gold', _L('ЗОЛОТОЙ ГЛЕБ'), _L('ЗОЛОТОЙ ГЛЕБ')], ['ngleb', _L('КОШМАРНЫЙ ГЛЕБ'), _L('КОШМАРНЫЙ ГЛЕБ')], ['nbad', _L('КОШМАРНЫЙ БАДДИ'), _L('КОШМАРНЫЙ БАДДИ')], ['nvok', _L('КОШМАРНЫЙ ВОУК'), _L('КОШМАРНЫЙ ВОУК')]]
   };
   // ночь 6 — вся целиком: пять часов ночей 1–5 (ключи s1_… s5_…, как в самой ночи — сразу на 5 AM) и корзина: 5 AM — копии, 6 AM — кошмары (свои ключи). Час, где все на нуле, пропускается. Призрак Воука — после каждого из пяти часов, по дороге к лифту (s1_gvok…)
-  var CN6 = []; [1, 2, 3, 4, 5].forEach(function (n) { CN_R[n].forEach(function (r) { var g = r[0] === 'gold' && (n < 5 ? 'ТЕНЕВОЙ БАДДИ' : 'ТЕНЕВОЙ ВОУК'); CN6.push(['s' + n + '_' + r[0], g || r[1], g || r[2], n]); }); CN6.push(['s' + n + '_gvok', 'ПРИЗРАК ВОУКА', 'ПРИЗРАК ВОУКА', n]); }); CN_R[6].forEach(function (r) { CN6.push([r[0], r[1], r[2], N6_NM[r[0]] ? 7 : 6]); });
+  var CN6 = []; [1, 2, 3, 4, 5].forEach(function (n) { CN_R[n].forEach(function (r) { var g = r[0] === 'gold' && (n < 5 ? _L('ТЕНЕВОЙ БАДДИ') : _L('ТЕНЕВОЙ ВОУК')); CN6.push(['s' + n + '_' + r[0], g || r[1], g || r[2], n]); }); CN6.push(['s' + n + '_gvok', _L('ПРИЗРАК ВОУКА'), _L('ПРИЗРАК ВОУКА'), n]); }); CN_R[6].forEach(function (r) { CN6.push([r[0], r[1], r[2], N6_NM[r[0]] ? 7 : 6]); });
   function cnRs(n) { return +n === 6 ? CN6 : CN_R[n]; }
   function cnPg(S) { return S.cn === 6 ? CN6.filter(function (r) { return r[3] === S.hr + 1; }) : CN_R[S.cn]; }   // кто на экране
   function cnHas(ai, seg) { return CN6.some(function (r) { return r[3] === seg + 1 && !/gvok$/.test(r[0]) && ai[r[0]] > 0; }); }
@@ -24963,15 +24965,15 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   function cnNum(C) { return C.f6 ? 6 : C.n; }
   // челленджи: [id, название, описание, ИИ ('*' — остальные), час выхода]
   var CN_CH = {
-    1: [['q', 'ТИХАЯ СМЕНА', 'ВСЕ ПОНЕМНОГУ. ДЛЯ НАЧАЛА.', { '*': 5 }], ['a', 'БАДДИ И ДРУЗЬЯ', 'ЧЕТВЕРО САМЫХ СТАРЫХ. БЕЗ ГОСТЕЙ.', { buddy: 16, kaka: 16, bill: 16, minder: 16 }], ['b', 'НИ ЗВУКА', 'СОВА, СИКССЕВЕН И ВОУК С ПОЛУНОЧИ.', { owl: 14, six: 14, voke: 14 }], ['c', 'БЕРЕГИ ФОНАРИК', 'ОДНИМ СВЕТИТЬ НАДО, ДРУГИМ НЕЛЬЗЯ.', { worm: 20, minder: 14, bill: 14, phantom: 14, gold: 12 }]],
-    2: [['q', 'ТИХАЯ СМЕНА', 'ВСЕ ПОНЕМНОГУ. ДЛЯ НАЧАЛА.', { '*': 5 }], ['a', 'ЧЕТЫРЕ БРАТА', 'V0.3 В ПОЛНОМ СОСТАВЕ.', { rub: 16, stair: 16, pose: 16, blind: 16 }], ['b', 'РОДНЯ', 'ПЯТЕРО. И ВСЕ С ПОЛУНОЧИ.', { testo: 14, magniy: 14, teanin: 14, cling: 14, mimic: 14 }], ['c', 'СВЕТ ПОГАС', 'ГРИФ ГАСИТ, СЛЕПОЙ СЛУШАЕТ.', { rub: 20, blind: 20, voke: 10 }]],
-    3: [['q', 'ТИХАЯ СМЕНА', 'ВСЕ ПОНЕМНОГУ. ДЛЯ НАЧАЛА.', { '*': 5 }], ['a', 'ЗАВЕДИ ЕЩЁ РАЗ', 'ШКАТУЛКА САДИТСЯ ВДВОЕ БЫСТРЕЕ.', { mogz: 20, yasha: 14, cats: 10 }], ['b', 'ГЛЯДЕЛКИ', 'НА ОДНИХ СМОТРИ. НА ДРУГИХ НЕ СМЕЙ.', { natalya: 16, rush: 16, andriana: 16, sipa: 12 }], ['c', 'МАЛЫШИ', 'НИЖЕ МЕТРА. ВСЕ СРАЗУ.', { cats: 18, pismi: 18, yasha: 16 }]],
-    4: [['q', 'ТИХАЯ СМЕНА', 'ВСЕ ПОНЕМНОГУ. ДЛЯ НАЧАЛА.', { '*': 5 }], ['a', 'ЗАКРОЙ ДВЕРЬ', 'И ПОСЛЕДИ ЗА ДАВЛЕНИЕМ.', { rush: 16, john: 16, minder: 16, kaka: 14 }], ['b', 'ОТКРОЙ ДВЕРЬ', 'ЭТИХ ЗАМКИ ТОЛЬКО ЗЛЯТ.', { testo: 18, sipa: 18, teanin: 14 }], ['c', 'СПИРИТИЧЕСКИЙ СЕАНС', 'ПРИЗРАКИ, НАТАЛЬЯ И АНДРИАНА.', { ghosts: 20, natalya: 14, andriana: 14 }]],
-    5: [['q', 'ТИХАЯ СМЕНА', 'ВСЕ ПОНЕМНОГУ. ДЛЯ НАЧАЛА.', { '*': 5 }], ['a', 'СЪЁМОЧНАЯ ГРУППА', 'ДЕВЯТЬ КЛОНОВ С ПОЛУНОЧИ. ВОУКА НЕТ.', { '*': 10, voke: 0, gold: 0 }], ['b', 'ВНЕ КАДРА', 'КАМЕРЫ ТУТ НЕ ПОМОГУТ.', { whisper: 16, light: 16, grim: 16, double: 16 }], ['c', 'МОТОР!', 'РЕЖИССЁР ТОРОПИТ САМЫХ БЫСТРЫХ.', { stunt: 18, clap: 18, dubler: 14, director: 15 }]],
-    6: [['q', 'ТИХАЯ СМЕНА', 'ВСЕ ПОНЕМНОГУ. ДЛЯ НАЧАЛА.', { '*': 5 }], ['n', 'КАК В ПЕРВЫЙ РАЗ', 'ВСЯ НОЧЬ 6, КАК БЫЛА. С 12 ДО 7.', { '*': 10 }], ['a', 'БЫСТРЫЕ НОГИ', 'В КАЖДОМ ЧАСЕ — ТЕ, КТО БЕГАЕТ БЫСТРЕЕ ТЕБЯ.', { s1_buddy: 16, s1_kaka: 14, s2_stair: 16, s2_cling: 14, s3_rush: 16, s3_cats: 12, s4_rush: 16, s4_testo: 12, s5_stunt: 18, s5_dubler: 14, skel: 16, crawl: 16, claw: 16, small: 16 }], ['b', 'РУКИ ПРОЧЬ ОТ ФОНАРЯ', 'НА КОГО СВЕТИТЬ НЕЛЬЗЯ.', { s1_worm: 18, s1_gold: 14, s2_gold: 14, s3_andriana: 16, s3_gold: 14, s4_minder: 18, s4_andriana: 14, s5_grim: 18, s5_gold: 14, gold: 16, spike: 14, brute: 12 }],
-      ['v', 'ОДИН РЕЖИССЁР', 'ВОУК В КАЖДОМ ЧАСЕ. И БОЛЬШЕ НИКОГО.', { s1_voke: 18, s2_voke: 18, s3_voke: 18, s4_voke: 18, s5_voke: 18, s1_gvok: 18, s2_gvok: 18, s3_gvok: 18, s4_gvok: 18, s5_gvok: 18, nvok: 18 }], ['c', 'ТРИ КОШМАРА', 'ТОЛЬКО ОНИ. МЯСО В СТЕНАХ С ПЕРВОЙ МИНУТЫ.', { ngleb: 12, nbad: 12, nvok: 12 }]]
+    1: [['q', _L('ТИХАЯ СМЕНА'), _L('ВСЕ ПОНЕМНОГУ. ДЛЯ НАЧАЛА.'), { '*': 5 }], ['a', _L('БАДДИ И ДРУЗЬЯ'), _L('ЧЕТВЕРО САМЫХ СТАРЫХ. БЕЗ ГОСТЕЙ.'), { buddy: 16, kaka: 16, bill: 16, minder: 16 }], ['b', _L('НИ ЗВУКА'), _L('СОВА, СИКССЕВЕН И ВОУК С ПОЛУНОЧИ.'), { owl: 14, six: 14, voke: 14 }], ['c', _L('БЕРЕГИ ФОНАРИК'), _L('ОДНИМ СВЕТИТЬ НАДО, ДРУГИМ НЕЛЬЗЯ.'), { worm: 20, minder: 14, bill: 14, phantom: 14, gold: 12 }]],
+    2: [['q', _L('ТИХАЯ СМЕНА'), _L('ВСЕ ПОНЕМНОГУ. ДЛЯ НАЧАЛА.'), { '*': 5 }], ['a', _L('ЧЕТЫРЕ БРАТА'), _L('V0.3 В ПОЛНОМ СОСТАВЕ.'), { rub: 16, stair: 16, pose: 16, blind: 16 }], ['b', _L('РОДНЯ'), _L('ПЯТЕРО. И ВСЕ С ПОЛУНОЧИ.'), { testo: 14, magniy: 14, teanin: 14, cling: 14, mimic: 14 }], ['c', _L('СВЕТ ПОГАС'), _L('ГРИФ ГАСИТ, СЛЕПОЙ СЛУШАЕТ.'), { rub: 20, blind: 20, voke: 10 }]],
+    3: [['q', _L('ТИХАЯ СМЕНА'), _L('ВСЕ ПОНЕМНОГУ. ДЛЯ НАЧАЛА.'), { '*': 5 }], ['a', _L('ЗАВЕДИ ЕЩЁ РАЗ'), _L('ШКАТУЛКА САДИТСЯ ВДВОЕ БЫСТРЕЕ.'), { mogz: 20, yasha: 14, cats: 10 }], ['b', _L('ГЛЯДЕЛКИ'), _L('НА ОДНИХ СМОТРИ. НА ДРУГИХ НЕ СМЕЙ.'), { natalya: 16, rush: 16, andriana: 16, sipa: 12 }], ['c', _L('МАЛЫШИ'), _L('НИЖЕ МЕТРА. ВСЕ СРАЗУ.'), { cats: 18, pismi: 18, yasha: 16 }]],
+    4: [['q', _L('ТИХАЯ СМЕНА'), _L('ВСЕ ПОНЕМНОГУ. ДЛЯ НАЧАЛА.'), { '*': 5 }], ['a', _L('ЗАКРОЙ ДВЕРЬ'), _L('И ПОСЛЕДИ ЗА ДАВЛЕНИЕМ.'), { rush: 16, john: 16, minder: 16, kaka: 14 }], ['b', _L('ОТКРОЙ ДВЕРЬ'), _L('ЭТИХ ЗАМКИ ТОЛЬКО ЗЛЯТ.'), { testo: 18, sipa: 18, teanin: 14 }], ['c', _L('СПИРИТИЧЕСКИЙ СЕАНС'), _L('ПРИЗРАКИ, НАТАЛЬЯ И АНДРИАНА.'), { ghosts: 20, natalya: 14, andriana: 14 }]],
+    5: [['q', _L('ТИХАЯ СМЕНА'), _L('ВСЕ ПОНЕМНОГУ. ДЛЯ НАЧАЛА.'), { '*': 5 }], ['a', _L('СЪЁМОЧНАЯ ГРУППА'), _L('ДЕВЯТЬ КЛОНОВ С ПОЛУНОЧИ. ВОУКА НЕТ.'), { '*': 10, voke: 0, gold: 0 }], ['b', _L('ВНЕ КАДРА'), _L('КАМЕРЫ ТУТ НЕ ПОМОГУТ.'), { whisper: 16, light: 16, grim: 16, double: 16 }], ['c', _L('МОТОР!'), _L('РЕЖИССЁР ТОРОПИТ САМЫХ БЫСТРЫХ.'), { stunt: 18, clap: 18, dubler: 14, director: 15 }]],
+    6: [['q', _L('ТИХАЯ СМЕНА'), _L('ВСЕ ПОНЕМНОГУ. ДЛЯ НАЧАЛА.'), { '*': 5 }], ['n', _L('КАК В ПЕРВЫЙ РАЗ'), _L('ВСЯ НОЧЬ 6, КАК БЫЛА. С 12 ДО 7.'), { '*': 10 }], ['a', _L('БЫСТРЫЕ НОГИ'), _L('В КАЖДОМ ЧАСЕ — ТЕ, КТО БЕГАЕТ БЫСТРЕЕ ТЕБЯ.'), { s1_buddy: 16, s1_kaka: 14, s2_stair: 16, s2_cling: 14, s3_rush: 16, s3_cats: 12, s4_rush: 16, s4_testo: 12, s5_stunt: 18, s5_dubler: 14, skel: 16, crawl: 16, claw: 16, small: 16 }], ['b', _L('РУКИ ПРОЧЬ ОТ ФОНАРЯ'), _L('НА КОГО СВЕТИТЬ НЕЛЬЗЯ.'), { s1_worm: 18, s1_gold: 14, s2_gold: 14, s3_andriana: 16, s3_gold: 14, s4_minder: 18, s4_andriana: 14, s5_grim: 18, s5_gold: 14, gold: 16, spike: 14, brute: 12 }],
+      ['v', _L('ОДИН РЕЖИССЁР'), _L('ВОУК В КАЖДОМ ЧАСЕ. И БОЛЬШЕ НИКОГО.'), { s1_voke: 18, s2_voke: 18, s3_voke: 18, s4_voke: 18, s5_voke: 18, s1_gvok: 18, s2_gvok: 18, s3_gvok: 18, s4_gvok: 18, s5_gvok: 18, nvok: 18 }], ['c', _L('ТРИ КОШМАРА'), _L('ТОЛЬКО ОНИ. МЯСО В СТЕНАХ С ПЕРВОЙ МИНУТЫ.'), { ngleb: 12, nbad: 12, nvok: 12 }]]
   };
-  Object.keys(CN_R).forEach(function (n) { if (n !== '6') CN_CH[n].push(['l', 'ПОЗДНИЕ ГОСТИ', 'ПУСТО ДО 3 AM. ПОТОМ ВСЕ СРАЗУ.', { '*': 15 }, { '*': 3 }]); CN_CH[n].push([n === '6' ? 'x2' : 'x', cnRs(n).length + '/20 ХАОС', 'ВСЕ НА МАКСИМУМЕ. УДАЧИ.', { '*': 20 }]); });
+  Object.keys(CN_R).forEach(function (n) { if (n !== '6') CN_CH[n].push(['l', _L('ПОЗДНИЕ ГОСТИ'), _L('ПУСТО ДО 3 AM. ПОТОМ ВСЕ СРАЗУ.'), { '*': 15 }, { '*': 3 }]); CN_CH[n].push([n === '6' ? 'x2' : 'x', cnRs(n).length + _L('/20 ХАОС'), _L('ВСЕ НА МАКСИМУМЕ. УДАЧИ.'), { '*': 20 }]); });
 
   // ---------------------------------------------------------------- настройки
   function cnMul(ai) { return ai <= 0 ? 0 : ai <= 10 ? 0.3 + (ai - 1) * (0.7 / 9) : 1 + (ai - 10) * 0.1; }   // формула первой части
@@ -24989,10 +24991,10 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   // ---------------------------------------------------------------- запуск, выход, возврат сейва
   function cnLaunch(n) {   // n — номер ночи; настройки берутся из сейва
     var Q = cnSet(n), snap = cnC ? cnC.snap : JSON.parse(JSON.stringify(save)), op = cnC ? cnC.op : n6.prevStage; cnC = { n: n, ai: Object.assign({}, Q.ai), st: Object.assign({}, Q.st), sum: cnSum(n, Q), sel: Q.sel, snap: snap, op: op, seen: {}, due: {}, hid: {}, h: 0 }; saveWrite();
-    var T = 'КАСТОМ НАЙТ · НОЧЬ ' + n;
+    var T = _L('КАСТОМ НАЙТ · НОЧЬ ') + n;
     if (n === 6) { cnC.f6 = cnC.ai; n6.prevStage = save.stage; n6.on = true; n6.t = 0; n6.warm = false; n6SegLoad(cnNext(cnC.f6, 0)); return; }
     n6.on = false; n6.ldTitle = T; el.boot.classList.add('hidden');
-    plRun('n6', [{ label: 'ЗВУКИ', w: 0.3, wait: function () { return sndPending <= 0; }, prog: function () { return sndTotal ? 1 - sndPending / sndTotal : 1; } }, { label: 'СЦЕНА', w: 0.7, fn: function () { if (!renderer) initThree(); } }],
+    plRun('n6', [{ label: _L('ЗВУКИ'), w: 0.3, wait: function () { return sndPending <= 0; }, prog: function () { return sndTotal ? 1 - sndPending / sndTotal : 1; } }, { label: _L('СЦЕНА'), w: 0.7, fn: function () { if (!renderer) initThree(); } }],
       function () { if (!cnC) return; el.boot.classList.add('hidden'); n6StartDirect(N6_SEGK[n - 1]); if (n === 1) try { startAmbient(); } catch (e) {} cnBegin(); try { renderer.compile(scene, camera); } catch (e) {} });
   }
   function cnSeg(seg) {   // ночь 6: на время часа кастом притворяется кастомом той ночи, откуда этот час
@@ -25077,9 +25079,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     n5Voke = cnWrap(n5Voke, 5, 'voke', function () { return n5; }, 4, function () { return n5.V.form === 'off' || n5.V.form === 'takes'; });
     var g5 = n5Gold; n5Gold = function (dt) { if (!cnC || cnC.n !== 5) return g5.apply(this, arguments); if (cnOff('gold') || n5.hour < cnC.st.gold) { var B = n5.black; if (B.st === 'wait') { B.t += dt; if (B.t < 3.5) return; B.st = 'close'; B.t = 1.3; } return g5(dt); } return g5(n5.black.st === 'wait' ? dt * cnMul(cnC.ai.gold) : dt); };   /* без него свет просто возвращается сам */
     // ---- ночь 6: кольцо
-    var sl = n6SegLoad; n6SegLoad = function (seg) { var c = cnC && cnC.f6 && !PL.on; if (c) cnSeg(seg); sl.call(this, cnC && !c ? seg : Math.min(5, seg)); if (c) n6.ldTitle = 'КАСТОМ НАЙТ · ' + n6Clock(seg); };
+    var sl = n6SegLoad; n6SegLoad = function (seg) { var c = cnC && cnC.f6 && !PL.on; if (c) cnSeg(seg); sl.call(this, cnC && !c ? seg : Math.min(5, seg)); if (c) n6.ldTitle = _L('КАСТОМ НАЙТ · ') + n6Clock(seg); };
     var sb = n6SegBegin; n6SegBegin = function () { sb.apply(this, arguments); if (cnC && cnC.f6) cnBegin(); };
-    var lg = n6LiftGo; n6LiftGo = function (seg, how) { if (!cnC || !cnC.f6) return lg.apply(this, arguments); var k = cnNext(cnC.f6, seg); if (k < 0) return cnOver(); cnUndo(); lg(k, how); n6.ldTitle = 'КАСТОМ НАЙТ · ' + n6Clock(k); };   /* пустые часы лифт проезжает мимо */
+    var lg = n6LiftGo; n6LiftGo = function (seg, how) { if (!cnC || !cnC.f6) return lg.apply(this, arguments); var k = cnNext(cnC.f6, seg); if (k < 0) return cnOver(); cnUndo(); lg(k, how); n6.ldTitle = _L('КАСТОМ НАЙТ · ') + n6Clock(k); };   /* пустые часы лифт проезжает мимо */
     var gs = n6GvStart; n6GvStart = function () { if (cnC && cnC.f6 && !cnC.f6['s' + cnC.n + '_gvok']) return; return gs.apply(this, arguments); }; var gt = n6GvTick; n6GvTick = function (dt) { if (!cnC || !cnC.f6) return gt.apply(this, arguments); var m = cnMul(cnC.f6['s' + cnC.n + '_gvok']); return gt(dt * (m < 1 ? 0.6 + 0.4 * m : 1 + (m - 1) * 0.6)); };
     var ol = N6_OWN.last; N6_OWN.last = function () { ol.apply(this, arguments); if (cnC && cnC.n === 6 && n6.R) cnRing(n6.R); };
     var ld = n6LastDirector; n6LastDirector = function (R, dt) { if (!cnC) return ld.apply(this, arguments); cnDirect(R, dt); };
@@ -25088,8 +25090,8 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var nt = n6NmTick; n6NmTick = function (R, dt) { if (!cnC) return nt.apply(this, arguments); cnDirect(R, dt); R.E.forEach(function (E) { if (E.nm && !E.host && E.st === 'away') E.t -= dt * (cnMul(cnC.ai[E.k]) - 1); }); nt(R, dt); };
     var rt = n6RingTick; n6RingTick = function (dt) { rt.apply(this, arguments); if (cnC && cnC.n === 6 && n6.R && !n2.dead) cnClock(n6.R); };
     // ---- экраны конца ночи: свои подписи и свои пути
-    var se = showEnd; showEnd = function (kind) { var c = !!cnC; END_BTNS.over[1].label = c ? 'К НАСТРОЙКАМ' : 'В МЕНЮ'; if (el.btnMenu) el.btnMenu.textContent = END_BTNS.over[1].label; if (c && kind === 'win') cnWon(); return se.apply(this, arguments); };
-    var et = endTxt; endTxt = function (s) { if (cnC && end.kind === 'win' && /^НОЧЬ \d ПРОЙДЕНА$/.test(s)) { arguments[0] = 'КАСТОМ НАЙТ · НОЧЬ ' + cnNum(cnC); } return et.apply(this, arguments); };
+    var se = showEnd; showEnd = function (kind) { var c = !!cnC; END_BTNS.over[1].label = c ? _L('К НАСТРОЙКАМ') : _L('В МЕНЮ'); if (el.btnMenu) el.btnMenu.textContent = END_BTNS.over[1].label; if (c && kind === 'win') cnWon(); return se.apply(this, arguments); };
+    var et = endTxt; endTxt = function (s) { if (cnC && end.kind === 'win' && /^(НОЧЬ \d ПРОЙДЕНА|NIGHT \d COMPLETE)$/.test(s)) { arguments[0] = _L('КАСТОМ НАЙТ · НОЧЬ ') + cnNum(cnC); } return et.apply(this, arguments); };
     window.addEventListener('click', function (e) {   // раньше обработчиков самих кнопок
       if (!cnC || PL.on) return; var t = e.target; if (t !== el.btnRetry && t !== el.btnMenu && t !== el.btnWinMenu) return; e.stopPropagation(); e.preventDefault(); sfx.button(); el.over.classList.add('hidden'); el.win.classList.add('hidden');
       if (t === el.btnRetry) { var n = cnNum(cnC); cnDown(); if (n6.on) n6Exit(); cnLaunch(n); } else cnBack(t === el.btnWinMenu ? 1 : 0);
@@ -25124,7 +25126,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   // ---------------------------------------------------------------- экран настройки (внутри «Экстры»: S.pg === 'cn') и итоги ('cnres')
   function cnOpen(n) { var S = n6.X, A; S.tab = 2; S.pg = 'cn'; cnSet(1); A = save.n6cn; S.cn = CN_R[n || A.n] ? n || A.n : 1; A.n = S.cn; S.sel = -1; if (S.hr == null) S.hr = 0; n6xPut(S, null); if (S.sh) S.sh.visible = false; n6xView(false); S.it = cnPg(S).map(function (r) { return { f: cnForm(Math.min(6, r[3] || S.cn), r[2]) }; }).filter(function (e) { return e.f; }); }
   function cnTab(q) { var S = n6.X; S.hr = (q + 7) % 7; n6xSnd('n6XTab'); cnOpen(6); }   // ночь 6: какой час на экране
-  function cnTabNm(q) { return [n6Clock(q), q < 5 ? 'НОЧЬ ' + (q + 1) : q < 6 ? 'КОПИИ' : 'КОШМАР']; }
+  function cnTabNm(q) { return [n6Clock(q), q < 5 ? _L('НОЧЬ ') + (q + 1) : q < 6 ? _L('КОПИИ') : _L('КОШМАР')]; }
   function cnTabAll(q) { var Q = cnSet(6), v = cnHas(Q.ai, q) ? 0 : 10; CN6.forEach(function (r) { if (r[3] === q + 1) Q.ai[r[0]] = v; }); Q.sel = ''; n6xSnd(); }
   function cnGo(d) { n6xSnd('n6XTab'); cnOpen((n6.X.cn + d + 5) % 6 + 1); }
   function cnAi(i, d) { var S = n6.X, Q = cnSet(S.cn), k = cnPg(S)[i][0], v = Math.max(0, Math.min(20, Q.ai[k] + d)); if (v === Q.ai[k]) return; Q.ai[k] = v; Q.sel = ''; n6xHov(); }
@@ -25140,9 +25142,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   function cnDraw(c) {
     var S = n6.X, n = S.cn, Q = cnSet(n), L = cnPg(S), mx = cnRs(n).length * 20, sum = cnSum(n, Q), i, six = n === 6, Y0 = S.y0 = six ? 91 : 70, YP = S.yp = six ? 105 : 113, CH = six ? 103 : 109;
     c.fillStyle = '#5a1410'; c.fillRect(19, 38, 603, 1);
-    cnHot(c, S, 19, 41, 22, 22, -1, function () { cnGo(-1); }); n6xMid(c, 'НОЧЬ ' + n, 88, 45, 2, '#ffe0c8'); cnHot(c, S, 135, 41, 22, 22, 1, function () { cnGo(1); });
-    [['ВСЕ 0', 0], ['ВСЕ 10', 10], ['ВСЕ 20', 20]].forEach(function (b, q) { n6xBtn(c, S, b[0], [172, 254, 348][q], 41, q ? 88 : 76, false, function () { cnAll(b[1]); }); });
-    n6Txt(c, 'СУММА ИИ ' + sum + ' / ' + mx, 622 - bmpWidth('СУММА ИИ ' + sum + ' / ' + mx, 1), 45, 1, '#c0c4d0'); var bs = 'РЕКОРД ' + (Q.best || '-'); n6Txt(c, bs, 622 - bmpWidth(bs, 1), 56, 1, Q.best ? '#ffd860' : '#6a7086');
+    cnHot(c, S, 19, 41, 22, 22, -1, function () { cnGo(-1); }); n6xMid(c, _L('НОЧЬ ') + n, 88, 45, 2, '#ffe0c8'); cnHot(c, S, 135, 41, 22, 22, 1, function () { cnGo(1); });
+    [[_L('ВСЕ 0'), 0], [_L('ВСЕ 10'), 10], [_L('ВСЕ 20'), 20]].forEach(function (b, q) { n6xBtn(c, S, b[0], [172, 254, 348][q], 41, q ? 88 : 76, false, function () { cnAll(b[1]); }); });
+    n6Txt(c, _L('СУММА ИИ ') + sum + ' / ' + mx, 622 - bmpWidth(_L('СУММА ИИ ') + sum + ' / ' + mx, 1), 45, 1, '#c0c4d0'); var bs = _L('РЕКОРД ') + (Q.best || '-'); n6Txt(c, bs, 622 - bmpWidth(bs, 1), 56, 1, Q.best ? '#ffd860' : '#6a7086');
     if (six) for (i = 0; i < 7; i++) (function (q) {   // вкладки часов: по нажатию — состав часа; квадратик справа включает и выключает весь час
       var x = 19 + q * 86, on = S.hr === q, has = cnHas(Q.ai, q), id = S.hot.length, hv; S.hot.push({ x: x, y: 67, w: 64, h: 20, f: function () { cnTab(q); } }); hv = S.hv === id; c.fillStyle = on ? '#8a1c18' : hv ? '#4a2420' : '#171a26'; c.fillRect(x, 67, 84, 20); c.fillStyle = on ? '#ff7a60' : '#363c4e'; c.fillRect(x, 67, 84, 1);
       cnTabNm(q).forEach(function (s, j) { n6Txt(c, s, x + 5, 69 + j * 9, 1, !has ? '#6a7086' : on ? '#fff4e0' : '#c0c4d4'); });
@@ -25159,17 +25161,17 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     });
     // челлендж и старт
     var ch = CN_CH[n].filter(function (q) { return q[0] === Q.sel; })[0], y = 303; c.fillStyle = 'rgba(10,12,20,0.92)'; c.fillRect(19, y, 446, 46); c.fillStyle = '#363c4e'; c.fillRect(19, y, 446, 1); c.fillRect(19, y + 45, 446, 1);
-    cnHot(c, S, 22, y + 3, 24, 40, -1, function () { cnChal(-1); }); cnHot(c, S, 438, y + 3, 24, 40, 1, function () { cnChal(1); }); var cl = CN_CH[n].length * 9, cw = 47 + 8 + cl; n6Txt(c, 'ЧЕЛЛЕНДЖ', 242 - (cw >> 1), y + 5, 1, '#8a90a6');
-    var nm = ch ? ch[1] : 'СВОЙ НАБОР', dn = ch && Q.done[ch[0]]; n6xMid(c, nm, 242, y + 16, 2, dn ? '#ffd860' : ch ? '#ffe0c8' : '#c8ccda'); if (dn) { var sx = 242 + bmpWidth(nm, 2) / 2 + 8; cnStar(c, sx, y + 16); } n6Txt(c, ch ? ch[2] : six ? 'ПУСТОЙ ЧАС ЛИФТ ПРОЕЗЖАЕТ МИМО.' : 'НАСТРОЙ КАЖДОГО КАК ХОЧЕШЬ.', 242, y + 35, 1, '#a8aec2', true);
+    cnHot(c, S, 22, y + 3, 24, 40, -1, function () { cnChal(-1); }); cnHot(c, S, 438, y + 3, 24, 40, 1, function () { cnChal(1); }); var cl = CN_CH[n].length * 9, cw = 47 + 8 + cl; n6Txt(c, _L('ЧЕЛЛЕНДЖ'), 242 - (cw >> 1), y + 5, 1, '#8a90a6');
+    var nm = ch ? ch[1] : _L('СВОЙ НАБОР'), dn = ch && Q.done[ch[0]]; n6xMid(c, nm, 242, y + 16, 2, dn ? '#ffd860' : ch ? '#ffe0c8' : '#c8ccda'); if (dn) { var sx = 242 + bmpWidth(nm, 2) / 2 + 8; cnStar(c, sx, y + 16); } n6Txt(c, ch ? ch[2] : six ? _L('ПУСТОЙ ЧАС ЛИФТ ПРОЕЗЖАЕТ МИМО.') : _L('НАСТРОЙ КАЖДОГО КАК ХОЧЕШЬ.'), 242, y + 35, 1, '#a8aec2', true);
     CN_CH[n].forEach(function (q, j) { c.fillStyle = Q.done[q[0]] ? '#ffd860' : q[0] === Q.sel ? '#ff6a50' : '#363c4e'; c.fillRect(242 - (cw >> 1) + 55 + j * 9, y + 6, 6, 5); });
-    var id2 = S.hot.length, hv2 = S.hv === id2; S.hot.push({ x: 476, y: y, w: 146, h: 46, f: cnStart }); c.fillStyle = !sum ? '#1c1e28' : hv2 ? '#c0302a' : '#8a1c18'; c.fillRect(476, y, 146, 46); c.fillStyle = sum ? '#ff7a60' : '#363c4e'; c.fillRect(476, y, 146, 2); c.fillStyle = '#3a0a08'; c.fillRect(476, y + 44, 146, 2); n6xMid(c, 'СТАРТ', 549, y + 13, 3, sum ? '#fff4e0' : '#565c70');
+    var id2 = S.hot.length, hv2 = S.hv === id2; S.hot.push({ x: 476, y: y, w: 146, h: 46, f: cnStart }); c.fillStyle = !sum ? '#1c1e28' : hv2 ? '#c0302a' : '#8a1c18'; c.fillRect(476, y, 146, 46); c.fillStyle = sum ? '#ff7a60' : '#363c4e'; c.fillRect(476, y, 146, 2); c.fillStyle = '#3a0a08'; c.fillRect(476, y + 44, 146, 2); n6xMid(c, _L('СТАРТ'), 549, y + 13, 3, sum ? '#fff4e0' : '#565c70');
   }
   function cnStar(c, x, y) { ['0001000', '0011100', '1111111', '0111110', '0111110', '1100011'].forEach(function (r, i) { for (var q = 0; q < 7; q++) if (r.charAt(q) === '1') { c.fillStyle = i < 3 ? '#ffe890' : '#ffc040'; c.fillRect(Math.round(x) + q * 2, y + i * 2, 2, 2); } }); }
   function cnResDraw(c) {   // итоги: сумма, рекорд, челлендж
-    var S = n6.X, W = S.res; c.fillStyle = 'rgba(4,5,10,0.78)'; c.fillRect(0, 0, 640, 360); n6Txt(c, 'КАСТОМ НАЙТ ПРОЙДЕН', 322, 62, 4, '#4a2c08', true); n6Txt(c, 'КАСТОМ НАЙТ ПРОЙДЕН', 320, 60, 4, '#ffd860', true); n6Txt(c, 'НОЧЬ ' + W.n + ' · ' + (W.sel || 'СВОЙ НАБОР'), 320, 104, 2, '#ffe0c8', true);
-    c.fillStyle = '#5a1410'; c.fillRect(160, 130, 320, 1); n6Txt(c, 'СУММА ИИ ' + W.sum + ' / ' + W.max, 320, 146, 3, '#f0ece0', true); n6Txt(c, W.rec ? 'НОВЫЙ РЕКОРД!' : 'РЕКОРД ' + W.best, 320, 180, 2, W.rec ? (Math.floor(S.t * 3) % 2 ? '#ffe890' : '#ffb040') : '#a0a6b8', true);
-    if (W.sel) { var s = W.first ? 'ЧЕЛЛЕНДЖ ВЫПОЛНЕН' : 'ЧЕЛЛЕНДЖ ВЫПОЛНЕН СНОВА', w = bmpWidth(s, 2); cnStar(c, 320 - w / 2 - 22, 213); n6Txt(c, s, 320, 212, 2, '#ffd860', true); cnStar(c, 320 + w / 2 + 8, 213); }
-    n6xBtn(c, S, 'ЕЩЁ РАЗ', 120, 272, 122, true, cnStart); n6xBtn(c, S, 'К НАСТРОЙКАМ', 250, 272, 168, false, function () { n6xSnd(); cnOpen(S.cn); }); n6xBtn(c, S, 'В МЕНЮ', 426, 272, 94, false, cnQuit);
+    var S = n6.X, W = S.res; c.fillStyle = 'rgba(4,5,10,0.78)'; c.fillRect(0, 0, 640, 360); n6Txt(c, _L('КАСТОМ НАЙТ ПРОЙДЕН'), 322, 62, 4, '#4a2c08', true); n6Txt(c, _L('КАСТОМ НАЙТ ПРОЙДЕН'), 320, 60, 4, '#ffd860', true); n6Txt(c, _L('НОЧЬ ') + W.n + ' · ' + (W.sel || _L('СВОЙ НАБОР')), 320, 104, 2, '#ffe0c8', true);
+    c.fillStyle = '#5a1410'; c.fillRect(160, 130, 320, 1); n6Txt(c, _L('СУММА ИИ ') + W.sum + ' / ' + W.max, 320, 146, 3, '#f0ece0', true); n6Txt(c, W.rec ? _L('НОВЫЙ РЕКОРД!') : _L('РЕКОРД ') + W.best, 320, 180, 2, W.rec ? (Math.floor(S.t * 3) % 2 ? '#ffe890' : '#ffb040') : '#a0a6b8', true);
+    if (W.sel) { var s = W.first ? _L('ЧЕЛЛЕНДЖ ВЫПОЛНЕН') : _L('ЧЕЛЛЕНДЖ ВЫПОЛНЕН СНОВА'), w = bmpWidth(s, 2); cnStar(c, 320 - w / 2 - 22, 213); n6Txt(c, s, 320, 212, 2, '#ffd860', true); cnStar(c, 320 + w / 2 + 8, 213); }
+    n6xBtn(c, S, _L('ЕЩЁ РАЗ'), 120, 272, 122, true, cnStart); n6xBtn(c, S, _L('К НАСТРОЙКАМ'), 250, 272, 168, false, function () { n6xSnd(); cnOpen(S.cn); }); n6xBtn(c, S, _L('В МЕНЮ'), 426, 272, 94, false, cnQuit);
   }
   function cnKey(k) {
     var S = n6.X, i = S.sel, N = cnPg(S).length; if (S.pg === 'cnres') { if (k === 'Enter' || k === 'Space') cnStart(); else if (k === 'Escape' || k === 'Backspace') cnOpen(S.cn); return; }
@@ -25178,7 +25180,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     else if (i >= 0) { if (k === 'KeyD') cnAi(i, 1); else if (k === 'KeyA') cnAi(i, -1); else if (k === 'KeyW') cnHr(i, 1); else if (k === 'KeyS') cnHr(i, -1); }
   }
   window.addEventListener('wheel', function (e) { var S = n6.X; if (!n6.on || !S || S.pg !== 'cn' || S.sc0) return; var x = n6.mx - 19, y = n6.my - S.y0; if (x < 0 || !(y >= 0) || y > S.yp * 2) return; var i = Math.floor(y / S.yp) * 8 + Math.floor(x / 76); if (i < cnPg(S).length && Math.floor(x / 76) < 8) { S.sel = i; cnAi(i, e.deltaY < 0 ? 1 : -1); } }, { passive: true });   // колесо над карточкой — ИИ
-  __dv.n6Custom = function (n) { save.n6done = true; if (!n6.X) n6xStart(); cnOpen(n); return 'кастом найт'; };   // отладка
+  __dv.n6Custom = function (n) { save.n6done = true; if (!n6.X) n6xStart(); cnOpen(n); return _L('кастом найт'); };   // отладка
   __dv.n6CnState = function () { return cnC && { n: cnNum(cnC), seg: cnC.f6 ? cnC.n : 0, ai: cnC.ai, seen: Object.keys(cnC.seen), hid: Object.keys(cnC.hid), sum: cnC.sum }; };
   // ===================================================================================================
   // ===== ПОЛИРОВКА КАРТИНКИ И ИНТЕРФЕЙСА ДЛЯ ВСЕЙ ИГРЫ =================================================
@@ -25261,7 +25263,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   };
   hudBar = function (x, y, label, frac, pct, col, hi, cx, bw0) {   // та же полоска, но на всю ширину рамки (раньше у широких справа оставалась дыра) и с объёмом у делений
     cx = cx || hudCtx; var W = bw0 || 150, H = 44, bx = x + 6, by = y + 25, N = Math.floor((W - 14) / 6), bw = N * 6 + 1, i, sx;
-    var blink = Math.floor(performance.now() / 300) % 2 === 0, warn = label !== 'ШУМ' && frac < 0.2, low = warn && blink; frac = Math.max(0, Math.min(1, frac || 0));
+    var blink = Math.floor(performance.now() / 300) % 2 === 0, warn = label !== _L('ШУМ') && frac < 0.2, low = warn && blink; frac = Math.max(0, Math.min(1, frac || 0));
     bx = x + ((W - bw) >> 1);
     hudBox(x, y, W, H, cx);
     if (low) { cx.fillStyle = '#c03040'; cx.fillRect(x, y, W, 1); cx.fillRect(x, y, 1, H); cx.fillRect(x, y + H - 1, W, 1); cx.fillRect(x + W - 1, y, 1, H); }
@@ -25313,11 +25315,11 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var s = c.imageSmoothingEnabled; c.imageSmoothingEnabled = false; c.globalAlpha = a; c.drawImage(E.cv, 0, 0, W, H); c.globalAlpha = 1; c.imageSmoothingEnabled = s;
   }
   function poStage() {   // куда ведёт «ПРОДОЛЖИТЬ»
-    if (save.n6act) return /^(esc|note|lift)$/.test(save.n6ck) ? 'ПОБЕГ 6' : 'НОЧЬ 6';
+    if (save.n6act) return /^(esc|note|lift)$/.test(save.n6ck) ? _L('ПОБЕГ 6') : _L('НОЧЬ 6');
     var s = String(save.stage || ''), n = +(s.match(/\d+$/) || [0])[0];
-    if (s === 'prologue') return 'ПРОЛОГ'; if (s === 'boss5' || s === 'fin5') return 'НОЧЬ 5';
-    if (/^night/.test(s)) return 'НОЧЬ ' + (n || 1); if (/^escape/.test(s)) return 'ПОБЕГ ' + (n || 1);
-    if (/^home/.test(s)) return 'ВЕЧЕР ' + (n || 1); if (/^day/.test(s)) return 'ДЕНЬ ' + (n || 1); return '';
+    if (s === 'prologue') return _L('ПРОЛОГ'); if (s === 'boss5' || s === 'fin5') return _L('НОЧЬ 5');
+    if (/^night/.test(s)) return _L('НОЧЬ ') + (n || 1); if (/^escape/.test(s)) return _L('ПОБЕГ ') + (n || 1);
+    if (/^home/.test(s)) return _L('ВЕЧЕР ') + (n || 1); if (/^day/.test(s)) return _L('ДЕНЬ ') + (n || 1); return '';
   }
   var poGlow0 = mnGlow;
   mnGlow = function (c, str, sc, col, glow, x, y, a) {
@@ -25327,12 +25329,12 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       c.fillStyle = '#d8e08a'; c.fillRect(L - 4, y - 5, 2, 31);
     }
     poGlow0(c, str, sc, col, glow, x, y, a);
-    if (c === MN.ctx && sc === 3 && str === 'ПРОДОЛЖИТЬ' && col !== '#4a4a40') { var t = poStage(); if (t) c.drawImage(bmpText(t, 2, a === 1 ? '#d8e08a' : '#6e7a4a'), x + bmpWidth(str, 3) + 10, y + 4); }
+    if (c === MN.ctx && sc === 3 && str === _L('ПРОДОЛЖИТЬ') && col !== '#4a4a40') { var t = poStage(); if (t) c.drawImage(bmpText(t, 2, a === 1 ? '#d8e08a' : '#6e7a4a'), x + bmpWidth(str, 3) + 10, y + 4); }
   };
   function poWhere() {   // подпись паузы: где Глеб сейчас
-    if (n6.on) return n6.ph && /esc/.test(n6.ph) ? 'НОЧЬ 6 · ПОБЕГ' : 'НОЧЬ 6 · ' + n6Clock();
-    if (n2.on) { var N = n2.n5 ? 5 : n2.n4 ? 4 : n2.n3 ? 3 : 2; return 'НОЧЬ ' + N + ' · ' + (n2.esc ? 'ПОБЕГ' : N === 5 ? n5Clock() : N === 4 ? n4Clock() : N === 3 ? n3Clock() : n2Clock()); }
-    if (esc.on) return 'НОЧЬ 1 · ПОБЕГ'; if (state.prologue) return 'ДОМА'; return state.running ? 'НОЧЬ 1 · ' + hourLabel(state.hour) : 'ИГРА НА ПАУЗЕ';
+    if (n6.on) return n6.ph && /esc/.test(n6.ph) ? _L('НОЧЬ 6 · ПОБЕГ') : _L('НОЧЬ 6 · ') + n6Clock();
+    if (n2.on) { var N = n2.n5 ? 5 : n2.n4 ? 4 : n2.n3 ? 3 : 2; return _L('НОЧЬ ') + N + ' · ' + (n2.esc ? _L('ПОБЕГ') : N === 5 ? n5Clock() : N === 4 ? n4Clock() : N === 3 ? n3Clock() : n2Clock()); }
+    if (esc.on) return _L('НОЧЬ 1 · ПОБЕГ'); if (state.prologue) return _L('ДОМА'); return state.running ? _L('НОЧЬ 1 · ') + hourLabel(state.hour) : _L('ИГРА НА ПАУЗЕ');
   }
   drawPause = function () {
     if (!pz.ctx || !pz.L) return;
@@ -25341,7 +25343,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     poEdgeDraw(c, 'pz', W, H, [0, 0, 0], 0.18, 0.85, 1);
     hudBox(L.x, L.y, L.w, L.h, c);
     c.fillStyle = 'rgba(138,28,48,0.35)'; c.fillRect(L.x + 1, L.y + 1, L.w - 2, 48); c.fillStyle = '#c03050'; c.fillRect(L.x + 1, L.y + 49, L.w - 2, 1); c.fillStyle = '#000'; c.fillRect(L.x + 1, L.y + 50, L.w - 2, 1);   // шапка
-    t = 'ПАУЗА'; w = bmpWidth(t, 4); c.drawImage(bmpText(t, 4, '#000'), m - (w >> 1) + 3, L.y + 14); c.drawImage(bmpText(t, 4, '#f4e0a0'), m - (w >> 1), L.y + 11);
+    t = _L('ПАУЗА'); w = bmpWidth(t, 4); c.drawImage(bmpText(t, 4, '#000'), m - (w >> 1) + 3, L.y + 14); c.drawImage(bmpText(t, 4, '#f4e0a0'), m - (w >> 1), L.y + 11);
     t = poWhere(); c.drawImage(bmpText(t, 2, '#c8b0a8'), m - (bmpWidth(t, 2) >> 1), L.y + 65);
     if (pz.volOpen && pz.vp) {
       var p = pz.vp; c.fillStyle = '#0a0408'; c.fillRect(p.x, p.y, p.w, p.h); c.fillStyle = '#1a0a10'; c.fillRect(p.x, p.y, p.w, 2); c.fillRect(p.x, p.y, 2, p.h);
@@ -25349,7 +25351,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     }
     for (i = 0; i < pz.btns.length; i++) pzBtn(c, pz.btns[i]);
     if (pz.volOpen) for (i = 0; i < pz.sls.length; i++) pzSlider(c, pz.sls[i]);
-    else { t = 'X — ПРОДОЛЖИТЬ'; c.drawImage(bmpText(t, 2, '#7a6878'), (W - bmpWidth(t, 2)) >> 1, H - 15); }
+    else { t = _L('X — ПРОДОЛЖИТЬ'); c.drawImage(bmpText(t, 2, '#7a6878'), (W - bmpWidth(t, 2)) >> 1, H - 15); }
   };
   var poStat0 = endStatic;
   endStatic = function (a) {   // зовётся из drawOver сразу после фона: красные края и тонкая черта ложатся под текст
@@ -26651,8 +26653,8 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     N4_GH.forEach(function (D) { var b = D.b; D.b = function () { return n6GhDress(D.k, b.apply(this, arguments)); }; });
     Object.keys(N6G_SK).forEach(function (k) { var D = N6G_SK[k], b = D.b; D.b = function () { return n6GhDress(k, b.apply(this, arguments)); }; });
     var gb = n4GhostBuild; n4GhostBuild = function () { var r = gb.apply(this, arguments); (n4.gh || []).concat(n4.ghSk || []).forEach(function (G) { G.g.traverse(function (o) { if (o.isMesh && o.userData.phO) o.renderOrder = o.userData.phO; }); }); return r; };   // провалы и кости — поверх тела
-    var X = { 'ФАНТОМ': ['phantom', n6xGlebIdle(n6xB.gleb, true), true], 'БАДИХОРРОР': ['buddy', n6xB.bud], 'BILL CIPHER': ['bill', n6xB.bill], 'СОВА': ['owl', n6xB.owl], 'ОБЕСИТИ': ['obesity', n6xB.ob], 'СИКССЕВЕН': ['six', n6xB.six], 'ГУСЕНИЦЫ': ['worm', n6xWorm], 'ГРИФ': ['grif', n6xB.br('rub')], 'ДРОПСЕТ': ['dropset', n6xB.br('stair')], 'ПРОТЕИН': ['protein', n6xB.br('pose')], 'МОГЗ': ['mogz', n6xB.n3('mogz')], 'ПИСМИЛЯХ': ['pismi', n6xB.n3('pismi')], 'ЯША': ['yasha', n6xB.n3('yasha')] };
-    var dr = function (q) { return n6xGhost(function () { var A = q[1](); n6GhDress(q[0], A.o); return A; }, q[2]); }; N6X.forEach(function (Q) { var q = X[Q[0]]; if (q) Q[3].forEach(function (F) { if (F[0] === 'ПРИЗРАК') F[3] = dr(q); }); });
+    var X = { [_L("ФАНТОМ")]: ['phantom', n6xGlebIdle(n6xB.gleb, true), true], [_L("БАДИХОРРОР")]: ['buddy', n6xB.bud], 'BILL CIPHER': ['bill', n6xB.bill], [_L("СОВА")]: ['owl', n6xB.owl], [_L("ОБЕСИТИ")]: ['obesity', n6xB.ob], [_L("СИКССЕВЕН")]: ['six', n6xB.six], [_L("ГУСЕНИЦЫ")]: ['worm', n6xWorm], [_L("ГРИФ")]: ['grif', n6xB.br('rub')], [_L("ДРОПСЕТ")]: ['dropset', n6xB.br('stair')], [_L("ПРОТЕИН")]: ['protein', n6xB.br('pose')], [_L("МОГЗ")]: ['mogz', n6xB.n3('mogz')], [_L("ПИСМИЛЯХ")]: ['pismi', n6xB.n3('pismi')], [_L("ЯША")]: ['yasha', n6xB.n3('yasha')] };
+    var dr = function (q) { return n6xGhost(function () { var A = q[1](); n6GhDress(q[0], A.o); return A; }, q[2]); }; N6X.forEach(function (Q) { var q = X[Q[0]]; if (q) Q[3].forEach(function (F) { if (F[0] === _L('ПРИЗРАК')) F[3] = dr(q); }); });
   }, 0);
   // ===================================================================================================
   // ===== ИНТЕРФЕЙС ВСЕЙ ИГРЫ: ОДИН РУКОДЕЛЬНЫЙ ВИД ===================================================
@@ -26690,7 +26692,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var c = uiCv(bmpWidth(str, scale), 7 * scale), x = c.getContext('2d'); x.fillStyle = color; uiPaint(x, str, scale, 0, 0); return (bigCache[key] = c);
   };
   function uiRnd(n) { var s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); }
-  function uiRough(str, scale, color) {   // крупный заголовок «плохой печати»: края выщерблены
+  function uiRough(str, scale, color) { if (BHL.en) str = BHL.T(str);   // крупный заголовок «плохой печати»: края выщерблены
     var key = 'R' + str + '|' + scale + '|' + color; if (UI.c[key]) return UI.c[key];
     var t = bigText(str, scale, color), c = uiCv(t.width, t.height), x = c.getContext('2d'), i, n = Math.round(t.width * t.height / 26); x.drawImage(t, 0, 0);
     for (i = 0; i < n; i++) { var u = uiRnd(i + 1) < 0.8 ? 1 : 2; x.clearRect(Math.floor(uiRnd(i * 3 + 5) * t.width), Math.floor(uiRnd(i * 7 + 9) * t.height), u, u); }
@@ -26721,18 +26723,18 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
 
   // ---------------------------------------------------------------- ресурсы: значок, число и черта
   var UI_IC = {
-    'ЭНЕРГИЯ': ['.....###...', '....###....', '...###.....', '..###......', '.########..', '...#####...', '....###....', '...###.....', '..###......', '.##........', '#..........'],
-    'ФОНАРИК': ['.....#...#.', '..........#', '.....###...', '....#####.#', '...######..', '...#####...', '..#####..#.', '.####......', '####.......', '###........', '.#.........'],
-    'ЗАРЯДКА': ['...#...#...', '...#...#...', '...#...#...', '.#########.', '.#########.', '.#########.', '..#######..', '...#####...', '.....#.....', '.....#.....', '.....####..'],
-    'СТАМИНА': ['......##...', '......##...', '...####....', '..#.###.#..', '.#..##.##..', '...###.....', '...####....', '..##..##...', '.##....#...', '##.....#...', '.......##..'],
-    'ТЕПЛО': ['....##.....', '...#..#....', '...#..#....', '...#..#.##.', '...#.##....', '...#.##.##.', '...#.##....', '..#.###.#..', '..#####.#..', '..#.###.#..', '...####....'],
-    'ШКАТУЛКА': ['......#....', '......##...', '......#.#..', '......#....', '....###....', '....###....', '###########', '#.........#', '#...###...#', '#.........#', '###########'],
-    'БАЧОК': ['...####....', '...#..#....', '.########..', '.#......##.', '.#......#.#', '.#......#.#', '.########.#', '.########.#', '.########..', '.########..', '..##..##...'],
-    'ДАВЛЕНИЕ': ['...#####...', '.##.....##.', '.#...#...#.', '#...##....#', '#..##.....#', '#...##....#', '#.........#', '.#.......#.', '.##.....##.', '...#####...', '....###....'],
-    'ЗАСЛОН': ['###########', '#.........#', '###########', '#.........#', '###########', '#.........#', '###########', '#.........#', '#.........#', '#.........#', '#.........#'],
-    'ШУМ': ['....#......', '...##...#..', '..###....#.', '#####.#..#.', '#####..#..#', '#####..#..#', '#####..#..#', '#####.#..#.', '..###....#.', '...##...#..', '....#......']
+    [_L("ЭНЕРГИЯ")]: ['.....###...', '....###....', '...###.....', '..###......', '.########..', '...#####...', '....###....', '...###.....', '..###......', '.##........', '#..........'],
+    [_L("ФОНАРИК")]: ['.....#...#.', '..........#', '.....###...', '....#####.#', '...######..', '...#####...', '..#####..#.', '.####......', '####.......', '###........', '.#.........'],
+    [_L("ЗАРЯДКА")]: ['...#...#...', '...#...#...', '...#...#...', '.#########.', '.#########.', '.#########.', '..#######..', '...#####...', '.....#.....', '.....#.....', '.....####..'],
+    [_L("СТАМИНА")]: ['......##...', '......##...', '...####....', '..#.###.#..', '.#..##.##..', '...###.....', '...####....', '..##..##...', '.##....#...', '##.....#...', '.......##..'],
+    [_L("ТЕПЛО")]: ['....##.....', '...#..#....', '...#..#....', '...#..#.##.', '...#.##....', '...#.##.##.', '...#.##....', '..#.###.#..', '..#####.#..', '..#.###.#..', '...####....'],
+    [_L("ШКАТУЛКА")]: ['......#....', '......##...', '......#.#..', '......#....', '....###....', '....###....', '###########', '#.........#', '#...###...#', '#.........#', '###########'],
+    [_L("БАЧОК")]: ['...####....', '...#..#....', '.########..', '.#......##.', '.#......#.#', '.#......#.#', '.########.#', '.########.#', '.########..', '.########..', '..##..##...'],
+    [_L("ДАВЛЕНИЕ")]: ['...#####...', '.##.....##.', '.#...#...#.', '#...##....#', '#..##.....#', '#...##....#', '#.........#', '.#.......#.', '.##.....##.', '...#####...', '....###....'],
+    [_L("ЗАСЛОН")]: ['###########', '#.........#', '###########', '#.........#', '###########', '#.........#', '###########', '#.........#', '#.........#', '#.........#', '#.........#'],
+    [_L("ШУМ")]: ['....#......', '...##...#..', '..###....#.', '#####.#..#.', '#####..#..#', '#####..#..#', '#####..#..#', '#####.#..#.', '..###....#.', '...##...#..', '....#......']
   };
-  UI_IC['ЗАМЁРЗ'] = UI_IC['ТЕПЛО'];
+  UI_IC[_L('ЗАМЁРЗ')] = UI_IC[_L('ТЕПЛО')];
   function uiIcon(k, col) {
     var key = 'I' + k + col, cv = UI.c[key], S = UI_IC[k], r, q; if (cv || !S) return cv; cv = UI.c[key] = uiCv(26, 26); var g = cv.getContext('2d');
     g.fillStyle = '#000'; for (r = 0; r < 11; r++) for (q = 0; q < 11; q++) if (S[r].charAt(q) === '#') g.fillRect(q * 2, r * 2, 4, 5);
@@ -26740,8 +26742,8 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   }
   var UI_BAD = { '#c03040': 1, '#601020': 1, '#e03040': 1, '#603030': 1, '#401010': 1 };
   hudBar = function (x, y, label, frac, pct, col, hi, cx, bw0) {
-    cx = cx || hudCtx; var W = (bw0 || 150) - 8, blink = Math.floor(performance.now() / 300) % 2 === 0, noise = label === 'ШУМ'; frac = Math.max(0, Math.min(1, frac || 0));
-    var bad = !!UI_BAD[col] || (!noise && frac < 0.2), C = bad ? (blink ? UI.red : '#8e1f1a') : label === 'ЗАРЯДКА' ? '#a9d08a' : label === 'ЗАМЁРЗ' ? '#a8d4ec' : col === '#c08a20' && label === 'ЗАСЛОН' ? '#e0a83c' : UI.bone;
+    cx = cx || hudCtx; var W = (bw0 || 150) - 8, blink = Math.floor(performance.now() / 300) % 2 === 0, noise = label === _L('ШУМ'); frac = Math.max(0, Math.min(1, frac || 0));
+    var bad = !!UI_BAD[col] || (!noise && frac < 0.2), C = bad ? (blink ? UI.red : '#8e1f1a') : label === _L('ЗАРЯДКА') ? '#a9d08a' : label === _L('ЗАМЁРЗ') ? '#a8d4ec' : col === '#c08a20' && label === _L('ЗАСЛОН') ? '#e0a83c' : UI.bone;
     x += 4; uiSmudge(cx, x - 6, y - 6, W + 12, 44);
     var ic = uiIcon(label, C), nx = x + W - bmpWidth(pct, 2) - 2, bx = x + 31, bw = Math.max(20, x + W - bmpWidth('100%', 2) - 9 - bx), f = Math.round(bw * frac); if (bmpWidth(pct, 2) > bmpWidth('100%', 2)) bw = Math.max(20, nx - 7 - bx), f = Math.round(bw * frac);
     if (ic) cx.drawImage(ic, x, y + 4);
@@ -26762,7 +26764,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   // ---------------------------------------------------------------- меню и пауза
   mnGlow = function (c, str, sc, col, glow, x, y, a) {   // ровный текст с жёсткой тенью: без свечения и подсветки строки
     var d = Math.max(1, sc >> 1); c.drawImage(bigText(str, sc, '#000'), x + d, y + d); c.drawImage(sc >= 5 ? uiRough(str, sc, col) : bigText(str, sc, col), x, y);
-    if (c === MN.ctx && sc === 3 && str === 'ПРОДОЛЖИТЬ' && col !== '#4a4a40') { var t = poStage(); if (t) c.drawImage(bmpText(t, 2, a === 1 ? '#d8cfa8' : '#6f6c58'), x + bmpWidth(str, 3) + 12, y + 5); }
+    if (c === MN.ctx && sc === 3 && str === _L('ПРОДОЛЖИТЬ') && col !== '#4a4a40') { var t = poStage(); if (t) c.drawImage(bmpText(t, 2, a === 1 ? '#d8cfa8' : '#6f6c58'), x + bmpWidth(str, 3) + 12, y + 5); }
   };
   pzSlider = function (c, s) {   // черта и движок
     var v = pzVol[s.key], on = pz.drag === s.key, tw = s.w, kx = Math.round(s.x + (tw - 6) * v), t = Math.round(v * 100) + '%';
@@ -26773,19 +26775,19 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   pzLayout = function () {
     if (!pz.host) return; var X = 44, y = 128, W = 640, H = 360, host = pz.host; pz.L = { x: 0, y: 0, w: W, h: H }; pz.btns = []; pz.sls = []; pz.vp = null;
     function add(act, label) { pz.btns.push({ act: act, label: label, x: X, y: y, w: bmpWidth(label, 3) + 44, h: 28 }); y += 32; }
-    add('resume', 'ПРОДОЛЖИТЬ'); add('fs', pzIsFs() ? 'ОКОННЫЙ РЕЖИМ' : 'ПОЛНЫЙ ЭКРАН'); add('vol', 'ГРОМКОСТЬ');
-    if (pz.volOpen) { [['master', 'ОБЩАЯ'], ['sfx', 'ЗВУКИ'], ['music', 'МУЗЫКА'], ['amb', 'ФОН']].forEach(function (r) { pz.sls.push({ key: r[0], label: r[1], lx: X + 36, x: X + 128, y: y + 6, w: 150, px: X + 128 + 150 + 10 + bmpWidth('100%', 2) }); y += 20; }); y += 8; }
-    add('menu', 'В МЕНЮ'); host.innerHTML = '';
+    add('resume', _L('ПРОДОЛЖИТЬ')); add('fs', pzIsFs() ? _L('ОКОННЫЙ РЕЖИМ') : _L('ПОЛНЫЙ ЭКРАН')); add('vol', _L('ГРОМКОСТЬ'));
+    if (pz.volOpen) { [['master', _L('ОБЩАЯ')], ['sfx', _L('ЗВУКИ')], ['music', _L('МУЗЫКА')], ['amb', _L('ФОН')]].forEach(function (r) { pz.sls.push({ key: r[0], label: r[1], lx: X + 36, x: X + 128, y: y + 6, w: 150, px: X + 128 + 150 + 10 + bmpWidth('100%', 2) }); y += 20; }); y += 8; }
+    add('menu', _L('В МЕНЮ')); host.innerHTML = '';
     function put(tag, cls, r) { var h = document.createElement(tag); h.className = cls; h.style.left = (r.x / W * 100) + '%'; h.style.top = (r.y / H * 100) + '%'; h.style.width = (r.w / W * 100) + '%'; h.style.height = (r.h / H * 100) + '%'; host.appendChild(h); return h; }
     pz.btns.forEach(function (b) { var h = put('button', 'pm-hit', b); h.type = 'button'; h.tabIndex = -1; h.setAttribute('data-act', b.act); });
     pz.sls.forEach(function (s) { put('div', 'pm-hit pz-sl', { x: s.x, y: s.y - 5, w: s.w, h: 20 }).setAttribute('data-sl', s.key); });
   };
   drawPause = function () {
     if (!pz.ctx || !pz.L) return; var c = pz.ctx, W = pz.cv.width, H = pz.cv.height, t; c.clearRect(0, 0, W, H); c.fillStyle = 'rgba(5,4,4,0.88)'; c.fillRect(0, 0, W, H);
-    c.drawImage(uiRough('ПАУЗА', 7, UI.bone), 44, 36); t = poWhere().replace(' · ', ', '); c.drawImage(bmpText(t, 2, UI.dim), 45, 96);
+    c.drawImage(uiRough(_L('ПАУЗА'), 7, UI.bone), 44, 36); t = poWhere().replace(' · ', ', '); c.drawImage(bmpText(t, 2, UI.dim), 45, 96);
     pz.btns.forEach(function (b) { var hv = pz.hover === b.act || (b.act === 'vol' && pz.volOpen && !pz.hover); if (hv) c.drawImage(bmpText('▶▶', 3, UI.bone), b.x, b.y + 4); c.drawImage(bmpText(b.label, 3, hv ? '#ffffff' : '#a59c86'), b.x + 40, b.y + 4); });
     pz.sls.forEach(function (s) { pzSlider(c, s); });
-    if (!pz.volOpen) { t = 'X — ПРОДОЛЖИТЬ'; c.drawImage(bmpText(t, 1, '#6d6656'), 45, H - 22); }
+    if (!pz.volOpen) { t = _L('X — ПРОДОЛЖИТЬ'); c.drawImage(bmpText(t, 1, '#6d6656'), 45, H - 22); }
   };
   endStatic = function (a) { poStat0(a); };   // GAME OVER: без красного ореола и черты, только снег
 
@@ -26798,13 +26800,13 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     uiPL.t0 = PL.t0; uiPL.k = PL.kind; return (uiPL.s = best.replace(/ · /g, ', '));
   }
   plDraw = function (now) {
-    var c = PL.ctx, W = 640, H = 360, s = uiPlTitle(), sc = bmpWidth(s, 5) < 580 ? 5 : bmpWidth(s, 4) < 600 ? 4 : 3, t = uiRough(s, sc, UI.bone), j = Math.random() < 0.03 ? 3 : 0, w = 'ЗАГРУЗКА' + '...'.slice(0, Math.floor(now * 0.0028) % 4);
+    var c = PL.ctx, W = 640, H = 360, s = uiPlTitle(), sc = bmpWidth(s, 5) < 580 ? 5 : bmpWidth(s, 4) < 600 ? 4 : 3, t = uiRough(s, sc, UI.bone), j = Math.random() < 0.03 ? 3 : 0, w = _L('ЗАГРУЗКА') + '...'.slice(0, Math.floor(now * 0.0028) % 4);
     c.fillStyle = '#050404'; c.fillRect(0, 0, W, H); plNoise(c, now, 0.05); c.drawImage(t, ((W - t.width) >> 1) + j, 158);
-    c.drawImage(bmpText(w, 1, UI.dim), W - 20 - bmpWidth('ЗАГРУЗКА...', 1), H - 26); c.fillStyle = '#1d1a16'; c.fillRect(0, H - 4, W, 4); c.fillStyle = UI.bone; c.fillRect(0, H - 4, Math.round(W * PL.shown), 4);
+    c.drawImage(bmpText(w, 1, UI.dim), W - 20 - bmpWidth(_L('ЗАГРУЗКА...'), 1), H - 26); c.fillStyle = '#1d1a16'; c.fillRect(0, H - 4, W, 4); c.fillStyle = UI.bone; c.fillRect(0, H - 4, Math.round(W * PL.shown), 4);
   };
 
   // ---------------------------------------------------------------- планшет: ровная схема без объёмных рамок, точка записи, кнопка
-  drawMapTitle = function () { var t = document.getElementById('mapTitleCv'); if (!t) return; var x = t.getContext('2d'); x.clearRect(0, 0, t.width, t.height); x.drawImage(bmpText('ПЛАН ОБЪЕКТА', 2, UI.bone), 2, 1); };
+  drawMapTitle = function () { var t = document.getElementById('mapTitleCv'); if (!t) return; var x = t.getContext('2d'); x.clearRect(0, 0, t.width, t.height); x.drawImage(bmpText(_L('ПЛАН ОБЪЕКТА'), 2, UI.bone), 2, 1); };
   var UI_MAP = { '#241a1f': '#12110e', '#9a7a82': '#8f8873', '#1a0a10': '#8f8873', '#7a2432': '#7c1814', '#ffe890': '#f0e6cc', '#4a0c18': '#f0e6cc', '#2a1c22': '#1f1c17', '#c0a0a8': '#8f8873', '#3a2a31': '#4b4639', '#0a0507': '#000000',
     '#2a1e10': '#17120b', '#a08050': '#a08a5c', '#140c04': '#a08a5c', '#8a5a14': '#7c1814', '#ffe090': '#f0e6cc', '#4a2a06': '#f0e6cc', '#18181e': '#101015', '#7a7a90': '#7f8090', '#4a4a64': '#7c1814', '#e0e0ff': '#f0e6cc' };
   (function () {   // цвета схемы всех ночей меняются в одном месте, сами функции карт не тронуты
@@ -26812,7 +26814,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     Object.defineProperty(x, 'fillStyle', { configurable: true, get: function () { return P.get.call(this); }, set: function (v) { P.set.call(this, typeof v === 'string' ? UI_MAP[v] || v : '#0b0a08'); } });
   })();
   function uiCamHud() {   // поверх прежнего: красная точка записи и кнопка закрытия
-    var c = camHudCtx; if (!c) return; var W = 640, H = 360, bw = 250, bh = 28, x = (W - bw) >> 1, y = H - 34, hv = camUiHover.close, i, s, t = 'ЗАКРЫТЬ ПЛАНШЕТ', tx;
+    var c = camHudCtx; if (!c) return; var W = 640, H = 360, bw = 250, bh = 28, x = (W - bw) >> 1, y = H - 34, hv = camUiHover.close, i, s, t = _L('ЗАКРЫТЬ ПЛАНШЕТ'), tx;
     c.clearRect(x - 1, y - 1, bw + 6, bh + 6); c.fillStyle = hv ? UI.bone : 'rgba(6,5,4,0.72)'; c.fillRect(x, y, bw, bh); c.fillStyle = UI.bone; c.fillRect(x, y, bw, 2); c.fillRect(x, y + bh - 2, bw, 2); c.fillRect(x, y, 2, bh); c.fillRect(x + bw - 2, y, 2, bh);
     c.fillStyle = hv ? '#14100c' : UI.bone; for (s = 0; s < 2; s++) for (i = 0; i < 6; i++) { tx = s ? x + bw - 28 : x + 6; [0, 7].forEach(function (o) { c.fillRect(tx + i * 2, y + 6 + o + i, 2, 3); c.fillRect(tx + 20 - i * 2, y + 6 + o + i, 2, 3); }); }
     uiInk(c, t, W / 2, y + 7, 2, hv ? '#14100c' : UI.bone, true);
@@ -26833,7 +26835,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       else { c.fillStyle = UI.ink; c.fillRect(10, y + 6, 5, 2); } });
     return cv;
   }
-  function uiNoteTitle() { var a = aptCycle; return n6p.on ? 'ВОССТАНОВЛЕНИЕ' : prologue.home ? 'ПЕРЕД СНОМ' : prologue.day2 ? 'ВЕЧЕР ' + (a === 4 ? 5 : a === 3 ? 4 : a === 2 ? 3 : 2) : 'НА СЕГОДНЯ'; }
+  function uiNoteTitle() { var a = aptCycle; return n6p.on ? _L('ВОССТАНОВЛЕНИЕ') : prologue.home ? _L('ПЕРЕД СНОМ') : prologue.day2 ? _L('ВЕЧЕР ') + (a === 4 ? 5 : a === 3 ? 4 : a === 2 ? 3 : 2) : _L('НА СЕГОДНЯ'); }
 
   // ---------------------------------------------------------------- «ЭКСТРА» и кастом найт: картонная папка с фотографиями
   function uiSheet(key, w, h, base, spots, edge) {   // лист с волокнами и потёртыми краями
@@ -26863,11 +26865,11 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   }
   function uiTabs(c, S) {   // язычки папки; открытый — одного цвета с листом
     var x = 14; c.fillStyle = '#0c0a08'; c.fillRect(0, 0, 640, 360);
-    [['ПЕРСОНАЖИ', 0], ['СКРИМЕРЫ', 1], ['КАСТОМ НАЙТ', 2]].forEach(function (b) {
+    [[_L('ПЕРСОНАЖИ'), 0], [_L('СКРИМЕРЫ'), 1], [_L('КАСТОМ НАЙТ'), 2]].forEach(function (b) {
       var w = bmpWidth(b[0], 2) + 30, on = S.tab === b[1], hv = uiHot(S, x, 4, w, 27, function () { n6xSnd('n6XTab'); if (b[1] === 2) return cnOpen(); if (S.pg === 'cn') saveWrite(); S.tab = b[1]; n6xList(); }), y = on ? 5 : hv ? 7 : 9;
       c.fillStyle = on ? '#927a4e' : hv ? '#8a7248' : '#75603a'; c.fillRect(x + 4, y, w - 8, 1); c.fillRect(x + 2, y + 1, w - 4, 2); c.fillRect(x, y + 3, w, 30); if (on) { c.fillStyle = '#a88f61'; c.fillRect(x + 4, y, w - 8, 1); } uiInk(c, b[0], x + 15, on ? 13 : y + 5, 2, on ? UI.ink : '#1d150a'); x += w + 6;
     });
-    var m = 'В МЕНЮ', mw = bmpWidth(m, 2), mh = uiHot(S, 612 - mw, 5, mw + 20, 24, S.pg === 'cn' ? cnQuit : n6xExit); c.drawImage(bmpText(m, 2, mh ? '#ffffff' : UI.dim), 622 - mw, 11); if (mh) uiLine(c, 621 - mw, 27, mw + 2, UI.red);
+    var m = _L('В МЕНЮ'), mw = bmpWidth(m, 2), mh = uiHot(S, 612 - mw, 5, mw + 20, 24, S.pg === 'cn' ? cnQuit : n6xExit); c.drawImage(bmpText(m, 2, mh ? '#ffffff' : UI.dim), 622 - mw, 11); if (mh) uiLine(c, 621 - mw, 27, mw + 2, UI.red);
     c.drawImage(uiFolder(), 0, 30);
   }
   n6xFx = function (c, S) { var k = S.pg + (S.pg === 'char' ? S.Q[0] : S.sec + '.' + S.tab); if (S.pgK !== k) { S.pgK = k; S.trT = S.t; S.typ = S.t; } };
@@ -26876,32 +26878,32 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var S = n6.X; if (!S) return; S.hot = []; if (S.pg === 'cnres') return cnResDraw(c); if (S.pg === 'list' || S.pg === 'cn') { uiTabs(c, S); if (S.pg === 'cn') return cnDraw(c); return uiList(c, S); } uiChar(c, S);
   };
   function uiList(c, S) {
-    var x = 24, rows = Math.ceil(S.it.length / 8), ch = rows > 3 ? 66 : 82, ph = rows > 3 ? 42 : 56, st = rows > 3 ? 71 : 90; x += uiInk(c, 'НОЧЬ', x, 43, 2, '#46371d') + 18;
+    var x = 24, rows = Math.ceil(S.it.length / 8), ch = rows > 3 ? 66 : 82, ph = rows > 3 ? 42 : 56, st = rows > 3 ? 71 : 90; x += uiInk(c, _L('НОЧЬ'), x, 43, 2, '#46371d') + 18;
     N6X_TAB.forEach(function (s, i) { if (i === 6) x += 14; x += uiLink(c, S, s, x, 43, function () { S.sec = i; n6xSnd('n6XTab'); n6xList(); }, 2, UI.ink, S.sec === i) + (i < 6 ? 18 : 24); });
     S.it.forEach(function (e, i) {
-      var X = 18 + (i % 8) * 76, Y = 68 + Math.floor(i / 8) * st, hv = uiHot(S, X, Y, 72, ch, function () { n6xPick(i); }) || S.sel === i, L = n6xName(e.Q[0]), sub = ''; if (S.tab && L.length < 2 && S.it.filter(function (q) { return q.Q === e.Q; }).length > 1) sub = e.f[0].replace('МУТАНТ-', ''); if (sub) L.push(sub);
+      var X = 18 + (i % 8) * 76, Y = 68 + Math.floor(i / 8) * st, hv = uiHot(S, X, Y, 72, ch, function () { n6xPick(i); }) || S.sel === i, L = n6xName(e.Q[0]), sub = ''; if (S.tab && L.length < 2 && S.it.filter(function (q) { return q.Q === e.Q; }).length > 1) sub = e.f[0].replace(_L('МУТАНТ-'), '').trim(); if (sub) L.push(sub);
       var y = uiPhoto(c, X, Y, 72, ch, e.f.th, ph, { hv: hv, seed: i + S.sec * 3 }), ny = y + ph + 4, nh = ch - ph - 4; L.forEach(function (s, q) { uiInk(c, s, X + 36, ny + (L.length > 1 ? Math.max(1, (nh - 17) >> 1) + q * 9 : (nh - 7) >> 1), 1, q && sub ? UI.pen : UI.ink, true); });
       if (!S.tab && e.Q[3].length > 1) { c.fillStyle = 'rgba(0,0,0,0.6)'; c.fillRect(X + 53, y + ph - 7, 15, 11); uiInk(c, 'x' + e.Q[3].length, X + 60, y + ph - 5, 1, UI.bone, true); }
     });
-    if (!S.it.length) uiInk(c, 'ЗДЕСЬ СКРИМЕРОВ НЕТ', 320, 180, 2, '#46371d', true); n6xFx(c, S);
+    if (!S.it.length) uiInk(c, _L('ЗДЕСЬ СКРИМЕРОВ НЕТ'), 320, 180, 2, '#46371d', true); n6xFx(c, S);
   }
   function uiChar(c, S) {   // слева витрина, справа лист дела
     n6xFx(c, S); var Q = S.Q, f = Q[3][S.fi], n = Q[3].length, px = 336, y0, sc = bmpWidth(Q[0], 3) > 284 ? 2 : 3, i, S6 = {}, z6;
     c.fillStyle = 'rgba(0,0,0,0.6)'; c.fillRect(312, 12, 6, 348); c.drawImage(uiSheet('page', 322, 360, '#cdc2a0', ['#c9be9b', '#d1c6a5'], '#b1a47d'), 318, 0); for (i = 0; i < 360; i += 4) { z6 = Math.floor(uiRnd(i) * 4); c.fillStyle = '#cdc2a0'; c.fillRect(318 - z6, i, z6, 4); }
     c.drawImage(uiRough(Q[0], sc, UI.ink), px, 18); uiLine(c, px, 44, Math.min(284, bmpWidth(Q[0], sc) + 6));
     y0 = 58; var tl = Math.max(0, Math.floor((S.t - (S.typ || 0)) * 170)), tp = function (s) { var r = s.slice(0, tl); tl = Math.max(0, tl - s.length); return r; }; n6xWrap(Q[1], 23).forEach(function (s) { uiInk(c, tp(s), px, y0, 2); y0 += 17; });
-    if (Q[2]) { y0 += 10; uiInk(c, 'КАК ОТБИТЬСЯ:', px, y0, 1, UI.pen); y0 += 13; n6xWrap(Q[2], 23).forEach(function (s) { uiInk(c, tp(s), px, y0, 2, UI.pen); y0 += 17; }); } S.y0 = y0;
-    Q[3].forEach(function (q) { [].concat(q[1]).forEach(function (z) { S6[z] = 1; }); }); for (z6 = 0; z6 < 6; z6++) if (n6xInN(Q, z6)) S6[z6] = 1; var w = [], s = ''; for (z6 = 0; z6 < 6; z6++) if (S6[z6]) w.push(z6 + 1); if (w.length) s = (w.length > 1 ? 'НОЧИ ' : 'НОЧЬ ') + w.join(', '); if (S6[6]) s += (s ? ', ' : '') + 'ПОБЕГ'; if (s && !S6[7]) uiInk(c, 'ВСТРЕЧАЕТСЯ: ' + s, px, 298, 1, '#5d5140');
+    if (Q[2]) { y0 += 10; uiInk(c, _L('КАК ОТБИТЬСЯ:'), px, y0, 1, UI.pen); y0 += 13; n6xWrap(Q[2], 23).forEach(function (s) { uiInk(c, tp(s), px, y0, 2, UI.pen); y0 += 17; }); } S.y0 = y0;
+    Q[3].forEach(function (q) { [].concat(q[1]).forEach(function (z) { S6[z] = 1; }); }); for (z6 = 0; z6 < 6; z6++) if (n6xInN(Q, z6)) S6[z6] = 1; var w = [], s = ''; for (z6 = 0; z6 < 6; z6++) if (S6[z6]) w.push(z6 + 1); if (w.length) s = (w.length > 1 ? _L('НОЧИ ') : _L('НОЧЬ ')) + w.join(', '); if (S6[6]) s += (s ? ', ' : '') + _L('ПОБЕГ'); if (s && !S6[7]) uiInk(c, _L('ВСТРЕЧАЕТСЯ: ') + s, px, 298, 1, '#5d5140');
     var ni = S.it.map(function (e) { return e.Q; }).indexOf(Q); if (S.it.length > 1 && ni >= 0) { uiArr(c, S, 536, 288, 24, 24, -1, function () { n6xNear(-1); }); uiArr(c, S, 602, 288, 24, 24, 1, function () { n6xNear(1); }); uiInk(c, (ni + 1) + '/' + S.it.length, 581, 297, 1, UI.ink, true); }
-    uiLink(c, S, 'НАЗАД', 624 - bmpWidth('НАЗАД', 2), 331, n6xBack, 2); if (f[2]) n6xJaw(c, S, px, 320, 168, 32, function () { n6xScare(f[2]); });
-    if (n > 1) { c.fillStyle = 'rgba(6,5,4,0.78)'; c.fillRect(30, 318, 252, 34); uiArr(c, S, 32, 320, 30, 30, -1, function () { n6xSnd('n6XForm'); n6xForm(S.fi - 1); }, 0, UI.bone); uiArr(c, S, 250, 320, 30, 30, 1, function () { n6xSnd('n6XForm'); n6xForm(S.fi + 1); }, 0, UI.bone); var b = bmpWidth(f[0], 2) > 180 ? 1 : 2; uiInk(c, f[0], 156, b > 1 ? 323 : 326, b, UI.bone, true); uiInk(c, (S.fi + 1) + ' ИЗ ' + n, 156, 341, 1, UI.dim, true); }
-    if (!f.v) n6Txt(c, 'СНИМОК УТЕРЯН', 156, 170, 2, UI.dim, true);
+    uiLink(c, S, _L('НАЗАД'), 624 - bmpWidth(_L('НАЗАД'), 2), 331, n6xBack, 2); if (f[2]) n6xJaw(c, S, px, 320, 168, 32, function () { n6xScare(f[2]); });
+    if (n > 1) { c.fillStyle = 'rgba(6,5,4,0.78)'; c.fillRect(30, 318, 252, 34); uiArr(c, S, 32, 320, 30, 30, -1, function () { n6xSnd('n6XForm'); n6xForm(S.fi - 1); }, 0, UI.bone); uiArr(c, S, 250, 320, 30, 30, 1, function () { n6xSnd('n6XForm'); n6xForm(S.fi + 1); }, 0, UI.bone); var b = bmpWidth(f[0], 2) > 180 ? 1 : 2; uiInk(c, f[0], 156, b > 1 ? 323 : 326, b, UI.bone, true); uiInk(c, (S.fi + 1) + _L(' ИЗ ') + n, 156, 341, 1, UI.dim, true); }
+    if (!f.v) n6Txt(c, _L('СНИМОК УТЕРЯН'), 156, 170, 2, UI.dim, true);
   }
   cnDraw = function (c) {
     var S = n6.X, n = S.cn, Q = cnSet(n), L = cnPg(S), mx = cnRs(n).length * 20, sum = cnSum(n, Q), i, six = n === 6, Y0 = S.y0 = six ? 91 : 70, YP = S.yp = six ? 105 : 113, CH = six ? 102 : 108, t, x;
-    uiArr(c, S, 16, 39, 22, 22, -1, function () { cnGo(-1); }, 0, UI.ink); uiInk(c, 'НОЧЬ ' + n, 76, 43, 2, UI.ink, true); uiArr(c, S, 114, 39, 22, 22, 1, function () { cnGo(1); }, 0, UI.ink);
-    x = 164; uiInk(c, 'ВСЕМ:', x, 43, 2, '#46371d'); x += bmpWidth('ВСЕМ:', 2) + 16; [0, 10, 20].forEach(function (v) { x += uiLink(c, S, String(v), x, 43, function () { cnAll(v); }, 2) + 22; });
-    t = 'СУММА ' + sum + ' ИЗ ' + mx; uiInk(c, t, 622 - bmpWidth(t, 1), 41, 1); if (Q.best) { t = 'РЕКОРД ' + Q.best; uiInk(c, t, 622 - bmpWidth(t, 1), 53, 1, UI.pen); }
+    uiArr(c, S, 16, 39, 22, 22, -1, function () { cnGo(-1); }, 0, UI.ink); uiInk(c, _L('НОЧЬ ') + n, 76, 43, 2, UI.ink, true); uiArr(c, S, 114, 39, 22, 22, 1, function () { cnGo(1); }, 0, UI.ink);
+    x = 164; uiInk(c, _L('ВСЕМ:'), x, 43, 2, '#46371d'); x += bmpWidth(_L('ВСЕМ:'), 2) + 16; [0, 10, 20].forEach(function (v) { x += uiLink(c, S, String(v), x, 43, function () { cnAll(v); }, 2) + 22; });
+    t = _L('СУММА ') + sum + _L(' ИЗ ') + mx; uiInk(c, t, 622 - bmpWidth(t, 1), 41, 1); if (Q.best) { t = _L('РЕКОРД ') + Q.best; uiInk(c, t, 622 - bmpWidth(t, 1), 53, 1, UI.pen); }
     if (six) for (i = 0; i < 7; i++) (function (q) {
       var x = 19 + q * 87, on = S.hr === q, has = cnHas(Q.ai, q), hv = uiHot(S, x, 62, 56, 23, function () { cnTab(q); }), h2; cnTabNm(q).forEach(function (s, j) { uiInk(c, s, x + 3, 63 + j * 9, 1, on || hv ? UI.pen : has ? UI.ink : '#7c6840'); }); if (on) uiLine(c, x + 2, 82, 46);
       h2 = uiHot(S, x + 56, 62, 20, 23, function () { cnTabAll(q); }); c.fillStyle = h2 ? UI.pen : UI.ink; c.fillRect(x + 58, 67, 11, 11); c.fillStyle = '#d3c8a6'; c.fillRect(x + 59, 68, 9, 9); if (has) { c.fillStyle = UI.pen; for (var j = 0; j < 7; j++) { c.fillRect(x + 60 + j, 69 + j, 2, 1); c.fillRect(x + 66 - j, 69 + j, 2, 1); } }
@@ -26913,12 +26915,12 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       if (six) { for (var b = 0; b < 10; b++) { c.fillStyle = ai >= b * 2 + 1 ? (b > 7 ? UI.pen : UI.ink) : '#c4b997'; c.fillRect(X + 9 + b * 5 + (b > 4 ? 3 : 0), y + 91, 2, 7); } return; }   // палочки, как на стене
       uiArr(c, S, X + 2, Y + 90, 20, 15, -1, function () { S.sel = i; cnHr(i, -1); }); uiArr(c, S, X + 50, Y + 90, 20, 15, 1, function () { S.sel = i; cnHr(i, 1); }); uiInk(c, CN_H[Q.st[k]], X + 36, y + 94, 1, !on ? '#9a8f74' : Q.st[k] ? UI.pen : '#5d5140', true);
     });
-    var ch = CN_CH[n].filter(function (q) { return q[0] === Q.sel; })[0], y = 303, nm = ch ? ch[1] : 'СВОЙ НАБОР', dn = ch && Q.done[ch[0]], N = CN_CH[n].length;   // бланк челленджа
+    var ch = CN_CH[n].filter(function (q) { return q[0] === Q.sel; })[0], y = 303, nm = ch ? ch[1] : _L('СВОЙ НАБОР'), dn = ch && Q.done[ch[0]], N = CN_CH[n].length;   // бланк челленджа
     c.fillStyle = 'rgba(40,24,8,0.45)'; c.fillRect(21, y + 3, 446, 46); c.drawImage(uiSheet('slip', 446, 46, '#d3c8a6', ['#cabf9c', '#dbd1b1'], '#b3a67e'), 19, y); uiArr(c, S, 20, y, 30, 46, -1, function () { cnChal(-1); }); uiArr(c, S, 434, y, 30, 46, 1, function () { cnChal(1); });
-    uiInk(c, nm, 242, y + 8, 2, ch ? UI.pen : UI.ink, true); uiInk(c, ch ? ch[2] : six ? 'ПУСТОЙ ЧАС ЛИФТ ПРОЕЗЖАЕТ МИМО.' : 'НАСТРОЙ КАЖДОГО КАК ХОЧЕШЬ.', 242, y + 28, 1, '#5d5140', true); if (dn) uiInk(c, 'ПРОЙДЕН', 58, y + 8, 1, UI.pen);
+    uiInk(c, nm, 242, y + 8, 2, ch ? UI.pen : UI.ink, true); uiInk(c, ch ? ch[2] : six ? _L('ПУСТОЙ ЧАС ЛИФТ ПРОЕЗЖАЕТ МИМО.') : _L('НАСТРОЙ КАЖДОГО КАК ХОЧЕШЬ.'), 242, y + 28, 1, '#5d5140', true); if (dn) uiInk(c, _L('ПРОЙДЕН'), 58, y + 8, 1, UI.pen);
     CN_CH[n].forEach(function (q, j) { c.fillStyle = Q.done[q[0]] ? UI.pen : q[0] === Q.sel ? UI.ink : '#b3a67e'; c.fillRect(242 - N * 4 + j * 8, y + 39, 5, 3); });
     var hs = uiHot(S, 476, y, 146, 46, cnStart), col = !sum ? '#7c6840' : hs ? '#d3c8a6' : UI.pen; if (hs && sum) { c.fillStyle = UI.pen; c.fillRect(476, y, 146, 46); }   // штамп
-    c.fillStyle = col; [[476, y, 146, 3], [476, y + 43, 146, 3], [476, y, 3, 46], [619, y, 3, 46], [482, y + 6, 134, 1], [482, y + 39, 134, 1], [482, y + 6, 1, 34], [615, y + 6, 1, 34]].forEach(function (q) { c.fillRect(q[0], q[1], q[2], q[3]); }); t = uiRough('СТАРТ', 3, col); c.drawImage(t, 549 - (t.width >> 1), y + 13);
+    c.fillStyle = col; [[476, y, 146, 3], [476, y + 43, 146, 3], [476, y, 3, 46], [619, y, 3, 46], [482, y + 6, 134, 1], [482, y + 39, 134, 1], [482, y + 6, 1, 34], [615, y + 6, 1, 34]].forEach(function (q) { c.fillRect(q[0], q[1], q[2], q[3]); }); t = uiRough(_L('СТАРТ'), 3, col); c.drawImage(t, 549 - (t.width >> 1), y + 13);
   };
 
   // ---------------------------------------------------------------- ночи 4 и 5 объявляют свои обёртки позже — подключаемся после них
@@ -27017,8 +27019,8 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       var sel = MN.sel === i && !r.disabled, x = r.x + (sel ? 6 : 0), h = 25, e, t;
       if (r.sl) { uaShade(c, r.x, r.y, 356, h); uaNine(c, 'plateS', r.x, r.y, 356, h, 7); uaPic(c, sel ? 'lamp1' : 'lamp0', r.x + 9, r.y + 7); pzSlider(c, r.sl); return; }
       e = uaPlate(c, r.disabled ? 'D' : r.id === 'new' ? 'R' : 'S', r.label, x, r.y, UA_MW, h, { hv: sel, pr: sel && MN.press === i, lamp: 1, dim: r.disabled });
-      t = r.disabled ? 'ПУСТО' : r.id === 'cont' ? poStage() : ''; if (t) uiInk(c, t, x + UA_MW - 12 - bmpWidth(t, 1), r.y + 9, 1, r.disabled ? '#4e5254' : sel ? '#17191a' : '#a59c86');
-      t = MN.conf && MN.conf.id === r.id && MN.conf.t > MN.t ? 'ВЫ УВЕРЕНЫ?' : r.id === 'hard' && MN.hardT > MN.t ? 'СКОРО...' : '';
+      t = r.disabled ? _L('ПУСТО') : r.id === 'cont' ? poStage() : ''; if (t) uiInk(c, t, x + UA_MW - 12 - bmpWidth(t, 1), r.y + 9, 1, r.disabled ? '#4e5254' : sel ? '#17191a' : '#a59c86');
+      t = MN.conf && MN.conf.id === r.id && MN.conf.t > MN.t ? _L('ВЫ УВЕРЕНЫ?') : r.id === 'hard' && MN.hardT > MN.t ? _L('СКОРО...') : '';
       if (t) { var w = bmpWidth(t, 2) + 26; uaNine(c, 'paper', x + UA_MW + 6, r.y - 1, w, 27, 6); uaPic(c, 'pin', x + UA_MW + 6 + (w >> 1) - 4, r.y - 4); uiInk(c, t, x + UA_MW + 6 + w / 2, r.y + 7, 2, UI.pen, true); }
     }); return true;
   }
@@ -27047,7 +27049,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     uaPic(c, 'pause', 44, 24); t = poWhere().replace(' · ', ', '); w = bmpWidth(t, 1) + 18; uaNine(c, 'paper', 316 - w, 68, w, 20, 6); uaPic(c, 'tape', 316 - (w >> 1) - 24, 61); uiInk(c, t, 316 - w / 2, 75, 1, UI.ink, true);
     pz.btns.forEach(function (b) { uaPlate(c, b.act === 'menu' ? 'R' : 'S', b.label, b.x, b.y, b.w, 27, { hv: pz.hover === b.act || (b.act === 'vol' && pz.volOpen && !pz.hover), lamp: 1 }); });
     if (pz.volOpen && pz.sls.length) { var a = pz.sls[0], z = pz.sls[pz.sls.length - 1]; uaNine(c, 'plateD', 44, a.y - 9, 268, z.y - a.y + 27, 7); pz.sls.forEach(function (s) { pzSlider(c, s); }); }
-    if (!pz.volOpen) uaCut(c, 'X — ПРОДОЛЖИТЬ', 46, 326, 1, '#a59c86');
+    if (!pz.volOpen) uaCut(c, _L('X — ПРОДОЛЖИТЬ'), 46, 326, 1, '#a59c86');
   };
 
   // ---------------------------------------------------------------- кнопки
@@ -27065,8 +27067,8 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (now < end.gUntil) for (i = 0; i < 4; i++) { var sy = oy + Math.random() * 90, sh = 5 + Math.random() * 14, dx = (Math.random() < 0.5 ? -1 : 1) * (6 + Math.random() * 26); cx.drawImage(end.cv, 0, sy, W, sh, dx, sy, W, sh); }
     if (t > 1.5) {
       if (!end.st) { end.st = 1; sfx.endStamp(); }
-      var L = end.esc ? [end.esc[0], end.esc[1]] : ['ДОЖИЛ ДО ' + hourLabel(end.hour)], sc = bmpWidth(end.who, 4) < 380 ? 4 : bmpWidth(end.who, 3) < 400 ? 3 : 2, pw = Math.min(W - 40, 440), rl = end.reason ? endWrap(end.reason, 2, pw - 44) : [], h = 62 + rl.length * 18 + L.length * 17 + 8, x = m - (pw >> 1), y = Math.min(134, 296 - h) - Math.round(Math.max(0, 1 - (t - 1.5) / 0.1) * 16), q = y + 14;
-      uaShade(cx, x, y, pw, h); uaNine(cx, 'paper', x, y, pw, h, 8); uaPic(cx, 'tape', x + 18, y - 6); uaPic(cx, 'tape', x + pw - 66, y - 6); uiInk(cx, 'ТЕБЯ ПОЙМАЛ:', m, q, 1, '#5d5140', true); q += 13;
+      var L = end.esc ? [end.esc[0], end.esc[1]] : [_L('ДОЖИЛ ДО ') + hourLabel(end.hour)], sc = bmpWidth(end.who, 4) < 380 ? 4 : bmpWidth(end.who, 3) < 400 ? 3 : 2, pw = Math.min(W - 40, 440), rl = end.reason ? endWrap(end.reason, 2, pw - 44) : [], h = 62 + rl.length * 18 + L.length * 17 + 8, x = m - (pw >> 1), y = Math.min(134, 296 - h) - Math.round(Math.max(0, 1 - (t - 1.5) / 0.1) * 16), q = y + 14;
+      uaShade(cx, x, y, pw, h); uaNine(cx, 'paper', x, y, pw, h, 8); uaPic(cx, 'tape', x + 18, y - 6); uaPic(cx, 'tape', x + pw - 66, y - 6); uiInk(cx, _L('ТЕБЯ ПОЙМАЛ:'), m, q, 1, '#5d5140', true); q += 13;
       if (t > 1.8 && end.who) { var n = Math.min(end.who.length, Math.floor((t - 1.8) * 16)); if (n > (end.tn || 0)) { end.tn = n; sfx.endType(); } var nw = bmpWidth(end.who, sc), nx = m - (nw >> 1); cx.save(); cx.beginPath(); cx.rect(nx, q, bmpWidth(end.who.substr(0, n), sc) + 1, 30); cx.clip(); cx.drawImage(uaRough0(end.who, sc, UI.pen), nx, q + ((28 - 7 * sc) >> 1)); cx.restore(); if (n >= end.who.length) uiLine(cx, nx - 4, q + 31, nw + 8); } q += 40;
       if (t > 2.6) rl.forEach(function (l, k) { uiInk(cx, l, m, q + k * 18, 2, UI.ink, true); }); q += rl.length * 18;
       if (t > 2.9) L.forEach(function (l, k) { if (l && t > 2.9 + k * 0.2) uiInk(cx, l, m, q + k * 17, bmpWidth(l, 2) > pw - 30 ? 1 : 2, k ? '#5d5140' : '#7c4a10', true); });
@@ -27094,7 +27096,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
   var uaPl0 = plDraw;
   plDraw = function (now) {
     if (!UA.im.plate || !UA.im.haz) return uaPl0(now);
-    var c = PL.ctx, W = 640, H = 360, s = uiPlTitle(), sc = bmpWidth(s, 5) < 480 ? 5 : bmpWidth(s, 4) < 540 ? 4 : 3, t = uiRough(s, sc, UI.bone), j = Math.random() < 0.03 ? 2 : 0, w = 'ЗАГРУЗКА' + '...'.slice(0, Math.floor(now * 0.0028) % 4), pw = Math.max(300, t.width + 76), x = (W - pw) >> 1, i, n = 24, on = Math.floor(PL.shown * n + 0.02), tx = 170;
+    var c = PL.ctx, W = 640, H = 360, s = uiPlTitle(), sc = bmpWidth(s, 5) < 480 ? 5 : bmpWidth(s, 4) < 540 ? 4 : 3, t = uiRough(s, sc, UI.bone), j = Math.random() < 0.03 ? 2 : 0, w = _L('ЗАГРУЗКА') + '...'.slice(0, Math.floor(now * 0.0028) % 4), pw = Math.max(300, t.width + 76), x = (W - pw) >> 1, i, n = 24, on = Math.floor(PL.shown * n + 0.02), tx = 170;
     c.fillStyle = '#070606'; c.fillRect(0, 0, W, H); plNoise(c, now, 0.05); uaShade(c, x, 118, pw, 92); uaNine(c, 'plate', x, 118, pw, 92, 14); uaTile(c, 'haz', x + 18, 126, pw - 36, 8); uaTile(c, 'haz', x + 18, 194, pw - 36, 8);
     c.drawImage(t, ((W - t.width) >> 1) + 1 + j, 165 - (t.height >> 1));
     uaNine(c, 'plateD', tx - 10, 262, 320, 28, 7); c.fillStyle = '#050505'; c.fillRect(tx - 3, 268, 306, 16);
@@ -27218,9 +27220,9 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     var c = document.createElement('canvas'), x = c.getContext('2d'), sd = 91, i, j; c.width = 192; c.height = 256; function r() { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; }
     x.fillStyle = '#d6cfbc'; x.fillRect(0, 0, 192, 256); for (i = 0; i < 2600; i++) { x.fillStyle = r() < 0.5 ? 'rgba(120,100,70,0.10)' : 'rgba(255,250,235,0.16)'; x.fillRect(r() * 192, r() * 256, 1 + r() * 3, 1 + r() * 2); }
     [[84, 0.16], [170, 0.13]].forEach(function (q) { x.fillStyle = 'rgba(70,55,35,' + q[1] + ')'; x.fillRect(0, q[0], 192, 2); x.fillStyle = 'rgba(255,252,240,0.35)'; x.fillRect(0, q[0] + 2, 192, 1); });
-    x.fillStyle = '#2c2824'; x.font = 'bold 19px Georgia, serif'; x.fillText('КВИТАНЦИЯ', 14, 28); x.font = '10px Georgia, serif'; x.fillText('ЖКХ · свет · вода · тепло', 14, 44); x.fillRect(14, 50, 164, 2);
+    x.fillStyle = '#2c2824'; x.font = 'bold 19px Georgia, serif'; x.fillText(_L('КВИТАНЦИЯ'), 14, 28); x.font = '10px Georgia, serif'; x.fillText(_L('ЖКХ · свет · вода · тепло'), 14, 44); x.fillRect(14, 50, 164, 2);
     for (i = 0; i < 8; i++) { var y = 66 + i * 15; x.fillStyle = 'rgba(40,36,32,0.75)'; for (j = 14; j < 60 + r() * 50; j += 7) x.fillRect(j, y - 6, 2 + r() * 4, 5); x.font = '10px monospace'; x.fillText(String(200 + r() * 7000 | 0), 142, y); x.fillStyle = 'rgba(40,36,32,0.25)'; x.fillRect(14, y + 3, 164, 1); }
-    x.fillStyle = '#2c2824'; x.font = 'bold 13px Georgia, serif'; x.fillText('ИТОГО: 47 300', 14, 204); x.save(); x.translate(112, 222); x.rotate(-0.16); x.strokeStyle = 'rgba(168,28,28,0.85)'; x.lineWidth = 4; x.strokeRect(-46, -20, 98, 36); x.fillStyle = 'rgba(168,28,28,0.85)'; x.font = 'bold 27px Georgia, serif'; x.fillText('ДОЛГ', -36, 8); x.restore();
+    x.fillStyle = '#2c2824'; x.font = 'bold 13px Georgia, serif'; x.fillText(_L('ИТОГО: 47 300'), 14, 204); x.save(); x.translate(112, 222); x.rotate(-0.16); x.strokeStyle = 'rgba(168,28,28,0.85)'; x.lineWidth = 4; x.strokeRect(-46, -20, 98, 36); x.fillStyle = 'rgba(168,28,28,0.85)'; x.font = 'bold 27px Georgia, serif'; x.fillText(_L('ДОЛГ'), -36, 8); x.restore();
     var t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
   }
   function mdKind(m, o, set) {
@@ -27539,14 +27541,14 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
       if (rp > 0 && rp < 1) { kick = 0.7; bg = 0x3a0068; } if (lg > 0 && lg < 1) { kick = 1.2; bg = 0x4a0080; } if (l2 > 0 && l2 < 1) { kick = 1.2; bg = 0x4a0080; } else if (lg >= 1) bg = Math.floor(t * 18) % 4 ? 0x0a0014 : 0x2a0050; B.kick = kick; scareScene.background.setHex(bg);
     } }; return B;
   }
-  function n6xShv() { var m = shvModel(1.9), t = 0; if (!m) return null; return { o: m, big: { h: 1.72, w: 2.3 }, u: function (dt) { t += dt; shvAct(m, dt, 'idle', { say: function (k) { if (n6.X && n6.X.pg === 'char' && !n6.X.sc0 && n6.X.Q && n6.X.Q[0] === 'ТЕНЕВОЙ ВОУК' && t > 3) n6Snd([k], 0.35); } }); } }; }
+  function n6xShv() { var m = shvModel(1.9), t = 0; if (!m) return null; return { o: m, big: { h: 1.72, w: 2.3 }, u: function (dt) { t += dt; shvAct(m, dt, 'idle', { say: function (k) { if (n6.X && n6.X.pg === 'char' && !n6.X.sc0 && n6.X.Q && n6.X.Q[0] === _L('ТЕНЕВОЙ ВОУК') && t > 3) n6Snd([k], 0.35); } }); } }; }
   (function () {
     var s0 = n6ShadowSwap; n6ShadowSwap = function () { if (n2.on && n2.n5) { shvOn(n5.gV); return; } return s0.apply(this, arguments); };
     var o0 = n6ShadowOff; n6ShadowOff = function () { shvOff(); return o0.apply(this, arguments); };
     var t0 = n6ShadowTick; n6ShadowTick = function (dt) { shvTick(dt); return t0.apply(this, arguments); };
     var h0 = n3HeadPos; n3HeadPos = function (m, v) { var q = m && m.userData.shvM; return q ? shvHead(q, v) : h0.apply(this, arguments); };
     var b0 = n6ScareBuild; n6ScareBuild = function (k) { return k === 'shv' ? shvScare() : b0.apply(this, arguments); };
-    var q0 = startScare; startScare = function (kind) { if (kind === 'n5gold' && SHV.on && n6.on) { var r = n6StartScare('shv'); setTimeout(function () { if (state.scare) state.scare.who = 'ТЕНЕВОЙ ВОУК'; }, 0); return r; } return q0.apply(this, arguments); };
+    var q0 = startScare; startScare = function (kind) { if (kind === 'n5gold' && SHV.on && n6.on) { var r = n6StartScare('shv'); setTimeout(function () { if (state.scare) state.scare.who = _L('ТЕНЕВОЙ ВОУК'); }, 0); return r; } return q0.apply(this, arguments); };
     var MAP = { n5GoldDoor: 'n6ShvIn', n5GoldSit: 'n6ShvSit', n5GoldStep: null }, d0 = n5Snd; n5Snd = function (keys, fb, v) { var k = [].concat(keys)[0]; if (SHV.on && k in MAP) { if (!MAP[k]) return; return d0.call(this, [MAP[k]].concat(keys), fb, v); } return d0.apply(this, arguments); };   /* шаги — свои, по ступням */
   })();
   __dv.shvDbg = function () { return SHV; };
@@ -27590,7 +27592,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
 
   // ---------------------------------------------------------------- виньетка усталости: была только там, где HUD рисует updateHud (ночь 1, пролог)
   var tdBar = 0, tdRun = 0, tdBar0 = hudBar, tdFx0 = updateTiredFx;
-  hudBar = function (x, y, label) { if (label === 'СТАМИНА') tdBar = performance.now(); return tdBar0.apply(this, arguments); };
+  hudBar = function (x, y, label) { if (label === _L('СТАМИНА')) tdBar = performance.now(); return tdBar0.apply(this, arguments); };
   updateTiredFx = function () { tdRun = performance.now(); return tdFx0.apply(this, arguments); };
   var tdTick0 = tick; tick = function () {
     var t0 = performance.now(), r = tdTick0.apply(this, arguments); if (tdRun >= t0 || state.paused) return r;   /* updateHud уже посчитал */
@@ -27609,7 +27611,7 @@ var BMP_FONT = {"З": ["01110", "10001", "00001", "00110", "00001", "10001", "01
     if (!C) return [r(1.2, 1.9), r(3.3, 4.2)]; var n = ai < 6 ? 1 : ai < 14 ? 2 : 3, a = st + 0.25, w = (5.6 - a) / n, L = []; for (var i = 0; i < n; i++) L.push(r(a + w * (i + 0.15), a + w * (i + 0.7))); return L;
   }
   function visStart() {
-    var sh = n6.on && SHV.on && SHV.on.r === n5.gV, B = n5.black = { st: sh ? 'dip' : 'wait', t: sh ? 0 : 1, n: 1, vis: sh ? 'sh' : 'gold', k0: 0 }; n5.upU = 0; n5.gV.visible = false; n5.gV.position.y = 0; n5.goldWhy = 'он стоял рядом — нельзя было светить и открывать планшет'; VIS.i++; VIS.late = 0;
+    var sh = n6.on && SHV.on && SHV.on.r === n5.gV, B = n5.black = { st: sh ? 'dip' : 'wait', t: sh ? 0 : 1, n: 1, vis: sh ? 'sh' : 'gold', k0: 0 }; n5.upU = 0; n5.gV.visible = false; n5.gV.position.y = 0; n5.goldWhy = _L('он стоял рядом — нельзя было светить и открывать планшет'); VIS.i++; VIS.late = 0;
     n5Snd(sh ? ['n6ShvOmen', 'n6ShvGlitch', 'n6ShadowWhisper'] : ['n6GvkOmen', 'n5iFlicker', 'n5fFlick', 'n5GoldStep'], function () { noise(0.4, 0.03, 900); }, 0.7); return B;
   }
   function visEnd() { n5.black = null; n5.goldWhy = null; n5.gV.visible = false; n5.gV.position.y = 0; n5.goldL.intensity = 0; n5.doorL.intensity = 0; n5.door.rotation.y = 0; n5.upU = 0; }
@@ -27897,14 +27899,14 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   //   Ввод, планшет, пауза и конец — машина ночей 2–6 (n2.on + n2.n7). Враги — n7e, камеры — n7d, смерть и победа — n7f.
   // ===================================================================================================
   var N7_SIDE = ['w', 'n', 'e', 's'];
-  var N7_P = { w: { x: -5, z: 0, dx: -1, dz: 0, bx: -4.93, bz: -1.5, pan: -0.85, L: [-7.6, 2.6, 0], c: 0xdce6ff, n: 'ЗАПАД', cam: 11 }, n: { x: 0, z: -4, dx: 0, dz: -1, bx: 1.5, bz: -3.93, pan: 0, L: [0, 2.6, -6.6], c: 0x70dcff, n: 'СЕВЕР', cam: 13 },
-    e: { x: 5, z: 0, dx: 1, dz: 0, bx: 4.93, bz: 1.5, pan: 0.85, L: [7.6, 2.6, 0], c: 0xdce6ff, n: 'ВОСТОК', cam: 12 }, s: { x: 0, z: 4, dx: 0, dz: 1, bx: -1.5, bz: 3.93, pan: 0, L: [0, 2.6, 6.6], c: 0xff8060, n: 'ЮГ', cam: 10 } };
+  var N7_P = { w: { x: -5, z: 0, dx: -1, dz: 0, bx: -4.93, bz: -1.5, pan: -0.85, L: [-7.6, 2.6, 0], c: 0xdce6ff, n: _L('ЗАПАД'), cam: 11 }, n: { x: 0, z: -4, dx: 0, dz: -1, bx: 1.5, bz: -3.93, pan: 0, L: [0, 2.6, -6.6], c: 0x70dcff, n: _L('СЕВЕР'), cam: 13 },
+    e: { x: 5, z: 0, dx: 1, dz: 0, bx: 4.93, bz: 1.5, pan: 0.85, L: [7.6, 2.6, 0], c: 0xdce6ff, n: _L('ВОСТОК'), cam: 12 }, s: { x: 0, z: 4, dx: 0, dz: 1, bx: -1.5, bz: 3.93, pan: 0, L: [0, 2.6, 6.6], c: 0xff8060, n: _L('ЮГ'), cam: 10 } };
   var N7_PHONE = [4.35, 0.742, -2.41];   // телефон на правом крыле стола: его видно и от мониторов, и с середины комнаты
   var N7_PUMP = [4.3, 2.0], N7_CHG = [2.4, 3.05], N7_MON = [3.0, 1.03, -3.52], N7_DRAIN = 1.5, N7_CHARGE = 9, N7_STK = 0.72;   // N7_STK — Назар выносливее Глеба: бег тратит меньше
   var n7 = { root: null, D: {}, god: false };
   // запись, которую он сам себе поставил через аппарат: первая фраза — та самая, с которой начнётся первая часть. Озвучки пока нет — субтитры
   // звонок призрака Глеба: текст и подсказки для записи — tools/night7/CALL_NIGHT7.md
-  var N7_CALL = [[0.40, 1.30, 'Э-э... привет.'], [1.33, 2.41, 'Ты на смене.'], [3.13, 5.29, 'Это Глеб. Сорок седьмой.'], [5.71, 7.78, 'Тот, кто сидел тут после тебя.'], [8.20, 11.68, 'Не бойся. Я призрак, но я по делу.'], [11.95, 13.69, 'Ты скачал мой голос.'], [13.81, 16.39, 'А я, оказывается, шёл в комплекте.'], [16.60, 18.34, 'Ты звонил мне один раз.'], [18.37, 20.08, 'Теперь моя очередь.'], [20.11, 23.26, 'Я в лифте. Еду мимо своих смен.'], [23.35, 26.38, 'Меня тут все помнят. К сожалению.'], [26.77, 30.22, 'Мне надо доехать до стола. Ради Насти.'], [30.55, 32.86, 'А лифт висит на твоём щите.'], [33.16, 35.68, 'Упадёт щит — упаду я.'], [36.43, 40.15, 'Я сегодня уже умирал. Мне не понравилось.'], [40.60, 43.87, 'Короче. Энергия общая на всё.'], [44.05, 45.91, 'Лишнюю дверь не держи.'], [45.94, 50.17, 'К тебе идёт слоп. Всё, что он нагенерил и выкинул.'], [50.20, 54.01, 'Выкидывал он в корзину. Так что я их видел.'], [54.52, 59.14, 'Слопный брат стучит. Закрой и жди, пока уйдёт.'], [60.04, 63.52, 'Инцельский сидит на пятой камере. Поглядывай на него.'], [63.67, 65.89, 'Побежал — сразу дверь слева.'], [66.01, 68.86, 'И качай бачок. Не спрашивай.'], [69.07, 72.04, 'Опустеет — придёт тот, кто в нём живёт.'], [72.07, 78.43, 'С часу — Танцор. Встал в позу — свети. Он за этим и пришёл.'], [78.58, 81.73, 'И дверь перед ним не закрывай, обидится.'], [82.06, 85.24, 'Варвар ничего не видит, зато слышит.'], [85.45, 88.39, 'Стой и не свети, пока не уйдёт.'], [89.11, 92.47, 'Фолди пролезет под любой дверью. Он бумажный.'], [92.53, 94.81, 'Лови его на камере вспышкой.'], [94.99, 98.26, 'В два полезет спам. Закрывай все окна.'], [98.35, 102.34, 'Придёт разработчик. Дверь закрой и не свети.'], [102.58, 106.84, 'Увидит свет — решит, что это баг, и зайдёт чинить.'], [106.96, 111.40, 'Мало энергии — явится Хлебодел. Золотой.'], [111.43, 115.90, 'Не свети и отвернись. Постоит и уйдёт.'], [115.96, 119.89, 'С трёх — Назаднельзич. Держи его в луче.'], [120.13, 122.26, 'Убрал свет — он шагнул.'], [122.47, 125.05, 'На шестую камеру долго не смотри.'], [125.11, 128.95, 'Там Главный. Он не любит, когда на него смотрят.'], [129.28, 131.32, 'А в четыре придёт Воук.'], [131.35, 133.54, 'Не настоящий. Копия.'], [133.60, 136.57, 'Но в морду свети как настоящему.'], [136.69, 140.50, 'Мои записи целы. Листы я спрятал в играх.'], [140.68, 144.91, 'Он туда не полезет. Он там всё время проигрывает.'], [145.78, 149.05, 'И ещё. Я на тебя не злюсь.'], [149.26, 151.72, 'Ты звонил мне каждую ночь.'], [151.78, 153.55, 'Больше никто не звонил.'], [154.00, 158.62, 'Имя твоё я помню. Ты сам сказал, в первую ночь.'], [159.07, 162.07, 'Вслух не буду. Тут слушают.'], [162.43, 164.47, 'О. Стучат.'], [164.50, 168.25, '(ОТКРОЙ, БРАТ. ЭТО Я, БРАТ)'], [169.09, 170.68, 'У меня тут нет двери.'], [170.95, 172.84, 'Назар, это у тебя.'], [173.29, 174.73, 'У тебя их четыре.']], N7_CALL_DUR = 174.8, N7_CALL_KN = 162.05;   // KN — стук в конце
+  var N7_CALL = [[0.40, 1.30, _L('Э-э... привет.')], [1.33, 2.41, _L('Ты на смене.')], [3.13, 5.29, _L('Это Глеб. Сорок седьмой.')], [5.71, 7.78, _L('Тот, кто сидел тут после тебя.')], [8.20, 11.68, _L('Не бойся. Я призрак, но я по делу.')], [11.95, 13.69, _L('Ты скачал мой голос.')], [13.81, 16.39, _L('А я, оказывается, шёл в комплекте.')], [16.60, 18.34, _L('Ты звонил мне один раз.')], [18.37, 20.08, _L('Теперь моя очередь.')], [20.11, 23.26, _L('Я в лифте. Еду мимо своих смен.')], [23.35, 26.38, _L('Меня тут все помнят. К сожалению.')], [26.77, 30.22, _L('Мне надо доехать до стола. Ради Насти.')], [30.55, 32.86, _L('А лифт висит на твоём щите.')], [33.16, 35.68, _L('Упадёт щит — упаду я.')], [36.43, 40.15, _L('Я сегодня уже умирал. Мне не понравилось.')], [40.60, 43.87, _L('Короче. Энергия общая на всё.')], [44.05, 45.91, _L('Лишнюю дверь не держи.')], [45.94, 50.17, _L('К тебе идёт слоп. Всё, что он нагенерил и выкинул.')], [50.20, 54.01, _L('Выкидывал он в корзину. Так что я их видел.')], [54.52, 59.14, _L('Слопный брат стучит. Закрой и жди, пока уйдёт.')], [60.04, 63.52, _L('Инцельский сидит на пятой камере. Поглядывай на него.')], [63.67, 65.89, _L('Побежал — сразу дверь слева.')], [66.01, 68.86, _L('И качай бачок. Не спрашивай.')], [69.07, 72.04, _L('Опустеет — придёт тот, кто в нём живёт.')], [72.07, 78.43, _L('С часу — Танцор. Встал в позу — свети. Он за этим и пришёл.')], [78.58, 81.73, _L('И дверь перед ним не закрывай, обидится.')], [82.06, 85.24, _L('Варвар ничего не видит, зато слышит.')], [85.45, 88.39, _L('Стой и не свети, пока не уйдёт.')], [89.11, 92.47, _L('Фолди пролезет под любой дверью. Он бумажный.')], [92.53, 94.81, _L('Лови его на камере вспышкой.')], [94.99, 98.26, _L('В два полезет спам. Закрывай все окна.')], [98.35, 102.34, _L('Придёт разработчик. Дверь закрой и не свети.')], [102.58, 106.84, _L('Увидит свет — решит, что это баг, и зайдёт чинить.')], [106.96, 111.40, _L('Мало энергии — явится Хлебодел. Золотой.')], [111.43, 115.90, _L('Не свети и отвернись. Постоит и уйдёт.')], [115.96, 119.89, _L('С трёх — Назаднельзич. Держи его в луче.')], [120.13, 122.26, _L('Убрал свет — он шагнул.')], [122.47, 125.05, _L('На шестую камеру долго не смотри.')], [125.11, 128.95, _L('Там Главный. Он не любит, когда на него смотрят.')], [129.28, 131.32, _L('А в четыре придёт Воук.')], [131.35, 133.54, _L('Не настоящий. Копия.')], [133.60, 136.57, _L('Но в морду свети как настоящему.')], [136.69, 140.50, _L('Мои записи целы. Листы я спрятал в играх.')], [140.68, 144.91, _L('Он туда не полезет. Он там всё время проигрывает.')], [145.78, 149.05, _L('И ещё. Я на тебя не злюсь.')], [149.26, 151.72, _L('Ты звонил мне каждую ночь.')], [151.78, 153.55, _L('Больше никто не звонил.')], [154.00, 158.62, _L('Имя твоё я помню. Ты сам сказал, в первую ночь.')], [159.07, 162.07, _L('Вслух не буду. Тут слушают.')], [162.43, 164.47, _L('О. Стучат.')], [164.50, 168.25, _L('(ОТКРОЙ, БРАТ. ЭТО Я, БРАТ)')], [169.09, 170.68, _L('У меня тут нет двери.')], [170.95, 172.84, _L('Назар, это у тебя.')], [173.29, 174.73, _L('У тебя их четыре.')]], N7_CALL_DUR = 174.8, N7_CALL_KN = 162.05;   // KN — стук в конце
   function n7Snd(k, v, pan) { return n6Snd(k, v, pan); }
   function n7Slab(m, w, h, d, a, b) {   // коробка на шейдере локаций: свой «запечённый» свет a (обычный) и b (аварийный)
     var g = new THREE.BoxGeometry(w, h, d, 6, 8, 1), n = g.attributes.position.count, A = new Uint8Array(n * 3), C = new Uint8Array(n * 3), P = g.attributes.position, U = g.attributes.uv, i, j; for (i = 0; i < n; i++) { var y = 0.55 + 0.45 * (P.getY(i) / h + 0.5); for (j = 0; j < 3; j++) { A[i * 3 + j] = a[j] * y; C[i * 3 + j] = b[j] * y; } U.setXY(i, U.getX(i) * w / 1.1, U.getY(i) * h / 1.1); }
@@ -27925,10 +27927,10 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   }
   var N7_KEYS = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'r9', 'r10', 'c11', 'c12', 'c13', 'c14', 'c15'];
   function n7Load(retry) {   // загрузка с полосой: локации распаковываются, модели и шейдеры греются здесь же
-    if (PL.on) return; n7.pre = { n: 0, all: 16 }; var P = n7.pre; n6.ldTitle = 'НОЧЬ 7 · 12 AM'; el.boot.classList.add('hidden');
+    if (PL.on) return; n7.pre = { n: 0, all: 16 }; var P = n7.pre; n6.ldTitle = _L('НОЧЬ 7 · 12 AM'); el.boot.classList.add('hidden');
     var take = function (k) { n7Cell(k).then(function (G) { n7.cellG = n7.cellG || {}; n7.cellG[k] = G; P.n++; }).catch(function (e) { console.error(e); P.err = 1; P.n++; }); };
-    plRun('n6', [{ label: 'ЗВУКИ', w: 0.25, wait: function () { return sndPending <= 0; }, prog: function () { return sndTotal ? 1 - sndPending / sndTotal : 1; } }, { label: 'ПОДВАЛ', w: 0.45, fn: function () { if (!renderer) initThree(); ['office'].concat(N7_KEYS).forEach(take); }, wait: function () { return P.n >= P.all; }, prog: function () { return P.n / P.all; } },
-      { label: 'ЖИЛЬЦЫ', w: 0.3, fn: function () { n7Build(n7.cellG.office); } }], function () { el.boot.classList.add('hidden'); n7Start(retry); });
+    plRun('n6', [{ label: _L('ЗВУКИ'), w: 0.25, wait: function () { return sndPending <= 0; }, prog: function () { return sndTotal ? 1 - sndPending / sndTotal : 1; } }, { label: _L('ПОДВАЛ'), w: 0.45, fn: function () { if (!renderer) initThree(); ['office'].concat(N7_KEYS).forEach(take); }, wait: function () { return P.n >= P.all; }, prog: function () { return P.n / P.all; } },
+      { label: _L('ЖИЛЬЦЫ'), w: 0.3, fn: function () { n7Build(n7.cellG.office); } }], function () { el.boot.classList.add('hidden'); n7Start(retry); });
   }
   function n7Start(retry, seg) {   // seg — отрезок до ночи (n7g): свой корень и свои враги
     n7PEnd(); if (seg) n7.root = n7.rootP; else { n7.root = n7.rootN; n7.Q = n7.QN; }
@@ -28081,20 +28083,20 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     if (n7.p && !n2.dead) { n7PDraw(); return; }
     var c = n2.ctx; if (!c) return; var W = 640, H = 360, i; c.clearRect(0, 0, W, H); if (n2.dead) { if (n2.dead.sc) return; if (n2.dead.who === 'fire') { n7eBurnDraw(c, 0.4 + 0.7 * n2.dead.t, n2.dead.t + 3); return; } if (Math.random() < 0.45) { c.fillStyle = 'rgba(255,255,255,0.14)'; c.fillRect(0, 0, W, H); } for (i = 0; i < 40; i++) { c.fillStyle = 'rgba(0,0,0,' + (Math.random() * 0.45).toFixed(2) + ')'; c.fillRect(0, Math.random() * H, W, 2 + Math.random() * 6); } return; }
     if (!n2.mon && !n2.won) { var ct = n7Clock(), BW = 150, x1 = W - 316, x2 = W - 160, lo = n7.P < 25, tl = n7.tank < 30, bk = Math.floor(n7.t * 4) % 2; hudBox(6, 6, bmpWidth(ct, 3) + 18, 36, c); c.drawImage(bmpText(ct, 3, '#f0f0ff'), 15, 14);
-      hudBar(x1, 6, 'ЭНЕРГИЯ', n7.P / 100, Math.round(n7.P) + '%', n7.black ? '#401010' : lo ? (bk ? '#c03040' : '#601020') : '#8a90c0', lo ? '#ff7080' : '#d0d8ff', c, BW);
-      hudBar(x2, 6, n7.docked ? 'ЗАРЯДКА' : 'ФОНАРИК', state.batt / 100, Math.round(state.batt) + '%', n7.docked ? '#38c060' : n7.flDead ? '#603030' : '#4080d0', n7.docked ? '#90f0a8' : n7.flDead ? '#a06060' : '#80b8ff', c, BW);
-      hudBar(x1, 52, 'БАЧОК', n7.tank / 100, Math.round(n7.tank) + '%', tl ? (bk ? '#c03040' : '#601020') : '#38a0a0', tl ? '#ff7080' : '#90e8e0', c, BW);
-      hudBar(x2, 52, 'СТАМИНА', state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c, BW); }
+      hudBar(x1, 6, _L('ЭНЕРГИЯ'), n7.P / 100, Math.round(n7.P) + '%', n7.black ? '#401010' : lo ? (bk ? '#c03040' : '#601020') : '#8a90c0', lo ? '#ff7080' : '#d0d8ff', c, BW);
+      hudBar(x2, 6, n7.docked ? _L('ЗАРЯДКА') : _L('ФОНАРИК'), state.batt / 100, Math.round(state.batt) + '%', n7.docked ? '#38c060' : n7.flDead ? '#603030' : '#4080d0', n7.docked ? '#90f0a8' : n7.flDead ? '#a06060' : '#80b8ff', c, BW);
+      hudBar(x1, 52, _L('БАЧОК'), n7.tank / 100, Math.round(n7.tank) + '%', tl ? (bk ? '#c03040' : '#601020') : '#38a0a0', tl ? '#ff7080' : '#90e8e0', c, BW);
+      hudBar(x2, 52, _L('СТАМИНА'), state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c, BW); }
     if (n2.fade > 0) { c.fillStyle = 'rgba(0,0,0,' + n2.fade + ')'; c.fillRect(0, 0, W, H); }
   }
   // ---------------------------------------------------------------- ночь 7: планшет — 15 камер, план по карте автора, вспышка, спам Лорда
   var N7_CK = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'r9', 'r10', 'c11', 'c12', 'c13', 'c14', 'c15'];
-  var N7_CN = ['ПРИЁМКА', 'СЕРВЕРНЫЙ ЗАЛ', 'КРОССОВАЯ', 'ПУЛЬТОВАЯ', 'КЛЕТКА', 'ЯДРО', 'ОХЛАЖДЕНИЕ', 'ГЕНЕРАТОРНАЯ', 'САНУЗЕЛ', 'АРХИВ ДУШ', 'КОРИДОР ЮГ', 'КОРИДОР ЗАПАД', 'КОРИДОР ВОСТОК', 'КОРИДОР СЕВЕР', 'ТЕХПРОХОД'];
+  var N7_CN = [_L('ПРИЁМКА'), _L('СЕРВЕРНЫЙ ЗАЛ'), _L('КРОССОВАЯ'), _L('ПУЛЬТОВАЯ'), _L('КЛЕТКА'), _L('ЯДРО'), _L('ОХЛАЖДЕНИЕ'), _L('ГЕНЕРАТОРНАЯ'), _L('САНУЗЕЛ'), _L('АРХИВ ДУШ'), _L('КОРИДОР ЮГ'), _L('КОРИДОР ЗАПАД'), _L('КОРИДОР ВОСТОК'), _L('КОРИДОР СЕВЕР'), _L('ТЕХПРОХОД')];
   // план: комнаты одного размера, коридоры — единая лента без швов, каждый проход стоит там, где он есть на самом деле (N7_DOOR)
   var N7_MR = [[212, 28, 42, 34], [162, 28, 44, 34], [112, 28, 44, 34], [62, 28, 44, 34], [6, 66, 44, 34], [6, 112, 44, 34], [6, 164, 44, 34], [6, 212, 44, 34], [122, 262, 56, 34], [190, 262, 64, 34]];   // комнаты 1–10
   var N7_MB = { 10: [[50, 224, 100, 10], [125, 190, 10, 44], [140, 224, 10, 38]], 11: [[72, 62, 10, 124], [50, 124, 32, 10], [50, 176, 32, 10], [72, 155, 24, 10]], 12: [[218, 62, 10, 200], [164, 155, 64, 10]], 13: [[170, 62, 10, 32], [125, 84, 55, 10], [125, 84, 10, 46]], 14: [[23, 40, 39, 10], [23, 40, 10, 26]] };
   var N7_ML = [[206, 40, 6, 10], [156, 40, 6, 10], [106, 40, 6, 10], [23, 100, 10, 12], [23, 198, 10, 14], [178, 274, 12, 10]], N7_MO = [96, 130, 68, 60], N7_MF = [170, 306, 84, 26], N7_MBP = [[96, 229], [77, 100], [223, 112], [150, 89], [40, 45]];
-  var N7_MS = ['ПРИЁМ', 'СЕРВЕР', 'КРОСС', 'ПУЛЬТ', 'КЛЕТКА', 'ЯДРО', 'ХОЛОД', 'ГЕНЕР', 'САНУЗ', 'АРХИВ'];
+  var N7_MS = [_L('ПРИЁМ'), _L('СЕРВЕР'), _L('КРОСС'), _L('ПУЛЬТ'), _L('КЛЕТКА'), _L('ЯДРО'), _L('ХОЛОД'), _L('ГЕНЕР'), _L('САНУЗ'), _L('АРХИВ')];
   function n7MonOpen() { if (n2.fly || n2.mon) return; if (n7.black) { n7Bad(); return; } n7Dock(false); n7.pump = false; n2.mon = true; n2.monClosing = 0; n7.camSince = 0; n7.monN++; n7.glT = 6 + Math.random() * 14; n7.ldT = 1.5 + Math.random() * 4; state.flashOn = false; sfx.whoosh(0.45); sfx.monitorOpen(); n2.fly = { dir: 'in', t: 0 }; }
   function n7CamSet(i) { if (!n2.mon) return; i = (i + 15) % 15; if (i === n7.cam) return; n7.cam = i; n7.camSince = 0; camStaticPulse = Math.max(camStaticPulse, 1.2); sfx.camStatic(0.18); sfx.camSwitch(); n7CamUI(); }
   function n7CamUI() { el.camId.textContent = 'CAM ' + String(n7.cam + 1).padStart(2, '0'); el.camName.textContent = N7_CN[n7.cam]; var h = document.getElementById('camButtons'); if (h) Array.prototype.forEach.call(h.querySelectorAll('button[data-cam]'), function (b) { b.classList.toggle('active', +b.getAttribute('data-cam') === n7.cam); }); n7CamFeed(); n7Map(); n7CamHud(); }
@@ -28102,7 +28104,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n7CamButtons() {
     var host = document.getElementById('camButtons'); if (!host) return; host.innerHTML = '';
     N7_CK.forEach(function (k, ci) { var p = n7CamBox(ci), b = document.createElement('button'); b.type = 'button'; b.className = 'map-btn'; b.textContent = String(ci + 1).padStart(2, '0'); b.title = N7_CN[ci]; b.style.left = p[0] / MAP_W * 100 + '%'; b.style.top = p[1] / MAP_H * 100 + '%'; b.setAttribute('data-cam', String(ci)); b.addEventListener('click', function (ev) { n7CamSet(+ev.currentTarget.getAttribute('data-cam') || 0); }); b.addEventListener('mousedown', function (ev) { ev.preventDefault(); }); host.appendChild(b); });
-    var R = N7_MF, s = document.createElement('button'); s.type = 'button'; s.className = 'map-btn'; s.id = 'n7Flash'; s.title = 'ВСПЫШКА'; s.style.left = (R[0] + R[2] / 2) / MAP_W * 100 + '%'; s.style.top = (R[1] + R[3] / 2) / MAP_H * 100 + '%'; s.style.setProperty('width', R[2] / MAP_W * 100 + '%', 'important'); s.style.setProperty('height', R[3] / MAP_H * 100 + '%', 'important'); s.style.opacity = 0; s.addEventListener('mousedown', function (ev) { ev.preventDefault(); }); s.addEventListener('click', n7CamFlash); host.appendChild(s);
+    var R = N7_MF, s = document.createElement('button'); s.type = 'button'; s.className = 'map-btn'; s.id = 'n7Flash'; s.title = _L('ВСПЫШКА'); s.style.left = (R[0] + R[2] / 2) / MAP_W * 100 + '%'; s.style.top = (R[1] + R[3] / 2) / MAP_H * 100 + '%'; s.style.setProperty('width', R[2] / MAP_W * 100 + '%', 'important'); s.style.setProperty('height', R[3] / MAP_H * 100 + '%', 'important'); s.style.opacity = 0; s.addEventListener('mousedown', function (ev) { ev.preventDefault(); }); s.addEventListener('click', n7CamFlash); host.appendChild(s);
   }
   function n7Map() {
     var c = el.mapCanvas; if (!c) return; var x = c.getContext('2d'), now = performance.now(); x.setTransform(c.width / MAP_W, 0, 0, c.height / MAP_H, 0, 0); x.imageSmoothingEnabled = false; x.fillStyle = '#08080a'; x.fillRect(0, 0, MAP_W, MAP_H); state._mapHits = [];
@@ -28113,17 +28115,17 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     for (i in N7_MB) N7_MB[i].forEach(function (b) { if (+i === n7.cam) R(b[0], b[1], b[2], b[3], '#5c5c7c'); state._mapHits.push({ x: b[0] - 2, y: b[1] - 2, w: b[2] + 4, h: b[3] + 4, cam: +i, n2: true }); });
     N7_MR.forEach(function (q, i) { var a = i === n7.cam, l = N7_MS[i]; state._mapHits.push({ x: q[0], y: q[1], w: q[2], h: q[3], cam: i, n2: true }); bevel(q[0], q[1], q[2], q[3], a ? '#4a4a64' : '#18181e', a ? '#e0e0ff' : '#7a7a90', '#08080a'); x.drawImage(bmpText(l, 1, a ? '#ffffff' : '#c8c8d8'), q[0] + ((q[2] - bmpWidth(l, 1)) >> 1), q[1] + q[3] - 12); });
     for (i = 0; i < 15; i++) { var p = n7CamBox(i), ac = i === n7.cam; R(p[0] - 8, p[1] - 6, 16, 12, '#000'); R(p[0] - 7, p[1] - 5, 14, 10, ac ? '#f0f0f0' : '#2a2a34'); x.drawImage(bmpText(String(i + 1).padStart(2, '0'), 1, ac ? '#101018' : '#e0e0f0'), p[0] - 6, p[1] - 4); }
-    var O = N7_MO; bevel(O[0], O[1], O[2], O[3], '#141420', '#a0a0c0', '#08080a'); x.drawImage(bmpText('ОФИС', 1, '#e0e0f0'), O[0] + ((O[2] - bmpWidth('ОФИС', 1)) >> 1), O[1] + 14);
+    var O = N7_MO; bevel(O[0], O[1], O[2], O[3], '#141420', '#a0a0c0', '#08080a'); x.drawImage(bmpText(_L('ОФИС'), 1, '#e0e0f0'), O[0] + ((O[2] - bmpWidth(_L('ОФИС'), 1)) >> 1), O[1] + 14);
     var D = n7.D, dc = function (s) { return D[s].jam > 0 ? '#ffa010' : D[s].on ? '#ff3020' : '#30a050'; }; R(O[0] - 1, O[1] + 23, 3, 14, dc('w')); R(O[0] + O[2] - 2, O[1] + 23, 3, 14, dc('e')); R(O[0] + 27, O[1] - 1, 14, 3, dc('n')); R(O[0] + 27, O[1] + O[3] - 2, 14, 3, dc('s'));
     if (Math.floor(now / 500) % 2 === 0) R(Math.round(O[0] + 4 + (state.px + 5) / 10 * (O[2] - 12)), Math.round(O[1] + 4 + (state.pz + 4) / 8 * (O[3] - 12)), 4, 4, '#7ac0ff');
-    var F = N7_MF, fa = n7.flCd > 0 || n7.P < 3; bevel(F[0], F[1], F[2], F[3], fa ? '#202028' : '#1c3a6a', fa ? '#606070' : '#a0d0ff', '#0a1020'); x.drawImage(bmpText('ВСПЫШКА', 1, fa ? '#707080' : '#ffffff'), F[0] + ((F[2] - bmpWidth('ВСПЫШКА', 1)) >> 1), F[1] + 10); drawMapTitle();
+    var F = N7_MF, fa = n7.flCd > 0 || n7.P < 3; bevel(F[0], F[1], F[2], F[3], fa ? '#202028' : '#1c3a6a', fa ? '#606070' : '#a0d0ff', '#0a1020'); x.drawImage(bmpText(_L('ВСПЫШКА'), 1, fa ? '#707080' : '#ffffff'), F[0] + ((F[2] - bmpWidth(_L('ВСПЫШКА'), 1)) >> 1), F[1] + 10); drawMapTitle();
   }
   function n7CamHud() {
     if (!camHudCtx) return; var c = camHudCtx, W = camHudCv.width, H = camHudCv.height, now = performance.now(); c.clearRect(0, 0, W, H); var id = 'CAM ' + String(n7.cam + 1).padStart(2, '0'), nm = N7_CN[n7.cam], tw = Math.max(bmpWidth(id, 3), bmpWidth(nm, 2)) + 18;
     hudBox(6, 6, tw, 54, c); c.drawImage(bmpText(id, 3, '#f0f0ff'), 15, 13); c.drawImage(bmpText(nm, 2, '#d0d0e0'), 15, 40); if (Math.floor(now / 550) % 2 === 0) c.drawImage(bmpText('● REC', 2, '#e03040'), 12, H - 24);
-    var x0 = W - 178; hudBar(x0, 6, 'ЭНЕРГИЯ', n7.P / 100, Math.round(n7.P) + '%', n7.P > 25 ? '#8a90c0' : '#c03040', n7.P > 25 ? '#d0d8ff' : '#ff7080', c, 168); hudBar(x0, 52, 'БАЧОК', n7.tank / 100, Math.round(n7.tank) + '%', n7.tank < 30 ? '#c03040' : '#38a0a0', n7.tank < 30 ? '#ff7080' : '#90e8e0', c, 168);
+    var x0 = W - 178; hudBar(x0, 6, _L('ЭНЕРГИЯ'), n7.P / 100, Math.round(n7.P) + '%', n7.P > 25 ? '#8a90c0' : '#c03040', n7.P > 25 ? '#d0d8ff' : '#ff7080', c, 168); hudBar(x0, 52, _L('БАЧОК'), n7.tank / 100, Math.round(n7.tank) + '%', n7.tank < 30 ? '#c03040' : '#38a0a0', n7.tank < 30 ? '#ff7080' : '#90e8e0', c, 168);
     var ct = n7Clock(), cw = bmpWidth(ct, 3) + 18; hudBox(x0 - 6 - cw, 6, cw, 36, c); c.drawImage(bmpText(ct, 3, '#f0f0ff'), x0 - cw + 3, 14);
-    var bt = '▼ ЗАКРЫТЬ ПЛАНШЕТ ▼', bw = 250, bh = 28, bx = (W - bw) >> 1, by = H - 34, hv = camUiHover.close; c.fillStyle = '#000'; c.fillRect(bx + 3, by + 3, bw, bh); c.fillStyle = hv ? '#4a4a6a' : '#30304a'; c.fillRect(bx, by, bw, bh); c.fillStyle = '#a0a0c8'; c.fillRect(bx, by, bw, 2); c.fillRect(bx, by, 2, bh); c.fillStyle = '#10101a'; c.fillRect(bx, by + bh - 2, bw, 2); c.fillRect(bx + bw - 2, by, 2, bh); c.drawImage(bmpText(bt, 2, hv ? '#ffe890' : '#ffffff'), bx + ((bw - bmpWidth(bt, 2)) >> 1), by + 7);
+    var bt = _L('▼ ЗАКРЫТЬ ПЛАНШЕТ ▼'), bw = 250, bh = 28, bx = (W - bw) >> 1, by = H - 34, hv = camUiHover.close; c.fillStyle = '#000'; c.fillRect(bx + 3, by + 3, bw, bh); c.fillStyle = hv ? '#4a4a6a' : '#30304a'; c.fillRect(bx, by, bw, bh); c.fillStyle = '#a0a0c8'; c.fillRect(bx, by, bw, 2); c.fillRect(bx, by, 2, bh); c.fillStyle = '#10101a'; c.fillRect(bx, by + bh - 2, bw, 2); c.fillRect(bx + bw - 2, by, 2, bh); c.drawImage(bmpText(bt, 2, hv ? '#ffe890' : '#ffffff'), bx + ((bw - bmpWidth(bt, 2)) >> 1), by + 7);
   }
   function n7CamFlash() {
     if (!n2.mon || n7.flCd > 0 || n7.spam) return; if (n7.P < 3) { n7Bad(); return; } n7.flCd = 1.2; n7.P -= 3; n7.flashFx = 1; n7Snd(['n7Flash', 'n5Flash', 'n4CamFlash', 'n2CamFlash'], 0.8);
@@ -28151,7 +28153,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n7WarmCams() {   // первый показ камеры грузил её комнату и текстуры на видеокарту — кадр замирал прямо в белом шуме. Теперь все 15 проходят это под загрузкой
     var c0 = n7.cam, i; if (!camRenderer || !camCamera) return; for (i = 0; i < 15; i++) { n7.cam = i; try { n7CamFeed(); } catch (e) { console.error(e); } } n7.cam = c0; if (el.camOverlay) el.camOverlay.getContext('2d').clearRect(0, 0, el.camOverlay.width, el.camOverlay.height); }
   // ---------------------------------------------------------------- окна-спам Лорда: закрыть все крестиками
-  var N7_SPAM = [['ВЫ ВЫИГРАЛИ', 'ОЧКИ x1000000', '#1c3a8a'], ['СКАЧАТЬ СВЕТ', 'БЕСПЛАТНО БЕЗ СМС', '#2a6a28'], ['ВАШ БАТЬКА В СЕТИ', 'ОТВЕТИТЬ?', '#7a2a5a'], ['ОБНОВИТЕ ГЛАЗА', 'ВЕРСИЯ 46 УСТАРЕЛА', '#6a4a10'], ['ПРИЁМ СМЕНЩИКОВ', 'ОПЫТ НЕ ВАЖЕН', '#5a1414'], ['ЛОРД ДАРИТ ОЧКИ', 'ПОДСТАВЬ ЛИЦО', '#4a2a7a'], ['ТВОЙ ГОЛОС ГОТОВ', 'ПРОСЛУШАТЬ', '#145a5a'], ['1 НОВЫЙ СЛОП', 'ОТКРЫТЬ ДВЕРЬ?', '#5a5a14']];
+  var N7_SPAM = [[_L('ВЫ ВЫИГРАЛИ'), _L('ОЧКИ x1000000'), '#1c3a8a'], [_L('СКАЧАТЬ СВЕТ'), _L('БЕСПЛАТНО БЕЗ СМС'), '#2a6a28'], [_L('ВАШ БАТЬКА В СЕТИ'), _L('ОТВЕТИТЬ?'), '#7a2a5a'], [_L('ОБНОВИТЕ ГЛАЗА'), _L('ВЕРСИЯ 46 УСТАРЕЛА'), '#6a4a10'], [_L('ПРИЁМ СМЕНЩИКОВ'), _L('ОПЫТ НЕ ВАЖЕН'), '#5a1414'], [_L('ЛОРД ДАРИТ ОЧКИ'), _L('ПОДСТАВЬ ЛИЦО'), '#4a2a7a'], [_L('ТВОЙ ГОЛОС ГОТОВ'), _L('ПРОСЛУШАТЬ'), '#145a5a'], [_L('1 НОВЫЙ СЛОП'), _L('ОТКРЫТЬ ДВЕРЬ?'), '#5a5a14']];
   function n7SpamDrag(c, W, e) { n7Snd(['n7WinDrag'], 0.5);   // окно таскается за заголовок и целиком остаётся на экране: крестик не спрятать
     var B = W.box.getBoundingClientRect(), r = c.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
     var mv = function (m) { if (!(m.buttons & 1) || !c.isConnected) return end(); c.style.left = Math.max(0, Math.min(B.width - r.width, m.clientX - dx - B.left)) / B.width * 100 + '%'; c.style.top = Math.max(0, Math.min(B.height - r.height, m.clientY - dy - B.top)) / B.height * 100 + '%'; };
@@ -28159,9 +28161,9 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     window.addEventListener('mousemove', mv, true); window.addEventListener('mouseup', end, true); window.addEventListener('blur', end); e.preventDefault();
   }
   function n7SpamWin(i, W) {
-    var S = N7_SPAM[(i + n7.monN) % N7_SPAM.length], w = 150, h = 92, c = document.createElement('canvas'), x; c.width = w; c.height = h; x = c.getContext('2d'); x.fillStyle = '#c4c0b4'; x.fillRect(0, 0, w, h); x.fillStyle = '#fff'; x.fillRect(0, 0, w, 1); x.fillRect(0, 0, 1, h); x.fillStyle = '#404040'; x.fillRect(0, h - 1, w, 1); x.fillRect(w - 1, 0, 1, h); x.fillStyle = S[2]; x.fillRect(3, 3, w - 6, 14); x.drawImage(bmpText('ОЧКИ.EXE', 1, '#ffffff'), 7, 7);
+    var S = N7_SPAM[(i + n7.monN) % N7_SPAM.length], w = 150, h = 92, c = document.createElement('canvas'), x; c.width = w; c.height = h; x = c.getContext('2d'); x.fillStyle = '#c4c0b4'; x.fillRect(0, 0, w, h); x.fillStyle = '#fff'; x.fillRect(0, 0, w, 1); x.fillRect(0, 0, 1, h); x.fillStyle = '#404040'; x.fillRect(0, h - 1, w, 1); x.fillRect(w - 1, 0, 1, h); x.fillStyle = S[2]; x.fillRect(3, 3, w - 6, 14); x.drawImage(bmpText(_L('ОЧКИ.EXE'), 1, '#ffffff'), 7, 7);
     x.fillStyle = '#c4c0b4'; x.fillRect(w - 17, 5, 11, 10); x.fillStyle = '#000'; for (var q = 0; q < 6; q++) { x.fillRect(w - 14 + q, 7 + q, 1, 1); x.fillRect(w - 9 - q, 7 + q, 1, 1); } x.fillStyle = '#101010'; x.fillRect(5, 20, w - 10, h - 26);
-    for (q = 0; q < 60; q++) { x.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.12).toFixed(2) + ')'; x.fillRect(5 + Math.random() * (w - 14), 20 + Math.random() * (h - 28), 4, 1); } var im = n7Skin('lord').image, A = null; x.drawImage(bmpText(S[0], bmpWidth(S[0], 2) < w - 14 ? 2 : 1, '#ffe060'), (w - bmpWidth(S[0], bmpWidth(S[0], 2) < w - 14 ? 2 : 1)) >> 1, 30); x.drawImage(bmpText(S[1], 1, '#ffffff'), (w - bmpWidth(S[1], 1)) >> 1, 52); x.fillStyle = S[2]; x.fillRect((w >> 1) - 24, 66, 48, 13); x.drawImage(bmpText('ДА ДА', 1, '#ffffff'), (w - bmpWidth('ДА ДА', 1)) >> 1, 69);
+    for (q = 0; q < 60; q++) { x.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.12).toFixed(2) + ')'; x.fillRect(5 + Math.random() * (w - 14), 20 + Math.random() * (h - 28), 4, 1); } var im = n7Skin('lord').image, A = null; x.drawImage(bmpText(S[0], bmpWidth(S[0], 2) < w - 14 ? 2 : 1, '#ffe060'), (w - bmpWidth(S[0], bmpWidth(S[0], 2) < w - 14 ? 2 : 1)) >> 1, 30); x.drawImage(bmpText(S[1], 1, '#ffffff'), (w - bmpWidth(S[1], 1)) >> 1, 52); x.fillStyle = S[2]; x.fillRect((w >> 1) - 24, 66, 48, 13); x.drawImage(bmpText(_L('ДА ДА'), 1, '#ffffff'), (w - bmpWidth(_L('ДА ДА'), 1)) >> 1, 69);
     var px = 3 + Math.random() * 40, py = 14 + Math.random() * 46; c.style.cssText = 'position:absolute;width:23.5%;left:' + px + '%;top:' + py + '%;image-rendering:pixelated;z-index:60;cursor:pointer;pointer-events:auto';
     c.addEventListener('mousedown', function (e) { e.stopPropagation(); if (e.button || !n7.spam) return; var r = c.getBoundingClientRect(), a = (e.clientX - r.left) / r.width * w, b = (e.clientY - r.top) / r.height * h; W.box.appendChild(c); if (a > w - 22 && b < 20) { c.remove(); W.left--; n7Snd(['n7SpamOff', 'n6TermKey', 'n6Switch'], 0.6); if (W.left <= 0) n7SpamEnd(); } else if (b < 19) n7SpamDrag(c, W, e); else if (b > 60 && b < 84 && W.left < 12) { n7Snd(['n7Deny', 'n6TermDeny', 'deny'], 0.6); W.left++; W.box.appendChild(n7SpamWin(W.left + i, W)); } });
     return c;
@@ -28296,8 +28298,8 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     if (U.foot) { U.foot = false; var K = N7_STEP[Q.k]; if (!K) return; if (off) n7Snd(K, 0.75 * Math.max(0.3, 1 - Math.max(0, Q.out) / 12), n7PanQ(Q)); else if (n2.mon && !n2.fly && N7_CK[n7.cam] === Q.loc) n7Snd(K, 0.4); }
   }
   // ---------------------------------------------------------------- ночь 7: смерть, скримеры, победа, хуки в машину ночей, команды отладки
-  var N7_NAME = { sbro: 'СЛОПНЫЙ БРАТ', incel: 'ИНЦЕЛЬСКИЙ СЛОП', toilet: 'УЖАСНЕЙШИЙ СЛОП', dancer: 'СЛОПНЫЙ ТАНЦОР', noodle: 'ЛАПШИНЫЙ ВАРВАР', foldy: 'СЛОПНЫЙ ФОЛДИ', lord: 'ЛОРД СПАМНЫХ ОЧКОВ', dev: 'РАЗРАБОТЧИК ЭТОЙ ИГРЫ', bread: 'ЗОЛОТОЙ ХЛЕБОДЕЛ', shangel: 'ТЕНЕВОЙ НАЗАДНЕЛЬЗИЧ', main: 'ГЛАВНЫЙ СЛОП', svoke: 'СЛОПНЫЙ ВОУК', twin: 'СЛОП БЛИЗНЕЦ', mutant: 'СЛОП МУТАНТ' };
-  var N7_WHY = { sbro: 'он стучал, а дверь была открыта', incel: 'за ним надо присматривать', toilet: 'бачок опустел', dancer: 'артисту нужен свет', noodle: 'он не видит, но слышит', foldy: 'двери ему не мешают, а вспышка камеры — да', lord: 'закрывай все окна', dev: 'посветил — оставил отзыв', bread: 'не свети на него и не смотри', shangel: 'без света он идёт', main: 'он не любит, когда на него смотрят', svoke: 'свети ему в лицо, пока не сдастся', twin: 'в темноте он идёт', mutant: 'он слышит, как ты бежишь' };
+  var N7_NAME = { sbro: _L('СЛОПНЫЙ БРАТ'), incel: _L('ИНЦЕЛЬСКИЙ СЛОП'), toilet: _L('УЖАСНЕЙШИЙ СЛОП'), dancer: _L('СЛОПНЫЙ ТАНЦОР'), noodle: _L('ЛАПШИНЫЙ ВАРВАР'), foldy: _L('СЛОПНЫЙ ФОЛДИ'), lord: _L('ЛОРД СПАМНЫХ ОЧКОВ'), dev: _L('РАЗРАБОТЧИК ЭТОЙ ИГРЫ'), bread: _L('ЗОЛОТОЙ ХЛЕБОДЕЛ'), shangel: _L('ТЕНЕВОЙ НАЗАДНЕЛЬЗИЧ'), main: _L('ГЛАВНЫЙ СЛОП'), svoke: _L('СЛОПНЫЙ ВОУК'), twin: _L('СЛОП БЛИЗНЕЦ'), mutant: _L('СЛОП МУТАНТ') };
+  var N7_WHY = { sbro: _L('он стучал, а дверь была открыта'), incel: _L('за ним надо присматривать'), toilet: _L('бачок опустел'), dancer: _L('артисту нужен свет'), noodle: _L('он не видит, но слышит'), foldy: _L('двери ему не мешают, а вспышка камеры — да'), lord: _L('закрывай все окна'), dev: _L('посветил — оставил отзыв'), bread: _L('не свети на него и не смотри'), shangel: _L('без света он идёт'), main: _L('он не любит, когда на него смотрят'), svoke: _L('свети ему в лицо, пока не сдастся'), twin: _L('в темноте он идёт'), mutant: _L('он слышит, как ты бежишь') };
   function n7Die(Q) {
     if (n2.dead || n2.won) return; if (n7.god) { n7.stat.hit++; n7.stat['d_' + Q.k] = (n7.stat['d_' + Q.k] || 0) + 1; if (n7.black) n7PowerBack(); n7Hide(Q); if (Q.k === 'lord') Q.cd = 50; else if (Q.k === 'toilet') { n7.tank = 60; Q.cd = 5; } else if (Q.F.cd) n7Cd(Q); else Q.cd = 25; return; }
     n7eHushAll(); n2.dead = { who: Q.k, t: 0, m: Q.m, Q: Q }; n7Dock(false); n7.pump = false; if (n2.mon) n2MonClose(); n7SpamClear(); flushGameAudio(); n2aStop(0.05); NA2.t = null; layerStop('camLoop'); state.flashOn = false; n7U0(); setSub(''); if (n7.amb) { pcFade(n7.amb, 0.1); n7.amb = null; } if (n7.hum) { pcFade(n7.hum, 0.1); n7.hum = null; }
@@ -28360,7 +28362,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var cu = n2Cleanup; n2Cleanup = function () { if (n2.on && n2.n7) n7Off(); return cu(); };
     var ft = n2FlyTick; n2FlyTick = function (dt) { if (!n2.n7) return ft(dt); var c = n2.cam3; n2.cam3 = { p: c.p, l: [c.l[0] - N2X, c.l[1], c.l[2]] }; try { return ft(dt); } finally { n2.cam3 = c; } };
     var fn = n2FlyNoise; n2FlyNoise = function (a) { fn(a); if (n2.n7 && n2.flyN) { n2.flyN.rotation.y = 0; n2.flyN.position.set(N7_MON[0], N7_MON[1], N7_MON[2] + 0.02); } };
-    var pw = poWhere; poWhere = function () { return n2.on && n2.n7 ? (n7.p ? (/^(in|base|voice)$/.test(n7.p.seg) ? '' : 'НОЧЬ 7 · ') + N7_PN[n7.p.seg] : 'НОЧЬ 7 · ' + n7Clock()) : pw(); };
+    var pw = poWhere; poWhere = function () { return n2.on && n2.n7 ? (n7.p ? (/^(in|base|voice)$/.test(n7.p.seg) ? '' : _L('НОЧЬ 7 · ')) + N7_PN[n7.p.seg] : _L('НОЧЬ 7 · ') + n7Clock()) : pw(); };
     var ss = startScare; startScare = function (k) { return k.indexOf('n7') === 0 ? n7StartScare(k.slice(2)) : ss(k); };
     el.btnRetry.addEventListener('click', function (e) { if (!n2.on || !n2.n7 || PL.on) return; e.stopImmediatePropagation(); sfx.button(); el.over.classList.add('hidden'); n7Again(); }, true);
     el.btnMenu.addEventListener('click', function (e) { if (!n2.on || !n2.n7) return; e.stopImmediatePropagation(); sfx.button(); n7Menu(); }, true);
@@ -28382,11 +28384,11 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   // НОЧЬ 7, НАЧАЛО: сцена «Костюм» → подвал (сборы) → «ГОЛОС» (три пульта, антенна, бег к двери) → ночь.
   //   Машина та же (n2.on + n2.n7), вместо офиса — n7.p. Чекпоинт — начало отрезка (save.n7seg).
   // ===================================================================================================
-  var N7_PN = { in: 'КОСТЮМ', base: 'ПОДВАЛ', voice: 'АРХИВ ГОЛОСОВ', esc: 'ПОЖАР' }, N7_PC = { in: ['c12', 'r4', 'base'], base: ['base'], voice: ['voice'], esc: ['esc', 'yard'] }, N7_PM = { in: ['kotya', 'nazar', 'suit'], base: [], voice: ['twin', 'mutant'], esc: ['singer', 'pirate', 'cat', 'spirit', 'photo', 'rooster', 'diver', 'wheel'] };
-  var N7_TT = { in: 'ПЕРЕД НОЧЬЮ 7: КОСТЮМ', base: 'ПЕРЕД НОЧЬЮ 7: ПОДВАЛ', voice: 'ПЕРЕД НОЧЬЮ 7: АРХИВ', esc: 'НОЧЬ 7: ПОБЕГ', end: 'НОЧЬ 7: ФИНАЛ', cred: 'НОЧЬ 7: ТИТРЫ' }, N7_ST = { in: 'КОСТЮМ', base: 'ПОДВАЛ', voice: 'АРХИВ', esc: 'ПОБЕГ 7', end: 'ФИНАЛ 7', cred: 'ТИТРЫ' };   // заголовок загрузки и подпись у ПРОДОЛЖИТЬ
+  var N7_PN = { in: _L('КОСТЮМ'), base: _L('ПОДВАЛ'), voice: _L('АРХИВ ГОЛОСОВ'), esc: _L('ПОЖАР') }, N7_PC = { in: ['c12', 'r4', 'base'], base: ['base'], voice: ['voice'], esc: ['esc', 'yard'] }, N7_PM = { in: ['kotya', 'nazar', 'suit'], base: [], voice: ['twin', 'mutant'], esc: ['singer', 'pirate', 'cat', 'spirit', 'photo', 'rooster', 'diver', 'wheel'] };
+  var N7_TT = { in: _L('ПЕРЕД НОЧЬЮ 7: КОСТЮМ'), base: _L('ПЕРЕД НОЧЬЮ 7: ПОДВАЛ'), voice: _L('ПЕРЕД НОЧЬЮ 7: АРХИВ'), esc: _L('НОЧЬ 7: ПОБЕГ'), end: _L('НОЧЬ 7: ФИНАЛ'), cred: _L('НОЧЬ 7: ТИТРЫ') }, N7_ST = { in: _L('КОСТЮМ'), base: _L('ПОДВАЛ'), voice: _L('АРХИВ'), esc: _L('ПОБЕГ 7'), end: _L('ФИНАЛ 7'), cred: _L('ТИТРЫ') };   // заголовок загрузки и подпись у ПРОДОЛЖИТЬ
   function n7PLoad(seg) {
-    if (PL.on) return; var K = N7_PC[seg], P = n7.pre = { n: 0, all: K.length }; n6.ldTitle = N7_TT[seg] || 'НОЧЬ 7'; el.boot.classList.add('hidden');
-    plRun('n6', [{ label: 'ЗВУКИ', w: 0.3, wait: function () { return sndPending <= 0; }, prog: function () { return sndTotal ? 1 - sndPending / sndTotal : 1; } }, { label: N7_PN[seg], w: 0.7, fn: function () { if (!renderer) initThree(); N7_PM[seg].concat(['nazar']).forEach(function (k) { n7Geo(k); n7Skin(k); }); K.forEach(function (k) { n7Cell(k).then(function (G) { n7.cellP = n7.cellP || {}; n7.cellP[k] = G; P.n++; }).catch(function (e) { console.error(e); P.n++; }); }); }, wait: function () { return P.n >= P.all; }, prog: function () { return P.n / P.all; } }],
+    if (PL.on) return; var K = N7_PC[seg], P = n7.pre = { n: 0, all: K.length }; n6.ldTitle = N7_TT[seg] || _L('НОЧЬ 7'); el.boot.classList.add('hidden');
+    plRun('n6', [{ label: _L('ЗВУКИ'), w: 0.3, wait: function () { return sndPending <= 0; }, prog: function () { return sndTotal ? 1 - sndPending / sndTotal : 1; } }, { label: N7_PN[seg], w: 0.7, fn: function () { if (!renderer) initThree(); N7_PM[seg].concat(['nazar']).forEach(function (k) { n7Geo(k); n7Skin(k); }); K.forEach(function (k) { n7Cell(k).then(function (G) { n7.cellP = n7.cellP || {}; n7.cellP[k] = G; P.n++; }).catch(function (e) { console.error(e); P.n++; }); }); }, wait: function () { return P.n >= P.all; }, prog: function () { return P.n / P.all; } }],
       function () { el.boot.classList.add('hidden'); if (!n7.rootP) n7.rootP = new THREE.Group(); n7Start(false, seg); });
   }
   function n7Again() { if (n7.p) n7PLoad(n7.p.seg); else n7Load(true); }
@@ -28406,9 +28408,9 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n7Line(a) { n7.p.sub = a.slice(); n7.p.st = 0; }   // [[секунды, текст], ...]
   // Реплики — в тех же окнах, что в остальных ночах: в сценах большое окно с именем (uiDlg), на ходу — узкая полоса побега (n6SubPaint). Печатаются по буквам своим голосом
   var N7_WHO = {
-    nazar: { name: 'НАЗАР', col: '#58c8d8', voice: function (k) { var j = k * 37 % 5; if (sndPlay('n6BlipNazar', 0.7, null, 0.95 + j * 0.025)) return; aptSnd('aptBlip', function () { tone(250 + j * 16, 0.035, 'square', 0.03); }, 1, 0.74 + j * 0.025); } },   // его голос из ночи 6, не Глеба
-    app: { name: 'НАЗАР', col: '#86e0cc', shake: 1 }, voke: { name: 'ВОУК', col: '#ff5a50', voice: function (k) { N5_WHO.voke.voice(k); } },
-    mask: { name: 'ВОУК', col: '#ff5a50', voice: function (k) { N7_WHO.nazar.voice(k); } }, gleb: { name: 'ГЛЕБ', col: '#70e080', voice: function (k) { aptSnd('aptBlip', function () { tone(430 + (k * 37 % 5) * 28, 0.03, 'square', 0.03); }, 1, 0.94 + (k * 37 % 5) * 0.03); } } };
+    nazar: { name: _L('НАЗАР'), col: '#58c8d8', voice: function (k) { var j = k * 37 % 5; if (sndPlay('n6BlipNazar', 0.7, null, 0.95 + j * 0.025)) return; aptSnd('aptBlip', function () { tone(250 + j * 16, 0.035, 'square', 0.03); }, 1, 0.74 + j * 0.025); } },   // его голос из ночи 6, не Глеба
+    app: { name: _L('НАЗАР'), col: '#86e0cc', shake: 1 }, voke: { name: _L('ВОУК'), col: '#ff5a50', voice: function (k) { N5_WHO.voke.voice(k); } },
+    mask: { name: _L('ВОУК'), col: '#ff5a50', voice: function (k) { N7_WHO.nazar.voice(k); } }, gleb: { name: _L('ГЛЕБ'), col: '#70e080', voice: function (k) { aptSnd('aptBlip', function () { tone(430 + (k * 37 % 5) * 28, 0.03, 'square', 0.03); }, 1, 0.94 + (k * 37 % 5) * 0.03); } } };
   function n7Dlg(txt, len) {   // метка строки: «~» — аппарат Назара, «^» — его голос у Воука, «!» — Воук, кавычки — голос Воука во дворе или запись Глеба в архиве
     var p = n7.p, k = txt.charAt(0), w = k === '~' ? 'app' : k === '^' ? 'mask' : k === '!' ? 'voke' : k === '«' ? (p.seg === 'voice' ? 'gleb' : 'voke') : 'nazar', W = N7_WHO[w], big = p.seg === 'in' || !!p.fin, s = txt.replace(/^[~^!]/, '').replace(/^— /, '').replace(/^«(.*)»$/, '$1').replace(/…/g, '...'), L = aptWrap(s, big ? 30 : 33);
     p.dl = { pages: [L], i: 0, n: 0, who: W.name, whoCol: W.col, voice: W.voice, shake: W.shake, big: big, cps: Math.max(34, s.length / Math.max(0.3, len * 0.65)) };
@@ -28455,8 +28457,8 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n7PThreat() { var k = 0; n7.Q.forEach(function (Q) { if (!Q.on) return; var d = Math.hypot(Q.x - state.px, Q.z - state.pz); k = Math.max(k, (Q.hot ? 1 : 0.6) * Math.max(0, 1 - d / 9)); }); return k; }
   function n7PDraw() {
     var c = n2.ctx, p = n7.p, W = 640, H = 360; if (!c) return; c.clearRect(0, 0, W, H); if (p.bars > 0) { c.fillStyle = '#000'; c.fillRect(0, 0, W, 40 * p.bars); c.fillRect(0, H - 40 * p.bars, W, 40 * p.bars); }
-    if (p.seg === 'base') { if (!p.cut && !p.dive && !p.talk) { var bl = [['fl', 'ФОНАРИК'], ['ph', 'ТЕЛЕФОН'], ['bt', 'БАТАРЕЙКИ']]; if (p.got.fl && p.got.ph && p.got.bt) bl.push(['door', 'В АРХИВ']); c.drawImage(uiNote(bl, p.got, 'ВЗЯТЬ С СОБОЙ'), 8, 6); } }
-    else if (p.seg === 'voice') n7VoiceDraw(c); else if (p.seg === 'esc') n7eDraw(c); else if (p.seg === 'end') n7fDraw(c); else if (p.seg === 'cred') n7rDraw(c); if (p.title > 0) { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); var a = Math.min(1, p.title * 1.2, (4.2 - p.title) * 1.2); c.globalAlpha = Math.max(0, a); var t1 = bmpText('НОЧЬ 7', 6, '#d8d2bc'), t2 = bmpText('СОРОК ШЕСТОЙ', 3, '#a02418'); c.drawImage(t1, (W - t1.width) >> 1, 130); c.drawImage(t2, (W - t2.width) >> 1, 200); c.globalAlpha = 1; }
+    if (p.seg === 'base') { if (!p.cut && !p.dive && !p.talk) { var bl = [['fl', _L('ФОНАРИК')], ['ph', _L('ТЕЛЕФОН')], ['bt', _L('БАТАРЕЙКИ')]]; if (p.got.fl && p.got.ph && p.got.bt) bl.push(['door', _L('В АРХИВ')]); c.drawImage(uiNote(bl, p.got, _L('ВЗЯТЬ С СОБОЙ')), 8, 6); } }
+    else if (p.seg === 'voice') n7VoiceDraw(c); else if (p.seg === 'esc') n7eDraw(c); else if (p.seg === 'end') n7fDraw(c); else if (p.seg === 'cred') n7rDraw(c); if (p.title > 0) { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); var a = Math.min(1, p.title * 1.2, (4.2 - p.title) * 1.2); c.globalAlpha = Math.max(0, a); var t1 = bmpText(_L('НОЧЬ 7'), 6, '#d8d2bc'), t2 = bmpText(_L('СОРОК ШЕСТОЙ'), 3, '#a02418'); c.drawImage(t1, (W - t1.width) >> 1, 130); c.drawImage(t2, (W - t2.width) >> 1, 200); c.globalAlpha = 1; }
     if (p.veil > 0) { c.fillStyle = 'rgba(0,0,0,' + p.veil.toFixed(3) + ')'; c.fillRect(0, 0, W, H); }
     if (p.bk > 0) { c.fillStyle = 'rgba(0,0,0,' + Math.min(1, p.bk).toFixed(3) + ')'; c.fillRect(0, 0, W, H); }   /* мигание — под окном реплики */
     if (!(p.title > 0)) n7DlgPaint(c); if (p.fade > 0) { c.fillStyle = 'rgba(0,0,0,' + p.fade.toFixed(3) + ')'; c.fillRect(0, 0, W, H); }
@@ -28492,14 +28494,14 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   }
   var N7_SHOTS = [   // len — длина, set — расставить, run — каждый кадр (u — секунды кадра)
     { len: 7.4, set: function (p) {   // выскочил из бокового прохода, перемахнул через стул, пробежал мимо камеры; Воук — по морганиям света
-        n7PCell('c12'); p.K.visible = p.V.visible = false; p.way = n7Way2([[-1.75, -0.1], [-0.75, -0.05], [-0.12, 0.45], [-0.2, 1.5], [-0.45, 2.7], [-0.46, 4.2], [-0.42, 5.4], [-0.5, 7.3]]); p.V.rotation.y = 0; n7Line([[0.9, ''], [3.7, '— Третья смена. Он меня догнал.']]); p.B = 0.5; p.A = 0.8; },
+        n7PCell('c12'); p.K.visible = p.V.visible = false; p.way = n7Way2([[-1.75, -0.1], [-0.75, -0.05], [-0.12, 0.45], [-0.2, 1.5], [-0.45, 2.7], [-0.46, 4.2], [-0.42, 5.4], [-0.5, 7.3]]); p.V.rotation.y = 0; n7Line([[0.9, ''], [3.7, _L('— Третья смена. Он меня догнал.')]]); p.B = 0.5; p.A = 0.8; },
       run: function (p, u, dt) {
         var L = n7Len(p.way), q = n7Ride(u - 0.9, 3.7, L, 0.25, 0.01), w = n7Along(p.way, q[0]), z = w[1], j = Math.max(0, Math.min(1, (z - 2.55) / 1.75)), h = z > 2.55 && z < 4.3 && w[0] < -0.2 ? 0.62 * 4 * j * (1 - j) : 0; p.K.visible = u > 0.9 && q[0] < L - 0.25; n7Set(p.K, w);
         if (h > 0.06) { var T = n3Pz(); T.sx = 0.35; T.nx = -0.2; T.ltx = -1.5; T.lkb = 1.75; T.rtx = -0.9; T.rkb = 1.9; T.lax = -1.1; T.leb = 0.9; T.rax = 0.7; T.reb = 0.8; T.laz = T.raz = 0.6; T.fg = 0.9; n7Act(p.K, T, dt, 16); p.jm = 1; } else { n7Anim(p.K, dt, q[1], ''); if (p.K.visible) n7Foot(p.K, ['n5Step']); if (p.jm === 1) { p.jm = 2; n2.shake = 0.14; n7Snd(['n7Vault', 'n5fThud', 'heavyHit'], 0.45); } } p.K.position.y = h;
         if (u > 3.5) { n7Blip(p, 1, function () { p.V.visible = true; p.V.position.set(-0.05, 0, -2.0); n7Snd(['n7VokeAp', 'n4VokeArrive', 'n5Arrive'], 0.6); }); if (u > 4.7) n7Blip(p, 2, function () { p.V.position.set(-0.12, 0, 0.7); }); if (u > 5.6) n7Blip(p, 3, function () { p.V.position.set(0.02, 0, 4.9); n2.shake = 0.2; p.c3 = 1; }); var c3 = p.c3; if (!c3) p.V.position.z += dt * 0.55; n7VokeAct(dt, c3 ? 0 : 0.55, c3 ? 1 : 0.2); if (c3) p.V.userData.parts.torso.rotation.x += 0.16; }
         p.B = 0.4 + 0.4 * Math.sin(u * 5); var f = n7Ease((u - 3.0) / 0.9); n7PCam([0.3, 1.0 + 0.3 * f, 6.7], [-0.1 - 0.05 * f, 1.0 + 0.32 * f + 1.1 * n7Ease((u - 5.75) / 0.12), 0], 54, dt); } },
     { len: 6.6, set: function (p) {   // влетел в пультовую, отдышался, оглянулся на дверь, посмотрел на лапы — и взялся за молнию
-        n7PCell('r4'); p.V.visible = false; p.K.visible = true; p.K.position.y = 0; p.way = n7Way2([[4.1, 1.3], [3.3, 1.35], [2.3, 1.85], [1.3, 1.75], [0.72, 1.3]]); p.B = 0; p.A = 1; n7Line([[1.8, ''], [3.9, '— Он ловил не меня. Он ловил кота.']]); },
+        n7PCell('r4'); p.V.visible = false; p.K.visible = true; p.K.position.y = 0; p.way = n7Way2([[4.1, 1.3], [3.3, 1.35], [2.3, 1.85], [1.3, 1.75], [0.72, 1.3]]); p.B = 0; p.A = 1; n7Line([[1.8, ''], [3.9, _L('— Он ловил не меня. Он ловил кота.')]]); },
       run: function (p, u, dt) {
         var L = n7Len(p.way), q = n7Ride(u, 3.3, L, 0.01, 0.55), K = p.K; if (q[0] < L - 0.02) { n7Set(K, n7Along(p.way, q[0])); n7Anim(K, dt, q[1], ''); n7Foot(K, ['n5Step']); }
         else { var T = n3Pz(), a = 1 - n7Ease((u - 3.3) / 0.6), b = n7Ease((u - 2.3) / 0.3) * (1 - n7Ease((u - 3.2) / 0.3)), c = n7Ease((u - 3.8) / 0.5) * (1 - n7Ease((u - 5.2) / 0.4)), d = n7Ease((u - 5.3) / 0.5), k; n7NzStand(T, u, 0.5); var A = n3Pz(); n7NzPant(A, u); for (k in A) if (typeof A[k] === 'number') T[k] = (T[k] || 0) + (A[k] - (T[k] || 0)) * a; T.ny += 1.15 * b; T.cy = 0.35 * b; T.nx += 0.32 * c + 0.18 * d; T.lax += (-1.05) * c; T.rax += (-1.05) * Math.max(c, d); T.leb += 1.15 * c; T.reb += 1.2 * Math.max(c, d); T.fg = 0.1; T.nz += 0.05 * Math.sin(u * 4) * c;
@@ -28507,29 +28509,29 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
         n7PCam([-1.75 + u * 0.03, 1.45, 0.75], [0.95 - 0.25 * n7Ease((u - 1.2) / 1.2), 1.0, 1.35], 52, dt); } },
     { len: 1.1, blk: 1, set: function (p) { p.V.visible = p.K.visible = false; n7Snd(['n7ZipOff', 'n6FinPaper'], 0.8); }, run: function (p, u, dt) { n7PCam([0.55, 1.68, -1.5], [-0.12, 1.0, 0.45], 60, dt); } },
     { len: 7.8, set: function (p) {   // костюм сидит пустой; Назар поправляет ему капюшон, хлопает по плечу и уходит в дальнюю дверь
-        p.N.visible = true; p.A = 0.72; p.N.position.set(0.68, 0, 0.5); p.N.rotation.y = -2.25; p.way = n7Way2([[0.68, 0.5], [0.6, 1.1], [-0.3, 1.5], [-1.6, 1.45], [-2.8, 1.1], [-4.1, 1.0], [-4.9, 0.35], [-5.3, -1.3]]);   /* за дверью сворачивает: из кадра уходит за стену, а не пропадает в проёме */ n7Line([[1.2, ''], [3.6, '— Ну и я оставил ему кота.']]); },
+        p.N.visible = true; p.A = 0.72; p.N.position.set(0.68, 0, 0.5); p.N.rotation.y = -2.25; p.way = n7Way2([[0.68, 0.5], [0.6, 1.1], [-0.3, 1.5], [-1.6, 1.45], [-2.8, 1.1], [-4.1, 1.0], [-4.9, 0.35], [-5.3, -1.3]]);   /* за дверью сворачивает: из кадра уходит за стену, а не пропадает в проёме */ n7Line([[1.2, ''], [3.6, _L('— Ну и я оставил ему кота.')]]); },
       run: function (p, u, dt) {
         var a = n7Ease((u - 0.2) / 0.4) * (1 - n7Ease((u - 1.9) / 0.35)), b = n7Ease((u - 2.0) / 0.3) * (1 - n7Ease((u - 2.9) / 0.3)), tug = Math.sin(u * 9) * a, dr = n7Ease((u - 5.9) / 0.35); n7SitK(p, dt, 0.05 * tug + 0.03 * b * Math.sin(u * 14), dr); if (dr > 0.5 && !p.dr) { p.dr = 1; n7Snd(['n7Cloth', 'squelch', 'n6FinPaper'], 0.4); }
         var L = n7Len(p.way), q = n7Ride(u - 3.5, 1.95, L, 0.4, 0.01), N = p.N; if (u > 3.5) { n7Set(N, n7Along(p.way, q[0])); n7Anim(N, dt, q[1], ''); n7Foot(N, ['n5Step']); N.visible = q[0] < L - 0.05; }
         else { var T = n3Pz(); n7NzStand(T, u, 0.4); T.sx += 0.22 * Math.max(a, b * 0.6); T.nx = 0.32; T.lax = T.rax = -0.9 * Math.max(a, b); T.leb = T.reb = 0.24 + 0.9 * Math.max(a, b); N.rotation.y = n7Mix(N.rotation.y, u > 3.1 ? -1.2 : -2.25, 1 - Math.exp(-dt * 6)); n7Act(N, T, dt, 9); var S = p.S; n7Reach(N, 'P', n7On(S, 'head', -0.13, 0.17 + 0.03 * tug, -0.06).clone(), a); n7Reach(N, 'N', n7On(S, 'head', -0.13, 0.14 + 0.03 * tug, 0.12).clone(), a); n7Reach(N, 'N', n7On(S, 'chest', -0.13, 0.21 + 0.05 * Math.abs(Math.sin(u * 7)), 0.0).clone(), b); if (u > 0.8 && !p.pt) { p.pt = 1; n7Snd(['n7Cloth', 'n6FinPaper'], 0.45); } if (u > 2.25 && !p.p2) { p.p2 = 1; n7Snd(['n7Cloth', 'squelch'], 0.4); } }
         n7PCam([0.55 - u * 0.02, 1.68, -1.5], [-0.12, 1.0, 0.45], 60, dt); } },
     { len: 8.4, set: function (p) {   // Воук находит кота
-        p.V.visible = true; p.N.visible = false; p.vm = 'stand'; p.way = n7Way2([[4.0, 1.3], [3.2, 1.35], [2.3, 1.85], [1.35, 1.75], [0.72, 1.3], [0.5, 0.86]]); n7Line([[2.9, ''], [2.5, '!— Дубль сорок шесть.'], [2.8, '!— Дышит плохо.']]); n7Snd(['n7VokeAp', 'n4VokeArrive', 'n5Arrive'], 0.7); },
+        p.V.visible = true; p.N.visible = false; p.vm = 'stand'; p.way = n7Way2([[4.0, 1.3], [3.2, 1.35], [2.3, 1.85], [1.35, 1.75], [0.72, 1.3], [0.5, 0.86]]); n7Line([[2.9, ''], [2.5, _L('!— Дубль сорок шесть.')], [2.8, _L('!— Дышит плохо.')]]); n7Snd(['n7VokeAp', 'n4VokeArrive', 'n5Arrive'], 0.7); },
       run: function (p, u, dt) {
         var L = n7Len(p.way), q = n7Ride(u, 1.05, L, 0.2, 0.8), e = q[0] >= L - 0.05, b = n7Ease((u - 4.7) / 1.3), V = p.V, y; n7SitK(p, dt, 0, 1); n7Set(V, n7Along(p.way, q[0])); if (e) V.rotation.y = n7Mix(p.vy == null ? V.rotation.y : p.vy, Math.atan2(0.1 - 0.5, 0.2 - 0.86), 1 - Math.exp(-dt * 3)); p.vy = V.rotation.y; V.userData.n7r = p.vy; n7VokeAct(dt, q[1], b * 0.6);
         n7VArm(p, n7On(p.S, 'head', -0.13, 0.17, 0.0).clone(), b, 0.2); p.A = 1 - 0.4 * Math.min(1, u / 3); p.B = Math.min(0.55, u * 0.12); n7PCam([-1.55 + u * 0.02, 1.4, -0.15], [0.8 - 0.25 * b, 1.12, 0.6], 54, dt); } },
-    { len: 5.6, set: function (p) { p.cut2 = 0; n7Line([[1.2, ''], [2.6, '!— Голос есть. Лицо есть.'], [1.7, '!— ЕСТЬ.']]); },
+    { len: 5.6, set: function (p) { p.cut2 = 0; n7Line([[1.2, ''], [2.6, _L('!— Голос есть. Лицо есть.')], [1.7, _L('!— ЕСТЬ.')]]); },
       run: function (p, u, dt) {   // крупно: пустой капюшон, над ним Воук
         var P = p.V.userData.parts; p.V.position.set(0.68, 0, 0.74); p.V.rotation.y = Math.atan2(-0.58, -0.6); n7SitK(p, dt, 0.02 * Math.sin(u * 2.2), 1 - n7Ease((u - 0.5) / 0.9)); n7VokeAct(dt, 0, 1); P.head.rotation.z += 0.2 * Math.sin(u * 0.9); n7VArm(p, n7On(p.S, 'chest', -0.13, 0.2, 0.0).clone(), 1, 0.16);
         if (u > 3.9) { p.B = Math.floor(u * 9) % 2 ? 1 : 0.2; if (!p.cut2) { p.cut2 = 1; n7Snd(['n7RecOk', 'n6Glitch', 'n6TermOk'], 0.9); n2.shake = 0.3; } } n7PCam([1.0 - u * 0.03, 1.36, -1.3 + u * 0.04], [0.36, 1.28, 0.55], 58, dt); } },
     { len: 6.6, set: function (p) {   // подвал: дверь открылась, вошёл, остановился у стены с графиком, положил руку на лист
-        n7PCell('base'); p.V.visible = p.K.visible = p.S.visible = false; p.N.visible = true; p.A = 0.9; p.B = 0; n7BDoorSet(p.G, 1, 0); n7Snd(['n7BaseOpen', 'escDoorOpen', 'doorOpen'], 0.6); p.way = n7Way2([[2.7, -4.6], [2.72, -2.5], [2.2, -2.0], [1.4, -1.95], [0.7, -2.15], [-0.12, -2.45]]); n7Line([[0.6, ''], [4.6, '— Дверь на улицу была открыта. Рядом висело объявление. На моё место.']]); },
+        n7PCell('base'); p.V.visible = p.K.visible = p.S.visible = false; p.N.visible = true; p.A = 0.9; p.B = 0; n7BDoorSet(p.G, 1, 0); n7Snd(['n7BaseOpen', 'escDoorOpen', 'doorOpen'], 0.6); p.way = n7Way2([[2.7, -4.6], [2.72, -2.5], [2.2, -2.0], [1.4, -1.95], [0.7, -2.15], [-0.12, -2.45]]); n7Line([[0.6, ''], [4.6, _L('— Дверь на улицу была открыта. Рядом висело объявление. На моё место.')]]); },
       run: function (p, u, dt) {
         n7BDoorSet(p.G, 1, u < 1.9 ? u / 0.55 : 1 - (u - 1.9) / 0.5); if (u > 2.3 && !p.pt) { p.pt = 1; n7Snd(['n7BaseShut', 'doorClose'], 0.5); } var L = n7Len(p.way), q = n7Ride(u - 0.15, 1.75, L, 0.3, 0.6), N = p.N; u -= 1.0; var a = n7Ease((u - 2.9) / 0.5); if (q[0] < L - 0.02) { n7Set(N, n7Along(p.way, q[0])); n7Anim(N, dt, q[1], ''); n7Foot(N, ['n5Step']); } else { var T = n3Pz(); n7NzStand(T, u, 0.5); T.nx = -0.1 + 0.2 * n7Ease((u - 4.2) / 0.6); T.lax = -1.2 * a; T.leb = 0.24 + 0.5 * a; N.rotation.y = n7Mix(N.rotation.y, 3.35, 1 - Math.exp(-dt * 6)); n7Act(N, T, dt, 8); n7Reach(N, 'P', _nz[3].set(-0.33, 1.5 - 0.12 * n7Ease((u - 3.6) / 1.2), -3.1), a); if (u > 3.0 && !p.pp) { p.pp = 1; n7Snd(['n7Page', 'n6FinPaper'], 0.5); } }
         n7PCam([-1.75 + u * 0.04, 1.6, -1.35], [0.65 - 0.65 * n7Ease(u / 2.4), 1.05, -2.45], 58, dt); } },
-    { len: 5.0, set: function (p) { n7Line([[0.4, ''], [4.4, '— Я остался. Звонить следующему.']]); n7Snd(['n7RingOut'], 0.4); },
+    { len: 5.0, set: function (p) { n7Line([[0.4, ''], [4.4, _L('— Я остался. Звонить следующему.')]]); n7Snd(['n7RingOut'], 0.4); },
       run: function (p, u, dt) { n7Desk(p, u, dt, { ph: n7Ease((u - 0.5) / 0.7), ny: -0.12 }); n7PCam([0.35 - u * 0.05, 1.45, -0.75 - u * 0.03], [-1.5, 0.95, -2.1], 50, dt); } },
-    { len: 9.6, set: function () { n7Line([[0.5, ''], [3.8, '— Следующего звали Глеб. Сегодня его убили.'], [4.6, '— А он всё равно ходит. Значит, есть кому звонить.']]); },
+    { len: 9.6, set: function () { n7Line([[0.5, ''], [3.8, _L('— Следующего звали Глеб. Сегодня его убили.')], [4.6, _L('— А он всё равно ходит. Значит, есть кому звонить.')]]); },
       run: function (p, u, dt) { var ph = 1 - n7Ease((u - 1.4) / 0.9) + n7Ease((u - 6.6) / 0.8), hd = n7Ease((u - 2.2) / 0.8) * (1 - n7Ease((u - 4.6) / 0.7)); n7Desk(p, u, dt, { ph: ph, hd: hd, up: n7Ease((u - 4.8) / 0.8) * 0.7, ny: 0.1 * hd }); n7PCam([-2.5 + u * 0.02, 1.52, -2.86], [-1.5, 1.13, -1.8], 60 - u * 0.5, dt); } },
     { len: 4.2, blk: 1, set: function (p) { p.ph.visible = false; n7Snd(['n7Title', 'n5fThud', 'heavyHit'], 1); }, run: function (p, u, dt) { p.title = Math.max(0.001, u); n7PCam([-2.31, 1.52, -2.86], [-1.5, 1.13, -1.8], 55, dt); } }];
   function n7VArm(p, V, k, r) {   // Воук тянет левую руку к точке: корпус наклоняется, кисть доходит до места
@@ -28561,7 +28563,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     if (p.got.fl) p.hasFl = true; if (p.got.bt) p.bat = 3;
     p.IA = [['fl', 3.52, 0.78, 1.15, 0.5, 0.26, 0.34, 1.5, 0, 1], ['ph', -0.72, 0.79, -2.52, 0.34, 0.2, 0.4, 1.5, 0, 1], ['bt', 0.43, 0.72, 2.72, 0.36, 0.3, 0.26, 1.6, 0, 1], ['pc', -1.75, 1.05, -2.7, 0.8, 0.8, 0.8, 1.7], ['map', 0.62, 1.6, -3.1, 1.0, 1.0, 0.3, 1.9], ['hood', 1.3, 0.72, 0.2, 1.0, 1.26, 1.0, 1.2], ['door', 2.7, 1.1, -3.1, 1.3, 2.2, 0.5, 1.7]];
     p.IA = p.IA.filter(function (a) { return !p.got[a[0]]; }); n7ThIA(p); n7BDoorSet(p.G, 0, 0);
-    n7Line(p.got.fl || p.got.ph || p.got.bt ? [[1.2, '']] : [[1.0, ''], [3.6, '— Лифт к столу идёт через датацентр. Кто-то должен держать свет.'], [2.4, '— Кто-то — это я.']]);
+    n7Line(p.got.fl || p.got.ph || p.got.bt ? [[1.2, '']] : [[1.0, ''], [3.6, _L('— Лифт к столу идёт через датацентр. Кто-то должен держать свет.')], [2.4, _L('— Кто-то — это я.')]]);
   }
   // мини-игра 7 «БАДДИ: СОН» (js/bhdream.js). Музыка — свои ключи n7dMenu/n7dDream/n7dField/n7dFight1–3/n7dOver/n7dWin, пока их нет — треки прошлых мини-игр
   var N7_DM = { menu: ['n7dMenu', 'bhtMenu'], dream: ['n7dDream', 'n6dCalm'], field: ['n7dField', 'bhsAmbVoke'], fight1: ['n7dFight1', 'bhsFightMus'], fight2: ['n7dFight2', 'bhsFightMus'], fight3: ['n7dFight3', 'n6dBoss'], over: ['n7dOver', 'bhsOverMus'], win: ['n7dWin', 'bhfSpareTheme'] }, n7dm = null;
@@ -28590,43 +28592,43 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   }
   function n7DiveOff() { var p = n7.p, F = p && p.dive; if (!F) return; p.dive = null; p.veil = 0; n7DiveHero(true); }
   function n7DreamOpen(cb) {
-    if (!cb && n7.p && n7.p.seg === 'base') { if (n7.p.dive || n7.p.talk || !window.BHDream || BHDream.active()) return false; n7Talk(save.n7dream ? ['«БАДДИ: СОН». Там он хоть берёт трубку.', 'Ещё раз. Пока за дверью не устали стучать.'] : n7.p.pcN ? ['Дверь пока держится.', 'Досплю.'] : ['На компе игра. «БАДДИ: СОН».', 'Я её не ставил. А на заставке — я.', 'Третьи сутки не сплю. Посплю хоть так.'], function () { n7.p.pcN = 1; n7Dive('in', function () { n7DreamRun(); }); }); return true; } return n7DreamRun(cb);
+    if (!cb && n7.p && n7.p.seg === 'base') { if (n7.p.dive || n7.p.talk || !window.BHDream || BHDream.active()) return false; n7Talk(save.n7dream ? [_L('«БАДДИ: СОН». Там он хоть берёт трубку.'), _L('Ещё раз. Пока за дверью не устали стучать.')] : n7.p.pcN ? [_L('Дверь пока держится.'), _L('Досплю.')] : [_L('На компе игра. «БАДДИ: СОН».'), _L('Я её не ставил. А на заставке — я.'), _L('Третьи сутки не сплю. Посплю хоть так.')], function () { n7.p.pcN = 1; n7Dive('in', function () { n7DreamRun(); }); }); return true; } return n7DreamRun(cb);
   }
   function n7DreamRun(cb) {
     if (!window.BHDream || BHDream.active()) return false; try { ensureAudio(); resumeAudio(); } catch (e) {} state.keys = Object.create(null); var p = n7.p; if (p) { p.sub = []; setSub(''); if (n7.amb) { pcFade(n7.amb, 0.4); n7.amb = null; } }
     BHDream.start({ ctx: actx, sfxOut: sfxDry, text: bmpText, music: n7DreamMus, snd: function (k, v) { return !!(SND[k] && sndPlay(k, v)); }, onExit: function (r) {
       n7DreamMus(''); state.keys = Object.create(null); if (r.win) { save.n7dream = 1; saveWrite(); } if (cb) { cb(r); return; } p = n7.p; if (!p || p.seg !== 'base') return; n7.amb = n2AmbLoop(SND.n7BaseAmb ? 'n7BaseAmb' : 'n5Amb', 0.6, 1.5); p.knT = Math.max(p.knT, 6);
-      n7DiveOff(); n7Dive('out', function () { n7Talk(r.win ? ['Он снял трубку. Во сне, но снял.', 'Принтер сам включился. Лист с цифрой семь. Заберу.'] : ['Не сейчас. Потом досплю.']); }); } }); return true;
+      n7DiveOff(); n7Dive('out', function () { n7Talk(r.win ? [_L('Он снял трубку. Во сне, но снял.'), _L('Принтер сам включился. Лист с цифрой семь. Заберу.')] : [_L('Не сейчас. Потом досплю.')]); }); } }); return true;
   }
   __dv.n7BasePc = function () { return n7.p && n7.p.seg === 'base' ? n7DreamOpen() : 'нет'; };   // отладка: открыть комп в подвале
-  __dv.n7Dream = function () { return n7DreamOpen(function (r) { console.log('bhdream', JSON.stringify(r)); }) ? 'БАДДИ: СОН' : 'нет'; };
+  __dv.n7Dream = function () { return n7DreamOpen(function (r) { console.log('bhdream', JSON.stringify(r)); }) ? _L('БАДДИ: СОН') : 'нет'; };
   function n7BaseUse(N) {
-    var p = n7.p, all = p.got.fl && p.got.ph && p.got.bt; if (p.pr[N]) { if (p.got[N]) return; p.got[N] = true; n7IaOff(N); (save.n7bg = save.n7bg || {})[N] = 1; saveWrite(); n7FlyTo(p.pr[N]); n7Snd(['n7Take', 'n6BattIn', 'n6Switch'], 0.8); if (N === 'fl') p.hasFl = true; if (N === 'bt') p.bat = 3; if (N === 'ph') n7Line([[3.8, '— Чужому он трубку не снимет. Нужен голос, который он знает.'], [3.2, '— Его собственный. Он лежит в архиве.']]); if (p.got.fl && p.got.ph && p.got.bt) p.knT = Math.min(p.knT, 2.5); return; }
+    var p = n7.p, all = p.got.fl && p.got.ph && p.got.bt; if (p.pr[N]) { if (p.got[N]) return; p.got[N] = true; n7IaOff(N); (save.n7bg = save.n7bg || {})[N] = 1; saveWrite(); n7FlyTo(p.pr[N]); n7Snd(['n7Take', 'n6BattIn', 'n6Switch'], 0.8); if (N === 'fl') p.hasFl = true; if (N === 'bt') p.bat = 3; if (N === 'ph') n7Line([[3.8, _L('— Чужому он трубку не снимет. Нужен голос, который он знает.')], [3.2, _L('— Его собственный. Он лежит в архиве.')]]); if (p.got.fl && p.got.ph && p.got.bt) p.knT = Math.min(p.knT, 2.5); return; }
     if (N === 'pc') { n7DreamOpen(); return; }
     if (n7ThUse(N)) return;
-    if (N === 'door') { if (!all) { n7Snd(['n7BoxRat', 'n5GrateRattle'], 0.5); n7Line([[2.2, '— С пустыми руками — уже ходил.']]); return; } setSub(''); p.sub = []; p.knT = 99;   /* засов, дверь наружу, темнота — и он уходит в неё сам */
+    if (N === 'door') { if (!all) { n7Snd(['n7BoxRat', 'n5GrateRattle'], 0.5); n7Line([[2.2, _L('— С пустыми руками — уже ходил.')]]); return; } setSub(''); p.sub = []; p.knT = 99;   /* засов, дверь наружу, темнота — и он уходит в неё сам */
       n7Lead([[state.px, state.pz], [2.75, -2.35]], 1.5, function () { p.dk = 0; n7.prs = 0.7; n7.prsP = [2.95, 1.3, -3.05]; n7Snd(['n7Bolt', 'n5GrateRattle'], 0.7); n7Lead([[2.75, -2.35], [2.7, -3.2], [2.7, -6.2]], 1.5, null, { wt: 1.75, at: [2.7, -6] }); }); }
   }
   var N7_BV = { n: { p: [-0.35, 2.3, 2.75], l: [0.05, 0.55, -1.9] }, s: { p: [-0.6, 2.3, -2.85], l: [0.9, 0.5, 1.8] } };
   function n7BaseTick(dt) {
     var p = n7.p; n7PWalk(dt, !!p.out || !!p.dive || !!p.talk); if (p.talk) p.knT = Math.max(p.knT, 1.5); if (p.dive) { p.A = 0.95; n7PLight(state.px, state.pz); n7DiveCam(dt); return; } var v = state.pz > (n7.vw === 's' ? 0.1 : 0.95) ? 's' : 'n'; if (v !== n7.vw) { n7.vw = v; p.cp = null; } var V = N7_BV[v], x = state.px * 0.3; n7PCam([V.p[0] + x, V.p[1], V.p[2]], [V.l[0] + x * 1.6, V.l[1], V.l[2]], 72, dt, 3);
     // в дверь ломятся: свет мигает, потом тишина
-    p.knT -= dt; if (p.knT <= 0) { p.kn++; p.knT = p.kn % 4 ? 0.42 : 13 + Math.random() * 9; n7Snd(['n7Knock', 'n4DoorBang', 'heavyHit'], 0.5 + 0.12 * (p.kn % 4), 0.5); n2.shake = 0.16; p.fl = 0.5; if (p.kn === 4) n7Line([[1.2, ''], [2.4, '— Никого нет дома.']]); }
+    p.knT -= dt; if (p.knT <= 0) { p.kn++; p.knT = p.kn % 4 ? 0.42 : 13 + Math.random() * 9; n7Snd(['n7Knock', 'n4DoorBang', 'heavyHit'], 0.5 + 0.12 * (p.kn % 4), 0.5); n2.shake = 0.16; p.fl = 0.5; if (p.kn === 4) n7Line([[1.2, ''], [2.4, _L('— Никого нет дома.')]]); }
     n7ThTick(dt); if (p.dk != null) { var d0 = p.dk; p.dk += dt; n7BDoorSet(p.G, p.dk / 0.62, (p.dk - 0.65) / 0.9); if (d0 < 0.65 && p.dk >= 0.65) { n7Snd(['n7BaseOpen', 'escDoorOpen', 'doorOpen'], 0.9); p.fl = 0.6; } if (state.pz < -3.3 && !p.out) p.out = function () { delete save.n7bg; n7PLoad('voice'); }; }
     p.fl = Math.max(0, (p.fl || 0) - dt); p.A += ((p.fl > 0 && Math.random() < 0.5 ? 0.35 : 0.95) - p.A) * Math.min(1, dt * 20); for (var k in p.pr) p.pr[k].children.forEach(function () {}); n7PLight(state.px, state.pz);
   }
   // ---------------------------------------------------------------- «ГОЛОС»: подогнать волну на трёх пультах, закачать у антенны, добежать до двери
-  var N7_PAD = [{ c: '#58d8ff', x: -8.6, z: -5.4, y: -Math.PI / 2 }, { c: '#ffa838', x: 8.6, z: -3.2, y: Math.PI / 2 }, { c: '#a878ff', x: 6.6, z: 6.6, y: 0 }], N7_KN = ['ВЫСОТА', 'СИЛА', 'СДВИГ'];
+  var N7_PAD = [{ c: '#58d8ff', x: -8.6, z: -5.4, y: -Math.PI / 2 }, { c: '#ffa838', x: 8.6, z: -3.2, y: Math.PI / 2 }, { c: '#a878ff', x: 6.6, z: 6.6, y: 0 }], N7_KN = [_L('ВЫСОТА'), _L('СИЛА'), _L('СДВИГ')];
   function n7VoiceBegin() {
     var p = n7.p, R = n7.rootP, i; n7PCell('voice'); n7.free = n7PFree('voice'); state.px = -7; state.pz = 6.5; state.batt = 100; p.bat = 3; p.done = [0, 0, 0]; p.nd = 0; if (save.n7vp) { p.done = [1, 1, 1]; p.nd = 3; } p.up = 0; p.upOn = false; p.open = 0; dust.visible = true; n7.grids = n7.grids || {}; if (!n7.grids.voice) n7.grids.voice = n7GridR('voice', 0.3); aimPoint.set(-7, 0, 3); state.pz = 8.7; n7Lead([[-7, 8.7], [-7, 6.5]], 1.6, function () { n7Snd(['n7BaseShut', 'doorClose'], 0.45); });
     p.door = n7Slab('m_corr', 1.86, 2.55, 0.1, [70, 110, 84], [96, 14, 8]); p.door.position.set(0, 1.27, -7.95); R.add(p.door); p.lm = [n7Lamp(-9.36, 2.08, -5.4, Math.PI / 2, 0.3), n7Lamp(9.36, 2.08, -3.2, -Math.PI / 2, 0.3), n7Lamp(6.6, 2.08, 7.36, Math.PI, 0.3)]; p.lm.forEach(function (m, i) { R.add(m); if (p.done[i]) m.material.color.setHex(0x20ff50); });
     p.IA = N7_PAD.map(function (q, i) { var s = q.z > 6; return ['p' + i, q.x + (s ? 0 : q.x < 0 ? -0.8 : 0.8), 1.2, q.z + (s ? 0.75 : 0), s ? 1.84 : 1.0, 2.2, s ? 1.0 : 1.84, 1.9]; }).concat([['ant', 0, 1.2, 0, 2.8, 2.6, 2.8, 1.5], ['door', 0, 1.27, -7.95, 1.8, 2.5, 0.1, 1.8, 0, 1]]).filter(function (a) { return !(p.nd >= 3 && /^p/.test(a[0])); });
     n7.Q = [['twin', 7.6, 1.0], ['mutant', -0.4, -6.4]].map(function (q) { var m = n7Model(q[0]), Q = { k: q[0], F: {}, m: m, x: q[1], z: q[2], yaw: 0, sp: 0, on: true, loc: 'office', s: null, out: 0, blob: n2BlobMake(q[0] === 'mutant' ? 0.7 : 0.5), st: q[0] === 'twin' ? 'wait' : 'walk', t: 0, rp: 0, hear: 0 }; R.add(m); return Q; });
-    n7Line(p.nd >= 3 ? [[1.0, ''], [2.6, '— Голос у меня целый. Осталась антенна.']] : [[1.0, ''], [3.0, '— Архив голосов. Всё, что ОНО с кого-то сняло.'], [3.4, '— Глеб разрезан на три пульта. Потом — на антенну.']]);
+    n7Line(p.nd >= 3 ? [[1.0, ''], [2.6, _L('— Голос у меня целый. Осталась антенна.')]] : [[1.0, ''], [3.0, _L('— Архив голосов. Всё, что ОНО с кого-то сняло.')], [3.4, _L('— Глеб разрезан на три пульта. Потом — на антенну.')]]);
   }
   function n7VoiceUse(N) {
     var p = n7.p; if (N.charAt(0) === 'p') { var i = +N.charAt(1); if (p.done[i]) return; n7TuneOpen(i); return; }
-    if (N === 'ant') { if (p.up >= 1 || p.upOn) return; if (p.nd < 3) { n7Snd(['n7Deny', 'n6TermDeny', 'deny'], 0.6); n7Line([[2.4, '— Рано. Голос ещё не целый.']]); return; } p.upOn = true; n7IaOff('ant'); p.png = 3; n7Snd(['n7AntOn', 'n6TermOk'], 0.9); n7Line([[2.6, '— Пошло. Только бы не отходить.']]); }
+    if (N === 'ant') { if (p.up >= 1 || p.upOn) return; if (p.nd < 3) { n7Snd(['n7Deny', 'n6TermDeny', 'deny'], 0.6); n7Line([[2.4, _L('— Рано. Голос ещё не целый.')]]); return; } p.upOn = true; n7IaOff('ant'); p.png = 3; n7Snd(['n7AntOn', 'n6TermOk'], 0.9); n7Line([[2.6, _L('— Пошло. Только бы не отходить.')]]); }
     if (N === 'door' && !p.open) n7Snd(['n7BoxRat', 'n5GrateRattle'], 0.5);
   }
   function n7TuneOpen(i) { var p = n7.p, r = function () { return 0.12 + Math.random() * 0.76; }, T = [r(), r(), r()], K = T.map(function (v) { return v > 0.5 ? v - 0.3 - Math.random() * 0.15 : v + 0.3 + Math.random() * 0.15; }); p.tn = p.tn || {}; n7.tune = p.tn[i] || (p.tn[i] = { i: i, T: T, k: K, sel: 0, ok: 0, lv: p.nd }); n7.tune.lv = p.nd; n7.tune.dir = 0; n7.tune.drag = false; n7.tune.ok = 0; n7.tune.ev = n7.evT; state.flashOn = false; n7Snd(['n7Switch', 'n6Switch', 'n6TermKey'], 0.7); }
@@ -28641,7 +28643,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n7TuneGoal(U) { var T = U.T.slice(); if (U.lv >= 2) T[2] = Math.max(0.05, Math.min(0.95, T[2] + 0.07 * Math.sin(n7.t * 0.55))); return T; }   // третий пульт плывёт
   function n7TuneTick(dt) {
     var p = n7.p, U = n7.tune, G = n7TuneGoal(U), d, e = 0, i; if (U.dir) { U.k[U.sel] = Math.max(0, Math.min(1, U.k[U.sel] + U.dir * dt * 0.3)); } var K = U.k.join(); if (K !== U.last) { U.last = K; U.tk = (U.tk || 0) - dt; if (U.tk <= 0) { U.tk = SND.n7TuneKnob ? 0.16 : 0.09; n7Snd(['n7TuneKnob', 'n6TermKey'], 0.25); } } for (i = 0; i < 3; i++) e = Math.max(e, Math.abs(U.k[i] - G[i])); var ds = 0; for (i = 0; i < 340; i += 10) { d = n7Wave(U.k, i) - n7Wave(G, i); ds += d * d; } U.e = e; U.df = Math.sqrt(ds / 34); d = N7_PAD[U.i]; n7.busyYaw = d.y; aimPoint.set(d.x + Math.sin(d.y) * 2, 0, d.z + Math.cos(d.y) * 2);
-    U.ok = e < 0.055 || U.df < 4.2 ? U.ok + dt : Math.max(0, U.ok - dt * 2);   /* совпало на глаз — значит совпало: сравниваются сами кривые, а не только ползунки */ if (U.ok > 0.45) { p.done[U.i] = 1; p.nd++; n7IaOff('p' + U.i); p.lm[U.i].material.color.setHex(0x20ff50); if (p.nd === 3) { save.n7vp = 1; saveWrite(); } n7TuneClose(); n7Snd(['n7VoicePart', 'n6TermOk'], 1); n7Line([[2.6, ['«...ма... ма...»', '«...кто... здесь...»', '«...алло?..»'][p.nd - 1]], [2.4, p.nd < 3 ? '— Он. Кусок.' : '— Целый. Теперь антенна.']]); }
+    U.ok = e < 0.055 || U.df < 4.2 ? U.ok + dt : Math.max(0, U.ok - dt * 2);   /* совпало на глаз — значит совпало: сравниваются сами кривые, а не только ползунки */ if (U.ok > 0.45) { p.done[U.i] = 1; p.nd++; n7IaOff('p' + U.i); p.lm[U.i].material.color.setHex(0x20ff50); if (p.nd === 3) { save.n7vp = 1; saveWrite(); } n7TuneClose(); n7Snd(['n7VoicePart', 'n6TermOk'], 1); n7Line([[2.6, [_L('«...ма... ма...»'), _L('«...кто... здесь...»'), _L('«...алло?..»')][p.nd - 1]], [2.4, p.nd < 3 ? _L('— Он. Кусок.') : _L('— Целый. Теперь антенна.')]]); }
   }
   function n7VSee(ax, az, bx, bz) { var C = N7W.cell.voice.col, d = Math.hypot(bx - ax, bz - az), n = Math.ceil(d / 0.2); for (var i = 1; i < n; i++) { var x = ax + (bx - ax) * i / n, z = az + (bz - az) * i / n; if (Math.hypot(x, z) < 0.5) return false; for (var j = 0; j < 38; j++) { var c = C[j]; if (x > c[0] && x < c[2] && z > c[1] && z < c[3]) return false; } } return true; }
   function n7VLit(Q) { if (!n7.beam) return false; var ax = aimPoint.x - state.px, az = aimPoint.z - state.pz, al = Math.hypot(ax, az) || 1, dx = Q.x - state.px, dz = Q.z - state.pz, d = Math.hypot(dx, dz) || 1; return d < 12 && (ax * dx + az * dz) / al / d > 0.94 && n7VSee(state.px, state.pz, Q.x, Q.z); }
@@ -28663,7 +28665,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n7VoiceTick(dt) {
     var p = n7.p; n7PWalk(dt, !!(n7.tune || p.out)); if (n7.tune) n7TuneTick(dt);
     if (p.upOn && p.up < 1) { var near = Math.hypot(state.px, state.pz) < 3.1; p.near = near; if (near) p.up = Math.min(1, p.up + dt / 28); p.png -= dt; if (p.png <= 0) { p.png = 11; n7Snd(['n7AntPing', 'n6TermDeny'], 0.9); var M = n7.Q[1]; if (M.st !== 'hunt') { M.st = 'hunt'; var ma = Math.atan2(M.z, M.x); M.hx = Math.cos(ma) * 2.0; M.hz = Math.sin(ma) * 2.0; M.hear = 5; M.slow = 1; M.path = null; } }
-      if (p.up >= 1) { n7Snd(['n7Siren', 'n5Blackout', 'powerLow'], 1); n2.shake = 0.5; n7Line([[2.0, '«Алло? Это Глеб...»'], [2.2, '— Есть. Дверь!']]); } }
+      if (p.up >= 1) { n7Snd(['n7Siren', 'n5Blackout', 'powerLow'], 1); n2.shake = 0.5; n7Line([[2.0, _L('«Алло? Это Глеб...»')], [2.2, _L('— Есть. Дверь!')]]); } }
     if (p.up >= 1) { p.open = Math.min(1, p.open + dt * 0.45); p.door.position.y = 1.27 + 2.5 * p.open; if (p.open > 0.6 && state.pz < -7.1 && Math.abs(state.px) < 1 && !p.out) { n7Snd(['n7Shut', 'doorClose', 'n5Shutter'], 1); setSub(''); p.sub = []; n7.Q.forEach(function (Q) { Q.on = false; }); n7PortClear(); n7Lead([[state.px, state.pz], [0, -8.0], [0, -11]], 2.6); p.out = function () { save.n7voice = 1; delete save.n7vp; n7Load(false); }; } }
     var al = p.up >= 1 ? 0.55 + 0.45 * Math.sin(n7.t * 6) : p.upOn ? 0.25 + 0.15 * Math.sin(n7.t * 3) : 0; p.B += (al - p.B) * Math.min(1, dt * 6); p.A += ((p.up >= 1 ? 0.4 : p.upOn ? 0.65 : 0.9) - p.A) * Math.min(1, dt * 2); if (n7.tune && n7.Q[0].hot && Math.random() < 0.3) p.A = 0.3 + 0.4 * Math.random();   /* рядом с пультом кто-то есть — лампа садится */ if (!p.out) n7VoiceFoes(dt); if (n2.dead || n7.p !== p) return;
     var x = state.px, z = state.pz, T = n7.tune, cz = Math.min(z + 3.7, 7.75), up = z + 3.7 - cz, P, L; var tv = !!(T && T.i === 2) || (!T && !p.done[2] && !p.out && (p.tv ? z > 5.0 && Math.abs(x - 6.6) < 1.9 : z > 5.7 && Math.abs(x - 6.6) < 1.4)); n7.vw = tv ? 's' : 'n';   /* третий пульт стоит спиной к обычному ракурсу: у него камера смотрит с другой стороны, иначе по нему не попасть */ if (tv) { P = [x + 1.2, 2.5, z - 3.2]; L = [x, 0.75, 7.2]; } else if (T) { P = [x * 0.82, 3.2, Math.min(7.7, z + 3.3)]; L = [x * 0.97, 0.15, z - 0.4]; } else { P = [x * 0.93, 3.35 + Math.min(0.75, up * 0.25), cz]; L = [x, 0.75, z - 1.1]; } if (tv !== p.tv) { p.tv = tv; p.cp = null; } n7PCam(P, L, 62, dt, 5); N7U.uHP.value.set(x, 1.0, z, 0.75); n7PLight(x, z);
@@ -28671,7 +28673,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   // интерфейс вылазок — тот же, что в побегах прошлых ночей: место и задача слева, шкалы в ряд справа, карман с батарейками внизу слева
   function n7SideHud(c, zn, ob, mk) {
     var p = n7.p, W = 640, lo = state.batt < 20, zs = bmpWidth(zn, 3) + 18 > 300 ? 2 : 3, B = ESC_INV_BTN, n = p.bat | 0, act = n > 0 && state.batt < 99.5, fl = p.invFl > 0 && Math.floor(p.invFl * 10) % 2 === 0;
-    hudBar(W - 316, 6, 'ФОНАРИК', Math.max(0, state.batt) / 100, Math.round(Math.max(0, state.batt)) + '%', lo ? '#c03040' : '#4080d0', lo ? '#ff7080' : '#88b8ff', c); hudBar(W - 160, 6, 'СТАМИНА', state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c);
+    hudBar(W - 316, 6, _L('ФОНАРИК'), Math.max(0, state.batt) / 100, Math.round(Math.max(0, state.batt)) + '%', lo ? '#c03040' : '#4080d0', lo ? '#ff7080' : '#88b8ff', c); hudBar(W - 160, 6, _L('СТАМИНА'), state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c);
     hudBox(6, 6, bmpWidth(zn, zs) + 18, 36, c); c.drawImage(bmpText(zn, zs, '#f4e0a0'), 15, zs === 3 ? 14 : 17);
     if (ob) { var ow = bmpWidth(ob, 2) + 22 + (mk ? mk.length * 16 + 10 : 0); hudBox(6, 46, ow, 30, c); c.drawImage(bmpText(ob, 2, '#f4e0a0'), 17, 54); if (mk) mk.forEach(function (q, i) { var x = ow - mk.length * 16 - 4 + i * 16; c.fillStyle = '#000'; c.fillRect(x, 55, 12, 12); c.globalAlpha = q[1] ? 1 : 0.4; c.fillStyle = q[0]; c.fillRect(x + 1, 56, 10, 10); c.globalAlpha = 1; if (q[1]) { c.fillStyle = '#0a0a0a'; [[3, 5], [4, 6], [5, 7], [6, 6], [7, 5], [8, 4]].forEach(function (k) { c.fillRect(x + k[0], 55 + k[1], 1, 2); }); } }); }
     if (n7.tune || n7.wire || p.out || p.lv) return;
@@ -28684,15 +28686,15 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var p = n7.p; if (!p || (p.seg !== 'voice' && p.seg !== 'esc') || p.fin || p.out || p.lv) return; if (!(p.bat > 0) || state.batt >= 99.5) { sfx.deny(); return; } p.bat--; state.batt = 100; p.invFl = 0.5; n7Snd(['n7BattIn', 'n6BattIn', 'n6Switch'], 0.7);
   }
   function n7VoiceDraw(c) {
-    var p = n7.p, T = n7.tune, i, x, W = 640; n7SideHud(c, 'АРХИВ ГОЛОСОВ', p.up >= 1 ? 'К ДВЕРИ НА СЕВЕРЕ' : p.upOn ? 'ОТПРАВИТЬ ГОЛОС: ' + Math.floor(p.up * 100) + '%' : p.nd >= 3 ? 'К АНТЕННЕ В ЦЕНТРЕ' : 'СОБРАТЬ ГОЛОС ГЛЕБА: ' + p.nd + ' / 3', p.nd < 3 ? N7_PAD.map(function (q, i) { return [q.c, p.done[i]]; }) : null);
-    if (p.upOn && p.up < 1) { hudBox(210, 300, 220, 34, c); c.fillStyle = '#1a1a1e'; c.fillRect(218, 318, 204, 8); c.fillStyle = p.near ? '#e0a030' : '#8a2018'; c.fillRect(218, 318, Math.floor(204 * p.up), 8); c.drawImage(bmpText(p.near ? 'GLEB_VOICE.WAV' : 'НЕТ СИГНАЛА', 1, p.near ? '#f0ead0' : '#ff6050'), 218, 306); c.drawImage(bmpText(Math.floor(p.up * 100) + '%', 1, '#f0ead0'), 398, 306); }
+    var p = n7.p, T = n7.tune, i, x, W = 640; n7SideHud(c, _L('АРХИВ ГОЛОСОВ'), p.up >= 1 ? _L('К ДВЕРИ НА СЕВЕРЕ') : p.upOn ? _L('ОТПРАВИТЬ ГОЛОС: ') + Math.floor(p.up * 100) + '%' : p.nd >= 3 ? _L('К АНТЕННЕ В ЦЕНТРЕ') : _L('СОБРАТЬ ГОЛОС ГЛЕБА: ') + p.nd + ' / 3', p.nd < 3 ? N7_PAD.map(function (q, i) { return [q.c, p.done[i]]; }) : null);
+    if (p.upOn && p.up < 1) { hudBox(210, 300, 220, 34, c); c.fillStyle = '#1a1a1e'; c.fillRect(218, 318, 204, 8); c.fillStyle = p.near ? '#e0a030' : '#8a2018'; c.fillRect(218, 318, Math.floor(204 * p.up), 8); c.drawImage(bmpText(p.near ? 'GLEB_VOICE.WAV' : _L('НЕТ СИГНАЛА'), 1, p.near ? '#f0ead0' : '#ff6050'), 218, 306); c.drawImage(bmpText(Math.floor(p.up * 100) + '%', 1, '#f0ead0'), 398, 306); }
     if (!T) return; var Y = 200, P = N7_PAD[T.i], G = n7TuneGoal(T); c.fillStyle = '#0a0a0c'; c.fillRect(20, Y - 4, 600, 152); c.fillStyle = '#4a4844'; c.fillRect(22, Y - 2, 596, 148); c.fillStyle = '#6a675f'; c.fillRect(22, Y - 2, 596, 2); c.fillStyle = '#2a2826'; c.fillRect(22, Y + 144, 596, 2); [[28, Y + 3], [608, Y + 3], [28, Y + 137], [608, Y + 137]].forEach(function (q) { c.fillStyle = '#1c1b1a'; c.fillRect(q[0], q[1], 4, 4); c.fillStyle = '#8a867c'; c.fillRect(q[0], q[1], 3, 1); });
     c.fillStyle = '#050807'; c.fillRect(40, Y + 10, 340, 124); c.fillStyle = '#10201a'; for (x = 40; x < 380; x += 34) c.fillRect(x, Y + 10, 1, 124); for (i = 0; i < 5; i++) c.fillRect(40, Y + 10 + i * 31, 340, 1); var cy = Y + 72, ns = T.lv >= 1 ? 3.2 : 0.8;
     for (x = 0; x < 340; x += 2) { var g = n7Wave(G, x) + (Math.random() - 0.5) * ns; c.fillStyle = '#c8bfa0'; c.globalAlpha = 0.6; c.fillRect(40 + x, Math.round(cy + g), 2, 3); c.globalAlpha = 1; } for (x = 0; x < 340; x += 2) { c.fillStyle = T.ok > 0 ? '#60ff90' : P.c; c.fillRect(40 + x, Math.round(cy + n7Wave(T.k, x)), 2, 2); }
     for (i = 0; i < 3; i++) { var y = Y + 36 + i * 38, s = T.sel === i; c.drawImage(bmpText(N7_KN[i], 1, s ? '#fff4d0' : '#c4bda8'), 404, y - 3); c.fillStyle = '#141312'; c.fillRect(480, y - 2, 128, 5); c.fillStyle = s ? P.c : '#8a867c'; var kx = Math.round(484 + T.k[i] * 120); c.fillStyle = '#000'; c.fillRect(kx - 6, y - 11, 12, 23); c.fillStyle = s ? '#f0ead0' : '#a8a398'; c.fillRect(kx - 5, y - 10, 10, 21); c.fillStyle = s ? P.c : '#5a574f'; c.fillRect(kx - 1, y - 8, 2, 17); }
   }
   __dv.n7Seg = function (s) { if (s === 'night') { n7Load(false); return 'ночь'; } n7PLoad(N7_PC[s] ? s : 'in'); return N7_PN[s] || N7_PN.in; };   // in | base | voice | night | esc
-  __dv.n7Story = function () { return n7Cont(), 'с сохранённого места'; };
+  __dv.n7Story = function () { return n7Cont(), _L('с сохранённого места'); };
   __dv.__n7Sim = function (i, t, f) { var p = n7.p, E = p.seg === 'end', k; if (i != null) (E ? n7fShot : n7InShot)(i); i = p.sh; p.fade = 0; for (k = 0; k < 999 && p.sh === i && p.T < t; k++) { n7.t += 0.033; n7PSub(0.033); (E ? n7fTick : p.seg === 'in' ? n7InTick : p.s2 != null || p.fin ? n7eYardTick : n7InTick)(0.033); if (f) f(p); } n7Draw(); };   // проверка: прокрутить сцену до секунды t без ожидания
   __dv.n7PDbg = function (f) { return f ? f(n7, state, n2) : n7.p && { seg: n7.p.seg, shot: n7.p.sh, t: +n7.p.t.toFixed(1), got: n7.p.got, nd: n7.p.nd, up: n7.p.up, sg: n7.p.sg, fires: n7.p.fires && n7.p.fires.length, burn: n7.p.burn, bat: n7.p.bat, x: +state.px.toFixed(2), z: +state.pz.toFixed(2), Q: n7.Q.map(function (Q) { return Q.k + ' ' + Q.st + ' ' + Q.x.toFixed(1) + ',' + Q.z.toFixed(1); }), dead: !!n2.dead }; };
   // ===================================================================================================
@@ -28706,8 +28708,8 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   var N7_EATK = { pirate: 1, rooster: 1, wheel: 1, diver: 1, singer: 1 };
   function n7eBusy(Q) { var p = n7.p; return p.calm > 0 || p.sg === 'hush' || p.sg === 'hunt' || n7.Q.some(function (q) { return q !== Q && q.on && q.hot && N7_EATK[q.k]; }); }   // нападает кто-то один; после нападения — передышка
   N7_H.singer = 2.1; N7_H.rooster = 1.85; N7_H.spirit = 2.15; N7_H.pirate = 1.98; N7_H.photo = 1.75; N7_H.cat = 1.6; N7_H.diver = 1.92; N7_H.wheel = 1.5;
-  N7_NAME.singer = 'ВЕЛИКОЛЕПНЫЙ ПЕВЕЦ'; N7_NAME.rooster = 'ВОЖАК'; N7_NAME.spirit = 'ДУХ СЛОПА'; N7_NAME.pirate = 'СЛОПНЫЙ ПИРАТ'; N7_NAME.photo = 'ФОТОГЕНИЧНЫЙ'; N7_NAME.fire = 'ПОЖАР'; N7_NAME.diver = 'СЛОПНЫЙ ВОДОЛАЗ'; N7_NAME.wheel = 'СЛОПНЫЙ ИНВАЛИД';
-  N7_WHY.singer = 'когда он молчит, он слушает'; N7_WHY.rooster = 'он бежит только прямо'; N7_WHY.spirit = 'он не спешит и не отстаёт. света боится'; N7_WHY.pirate = 'он видит только то, что перед ним'; N7_WHY.photo = 'он ждал, пока ты отвернёшься'; N7_WHY.fire = 'он не гонится, он просто везде'; N7_WHY.diver = 'не стой там, где вода'; N7_WHY.wheel = 'он едет на бег, а тормозов нет';
+  N7_NAME.singer = _L('ВЕЛИКОЛЕПНЫЙ ПЕВЕЦ'); N7_NAME.rooster = _L('ВОЖАК'); N7_NAME.spirit = _L('ДУХ СЛОПА'); N7_NAME.pirate = _L('СЛОПНЫЙ ПИРАТ'); N7_NAME.photo = _L('ФОТОГЕНИЧНЫЙ'); N7_NAME.fire = _L('ПОЖАР'); N7_NAME.diver = _L('СЛОПНЫЙ ВОДОЛАЗ'); N7_NAME.wheel = _L('СЛОПНЫЙ ИНВАЛИД');
+  N7_WHY.singer = _L('когда он молчит, он слушает'); N7_WHY.rooster = _L('он бежит только прямо'); N7_WHY.spirit = _L('он не спешит и не отстаёт. света боится'); N7_WHY.pirate = _L('он видит только то, что перед ним'); N7_WHY.photo = _L('он ждал, пока ты отвернёшься'); N7_WHY.fire = _L('он не гонится, он просто везде'); N7_WHY.diver = _L('не стой там, где вода'); N7_WHY.wheel = _L('он едет на бег, а тормозов нет');
   N7_GAIT.singer = { a: 0.4, heavy: 1, f: function (T, t) { T.laz += 0.7 + 0.2 * Math.sin(t * 2); T.raz += 0.7 - 0.2 * Math.sin(t * 2); T.leb += 0.4; T.reb += 0.4; T.nx -= 0.25; T.hrz += 0.08 * Math.sin(t * 2); } };
   N7_GAIT.rooster = { a: 0.8, f: function (T, t) { T.sx += 0.35; T.nx -= 0.35 + 0.25 * Math.sin(t * 14); T.lax += 0.7; T.rax += 0.7; T.laz += 0.5 + 0.2 * Math.sin(t * 18); T.raz += 0.5 + 0.2 * Math.sin(t * 18); } };
   N7_GAIT.spirit = { a: 0.12, f: function (T, t) { T.lax -= 1.2 + 0.2 * Math.sin(t * 1.4); T.rax -= 1.2 - 0.2 * Math.sin(t * 1.4); T.leb += 0.3; T.reb += 0.3; T.nz += 0.25 * Math.sin(t * 0.9); T.sx += 0.12; } };
@@ -28747,7 +28749,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     p.IA = N7_EP.map(function (q, i) { return ['p' + i, q.x < 0 ? -13.74 : 13.74, 1.46, q.z, 0.32, 1.52, 1.32, 2.2]; }).filter(function (a, i) { return !p.done[i]; }); p.pr = {}; [[1.5, 12.7], [-12.3, 1.5], [9.6, -8.8]].forEach(function (b, i) { if (sv.g['b' + i]) return; var g = n7Prop('bt'); g.position.set(b[0], 0.02, b[1]); g.scale.setScalar(1.5); R.add(g); p.pr['b' + i] = g; p.IA.push(['b' + i, b[0] + 0.09, 0.12, b[1], 0.5, 0.3, 0.4, 1.4, 0, 1]); });
     n7.Q = Object.keys(N7_EF).map(function (k) { var m = n7Model(k, k === 'spirit' ? 0.3 : 0.13), Q = { k: k, F: N7_EF[k], m: m, x: 0, z: 0, yaw: 0, sp: 0, on: false, loc: '', s: null, out: 0, blob: n2BlobMake(0.5), st: 'off', cd: N7_EF[k].cd, t: 0, rp: 0, lit: 0 }; m.visible = false; R.add(m); return Q; }); p.E = {}; n7.Q.forEach(function (Q) { p.E[Q.k] = Q; });
     p.sg = 'sing'; p.sgT = 13; p.loop = n7eVoice(); p.mus = SND.n7EscMus && n7MusLoop('n7EscMus', 2) || n2AmbLoop(SND.n7EscAmb ? 'n7EscAmb' : 'n6EscAmb', 0.55, 2);
-    n7Line(again ? [[1.2, '']] : [[1.2, ''], [2.6, '— Шесть утра. Глеб доехал.'], [3.4, '— Теперь мой выход. Три щита — и ворота.']]);
+    n7Line(again ? [[1.2, '']] : [[1.2, ''], [2.6, _L('— Шесть утра. Глеб доехал.')], [3.4, _L('— Теперь мой выход. Три щита — и ворота.')]]);
   }
   // ---- голос Певца: пока нет своей записи (n7Sing), поёт сам синтезатор. Громкость ставится каждый кадр вперёд на треть секунды: на паузе он замолкает сам
   var N7_TUNE = [0, 3, 7, 8, 7, 3, 2, 0, -5, 0, 3, 2, 0, 7, 10, 8, 7, 3, 5, 2];
@@ -28782,7 +28784,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var p = n7.p, U = n7.wire, q = N7_EP[U.i], k; n7.busyYaw = q.y; aimPoint.set(q.x + Math.sin(q.y) * 2, 0, q.z); for (k in U.an) if ((U.an[k] -= dt) <= 0) delete U.an[k];
     if (U.i === 2 && !U.ok) { U.sp -= dt; if (U.sk >= 0 && U.f[U.sk]) { U.sk = -1; U.sp = 4; } if (U.sp <= 0) { if (U.sk < 0) { var L = []; U.f.forEach(function (f, u) { if (!f) L.push(u); }); if (L.length) { U.sk = n7eR(L); n7Snd(['n7Spark', 'n4Spark', 'n6ChgSpark'], 0.4); } U.sp = 1.5; } else { U.M[U.sk] = n7WireRot(U.M[U.sk]); U.an[U.sk] = 0.12; U.sk = -1; U.sp = 5; n7WireFlow(U); n7Snd(['n7Spark', 'n4Spark', 'n6ChgSpark'], 0.8); } } }   // третий щит искрит: обесточенный кусок поворачивается сам
     if (U.lit.every(Boolean)) { U.ok += dt; if (U.ok > 0.6) { p.done[U.i] = 1; p.nd++; n7IaOff('p' + U.i); save.n7eK = save.n7eK || { g: {} }; save.n7eK.d = p.done.slice(); saveWrite(); p.calm = Math.max(p.calm, 3); p.lm[U.i].material.color.setHex(0x20ff50); n7WireClose(); n7Snd(['n7PanelDone', 'n5PowerBack', 'n6TermOk'], 1); n2.shake = 0.35; p.fcd = Math.min(p.fcd, 2.5);
-      n7Line([[[2.8, '— Раз. На воротах щёлкнуло.']], [[2.8, '— Два. Ещё один.']], [[2.2, '— Всё. Открываются.'], [2.0, '— Бегом!']]][p.nd - 1]); if (p.nd === 3) { n7Snd(['n7GateOpen', 'n4eGateOpen', 'n5Shutter'], 1); n7Snd(['n7Siren', 'n4PressureAlarm'], 0.8); p.fcd = 1; p.sg = 'sing'; } } }
+      n7Line([[[2.8, _L('— Раз. На воротах щёлкнуло.')]], [[2.8, _L('— Два. Ещё один.')]], [[2.2, _L('— Всё. Открываются.')], [2.0, _L('— Бегом!')]]][p.nd - 1]); if (p.nd === 3) { n7Snd(['n7GateOpen', 'n4eGateOpen', 'n5Shutter'], 1); n7Snd(['n7Siren', 'n4PressureAlarm'], 0.8); p.fcd = 1; p.sg = 'sing'; } } }
   }
   function n7WireDraw(c) {
     var U = n7.wire, X0 = 320 - U.W * 16, Y0 = 172, x, y, i, t = n7.t; c.fillStyle = '#000'; c.fillRect(X0 - 46, Y0 - 18, U.W * 32 + 92, 164); c.fillStyle = '#4a4844'; c.fillRect(X0 - 44, Y0 - 16, U.W * 32 + 88, 160); c.fillStyle = '#6a675f'; c.fillRect(X0 - 44, Y0 - 16, U.W * 32 + 88, 2); c.fillStyle = '#262422'; c.fillRect(X0 - 44, Y0 + 142, U.W * 32 + 88, 2); [[X0 - 39, Y0 - 11], [X0 + U.W * 32 + 34, Y0 - 11], [X0 - 39, Y0 + 134], [X0 + U.W * 32 + 34, Y0 + 134]].forEach(function (q) { c.fillStyle = '#1c1b1a'; c.fillRect(q[0], q[1], 5, 5); c.fillStyle = '#8a867c'; c.fillRect(q[0], q[1], 4, 1); });
@@ -28801,7 +28803,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   var N7_ACTE = {
     singer: function (Q, dt, dP, p) {   // поёт — ходи, замолчал — стой
       if (Q.st === 'hunt') { Q.t -= dt; Q.hot = true; n7eGo(Q, state.px, state.pz, 2.3, dt); if (Q.t <= 0) { Q.st = 'walk'; Q.path = null; p.sg = 'sing'; p.sgT = 10 + Math.random() * 5; } return; }
-      if (p.sg === 'hush') { Q.pose = 'listen'; return; } p.sgT -= dt; if (p.nd >= 3) p.sg = 'sing'; else if (p.sgT <= 0) { if (p.sg === 'sing') { if (n7.Q.some(function (q) { return q.on && q.hot && q !== Q; })) p.sgT = 1.5; else { p.sg = 'fade'; p.sgT = 1.3; } } else if (['aim', 'run'].indexOf(p.E.rooster.on && p.E.rooster.st) >= 0 || p.E.pirate.on && p.E.pirate.hot || p.E.wheel.on && p.E.wheel.hot || p.E.diver.on && p.E.diver.hot) p.sgT = 0.1; else { p.sg = 'hush'; p.hT = 0; p.hL = 2.7 + Math.random() * 0.9; if (!n7.eH) { n7.eH = 1; n7Line([[2.2, '— Замолчал.']]); } } } n7eWander(Q, 0.95, dt); },
+      if (p.sg === 'hush') { Q.pose = 'listen'; return; } p.sgT -= dt; if (p.nd >= 3) p.sg = 'sing'; else if (p.sgT <= 0) { if (p.sg === 'sing') { if (n7.Q.some(function (q) { return q.on && q.hot && q !== Q; })) p.sgT = 1.5; else { p.sg = 'fade'; p.sgT = 1.3; } } else if (['aim', 'run'].indexOf(p.E.rooster.on && p.E.rooster.st) >= 0 || p.E.pirate.on && p.E.pirate.hot || p.E.wheel.on && p.E.wheel.hot || p.E.diver.on && p.E.diver.hot) p.sgT = 0.1; else { p.sg = 'hush'; p.hT = 0; p.hL = 2.7 + Math.random() * 0.9; if (!n7.eH) { n7.eH = 1; n7Line([[2.2, _L('— Замолчал.')]]); } } } n7eWander(Q, 0.95, dt); },
     pirate: function (Q, dt, dP, p) {
       var f = Math.sin(Q.yaw) * (state.px - Q.x) + Math.cos(Q.yaw) * (state.pz - Q.z), see = dP < (n7.wire ? 3 : 6) && f / (dP || 1) > 0.8 && n7eSee(Q.x, Q.z, state.px, state.pz);
       if (Q.st === 'spot') { Q.t -= dt; n7Turn(Q, Math.atan2(state.px - Q.x, state.pz - Q.z), dt, 9); Q.pose = 'atk'; Q.hot = true; if (Q.t <= 0) { Q.st = 'hunt'; Q.t = 1.5; Q.ht = 4; } } else if (Q.st === 'hunt') { Q.hot = true; if (see) { Q.t = 1.5; Q.g = [state.px, state.pz]; } Q.t -= dt; Q.ht -= dt; n7eGo(Q, Q.g[0], Q.g[1], 2.25, dt); if (Q.t <= 0 || Q.ht <= 0) { Q.st = Q.ht <= 0 ? 'puff' : 'look'; Q.t = Q.ht <= 0 ? 3 : 2; Q.path = null; Q.g = null; Q.hot = false; if (Q.st === 'puff') n7Snd(['n7PirPuff', 'escHideBreath'], 0.7, n7ePan(Q.x)); } }
@@ -28837,7 +28839,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
         if (!Q.rst) n7eGo(Q, state.px, state.pz, 1.25 + 0.05 * p.nd, dt); if (dP < 0.55 && !Q.rst && !n7eBusy(Q)) { Q.st = 'rise'; Q.t = 1.35; Q.path = null; n7Snd(['n7DivRise', 'n6CoolerGlug', 'kakaSlosh'], 1, pan); } } },
     cat: function (Q, dt, dP, p) {   // не убивает: ворует батарейки
       if (Q.st === 'flee') { Q.t -= dt; if (n7eGo(Q, Q.g[0], Q.g[1], 3.9, dt) || Q.t <= 0) n7eGone(Q, 24 + Math.random() * 8); return; } if (n7.beam && n7eCone(Q, 0.94, 9)) { n7eCatRun(Q); n7Snd(['n7CatHiss', 'n5Whisper'], 0.6, n7ePan(Q.x)); return; } n7eGo(Q, state.px, state.pz, 1.65, dt);
-      if (dP < 0.85) { if (p.bat > 0) p.bat--; else state.batt = Math.max(0, state.batt - 35); n7Snd(['n7CatSteal', 'escBattPickup'], 0.9); if (!n7.eC) { n7.eC = 1; n7Line([[2.4, '— Эй! Батарейку верни!']]); } n7eCatRun(Q); } }
+      if (dP < 0.85) { if (p.bat > 0) p.bat--; else state.batt = Math.max(0, state.batt - 35); n7Snd(['n7CatSteal', 'escBattPickup'], 0.9); if (!n7.eC) { n7.eC = 1; n7Line([[2.4, _L('— Эй! Батарейку верни!')]]); } n7eCatRun(Q); } }
   };
   function n7eCatRun(Q) { var b = N7_EPTS.slice().sort(function (a, c) { return Math.hypot(c[0] - state.px, c[1] - state.pz) - Math.hypot(a[0] - state.px, a[1] - state.pz); })[(Math.random() * 4) | 0]; Q.st = 'flee'; Q.g = b; Q.t = 7; Q.path = null; }
   function n7ePud(Q) {   // лужа Водолаза: кольца ряби, на подъёме — весь опасный круг
@@ -28875,14 +28877,14 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   }
   function n7eDraw(c) {
     var p = n7.p, W = 640, H = 360, i, x; if (p.fin) return; if (p.burn > 0.02) { c.globalAlpha = 0.75; n7eBurnDraw(c, p.burn * 0.42, n7.t); c.globalAlpha = 1; } if (p.flash > 0) { c.fillStyle = 'rgba(255,255,255,' + Math.min(0.9, p.flash * 1.6).toFixed(2) + ')'; c.fillRect(0, 0, W, H); }
-    n7SideHud(c, 'ПОЖАР', p.nd >= 3 ? 'К ВОРОТАМ' : 'ЩИТЫ ВОРОТ: ' + p.nd + ' / 3', p.nd >= 3 ? null : p.done.map(function (d) { return ['#50e070', d]; }));
+    n7SideHud(c, _L('ПОЖАР'), p.nd >= 3 ? _L('К ВОРОТАМ') : _L('ЩИТЫ ВОРОТ: ') + p.nd + ' / 3', p.nd >= 3 ? null : p.done.map(function (d) { return ['#50e070', d]; }));
     if (n7.wire) n7WireDraw(c);
   }
   function n7eUse(N) { var p = n7.p, i = +N.charAt(1); if (N.charAt(0) === 'p') { if (!p.done[i]) n7WireOpen(i); return; } if (p.pr[N]) { n7FlyTo(p.pr[N]); p.pr[N] = null; n7IaOff(N); save.n7eK = save.n7eK || { d: p.done.slice(), g: {} }; save.n7eK.g[N] = 1; saveWrite(); p.bat++; n7Snd(['n7Take', 'escBattPickup'], 0.8); } }
   // ---- двор: выбежал, оглянулся — и тут его назвали дублем
   function n7eYard() {
     var p = n7.p; if (n7.auto) { n7.god = n7.auto.god; n7.auto = null; } p.fin = 1; p.T = 0; p.lv = null; n7eHushAll(); n7Hero(false); playerRoot.visible = false; n7.rootP.remove(n7.eG.em); p.fires.forEach(function (F) { n7.rootP.remove(F.g); }); n7.Q.forEach(function (Q) { Q.m.visible = Q.blob.visible = false; if (Q.pd) Q.pd.visible = false; }); for (var k in p.pr) if (p.pr[k]) p.pr[k].visible = false; p.lm.forEach(function (m) { m.visible = false; }); n7PCell('yard'); N7U.uHP.value.w = 0; p.N = n7Model('nazar', 0.1); n7.rootP.add(p.N); p.nb = n2BlobMake(0.45); p.bars = 1; p.fade = 1; p.cp = null; p.A = 1; p.B = 0.3; p.fogc = [0.024, 0.03, 0.05]; p.far = 60; p.gain = 1.15; p.burn = 0;
-    p.way = n7Way2([[0, -3], [1, 1.6], [6, 2.6], [10.4, 4.6], [11.6, 10.6]]); n7Line([[6.6, ''], [3.0, '— Дверь на улицу. Опять открыта.'], [3.2, '— На этот раз я выйду.'], [1.7, ''], [3.4, '«Сорок шестой.»']]);
+    p.way = n7Way2([[0, -3], [1, 1.6], [6, 2.6], [10.4, 4.6], [11.6, 10.6]]); n7Line([[6.6, ''], [3.0, _L('— Дверь на улицу. Опять открыта.')], [3.2, _L('— На этот раз я выйду.')], [1.7, ''], [3.4, _L('«Сорок шестой.»')]]);
   }
   function n7eYardTick(dt) {
     var p = n7.p, N = p.N, u, q, L = n7Len(p.way); p.T += dt; u = p.T; if (u < 5.6) { q = n7Ride(u + 0.6, 3.5, L, 0.1, 0.6); var sv = q[1], qd = q[0]; q = n7Along(p.way, qd); if (qd < L - 0.02) n7Set(N, q); n7Anim(N, dt, sv, ''); n7Foot(N, ['n5Step']); n7PCam([9.3, 1.1, 6], [q[0], 1.7, q[1]], 60, dt, 6); }
@@ -28909,7 +28911,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   //   Все семь мини-игр пройдены — «ЗАПИСКИ ГЛЕБА», иначе — «ПОД ДВЕРЬЮ». Строки: «~» — аппарат, «^» — украденный голос Назара.
   // ===================================================================================================
   var N7_MG = [['BHFight', 'fight'], ['BHTetris', 'tetris'], ['BHSlash', 'slash'], ['BHRhythm', 'rhythm'], ['BHArena', 'arena'], ['BHDoom', 'doom']];
-  N7_PN.end = 'ГОЛОС — ЕСТЬ'; N7_PC.end = ['yard', 'base']; N7_PM.end = []; N7_PC.esc.push('base');
+  N7_PN.end = _L('ГОЛОС — ЕСТЬ'); N7_PC.end = ['yard', 'base']; N7_PM.end = []; N7_PC.esc.push('base');
   try { var n7sv = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null') || {}; ['mgBak', 'n7seg', 'n7act', 'n7voice', 'n7dream', 'n7night', 'n7esc', 'n7end', 'n7done', 'n7bg', 'n7vp', 'n7eK', 'mg'].forEach(function (k) { if (n7sv[k] != null) save[k] = n7sv[k]; }); if (save.n7act == null && save.n7seg) { if (save.n7seg === 'in' && save.n7done) save.n7seg = 'end'; save.n7act = 1; } }   /* сейвы до кнопки ПРОДОЛЖИТЬ для ночи 7 */ catch (e) {}
   function n7MgWon(k) { save.mg = save.mg || {}; if (save.mg[k]) return; save.mg[k] = 1; saveWrite(); }   // победа в мини-игре: где угодно — в сюжете или потом в «Экстре»
   setTimeout(function () { N7_MG.forEach(function (q) { var M = window[q[0]]; if (!M || !M.start) return; var s = M.start; M.start = function (o) { var e = o && o.onExit; if (o) o.onExit = function (r) { if (r && (r.won || r.win)) n7MgWon(q[1]); return e ? e.apply(this, arguments) : undefined; }; return s.apply(M, arguments); }; }); }, 0);
@@ -28946,33 +28948,33 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   // n7Games() — засчитать все семь побед (для проверки хорошей концовки), n7Games(0) — вернуть как было
   __dv.n7Games = function (v) {
     if (v === 0) { if (!save.mgBak) return 'возвращать нечего'; save.mg = save.mgBak.mg; save.n7dream = save.mgBak.d; delete save.mgBak; }
-    else { if (!save.mgBak) save.mgBak = { mg: Object.assign({}, save.mg), d: save.n7dream || 0 }; save.mg = save.mg || {}; N7_MG.forEach(function (q) { save.mg[q[1]] = 1; }); save.n7dream = 1; } saveWrite(); return 'листов ' + n7PagesN() + ' из 7'; };
+    else { if (!save.mgBak) save.mgBak = { mg: Object.assign({}, save.mg), d: save.n7dream || 0 }; save.mg = save.mg || {}; N7_MG.forEach(function (q) { save.mg[q[1]] = 1; }); save.n7dream = 1; } saveWrite(); return _L('листов ') + n7PagesN() + _L(' из 7'); };
   var N7_FIN = [
-    { len: 6.2, set: function (p) { n7fYard(p); p.N.position.set(11.6, 0, 10.6); p.N.rotation.y = 0.3; p.V.position.set(11.7, 0, 2.6); p.V.rotation.y = 0; p.V.visible = false; p.N.visible = true; p.A = 1; p.B = 0.3; n7Line([[0.6, ''], [2.6, '«Я снял с тебя кота.»'], [2.8, '«Кот — это брак.»']]); },
+    { len: 6.2, set: function (p) { n7fYard(p); p.N.position.set(11.6, 0, 10.6); p.N.rotation.y = 0.3; p.V.position.set(11.7, 0, 2.6); p.V.rotation.y = 0; p.V.visible = false; p.N.visible = true; p.A = 1; p.B = 0.3; n7Line([[0.6, ''], [2.6, _L('«Я снял с тебя кота.»')], [2.8, _L('«Кот — это брак.»')]]); },
       run: function (p, u, dt) { var T = n3Pz(), k = n7Ease((u - 4.2) / 0.5), f = n7Ease((u - 1.6) / 0.3); n7NzStand(T, u, 0.4); T.sx += 0.1 + 0.04 * Math.sin(u * 5); T.cz = 0.02 * Math.sin(u * 31) * f; T.lax -= 0.12 * f; T.rax -= 0.12 * f; T.leb += 0.35 * f; T.reb += 0.35 * f; T.fg = 0.5 + 0.6 * f; T.nx += 0.08; T.ny += 0.35 * f + 0.65 * k; T.sy = 0.3 * k; T.cy = 0.2 * k; n7Act(p.N, T, dt, 8); var on = u > 1.62, L = n7fLamp(u); p.A = L; p.gain = 1.2 * (0.1 + 0.9 * L); p.B = 0.3 * L; if (u > 0.9 && !p.k4) { p.k4 = 1; n7Snd(['n7VokeGl', 'n6Glitch'], 0.35); } if (u > 1.78 && !p.k1) { p.k1 = 1; n7Snd(['n7VokeAp', 'n4VokeArrive', 'n5Arrive'], 0.7); } p.V.visible = on;   /* свет моргает и гаснет, в темноте встаёт Воук, свет возвращается рывками */ p.bk = Math.max(p.bk, Math.pow(Math.max(0, 1 - L), 1.6)); p.V.position.z = [2.6, 5.2, 7.2][p.vz]; p.V.position.x = [11.7, 11.85, 12.05][p.vz]; if ((u > 3.4 && !p.k2) || (u > 5 && !p.k3)) { if (!p.k2) p.k2 = 1; else p.k3 = 1; n7Dark(p, function () { p.vz++; }); n7Snd(['n7VokeGl', 'n6Glitch'], 0.5); } n7VokeAct(dt, 0, 0.3); n7PCam([12.3, 1.5, 13.3], [11.2, 1.45, 8], 50 - u * 0.6, dt); } },
-    { len: 4.4, set: function (p) { p.V.visible = false; p.way = n7Way2([[11.6, 10.6], [12.1, 11.9], [12.72, 12.75]]); n7Line([[0.3, ''], [2.0, '— Калитка!']]); },
+    { len: 4.4, set: function (p) { p.V.visible = false; p.way = n7Way2([[11.6, 10.6], [12.1, 11.9], [12.72, 12.75]]); n7Line([[0.3, ''], [2.0, _L('— Калитка!')]]); },
       run: function (p, u, dt) { var L1 = n7Len(p.way), d = n7Ride(u, 3.4, L1, 0.3, 0.12), q = n7Along(p.way, d[0]), go = d[0] < L1 - 0.03; if (go) { n7Set(p.N, q); n7Anim(p.N, dt, d[1], ''); n7Foot(p.N, ['n5Step']); } else { var T = n3Pz(); T.sx = -0.22; T.nx = -0.2; T.lax = T.rax = -1.1; T.leb = T.reb = 0.8; T.lkb = T.rkb = 0.35; T.ltx = 0.15; T.rtx = -0.35; T.plant = 1; n7Act(p.N, T, dt, 14); } if (!go && !p.k1) { p.k1 = 1; p.T1 = u; n7Snd(['n7VokeGl', 'n6Glitch'], 0.4); n7Dark(p, function () { p.k2 = 1; p.V.visible = true; p.V.position.set(13.36, 0, 14.2); p.V.rotation.y = Math.PI + 0.42; n2.shake = 0.35; n7Snd(['n7VokeGate', 'n4VokeScreech', 'danger'], 0.9); }); } n7VokeAct(dt, 0, p.k1 ? Math.min(1, (u - 1) * 1.2) : 0); n7PCam([12.5, 1.25, 17.4], [12.95, 1.4, 12.6], 46, dt); } },
-    { len: 9.6, set: function (p) { p.V.visible = true; p.V.position.set(13.05, 0, 14.0); p.V.rotation.y = Math.PI; p.st1 = { s: 'ОТПУСТИ! Я НИКОМУ НЕ СКАЖУ!', t: 2.4 }; n7Line([[0.1, '']]); n7Snd(['n7Grab', 'heavyHit'], 0.9); },
+    { len: 9.6, set: function (p) { p.V.visible = true; p.V.position.set(13.05, 0, 14.0); p.V.rotation.y = Math.PI; p.st1 = { s: _L('ОТПУСТИ! Я НИКОМУ НЕ СКАЖУ!'), t: 2.4 }; n7Line([[0.1, '']]); n7Snd(['n7Grab', 'heavyHit'], 0.9); },
       run: function (p, u, dt) { var T = n3Pz(), k = n7Ease(u / 0.6), w = Math.max(0, 1 - Math.max(0, u - 5.5) / 3); p.N.position.set(13.0, 0.3 * k, 13.2); p.N.rotation.y = 0; T.sx = -0.1; T.nx = -0.45; T.nz = 0.08 * Math.sin(u * 23) * w; T.lax = T.rax = -0.9 * w - 0.1; T.leb = T.reb = 2.15 * w + 0.1; T.lay = T.ray = -0.75 * w; T.laz = T.raz = 0.2; T.ltx = 0.35 * Math.sin(u * 9) * w; T.rtx = -0.35 * Math.sin(u * 9) * w; T.lkb = T.rkb = 0.5; n7Act(p.N, T, dt, 9);
         n7VokeAct(dt, 0, 1); var P = p.V.userData.parts; P.armL.rotation.x = -1.7; if (P.elbowL) P.elbowL.rotation.x = -0.2; P.armL.rotation.z = 0; P.head.rotation.z = 0.12 * Math.sin(u * 1.3); n7VArm(p, n7On(p.N, 'neck', 0.0, 0.0, 0.1).clone(), Math.min(1, u * 4), 0.05); P.elbowL.localToWorld(_nz[3].set(0, -0.24, 0)); var gr = _nz[3].clone(); n7Reach(p.N, 'P', gr.clone().add(_n7a.set(0.05, 0.03, 0)), w); n7Reach(p.N, 'N', gr.add(_n7a.set(-0.05, 0.03, 0)), w);
         var on = u > 2.2 && u < 9.5; p.wv.visible = on; if (on) { n7Head(p.N, _n7a); _n7a.z += 0.13; _n7a.y -= 0.06; p.V.updateMatrixWorld(true); P.head.localToWorld(_n7b.set(0, 0.12, 0.2)); var a = p.wv.geometry.attributes.position.array, n = p.wn, am = 0.2 * Math.min(1, (u - 2.2) * 1.5), cl = p.wv.geometry.attributes.color, fr = (u - 2.2) / 0.9 * 1.25, tl = n7Ease((u - 7.3) / 2.0) * 1.3;   /* струя вытекает изо рта, а в конце её хвост втягивается в Воука и гаснет */ for (var i = 0; i < n; i++) { var s = i / (n - 1), e = Math.sin(s * 3.1416), y = Math.sin(s * 34 - u * 22) * (0.5 + 0.5 * Math.sin(s * 11 - u * 7)) * am * e; a[i * 3] = _n7a.x + (_n7b.x - _n7a.x) * s + 0.3 * e; a[i * 3 + 1] = _n7a.y + (_n7b.y - _n7a.y) * s + y; a[i * 3 + 2] = _n7a.z + (_n7b.z - _n7a.z) * s; var lt = Math.max(0, Math.min(1, (fr - s) * 5)) * Math.max(0, Math.min(1, (s - tl) * 4 + 1)) * (0.8 + 0.2 * Math.sin(i * 7.3 + u * 13)); if (tl > 0) lt *= Math.min(1, Math.max(0, (9.45 - u) / 0.9)); cl.array[i * 3] = cl.array[i * 3 + 1] = cl.array[i * 3 + 2] = lt; } cl.needsUpdate = true; p.wv.geometry.attributes.position.needsUpdate = true; if (!p.k1) { p.k1 = 1; n7Snd(['n7VoiceSteal', 'n6GhostFade', 'n5fBurn'], 0.9); } }
         p.B = 0.4 + 0.4 * Math.sin(u * 7); n7PCam([14.75 - u * 0.03, 1.55, 13.35], [13.0, 1.68, 13.62], 64 - u * 0.9, dt); } },
-    { len: 7.6, set: function (p) { p.N.visible = false; p.V.position.set(13.05, 0, 14.0); p.V.rotation.y = Math.PI; n7Line([[1.0, ''], [2.4, '^— Никого нет дома.'], [0.9, ''], [2.9, '«Голос — есть. Снято.»']]); },
+    { len: 7.6, set: function (p) { p.N.visible = false; p.V.position.set(13.05, 0, 14.0); p.V.rotation.y = Math.PI; n7Line([[1.0, ''], [2.4, _L('^— Никого нет дома.')], [0.9, ''], [2.9, _L('«Голос — есть. Снято.»')]]); },
       run: function (p, u, dt) { n7VokeAct(dt, 0, 0.6); var P = p.V.userData.parts, sp = u > 1 && u < 3.4; P.head.rotation.z = 0.35 * n7Ease((u - 0.4) / 0.8) - 0.35 * n7Ease((u - 4) / 0.4); P.head.rotation.x += sp ? 0.05 * Math.sin(u * 19) : 0; p.A = 0.9; p.B = 0.5; n7PCam([12.55, 1.75 - u * 0.01, 12.25], [13.05, 1.6, 14.0], 46 - u * 0.9, dt); } },
     { len: 7.4, set: function (p) { p.N.visible = true; p.V.visible = true; p.way = n7Way2([[12.4, 12.4], [11.2, 8.5], [10.9, 5], [9.6, 1.5]]); n7Line([[3.4, ''], [2.4, '— ...']]); n7Snd(['n7Drop', 'heavyHit'], 0.7); },
       run: function (p, u, dt) { n7fFall(p, u, dt); var q = n7Along(p.way, u * 1.15); n7Set(p.V, q); n7VokeAct(dt, 1.15, 0); p.A = 1; p.B = 0.25; n7PCam([13.6, 1.0 + u * 0.03, 15.5], [11.9, 0.2, 9], 52, dt); } },
     { len: 1.3, blk: 1, set: function (p) { p.V.visible = false; n7Line([[1.2, '']]); }, run: function (p, u, dt) { n7PCam([13.6, 1.2, 15.5], [11.9, 0.2, 9], 52, dt); } },
     { len: 7.2, set: function (p) { n7fBase(p); n7BDoorSet(p.G, 1, 0); p.way = n7Way2([[2.7, -4.3], [2.68, -2.4], [2.5, -1.3], [2.55, 0.3], [2.88, 1.15]]); p.A = 0.7; p.B = 0; n7Line([[2.6, ''], [2.0, '— ...'], [2.2, '— ... ...']]); n7Snd(['n7BaseOpen', 'escDoorOpen', 'doorOpen'], 0.7); },
       run: function (p, u, dt) { n7BDoorSet(p.G, u < 3.3 ? 1 : 1 - (u - 3.3) / 0.35, u < 2.6 ? u / 0.8 : 1 - (u - 2.6) / 0.55); var d = Math.max(0, u - 0.3) * 0.9, L = n7Len(p.way), q = n7Along(p.way, d), T = n3Pz(); n7Set(p.N, q); var U = p.N.userData; if (d < L) { U.ph += dt * 3.6; n3Walk(T, U.ph, 0.42, { arm: 0.2 }); T.hrz += 0.1 * Math.sin(U.ph); var h = Math.floor(U.ph / Math.PI); if (h !== U.hs) { U.hs = h; n7Snd(['n7NazHurt', 'n5Step'], h % 2 ? 0.5 : 0.3); } } n7fHurt(T, u); T.rax = -0.9; T.reb = 2.15; T.ray = -0.75; T.raz = 0.2; n7Act(p.N, T, dt, 8); if (u > 3.3 && !p.k1) { p.k1 = 1; n7Snd(['n7Bolt', 'n5iDoorSlam', 'escDoorClose'], 0.7); } n7PCam([-0.9, 1.75, 2.1], [2.4, 0.95, -0.7 + u * 0.08], 56, dt); } },
-    { len: 13.2, set: function (p) { p.N.position.set(2.85, 0, 1.15); p.N.rotation.y = 1.45; p.A = 0.95; n7Line([[4.6, ''], [1.9, '~— Р... раз.'], [2.1, '~— Раз. Раз.'], [2.2, '~— Страшный голос.'], [1.8, '~— Сойдёт.']]); },
+    { len: 13.2, set: function (p) { p.N.position.set(2.85, 0, 1.15); p.N.rotation.y = 1.45; p.A = 0.95; n7Line([[4.6, ''], [1.9, _L('~— Р... раз.')], [2.1, _L('~— Раз. Раз.')], [2.2, _L('~— Страшный голос.')], [1.8, _L('~— Сойдёт.')]]); },
       run: function (p, u, dt) { var T = n3Pz(), g = n7Ease((u - 3.4) / 0.7); n7fHurt(T, u); if (u < 3.4) { T.sx += 0.1; T.rax = -1.15 - 0.15 * Math.sin(u * 5); T.reb = 0.5; T.ray = 0.3 * Math.sin(u * 2.3); T.nx += 0.2; if (u > 0.4 && Math.floor(u / 0.8) !== p.k1) { p.k1 = Math.floor(u / 0.8); n7Snd(['n7Rummage', 'n6FinPaper'], 0.5); } } else { T.sx -= 0.15; n7fSpeak(T, u); }
         p.N.rotation.y = n7Mix(1.45, -0.35, g); p.N.position.x = 2.85 - 0.25 * g; if (u > 2.7) { if (!p.k2) { p.k2 = 1; n7Snd(['n7Take', 'escBattPickup'], 0.8); } } n7Act(p.N, T, dt, 7); if (u > 2.7) n7fHold(p, p.tl, 'elN', -1, u > 3.6 ? n7fThroat(p) : null); n7PCam([1.45 + 0.1 * g, 1.5, 3.0 - 0.1 * g], [2.75, 1.22 + 0.12 * g, 1.1], 50 - 4 * g, dt, 4); } },
-    { len: 5.2, set: function (p) { p.tl.visible = true; n7Line([[0.8, ''], [3.6, p.good ? '~— Семь листов. Почерк его.' : '~— Принтер ждёт. Листов не хватает.']]); if (!p.sheets) { p.sheets = n7fSheets(p); } },
+    { len: 5.2, set: function (p) { p.tl.visible = true; n7Line([[0.8, ''], [3.6, p.good ? _L('~— Семь листов. Почерк его.') : _L('~— Принтер ждёт. Листов не хватает.')]]); if (!p.sheets) { p.sheets = n7fSheets(p); } },
       run: function (p, u, dt) { n7fDesk(p, u, dt); n7PCam([-3.0 + u * 0.03, 1.55, -1.35], [-1.35, 1.25, -2.2], 52, dt); } }];
   function n7fDesk(p, u, dt) { p.N.position.set(-1.0, 0, -1.72); p.N.rotation.y = Math.PI + 0.25; var T = n3Pz(); n7fHurt(T, u); T.sx -= 0.12; T.nx += 0.15; T.ny = 0.25 * Math.sin(u * 0.9); n7fSpeak(T, u); n7Act(p.N, T, dt, 6); n7fHold(p, p.tl, 'elN', -1, n7fThroat(p)); }
   function n7fSheets(p) {   // листы Глеба на столе и на стене над ним
     var c = document.createElement('canvas'), x, i, G = [], A = p.good ? [1, 1, 1, 1, 1, 1, 1] : n7Pages(), k = 0; for (i = 0; i < 7; i++) { if (!A[i]) continue; c = document.createElement('canvas'); c.width = 32; c.height = 44; x = c.getContext('2d'); x.fillStyle = '#d8ccaa'; x.fillRect(0, 0, 32, 44); x.fillStyle = '#2c3c78'; for (var j = 0; j < 7; j++) x.fillRect(4, 14 + j * 4, 14 + ((i * 7 + j * 5) % 11), 1); x.fillStyle = '#a02418'; x.fillRect(12, 4, 8, 6); var t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; var m = new THREE.Mesh(new THREE.PlaneGeometry(0.21, 0.29), new THREE.MeshLambertMaterial({ map: t, emissive: 0x605840, side: THREE.DoubleSide })); m.position.set(-2.1 + k * 0.27, 1.42 + (k % 2) * 0.1, -3.0 + 0.004 * k); m.rotation.z = (i * 37 % 9 - 4) * 0.03; n7.rootP.add(m); G.push(m); k++; } return G; }
-  var N7_PG = [['Он снимает дубли. Плохой дубль он стирает сам.', 0], ['Души у него нет. Есть только то, что он собрал.', 1], ['Себя он назвал сам. В коде он Walk365.', 2], ['Голосу он верит. Он же их коллекционирует.', 3], ['Из датацентра его не выгнать. Но у него есть телефон.', 4], ['Позвонить ему моим голосом. Он решит, что это его запись.', 5], ['И пока он слушает — стереть. — Глеб', 6]];
+  var N7_PG = [[_L('Он снимает дубли. Плохой дубль он стирает сам.'), 0], [_L('Души у него нет. Есть только то, что он собрал.'), 1], [_L('Себя он назвал сам. В коде он Walk365.'), 2], [_L('Голосу он верит. Он же их коллекционирует.'), 3], [_L('Из датацентра его не выгнать. Но у него есть телефон.'), 4], [_L('Позвонить ему моим голосом. Он решит, что это его запись.'), 5], [_L('И пока он слушает — стереть. — Глеб'), 6]];
   var N7_GL = ['001111000111111011111101111111011111100111110000111000111110', '111111111111111111111000111100001111000011110000000000000000', '000000001100000001110000001110001001110000111110000001100000', '000111111100010000010001000001000100000101110001111111000111', '011111111011111111111100110011110011001101111111100011111100', '001111110001100001101100110011110100101111010010110011110011', '000000000011111111111001111001010011001000111111000000000000'];   // значок мини-игры 10×6
   function n7fPagesDraw(c, u) {
     var i, n = Math.min(6, Math.floor(u / 3.1)), W = 640; c.fillStyle = '#0a0706'; c.fillRect(0, 0, W, 360); for (i = 0; i < 24; i++) { c.fillStyle = i % 2 ? '#140d09' : '#110b08'; c.fillRect(0, i * 15, W, 15); }
@@ -28981,27 +28983,27 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
       var ws = N7_PG[i][0].split(' '), ls = [''], li = 0; ws.forEach(function (w) { if (bmpWidth(ls[li] + ' ' + w, 3) > 330) ls[++li] = w; else ls[li] += (ls[li] ? ' ' : '') + w; }); var ch = i < n ? 999 : Math.floor((u - i * 3.1 - 0.25) * 42); ls.forEach(function (l, q) { if (ch <= 0) return; uiInk(c, l.slice(0, ch), -150, -54 + q * 28, 3, '#1c2a5c'); ch -= l.length; }); c.restore(); }
   }
   function n7fPcDraw(c, u) {   // окно печати: каких листов нет. Светлое окно с тёмными буквами — иначе надписи терялись
-    var A = n7Pages(), n = 0, i, W = 640, X = 70, Y = 52, w = 500, h = 246, T = 'ПЕЧАТЬ: ГЛЕБ', s; c.fillStyle = '#041c1e'; c.fillRect(0, 0, W, 360); for (i = 0; i < 360; i += 3) { c.fillStyle = 'rgba(0,0,0,0.28)'; c.fillRect(0, i, W, 1); }
+    var A = n7Pages(), n = 0, i, W = 640, X = 70, Y = 52, w = 500, h = 246, T = _L('ПЕЧАТЬ: ГЛЕБ'), s; c.fillStyle = '#041c1e'; c.fillRect(0, 0, W, 360); for (i = 0; i < 360; i += 3) { c.fillStyle = 'rgba(0,0,0,0.28)'; c.fillRect(0, i, W, 1); }
     c.fillStyle = 'rgba(0,0,0,0.5)'; c.fillRect(X + 6, Y + 6, w, h); c.fillStyle = '#c9cfc6'; c.fillRect(X, Y, w, h); c.fillStyle = '#f2f5ee'; c.fillRect(X, Y, w, 2); c.fillRect(X, Y, 2, h); c.fillStyle = '#6d7670'; c.fillRect(X, Y + h - 2, w, 2); c.fillRect(X + w - 2, Y, 2, h);
     c.fillStyle = '#0d4f56'; c.fillRect(X + 4, Y + 4, w - 8, 26); uiInk(c, T, X + 14, Y + 10, 2, '#ffffff'); c.fillStyle = '#c9cfc6'; c.fillRect(X + w - 28, Y + 8, 18, 18); uiInk(c, 'X', X + w - 24, Y + 10, 2, '#1c2422');
     for (i = 0; i < 7; i++) { var x = X + 26 + i * 65, y = Y + 50, on = A[i]; if (on) n++; c.fillStyle = on ? '#fbf3d8' : '#aab2aa'; c.fillRect(x, y, 58, 78); c.fillStyle = on ? '#8a7f5c' : '#7d877f'; c.fillRect(x, y, 58, 1); c.fillRect(x, y + 77, 58, 1); c.fillRect(x, y, 1, 78); c.fillRect(x + 57, y, 1, 78);
       if (on) { for (var j = 0; j < 60; j++) if (N7_GL[i].charAt(j) === '1') { c.fillStyle = '#a02018'; c.fillRect(x + 9 + j % 10 * 4, y + 18 + (j / 10 | 0) * 6, 4, 6); } } else uiInk(c, '?', x + 29, y + 28, 3, '#56605a', true);
-      uiInk(c, on ? 'ЕСТЬ' : 'НЕТ', x + 29, y + 86, 2, on ? '#14603a' : '#a02018', true); }
-    uiInk(c, 'ЛИСТОВ: ' + n + ' ИЗ 7', 320, Y + 172, 3, '#10201e', true); if (u > 1.2) { s = 'ОСТАЛЬНЫЕ ЛИСТЫ — В ИГРАХ'; c.fillStyle = Math.floor(u * 2.5) % 2 ? '#a02018' : '#7a1812'; c.fillRect(X + 60, Y + 206, w - 120, 26); uiInk(c, s, 320, Y + 212, 2, '#ffffff', true); }
+      uiInk(c, on ? _L('ЕСТЬ') : _L('НЕТ'), x + 29, y + 86, 2, on ? '#14603a' : '#a02018', true); }
+    uiInk(c, _L('ЛИСТОВ: ') + n + _L(' ИЗ 7'), 320, Y + 172, 3, '#10201e', true); if (u > 1.2) { s = _L('ОСТАЛЬНЫЕ ЛИСТЫ — В ИГРАХ'); c.fillStyle = Math.floor(u * 2.5) % 2 ? '#a02018' : '#7a1812'; c.fillRect(X + 60, Y + 206, w - 120, 26); uiInk(c, s, 320, Y + 212, 2, '#ffffff', true); }
   }
   function n7fCard(a, b, col) { return { len: 7.5, blk: 1, card: [a, b, col], set: function (p) { n7Line([[0.1, '']]); n7fSave(p); n7Snd(['n7EndHit', 'n5fThud', 'heavyHit'], 0.9); }, run: function (p, u, dt) { n7PCam([-3.0, 1.45, -1.45], [-1.45, 1.25, -1.85], 50, dt); } }; }
   function n7fSave(p) { if (p.saved || n7.endAs != null) return; p.saved = 1; if (p.good || !save.n7end) save.n7end = p.good ? 'good' : 'norm'; saveWrite(); }
   var N7_GOOD = [
     { len: 24.6, pic: n7fPagesDraw, set: function (p) { n7Line([[0.1, '']]); p.pgi = -1; }, run: function (p, u, dt) { var i = Math.min(6, Math.floor(u / 3.1)); if (i !== p.pgi) { p.pgi = i; n7Snd(['n7Page', 'n6FinPaper'], 0.7); } n7fDesk(p, u, dt); n7PCam([-3.0, 1.55, -1.35], [-1.35, 1.25, -2.2], 52, dt); } },
-    { len: 15.5, set: function (p) { p.A = 0.85; n7Line([[0.9, ''], [2.6, '~— Спасибо, сосед.'], [4.0, ''], [2.8, '~— Э-э... привет.'], [3.2, '~— Ты на смене.']]); },
+    { len: 15.5, set: function (p) { p.A = 0.85; n7Line([[0.9, ''], [2.6, _L('~— Спасибо, сосед.')], [4.0, ''], [2.8, _L('~— Э-э... привет.')], [3.2, _L('~— Ты на смене.')]]); },
       run: function (p, u, dt) { var T = n3Pz(), k = n7Ease((u - 3.6) / 0.7); p.N.position.set(-0.95, 0, -1.72); p.N.rotation.y = n7Mix(Math.PI + 0.25, -1.0, k); T.sx = 0.08; T.lkb = T.rkb = 0.05; T.lax = -1.7 * k - 0.4 * (1 - k); T.leb = 1.85 * k + 1.2 * (1 - k); T.lay = -0.45 * k; T.laz = 0; if (u < 3.4 || u > 7) n7fSpeak(T, u); else { T.rax = -0.3; T.reb = 0.5; } T.ny += 0.1; n7Act(p.N, T, dt, 6); n7fHold(p, p.tl, 'elN', -1, u < 3.4 || u > 7 ? n7fThroat(p) : null); if (u > 3.5) { n7Phone(p.N, 'P', p.ph, 1, null); if (!p.k1) { p.k1 = 1; n7Snd(['n7Take', 'escBattPickup'], 0.7); } } [4.5, 5.9].forEach(function (q, i) { if (u > q && !p['k' + (i + 2)]) { p['k' + (i + 2)] = 1; n7Snd(['n7RingOut'], 0.6) || tone(425, 0.9, 'sine', 0.05); } }); n7PCam([-2.75 + u * 0.03, 1.5, -0.75], [-1.05, 1.36, -1.65], 44 - u * 0.35, dt); } },
-    n7fCard('ЗАПИСКИ ГЛЕБА', 'ХОРОШАЯ КОНЦОВКА', '#ffb038')];
+    n7fCard(_L('ЗАПИСКИ ГЛЕБА'), _L('ХОРОШАЯ КОНЦОВКА'), '#ffb038')];
   var N7_NORM = [
     { len: 5.4, pic: n7fPcDraw, set: function () { n7Line([[0.1, '']]); n7Snd(['n7Deny', 'n6TermDeny', 'deny'], 0.6); }, run: function (p, u, dt) { n7fDesk(p, u, dt); n7PCam([-3.0, 1.55, -1.35], [-1.35, 1.25, -2.2], 52, dt); } },
-    { len: 20.5, set: function (p) { n7Line([[1.4, ''], [2.6, '~— Дверь закрыта. Свет выключу.'], [2.6, ''], [2.4, '^— Открой. Это же я.'], [2.6, ''], [2.6, '^— Никого нет дома?'], [3.4, '']]); },
+    { len: 20.5, set: function (p) { n7Line([[1.4, ''], [2.6, _L('~— Дверь закрыта. Свет выключу.')], [2.6, ''], [2.4, _L('^— Открой. Это же я.')], [2.6, ''], [2.6, _L('^— Никого нет дома?')], [3.4, '']]); },
       run: function (p, u, dt) { var T = n3Pz(), off = u > 4.2, U = p.N.userData; p.N.position.set(-2.1, 0, 1.75); p.N.rotation.y = 1.75; T.ltx = -2.58; T.lkb = 1.96; T.ltz = 0.1; T.rtx = -1.66; T.rkb = 0.12; T.rtz = 0.16; T.plant = 0; T.hy = 0.135 / U.hgt - U.hip0; /* на полу: одно колено поднято, вторая нога вытянута */ T.sx = 0.12; T.nx = 0.2; T.lax = -0.9; T.leb = 1.2; T.lay = -0.2; if (u < 4.0) n7fSpeak(T, u); else { T.rax = -0.75; T.reb = 1.0; T.sx += 0.15; T.nz = 0.05 * Math.sin(u * 21); T.ny = 0.55; } if (!p.k3) { if (u > 0.12 && !p.k4) { p.k4 = 1; n7Snd(['n7Cloth', 'aptBedSit'], 0.7); } if (u > 0.42) { p.k3 = 1; n7Snd(['n5fThud', 'heavyHit'], 0.38); n7Snd(['n7NazHurt'], 0.4); } } /* сел на пол */ n7Act(p.N, T, dt, 5); n7fHold(p, p.tl, 'elN', -1, u < 4 ? n7fThroat(p) : null);
         if (off && !p.k1) { p.k1 = 1; n7Snd(['n7Switch', 'n6Switch'], 0.9); } p.A += ((off ? 0.24 : 0.9) - p.A) * Math.min(1, dt * 14); p.B += ((off ? 0.7 + 0.25 * Math.sin(u * 2.2) : 0) - p.B) * Math.min(1, dt * 5); [5.6, 6.05, 6.5, 10.6, 11.0, 15.4, 15.75, 16.1, 16.45, 16.8].forEach(function (q, i) { if (u > q && !(p.k2 >> i & 1)) { p.k2 |= 1 << i; n7fBang(i > 4 ? 0.95 : 0.6); } }); if (off) n7PCam([-0.25 - u * 0.02, 0.85, 1.05], [-2.1, 0.72, 1.75], 50, dt, 3); else n7PCam([0.5, 1.2, 0.6], [-2.1, 0.5, 1.75], 52, dt); if (u > 18.6) p.fade = Math.min(1, p.fade + dt * 1.6); } },
-    n7fCard('ПОД ДВЕРЬЮ', 'ОБЫЧНАЯ КОНЦОВКА', '#a02418')];
+    n7fCard(_L('ПОД ДВЕРЬЮ'), _L('ОБЫЧНАЯ КОНЦОВКА'), '#a02418')];
   function n7fTick(dt) {
     var p = n7.p, S = p.S[p.sh]; p.T += dt; if (p.T >= S.len) { if (p.sh === p.S.length - 1) { if (!p.out) p.out = n7fDone; p.T = S.len; } else { n7fShot(p.sh + 1); S = p.S[p.sh]; if (!S.blk && !S.pic) p.fade = p.S[p.sh - 1].blk ? 1 : 0; } }
     p.tl.visible = p.ph.visible = false; n7DarkTick(p, dt); S.run(p, p.T, dt); if (S.blk && !p.out) p.fade = Math.max(p.fade, S.card ? 0 : 1); if (p.fk > 0) { p.fk -= dt; p.A0 = 0.15; } var A = p.A; if (p.fk > 0) p.A = Math.random() < 0.6 ? 0.1 : 1; var m = p.N.visible ? p.N : p.V; state.px = m.position.x; state.pz = m.position.z; n7.beam = false; p.bl.forEach(function (b) { b[1].visible = b[0].visible; var h = b[0].userData.sh; b[1].position.set(h ? h[0] : b[0].position.x, 0.03, h ? h[1] : b[0].position.z); }); n7PLight(state.px, state.pz); p.A = A;
@@ -29010,25 +29012,25 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n7fDraw(c) {
     var p = n7.p, S = p.S[p.sh], u = p.T, W = 640, H = 360, i; if (S.pic) S.pic(c, u); if (S.card) { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); var a = Math.max(0, Math.min(1, (u - 0.3) * 1.4, (S.len - u) * 1.5)); c.globalAlpha = a; var t1 = bmpText(S.card[0], 5, '#d8d2bc'), t2 = bmpText(S.card[1], 2, S.card[2]); c.drawImage(t1, (W - t1.width) >> 1, 142); c.drawImage(t2, (W - t2.width) >> 1, 200); c.globalAlpha = 1; }
     if (p.st1) {   // его крик: буквы по одной отрываются от окна и уходят к Воуку
-      var L = p.st1, n = L.s.length, g = Math.max(0, 1 - Math.max(0, u - L.t - 4.2) / 1.2), D = { pages: [['']], i: 0, n: 0, who: 'НАЗАР', whoCol: N7_WHO.nazar.col }; if (g > 0) { c.globalAlpha = g; uiDlg(c, D, 1e9); c.globalAlpha = 1; } var ty = Math.floor(u * 34); if (ty < n) mthSay('НАЗАР', L.s, ty); else if (u < 5.6) MTH.cur = { s: '', w: 'nazar', n: 0, t: performance.now(), p: performance.now(), o: 0.45 + 0.5 * Math.abs(Math.sin(u * 5)) };   /* голос уже высосан, а рот ещё кричит */ if (ty !== p.sy && ty <= n && ty & 1) N7_WHO.nazar.voice(ty); p.sy = ty;
+      var L = p.st1, n = L.s.length, g = Math.max(0, 1 - Math.max(0, u - L.t - 4.2) / 1.2), D = { pages: [['']], i: 0, n: 0, who: _L('НАЗАР'), whoCol: N7_WHO.nazar.col }; if (g > 0) { c.globalAlpha = g; uiDlg(c, D, 1e9); c.globalAlpha = 1; } var ty = Math.floor(u * 34); if (ty < n) mthSay(_L('НАЗАР'), L.s, ty); else if (u < 5.6) MTH.cur = { s: '', w: 'nazar', n: 0, t: performance.now(), p: performance.now(), o: 0.45 + 0.5 * Math.abs(Math.sin(u * 5)) };   /* голос уже высосан, а рот ещё кричит */ if (ty !== p.sy && ty <= n && ty & 1) N7_WHO.nazar.voice(ty); p.sy = ty;
       for (i = 0; i < n && i < ty; i++) { if (L.s[i] === ' ') continue; var o = ((i * 17 + 5) % n) / n * 4.6, v = Math.max(0, u - L.t - o), k = Math.min(1, v / 1.1); if (k >= 1) continue; var e = k * k, X = 54 + i * 18, tx = 392 + (i % 5) * 4; c.globalAlpha = (1 - e * 0.6) * Math.min(1, (1 - k) * 4); c.drawImage(bmpText(L.s[i], 3, k > 0 ? '#70c8ff' : UI.bone), Math.round(X + (tx - X) * e), Math.round(313 + (96 - 313) * e + Math.sin(v * 14 + i) * 9 * Math.sin(k * 3.14))); } c.globalAlpha = 1; }
   }
   function n7fSkip() { var p = n7.p, S = p.S, c = S.length - 1; if (p.out) return; if (p.sh >= c) { if (p.T > 1.5) p.out = n7fDone; return; } p.tl.visible = false; n7fBase(p); if (!p.sheets) p.sheets = n7fSheets(p); p.fade = 1; n7fShot(p.sh < N7_FIN.length - 1 ? N7_FIN.length - 1 : c); }   // Enter: сначала к развязке, потом к названию концовки
   function n7fDone() { var p = n7.p; if (p.gone) return; p.gone = 1; n7fSave(p); n7.crG = p.good; n7.crT = n7.endAs != null; n7.endAs = null; n7PLoad('cred'); }   // дальше — титры (n7j_cred.js) и третья звезда
-  window.__n7Shot = n7fShot; __dv.n7End = function (good) { n7.endAs = good == null ? null : !!good; n7.segWas = save.n7seg; n7PLoad('end'); return good == null ? 'листов ' + n7PagesN() + ' из 7' : good ? 'хорошая концовка' : 'обычная концовка'; };
+  window.__n7Shot = n7fShot; __dv.n7End = function (good) { n7.endAs = good == null ? null : !!good; n7.segWas = save.n7seg; n7PLoad('end'); return good == null ? _L('листов ') + n7PagesN() + _L(' из 7') : good ? _L('хорошая концовка') : _L('обычная концовка'); };
   // ===================================================================================================
   // НОЧЬ 7: финальные титры. Слева ползёт текст, справа — обход датацентра: каждый стоит в своей комнате.
   //   Хорошая концовка: свет дали, все на местах, в конце Назар у листов. Обычная: авария, помехи, в конце двор и Воук.
   //   После титров — save.n7done и третья звезда в меню.
   // ===================================================================================================
-  N7_PN.cred = 'ТИТРЫ'; N7_PC.cred = ['base', 'r4', 'voice', 'r8', 'r5', 'r9', 'r2', 'r10', 'c11', 'r7', 'r3', 'r1', 'c14', 'r6', 'c12', 'esc', 'yard'];
+  N7_PN.cred = _L('ТИТРЫ'); N7_PC.cred = ['base', 'r4', 'voice', 'r8', 'r5', 'r9', 'r2', 'r10', 'c11', 'r7', 'r3', 'r1', 'c14', 'r6', 'c12', 'esc', 'yard'];
   // модель, локация, подпись, [место x, z, угол камеры, расстояние] — где локация без сетки или автомат встал неудачно
-  var N7_CRC = [['nazar', 'base', 'НАЗАР', [0.6, -0.3, 0.75]], ['kotya', 'r4', 'ИКСКОТЯ'], ['twin', 'voice', '', [-3.2, 0.5, 0.4]], ['mutant', 'voice', '', [3.4, -2.5, 0.2]], ['sbro', 'r8'], ['incel', 'r5'], ['toilet', 'r9'], ['dancer', 'r2', '', [0, 0.5, 0.9]], ['noodle', 'r10'], ['foldy', 'c11'], ['lord', 'r7'], ['dev', 'r3'], ['bread', 'r1', '', [1.9, 0.2, 1.4]], ['shangel', 'c14'], ['main', 'r6'], ['svoke', 'c12'], ['singer', 'esc', '', [9, 11, 0.5]], ['pirate', 'esc', '', [0, 11.2, 0.3]], ['cat', 'esc', 'ФУРРИ ФЕМБОЙ', [0, -11, 0.2]], ['spirit', 'esc', '', [-9, 11.2, -0.3]], ['photo', 'esc', '', [8, -11, -0.3]], ['rooster', 'esc', '', [-7, -11, 0.4]], ['wheel', 'esc', '', [2, 1.8, 0.4]], ['diver', 'esc', '', [-8, 5, 0.3]], ['voke', 'yard', 'ВОУК', [11.4, 4.6, 0.15]]];
+  var N7_CRC = [['nazar', 'base', _L('НАЗАР'), [0.6, -0.3, 0.75]], ['kotya', 'r4', _L('ИКСКОТЯ')], ['twin', 'voice', '', [-3.2, 0.5, 0.4]], ['mutant', 'voice', '', [3.4, -2.5, 0.2]], ['sbro', 'r8'], ['incel', 'r5'], ['toilet', 'r9'], ['dancer', 'r2', '', [0, 0.5, 0.9]], ['noodle', 'r10'], ['foldy', 'c11'], ['lord', 'r7'], ['dev', 'r3'], ['bread', 'r1', '', [1.9, 0.2, 1.4]], ['shangel', 'c14'], ['main', 'r6'], ['svoke', 'c12'], ['singer', 'esc', '', [9, 11, 0.5]], ['pirate', 'esc', '', [0, 11.2, 0.3]], ['cat', 'esc', _L('ФУРРИ ФЕМБОЙ'), [0, -11, 0.2]], ['spirit', 'esc', '', [-9, 11.2, -0.3]], ['photo', 'esc', '', [8, -11, -0.3]], ['rooster', 'esc', '', [-7, -11, 0.4]], ['wheel', 'esc', '', [2, 1.8, 0.4]], ['diver', 'esc', '', [-8, 5, 0.3]], ['voke', 'yard', _L('ВОУК'), [11.4, 4.6, 0.15]]];
   N7_PM.cred = N7_CRC.map(function (q) { return q[0]; }).filter(function (k) { return k !== 'voke'; });
   function n7rText(good) {
-    var A = ['@', '', '', '', '', '', '', '!НОЧЬ 7 · СОРОК ШЕСТОЙ', '', '', '!В РОЛЯХ', '', 'НАЗАР — СВОИМ ГОЛОСОМ', 'НАЗАР — ЧЕРЕЗ АППАРАТ', 'ВОУК — ЧУЖИМ ГОЛОСОМ', 'ГЛЕБ — НА ЛИСТАХ', '', '', '!АРХИВ ГОЛОСОВ', '', 'СЛОП БЛИЗНЕЦ', 'СЛОП МУТАНТ', '', '', '!ДАТАЦЕНТР ДУШ', ''];
-    A = A.concat(['sbro', 'incel', 'toilet', 'dancer', 'noodle', 'foldy', 'lord', 'dev', 'bread', 'shangel', 'main', 'svoke'].map(function (k) { return N7_NAME[k]; }), ['', '', '!ПОЖАР', ''], ['singer', 'pirate', 'cat', 'spirit', 'photo', 'rooster', 'wheel', 'diver'].map(function (k) { return N7_NAME[k] || 'ФУРРИ ФЕМБОЙ'; }), ['', '', '!ДУБЛИ', '', 'С ПЕРВОГО ПО СОРОК ПЯТЫЙ', 'НЕ ВЫШЛИ НА СМЕНУ', '', '', '!КАРТА ПОДВАЛА', '', 'СОРОК ПЯТЫЙ', '', '', '!КОСТЮМ КОТИ', '', 'ОСТАЛСЯ В КРЕСЛЕ', '', '']);
-    return A.concat(good ? ['!ЗАПИСКИ', '', 'ГЛЕБ', '', '', '!ПРОЧИТАЛ', '', 'СОСЕД СНИЗУ', '', '', '!ЗВОНОК', '', 'ПЕРВАЯ НОЧЬ, ПОЛНОЧЬ', 'ВОЗЬМИ ТРУБКУ', '', '', 'БАДДИ ИНДЕВ КОМПАНИ', 'ОПЛАТИЛА СВЕТ'] : ['!ГОЛОС НАЗАРА', '', 'СОБСТВЕННОСТЬ ВОУКА', '', '', '!ЗАПИСКИ ГЛЕБА', '', 'ЛИСТОВ: ' + n7PagesN() + ' ИЗ 7', '', '', '!ЗА ДВЕРЬЮ', '', 'НИКОГО', 'ТОЧНО НИКОГО', '', '', 'БАДДИ ИНДЕВ КОМПАНИ', 'ИЩЕТ СОРОК ВОСЬМОГО'], ['', '', '', '', '#СПАСИБО, ЧТО ИГРАЛИ', '', '', '', '', '#КОНЕЦ']);
+    var A = ['@', '', '', '', '', '', '', _L('!НОЧЬ 7 · СОРОК ШЕСТОЙ'), '', '', _L('!В РОЛЯХ'), '', _L('НАЗАР — СВОИМ ГОЛОСОМ'), _L('НАЗАР — ЧЕРЕЗ АППАРАТ'), _L('ВОУК — ЧУЖИМ ГОЛОСОМ'), _L('ГЛЕБ — НА ЛИСТАХ'), '', '', _L('!АРХИВ ГОЛОСОВ'), '', _L('СЛОП БЛИЗНЕЦ'), _L('СЛОП МУТАНТ'), '', '', _L('!ДАТАЦЕНТР ДУШ'), ''];
+    A = A.concat(['sbro', 'incel', 'toilet', 'dancer', 'noodle', 'foldy', 'lord', 'dev', 'bread', 'shangel', 'main', 'svoke'].map(function (k) { return N7_NAME[k]; }), ['', '', _L('!ПОЖАР'), ''], ['singer', 'pirate', 'cat', 'spirit', 'photo', 'rooster', 'wheel', 'diver'].map(function (k) { return N7_NAME[k] || _L('ФУРРИ ФЕМБОЙ'); }), ['', '', _L('!ДУБЛИ'), '', _L('С ПЕРВОГО ПО СОРОК ПЯТЫЙ'), _L('НЕ ВЫШЛИ НА СМЕНУ'), '', '', _L('!КАРТА ПОДВАЛА'), '', _L('СОРОК ПЯТЫЙ'), '', '', _L('!КОСТЮМ КОТИ'), '', _L('ОСТАЛСЯ В КРЕСЛЕ'), '', '']);
+    return A.concat(good ? [_L('!ЗАПИСКИ'), '', _L('ГЛЕБ'), '', '', _L('!ПРОЧИТАЛ'), '', _L('СОСЕД СНИЗУ'), '', '', _L('!ЗВОНОК'), '', _L('ПЕРВАЯ НОЧЬ, ПОЛНОЧЬ'), _L('ВОЗЬМИ ТРУБКУ'), '', '', _L('БАДДИ ИНДЕВ КОМПАНИ'), _L('ОПЛАТИЛА СВЕТ')] : [_L('!ГОЛОС НАЗАРА'), '', _L('СОБСТВЕННОСТЬ ВОУКА'), '', '', _L('!ЗАПИСКИ ГЛЕБА'), '', _L('ЛИСТОВ: ') + n7PagesN() + _L(' ИЗ 7'), '', '', _L('!ЗА ДВЕРЬЮ'), '', _L('НИКОГО'), _L('ТОЧНО НИКОГО'), '', '', _L('БАДДИ ИНДЕВ КОМПАНИ'), _L('ИЩЕТ СОРОК ВОСЬМОГО')], ['', '', '', '', _L('#СПАСИБО, ЧТО ИГРАЛИ'), '', '', '', '', _L('#КОНЕЦ')]);
   }
   function n7rFree(k, x, z, w) { var H = N7_HALL[k]; return n7PFree(k)(x, z, w || 0.3) && (!H || H.some(function (q) { return x > q[0] + 0.12 && x < q[2] - 0.12 && z > q[1] + 0.12 && z < q[3] - 0.12; })); }
   function n7rAng(k, S, a0, D) {   // самый свободный угол для камеры: [сколько места, угол]
@@ -29068,7 +29070,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     c.fillStyle = 'rgba(' + dk + ',0.74)'; c.fillRect(0, 0, 306, H); for (i = 0; i < 26; i++) { c.fillStyle = 'rgba(' + dk + ',' + (0.74 * (1 - (i + 1) / 27)).toFixed(3) + ')'; c.fillRect(306 + i * 4, 0, 4, H); }
     p.L.forEach(function (l, q) { if (!l) return; var y = Math.round(y0 + q * 22), b = l[0] === '#', h = l[0] === '!', s = b || h ? l.slice(1) : l; if (l === '@') { if (y > -150 && y < 364 && UA.im.logo) { c.globalAlpha = Math.max(0, Math.min(1, (y + 130) / 60)); c.drawImage(UA.im.logo, 2, y); c.globalAlpha = 1; } return; } if (q === n - 1) y = Math.max(y, 134); if (y < -24 || y > 364) return; c.globalAlpha = Math.max(0, Math.min(1, y / 40, (356 - y) / 40)); n6Txt(c, s, 166, y, b && bmpWidth(s, 3) <= 312 ? 3 : 2, b ? '#f2ecd0' : h ? A : '#c8c0b0', true); c.globalAlpha = 1; });
     if (p.nm) { c.globalAlpha = p.k; n6Txt(c, p.nm, 482, 330, 2, '#f0ece0', true); c.globalAlpha = 1; }
-    if (p.end > 1) { c.globalAlpha = Math.min(1, p.end - 1); n6Txt(c, p.good ? 'ЗАПИСКИ ГЛЕБА' : 'ПОД ДВЕРЬЮ', 166, 173, 2, A, true); for (i = 0; i < 2; i++) n7rStar(c, i, 1); c.globalAlpha = 1; }
+    if (p.end > 1) { c.globalAlpha = Math.min(1, p.end - 1); n6Txt(c, p.good ? _L('ЗАПИСКИ ГЛЕБА') : _L('ПОД ДВЕРЬЮ'), 166, 173, 2, A, true); for (i = 0; i < 2; i++) n7rStar(c, i, 1); c.globalAlpha = 1; }
     n6CrHint(c, p.end - 3.2, p.end);
     if (p.st) { var k = Math.min(1, p.stT / 0.22), z = 1 + 3 * (1 - k) * (1 - k); c.globalAlpha = k; for (i = 2; i < n7rStN(); i++) n7rStar(c, i, z); c.globalAlpha = 1; if (p.stT > 0.2 && p.stT < 0.45) { c.fillStyle = 'rgba(255,230,160,' + (0.5 * (1 - (p.stT - 0.2) / 0.25)).toFixed(3) + ')'; c.fillRect(0, 0, W, H); } }
   }
@@ -29080,16 +29082,16 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n7All() { if (!save.gameDone || !save.n6done || !save.n7done) return false; var k = n7ChN(); return k[0] >= k[1]; }
   function n7rPress() { var p = n7.p; if (p.out) return; if (p.end > 3.2) p.out = n7rDone; else if (p.on > 0.8) p.fast = true; }   // любая кнопка: быстрее, в конце — в меню
   function n7rDone() { if (n7.crT) { if (n7.segWas) save.n7seg = n7.segWas; else delete save.n7seg; } else { save.n7done = 1; if (!save.n7end) save.n7end = n7.p.good ? 'good' : 'norm'; save.n7seg = 'end'; } n7.crT = false; n7.crG = null; n7.segWas = null; saveWrite(); n7Menu(); }
-  window.__n7r = n7rPut; __dv.n7Cred = function (good) { n7.crT = true; n7.crG = good !== false; n7.segWas = save.n7seg; n7PLoad('cred'); return 'титры'; };   // отладка
+  window.__n7r = n7rPut; __dv.n7Cred = function (good) { n7.crT = true; n7.crG = good !== false; n7.segWas = save.n7seg; n7PLoad('cred'); return _L('титры'); };   // отладка
   setTimeout(function () { var ul = uiLogo; uiLogo = function (c, tx) { var r = ul(c, tx); if (r && save.n7done) uaPic(c, 'star', tx + 52, 132); if (r && n7All()) uaPic(c, 'star', tx + 80, 132); return r; };
     var rw = cnResDraw; cnResDraw = function (c) { rw.apply(this, arguments); var S = n6.X, W = S && S.res; if (!W || !W.first || !W.sel) return; var k = n7ChN(), all = n7All(); if (all && !W.st4) { W.st4 = 1; n7Snd(['n7Star', 'n5fThud'], 0.8); } var y = W.mod ? 310 : 244;
-      if (all) { n6Txt(c, 'ПРОЙДЕНО ВСЁ', 320, y, 2, Math.floor(S.t * 3) % 2 ? '#fff0b0' : '#ffb040', true); [-1, 1].forEach(function (q) { uaPic(c, 'star', 320 + q * 96 - 12, y - 5); }); } else n6Txt(c, 'ЧЕЛЛЕНДЖЕЙ ' + k[0] + ' ИЗ ' + k[1], 320, y, 2, '#a0a6b8', true); };
+      if (all) { n6Txt(c, _L('ПРОЙДЕНО ВСЁ'), 320, y, 2, Math.floor(S.t * 3) % 2 ? '#fff0b0' : '#ffb040', true); [-1, 1].forEach(function (q) { uaPic(c, 'star', 320 + q * 96 - 12, y - 5); }); } else n6Txt(c, _L('ЧЕЛЛЕНДЖЕЙ ') + k[0] + _L(' ИЗ ') + k[1], 320, y, 2, '#a0a6b8', true); };
   }, 0);   // третья звезда у названия; четвёртая — за полный прогресс
   // ===================================================================================================
   // «ЭКСТРА»: вкладки ИГРЫ и КАЗИНО, монеты BIG BON (BB), замки кастом найта, вход в ночь 7 через автомат.
   //   save.n7x = { bb, first: {игра: 1}, open: {'n3': 1, '3_a': 1}, dry, spins, bet }, save.n7open — ночь 7 открыта.
   // ===================================================================================================
-  var N7X_G = [['fight', 'BHFight', 'БОЙ', 50, 25, 'СТАВЬ'], ['tetris', 'BHTetris', 'БАДДИС', 60, 30, 'ВСЁ'], ['slash', 'BHSlash', 'КОМБАТ', 80, 40, 'НА'], ['rhythm', 'BHRhythm', 'БАДДИ БИТ', 70, 35, 'СОРОК'], ['arena', 'BHArena', 'АРЕНА', 120, 60, 'ШЕСТЬ'], ['doom', 'BHDoom', 'БЕЗДНА', 80, 40, '— А.'], ['dream', 'BHDream', 'СОН', 100, 50, '']];
+  var N7X_G = [['fight', 'BHFight', _L('БОЙ'), 50, 25, _L('СТАВЬ')], ['tetris', 'BHTetris', _L('БАДДИС'), 60, 30, _L('ВСЁ')], ['slash', 'BHSlash', _L('КОМБАТ'), 80, 40, _L('НА')], ['rhythm', 'BHRhythm', _L('БАДДИ БИТ'), 70, 35, _L('СОРОК')], ['arena', 'BHArena', _L('АРЕНА'), 120, 60, _L('ШЕСТЬ')], ['doom', 'BHDoom', _L('БЕЗДНА'), 80, 40, _L((BHL.en ? '- A.' : '— А.'))], ['dream', 'BHDream', _L('СОН'), 100, 50, '']];
   var N7X_ALL = 460, N7X_BET = [10, 20, 50, 100], N7X_CH = [0.15, 0.25, 0.48, 0.72], N7X_PITY = [6, 5, 3, 2], N7X_IM = {};
   try { ['n7x', 'n7open'].forEach(function (k) { if (n7sv && n7sv[k] != null) save[k] = n7sv[k]; }); } catch (e) {}
   Object.keys(window.N7CAS || {}).forEach(function (k) { var i = new Image(); i.onload = function () { N7X_IM[k] = i; }; i.src = window.N7CAS[k]; });
@@ -29101,7 +29103,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n7xLeft() { var N = [], C = [], M = [], any = false; for (var n = 1; n < (save.n7done ? 8 : 7); n++) { if (!n7xN(n)) N.push(n); else { any = true; CN_CH[n].forEach(function (c) { if (!n7xC(n, c[0])) C.push([n, c[0], c[1]]); }); } } if (any) CN_MOD.forEach(function (m) { if (!n7xM(m[0])) M.push([m[0], m[1]]); }); return { n: N, c: C, m: M }; }   // усложнения выпадают, когда есть хоть одна открытая ночь
   function n7xOpenOne(what) {   // открыть ночь ('n'), челлендж ('c') или усложнение ('m'); нет такого — другое; null — открывать больше нечего
     var L = n7xLeft(), X = n7xS(), q; if (!L[what].length) what = ['c', 'n', 'm'].filter(function (k) { return L[k].length; })[0]; if (!what) return null;
-    if (what === 'n') { q = L.n[Math.random() * L.n.length | 0]; X.open['n' + q] = 1; return { t: 'n', s: 'КАСТОМ НАЙТ: НОЧЬ ' + q }; } if (what === 'm') { q = L.m[Math.random() * L.m.length | 0]; X.open['m_' + q[0]] = 1; return { t: 'm', s: 'УСЛОЖНЕНИЕ: ' + q[1] }; } q = L.c[Math.random() * L.c.length | 0]; X.open[q[0] + '_' + q[1]] = 1; return { t: 'c', s: 'ЧЕЛЛЕНДЖ: ' + q[2] + ' · НОЧЬ ' + q[0] };
+    if (what === 'n') { q = L.n[Math.random() * L.n.length | 0]; X.open['n' + q] = 1; return { t: 'n', s: _L('КАСТОМ НАЙТ: НОЧЬ ') + q }; } if (what === 'm') { q = L.m[Math.random() * L.m.length | 0]; X.open['m_' + q[0]] = 1; return { t: 'm', s: _L('УСЛОЖНЕНИЕ: ') + q[1] }; } q = L.c[Math.random() * L.c.length | 0]; X.open[q[0] + '_' + q[1]] = 1; return { t: 'c', s: _L('ЧЕЛЛЕНДЖ: ') + q[2] + _L(' · НОЧЬ ') + q[0] };
   }
   // ---- одна крутка: исход и сейв сразу, автомат только показывает
   function n7xRoll(X, bi, rnd) {
@@ -29114,7 +29116,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     if (!o.r[2]) { var Z = ['four', 'six', 'cap', 'buddy', 'key', 'tape', 'phone', 'wheel'].filter(function (s) { return s !== o.r[1] && s !== o.r[0]; }); if (o.k === 'win' && r() < 0.5) o.r = [o.r[0], Z[r() * Z.length | 0], o.r[1]]; else o.r[2] = Z[r() * Z.length | 0]; if (o.r.join() === 'four,six,phone') o.r = ['six', 'four', 'phone']; }
     X.bb += o.win; return o;
   }
-  var N7X_WH = [['n', 'НОЧЬ'], [2, 'x2'], ['c', 'ЧЕЛЛ.'], [3, 'x3'], ['m', 'УСЛОЖ.'], [5, 'x5'], ['c', 'ЧЕЛЛ.'], [10, 'x10']];
+  var N7X_WH = [['n', _L('НОЧЬ')], [2, 'x2'], ['c', _L('ЧЕЛЛ.')], [3, 'x3'], ['m', _L('УСЛОЖ.')], [5, 'x5'], ['c', _L('ЧЕЛЛ.')], [10, 'x10']];
   // ---- звук: свои ключи n7Cas*, пока их нет — короткие тоны
   function n7xSnd(k, v) { if (SND[k] && sndPlay(k, v == null ? 0.8 : v)) return; try { resumeAudio(); } catch (e) {} var T = { n7CasTick: [[520, 0.03, 'square', 0.02]], n7CasStop: [[150, 0.09, 'square', 0.07], [320, 0.04, 'square', 0.04]], n7CasLever: [[120, 0.14, 'sawtooth', 0.06]], n7CasBet: [[700, 0.04, 'square', 0.03]], n7CasLose: [[220, 0.12, 'triangle', 0.06], [150, 0.2, 'triangle', 0.06, 110]], n7CasWin: [[523, 0.1, 'square', 0.04], [659, 0.1, 'square', 0.04, 90], [784, 0.2, 'square', 0.04, 180]], n7CasOpen: [[392, 0.12, 'square', 0.045], [523, 0.12, 'square', 0.045, 110], [659, 0.12, 'square', 0.045, 220], [1046, 0.4, 'square', 0.045, 330]], n7CasCoin: [[988, 0.05, 'square', 0.03], [1318, 0.1, 'square', 0.03, 50]], n7CasBonus: [[659, 0.1, 'square', 0.04], [880, 0.1, 'square', 0.04, 100], [659, 0.1, 'square', 0.04, 200], [1174, 0.35, 'square', 0.04, 300]], n7CasOff: [[90, 0.9, 'sawtooth', 0.06]], n7CasRing: [[440, 0.09, 'square', 0.05], [480, 0.09, 'square', 0.05, 90], [440, 0.09, 'square', 0.05, 180], [480, 0.09, 'square', 0.05, 270], [440, 0.09, 'square', 0.05, 360], [480, 0.09, 'square', 0.05, 450]] }[k]; (T || []).forEach(function (t) { setTimeout(function () { try { tone(t[0], t[1], t[2], t[3]); } catch (e) {} }, t[4] || 0); }); }
   // ---------------------------------------------------------------- вкладка ИГРЫ
@@ -29129,19 +29131,19 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   }
   function n7xPaid(g) { var S = n6.X, X = n7xS(), f = !X.first[g[0]], v = f ? g[3] : g[4]; X.first[g[0]] = 1; X.bb += v; saveWrite(); S.pay = { t: S.t, v: v, g: g, f: f }; n7xSnd('n7CasCoin'); }
   function n7xGames(c, S) {
-    var X = n7xS(), L = n7xList(), w = 142, i; uiInk(c, 'НА СЧЕТУ', 24, 43, 2, '#46371d'); var bx = 24 + bmpWidth('НА СЧЕТУ', 2) + 16; uiInk(c, X.bb + ' BB', bx, 43, 2, UI.pen);
+    var X = n7xS(), L = n7xList(), w = 142, i; uiInk(c, _L('НА СЧЕТУ'), 24, 43, 2, '#46371d'); var bx = 24 + bmpWidth(_L('НА СЧЕТУ'), 2) + 16; uiInk(c, X.bb + ' BB', bx, 43, 2, UI.pen);
     if (S.pay && S.t - S.pay.t < 3.5) { var u = S.t - S.pay.t; c.globalAlpha = Math.min(1, (3.5 - u) * 2); uiInk(c, '+' + S.pay.v, bx + bmpWidth(X.bb + ' BB', 2) + 14, 43 - Math.round(Math.max(0, 1 - u * 4) * 8), 2, UI.ink); c.globalAlpha = 1; }
     L.forEach(function (g, i) {
       var top = i < 4, X0 = top ? 20 + i * 153 : (L.length > 6 ? 96 : 172) + (i - 4) * 153, Y = top ? 66 : 185, hv = uiHot(S, X0, Y, w, 112, function () { n6xSnd('n6XOpen'); n7xPlay(g); }) || S.sel === i, dy = hv ? -2 : 0, y = Y + dy, im = N7X_IM['c_' + g[0]], got = X.first[g[0]];
       c.fillStyle = 'rgba(40,24,8,0.45)'; c.fillRect(X0 + 2, Y + (hv ? 5 : 3), w, 111); c.fillStyle = hv ? '#f7f1de' : '#e6ddc3'; c.fillRect(X0, y, w, 112); c.fillStyle = '#c9bd9c'; c.fillRect(X0, y + 111, w, 1); c.fillRect(X0 + w - 1, y, 1, 112); c.fillStyle = '#15151a'; c.fillRect(X0 + 4, y + 4, 134, 75); if (im) c.drawImage(im, X0 + 4, y + 4);
-      c.fillStyle = 'rgba(214,200,140,0.72)'; c.fillRect(X0 + 56 + (i * 7) % 11, y - 3, 24, 7); uiInk(c, g[2], X0 + 7, y + 85, 2, hv ? UI.pen : UI.ink); uiInk(c, got ? '+' + g[4] + ' BB ЗА ПОБЕДУ' : '+' + g[3] + ' BB ЗА ПЕРВУЮ', X0 + 7, y + 102, 1, got ? '#5d5140' : UI.pen); if ((save.mg || {})[g[0]] || g[0] === 'dream' && save.n7dream || got) cnStar(c, X0 + w - 22, y + 86);
+      c.fillStyle = 'rgba(214,200,140,0.72)'; c.fillRect(X0 + 56 + (i * 7) % 11, y - 3, 24, 7); uiInk(c, g[2], X0 + 7, y + 85, 2, hv ? UI.pen : UI.ink); uiInk(c, got ? '+' + g[4] + _L(' BB ЗА ПОБЕДУ') : '+' + g[3] + _L(' BB ЗА ПЕРВУЮ'), X0 + 7, y + 102, 1, got ? '#5d5140' : UI.pen); if ((save.mg || {})[g[0]] || g[0] === 'dream' && save.n7dream || got) cnStar(c, X0 + w - 22, y + 86);
     });
     // обрывки фразы: по одному за первую победу
     var y = 309; c.fillStyle = 'rgba(40,24,8,0.4)'; c.fillRect(22, y + 3, 598, 40); for (i = 0; i < 6; i++) { var g = N7X_G[i], on = X.first[g[0]], x = 20 + i * 100, nw = S.pay && S.pay.f && S.pay.g === g ? Math.max(0, 1 - (S.t - S.pay.t) * 2.5) : 0, d = Math.round(nw * -16) + (on ? (i % 2 ? 1 : -1) : 0); if (on) { c.drawImage(uiSheet('n7scr' + i % 3, 99, 40, '#d3c8a6', ['#cabf9c', '#dbd1b1'], '#a99a70'), x, y + d); uiInk(c, g[5], x + 50, y + d + 13, 2, UI.pen, true); } else { c.fillStyle = '#75603a'; c.fillRect(x + 2, y + 2, 95, 36); c.fillStyle = '#6a5632'; for (var q = 0; q < 95; q += 6) { c.fillRect(x + 2 + q, y + 2, 3, 1); c.fillRect(x + 2 + q, y + 37, 3, 1); } } }
     n6xFx(c, S);
   }
   // ---------------------------------------------------------------- КАЗИНО «BIG BON»
-  function n7cIn(S) { var X = n7xS(); S.C = { st: 'idle', t: 0, bb: X.bb, r: ['four', 'six', 'coin'], y: [0, 0, 0], sp: [0, 0, 0], stop: [1, 1, 1], msg: 'СТАВЬ И КРУТИ.', all: false, wa: 0, lv: 0, sh: 0, coins: [], rk: 0 }; if (S.mus) { pcFade(S.mus, 0.4); S.mus = null; } n7cMus(true); }
+  function n7cIn(S) { var X = n7xS(); S.C = { st: 'idle', t: 0, bb: X.bb, r: ['four', 'six', 'coin'], y: [0, 0, 0], sp: [0, 0, 0], stop: [1, 1, 1], msg: _L('СТАВЬ И КРУТИ.'), all: false, wa: 0, lv: 0, sh: 0, coins: [], rk: 0 }; if (S.mus) { pcFade(S.mus, 0.4); S.mus = null; } n7cMus(true); }
   function n7cMus(on) { var S = n6.X, C = S && S.C; if (!C) return; if (C.mus) { pcFade(C.mus, 0.5); C.mus = null; } if (on) { var k = ['n7CasMus', 'bhsMenu', 'bhtMenu'].filter(function (q) { return SND[q] && sndBuf[SND[q].f]; })[0]; C.mus = k ? pcLoop(k, 0, null, 0.8) : null; } }
   function n7cOut() { var S = n6.X; if (!S || !S.C) return; if (S.C.mus) pcFade(S.C.mus, 0.4); S.C = null; saveWrite(); }
   function n7cBack() { var S = n6.X; if (S.C && S.C.st === 'call') return; var b = S.cb; S.cb = ''; n7cOut(); n6xSnd('n6XTab'); S.mT = 0; if (!b) return n7xGo('gm'); cnOpen(S.cn); if (b === 'cnm') cnmOpen(); }
@@ -29149,15 +29151,15 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n7cBet(d) { var C = n6.X.C, X = n7xS(); if (C.st !== 'idle') return; if (d > 0 && X.bet === 3 && n7cAllOk() && !C.all) C.all = true; else if (d < 0 && C.all) C.all = false; else { var b = Math.max(0, Math.min(3, X.bet + d)); if (b === X.bet) return; X.bet = b; } n7xSnd('n7CasBet'); }
   function n7cSpin() {
     var S = n6.X, C = S.C, X = n7xS(); if (C.st === 'wheel0') { C.st = 'wheel'; C.t = 0; n7xSnd('n7CasLever'); return; } if (C.st !== 'idle') return; if (C.all && !n7cAllOk()) C.all = false;
-    if (!C.all && X.bb < N7X_BET[X.bet]) { n7xSnd('n7CasLose'); C.msg = X.bb < 10 ? 'НЕ НА ЧТО. ИГРЫ В СОСЕДНЕЙ ВКЛАДКЕ.' : 'НЕ ХВАТАЕТ. СБАВЬ СТАВКУ.'; C.sh = 0.3; return; }
-    if (C.all) { save.n7open = 1; C.o = { k: 'n7', r: ['four', 'six', 'phone'], win: 0 }; C.bb = 0; } else { C.bb = X.bb - N7X_BET[X.bet]; C.o = n7xRoll(X, X.bet); } saveWrite(); C.st = 'spin'; C.t = 0; C.lv = 1; C.stop = [0, 0, 0]; C.msg = C.all ? 'ВСЁ.' : 'КРУТИТСЯ.'; C.coins = []; C.hot = 0; n7xSnd('n7CasLever');
+    if (!C.all && X.bb < N7X_BET[X.bet]) { n7xSnd('n7CasLose'); C.msg = X.bb < 10 ? _L('НЕ НА ЧТО. ИГРЫ В СОСЕДНЕЙ ВКЛАДКЕ.') : _L('НЕ ХВАТАЕТ. СБАВЬ СТАВКУ.'); C.sh = 0.3; return; }
+    if (C.all) { save.n7open = 1; C.o = { k: 'n7', r: ['four', 'six', 'phone'], win: 0 }; C.bb = 0; } else { C.bb = X.bb - N7X_BET[X.bet]; C.o = n7xRoll(X, X.bet); } saveWrite(); C.st = 'spin'; C.t = 0; C.lv = 1; C.stop = [0, 0, 0]; C.msg = C.all ? _L('ВСЁ.') : _L('КРУТИТСЯ.'); C.coins = []; C.hot = 0; n7xSnd('n7CasLever');
   }
   function n7cEnd() {   // барабаны встали
     var C = n6.X.C, o = C.o; if (o.k === 'n7') { C.st = 'call'; C.t = 0; C.li = -1; n7cMus(false); n7xSnd('n7CasOff'); C.msg = ''; return; }
-    if (o.k === 'bonus') { C.st = 'wheel0'; C.t = 0; C.wa = 0; C.msg = 'БОНУС. КРУТИ КОЛЕСО.'; n7xSnd('n7CasBonus'); return; } n7cPay();
+    if (o.k === 'bonus') { C.st = 'wheel0'; C.t = 0; C.wa = 0; C.msg = _L('БОНУС. КРУТИ КОЛЕСО.'); n7xSnd('n7CasBonus'); return; } n7cPay();
   }
-  function n7cPay() { var C = n6.X.C, o = C.o, i; C.st = 'show'; C.t = 0; C.bb = n7xS().bb; C.hot = o.k === 'lose' ? 0 : 1; if (o.open) { C.msg = 'ОТКРЫТО!'; n7xSnd('n7CasOpen'); } else if (o.win > 0) { C.msg = o.win > o.bet ? 'ВЫИГРЫШ ' + o.win + ' BB' : 'ВЕРНУЛОСЬ ' + o.win + ' BB'; n7xSnd('n7CasWin'); for (i = 0; i < Math.min(26, 4 + o.win / 8); i++) C.coins.push([276 + (Math.random() - 0.5) * 60, 290, (Math.random() - 0.5) * 190, -120 - Math.random() * 160, Math.random() * 0.5]); } else { C.msg = ['ПУСТО.', 'МИМО.', 'ПОЧТИ. НО НЕТ.', 'АВТОМАТ СМЕЁТСЯ.'][o.r[0] === o.r[1] ? 2 : n7xS().spins % 2 ? 0 : n7xS().spins % 4 ? 1 : 3]; n7xSnd('n7CasLose'); } }
-  var N7X_CALL = [[2.4, ''], [2.6, '— Алло.'], [2.8, '— Сорок шестой слушает.'], [3.2, '— Деньги забери. Тут они ничего не стоят.'], [3.4, '— Мне нужен человек на смену. На одну ночь.'], [2.6, '— Не твою. Мою.'], [1.2, '']];
+  function n7cPay() { var C = n6.X.C, o = C.o, i; C.st = 'show'; C.t = 0; C.bb = n7xS().bb; C.hot = o.k === 'lose' ? 0 : 1; if (o.open) { C.msg = _L('ОТКРЫТО!'); n7xSnd('n7CasOpen'); } else if (o.win > 0) { C.msg = o.win > o.bet ? _L('ВЫИГРЫШ ') + o.win + ' BB' : _L('ВЕРНУЛОСЬ ') + o.win + ' BB'; n7xSnd('n7CasWin'); for (i = 0; i < Math.min(26, 4 + o.win / 8); i++) C.coins.push([276 + (Math.random() - 0.5) * 60, 290, (Math.random() - 0.5) * 190, -120 - Math.random() * 160, Math.random() * 0.5]); } else { C.msg = [_L('ПУСТО.'), _L('МИМО.'), _L('ПОЧТИ. НО НЕТ.'), _L('АВТОМАТ СМЕЁТСЯ.')][o.r[0] === o.r[1] ? 2 : n7xS().spins % 2 ? 0 : n7xS().spins % 4 ? 1 : 3]; n7xSnd('n7CasLose'); } }
+  var N7X_CALL = [[2.4, ''], [2.6, _L('— Алло.')], [2.8, _L('— Сорок шестой слушает.')], [3.2, _L('— Деньги забери. Тут они ничего не стоят.')], [3.4, _L('— Мне нужен человек на смену. На одну ночь.')], [2.6, _L('— Не твою. Мою.')], [1.2, '']];
   function n7cTick(dt) {
     var S = n6.X, C = S.C, i, D = [0.9, 1.5, 2.2]; C.t += dt; C.lv = Math.max(0, C.lv - dt * 2.2); C.sh = Math.max(0, C.sh - dt); C.coins = C.coins.filter(function (q) { if (q[4] > 0) { q[4] -= dt; return true; } q[0] += q[2] * dt; q[1] += q[3] * dt; q[3] += 420 * dt; return q[1] < 372; });
     if (C.st === 'spin') { if (C.all) D = [1.4, 3.0, 5.2]; else if (C.o.r[0] === C.o.r[1] && C.stop[1]) D[2] = 3.1; C.rk -= dt; if (C.rk <= 0) { C.rk = 0.07; n7xSnd('n7CasTick', 0.4); } for (i = 0; i < 3; i++) { if (C.stop[i]) { C.sp[i] *= Math.exp(-dt * 12); C.y[i] = Math.max(0, C.y[i] - dt * 60); continue; } C.sp[i] = 900; C.y[i] = (C.y[i] + 900 * dt) % 90; if (Math.random() < dt * 14) C.r[i] = ['four', 'six', 'cap', 'buddy', 'key', 'tape', 'coin', 'wheel', 'phone'][Math.random() * 9 | 0]; if (C.t > D[i]) { C.stop[i] = 1; C.r[i] = C.o.r[i]; C.y[i] = 9; C.sh = 0.12; n7xSnd('n7CasStop'); C.end = C.t; } } if (C.stop[2] && C.t > C.end + 0.45) n7cEnd(); }
@@ -29198,19 +29200,19 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     if (!dark && !N7X_IM.k_reel) { c.fillStyle = R; for (i = 0; i < 6; i++) { c.fillRect(165 + i, 116 - 6 + i, 1, 13 - i * 2); c.fillRect(474 - i, 116 - 6 + i, 1, 13 - i * 2); } }
     if (!n7cP(c, 'k_msg', 172, 172)) n7cBox(c, 174, 174, 292, 30, '#0a0406', '#fff'); if (C.msg) n6xMid(c, C.msg, 320, bmpWidth(C.msg, 2) > 280 ? 186 : 182, bmpWidth(C.msg, 2) > 280 ? 1 : 2, C.st === 'show' && won ? G : '#fff');
     // ставка
-    var b = C.all ? 'ВСЁ' : String(N7X_BET[X.bet]), up = X.bet < 3 || n7cAllOk() && !C.all; if (!dark) { n6xMid(c, 'СТАВКА', 237, 222, 1, '#b8a8b0'); n7cBtn(c, S, '-', 178, 224, 26, 28, function () { n7cBet(-1); }, idle && (X.bet > 0 || C.all) ? 1 : 0); n6xMid(c, b, 237, 233, 2, C.all ? R : G); n7cBtn(c, S, '+', 270, 224, 26, 28, function () { n7cBet(1); }, idle && up ? 1 : 0); n7cBtn(c, S, C.st === 'wheel0' ? 'КОЛЕСО' : 'КРУТИТЬ', 304, 216, 160, 44, n7cSpin, idle || C.st === 'wheel0' ? 1 : 0, '#8a1020'); }
+    var b = C.all ? _L('ВСЁ') : String(N7X_BET[X.bet]), up = X.bet < 3 || n7cAllOk() && !C.all; if (!dark) { n6xMid(c, _L('СТАВКА'), 237, 222, 1, '#b8a8b0'); n7cBtn(c, S, '-', 178, 224, 26, 28, function () { n7cBet(-1); }, idle && (X.bet > 0 || C.all) ? 1 : 0); n6xMid(c, b, 237, 233, 2, C.all ? R : G); n7cBtn(c, S, '+', 270, 224, 26, 28, function () { n7cBet(1); }, idle && up ? 1 : 0); n7cBtn(c, S, C.st === 'wheel0' ? _L('КОЛЕСО') : _L('КРУТИТЬ'), 304, 216, 160, 44, n7cSpin, idle || C.st === 'wheel0' ? 1 : 0, '#8a1020'); }
     // рычаг
     var lv = Math.sin(Math.min(1, C.lv) * 3.14), ly = 110 + lv * 78; if (!n7cP(c, 'k_base', 478, 156)) n7cBox(c, 481, 160, 16, 40, '#000', '#fff'); n7cRod(c, 490, 178, 507, Math.round(ly)); if (!n7cP(c, 'k_ball', 494, ly - 13)) { c.fillStyle = '#fff'; c.beginPath(); c.arc(507, ly, 11, 0, 7); c.fill(); c.fillStyle = R; c.beginPath(); c.arc(507, ly, 9, 0, 7); c.fill(); } if (idle || C.st === 'wheel0') uiHot(S, 452, 122, 40, 110, n7cSpin); c.restore(); n7cO = [0, 0]; n7cDesk(c);
     // таблица
     if (!dark) n7cTab(c);
-    if (!dark) { [['key', 'НОЧЬ', 'night'], ['tape', 'ЧЕЛЛ.', 'chal'], ['six', 'УСЛОЖ.', 'lock'], ['wheel', 'КОЛЕСО', 'wheel'], ['cap', 'X10', 'x10'], ['buddy', 'X5', 'x5'], ['coin', 'X2', 'x2']].forEach(function (q, i) {   // слева символ с барабана, справа — что за него дают
+    if (!dark) { [['key', _L('НОЧЬ'), 'night'], ['tape', _L('ЧЕЛЛ.'), 'chal'], ['six', _L('УСЛОЖ.'), 'lock'], ['wheel', _L('КОЛЕСО'), 'wheel'], ['cap', 'X10', 'x10'], ['buddy', 'X5', 'x5'], ['coin', 'X2', 'x2']].forEach(function (q, i) {   // слева символ с барабана, справа — что за него дают
       var tb = !!N7X_IM.k_table, y = tb ? 88 + i * 29 : 60 + i * 34, a = N7X_IM['k_s' + q[0]], b = N7X_IM['k_t' + q[2]], im = N7X_IM[q[0]]; if (a) c.drawImage(a, tb ? 489 : 492, y); else if (im) c.drawImage(im, 492, y, 28, 28); if (b) c.drawImage(b, tb ? 522 : 523, y); n6Txt(c, q[1], b ? (tb ? 556 : 555) : 528, y + 7, 2, i > 3 ? G : '#fff'); }); }
-    if (C.st !== 'call') n7cP(c, 'k_head', 0, 0); n6Txt(c, C.bb + ' BB', C.st !== 'call' && N7X_IM.k_head ? 22 : 14, 5, 3, dark && C.li < 3 ? '#6a5418' : G); if (C.st !== 'call') { var L = n7xLeft(), nl = 0, i2, nt = save.n7done ? 7 : 6; for (i2 = 1; i2 <= nt; i2++) if (n7xN(i2)) nl++; var ct = 0, co = 0; for (i2 = 1; i2 < (save.n7done ? 8 : 7); i2++) CN_CH[i2].forEach(function (q) { ct++; if (n7xC(i2, q[0])) co++; }); [['НОЧИ', nl + '/' + nt], ['ЧЕЛЛЕНДЖИ', co + '/' + ct], ['УСЛОЖНЕНИЯ', CN_MOD.filter(function (m) { return n7xM(m[0]); }).length + '/' + CN_MOD.length]].forEach(function (q, i) { n6xMid(c, q[0], 245 + i * 100, 6, 1, '#b8a8b0'); n6xMid(c, q[1], 245 + i * 100, 17, 1, '#fff'); }); n7cBtn(c, S, 'НАЗАД', 530, 2, 100, 28, n7cBack, 1); }
+    if (C.st !== 'call') n7cP(c, 'k_head', 0, 0); n6Txt(c, C.bb + ' BB', C.st !== 'call' && N7X_IM.k_head ? 22 : 14, 5, 3, dark && C.li < 3 ? '#6a5418' : G); if (C.st !== 'call') { var L = n7xLeft(), nl = 0, i2, nt = save.n7done ? 7 : 6; for (i2 = 1; i2 <= nt; i2++) if (n7xN(i2)) nl++; var ct = 0, co = 0; for (i2 = 1; i2 < (save.n7done ? 8 : 7); i2++) CN_CH[i2].forEach(function (q) { ct++; if (n7xC(i2, q[0])) co++; }); [[_L('НОЧИ'), nl + '/' + nt], [_L('ЧЕЛЛЕНДЖИ'), co + '/' + ct], [_L('УСЛОЖНЕНИЯ'), CN_MOD.filter(function (m) { return n7xM(m[0]); }).length + '/' + CN_MOD.length]].forEach(function (q, i) { n6xMid(c, q[0], 245 + i * 100, 6, 1, '#b8a8b0'); n6xMid(c, q[1], 245 + i * 100, 17, 1, '#fff'); }); n7cBtn(c, S, _L('НАЗАД'), 530, 2, 100, 28, n7cBack, 1); }
     C.coins.forEach(function (q) { if (q[4] > 0) return; if (n7cP(c, 'k_coin' + Math.floor(t * 16 + q[2]) % 8 , q[0] - 9, q[1] - 9)) return; c.fillStyle = '#fff'; c.beginPath(); c.arc(q[0], q[1], 7, 0, 7); c.fill(); c.fillStyle = G; c.beginPath(); c.arc(q[0], q[1], 5.5, 0, 7); c.fill(); });
-    if (C.st === 'show' && C.o.open) { var k = Math.min(1, C.t * 5), w = 440, h = 62; c.fillStyle = 'rgba(0,0,0,0.6)'; c.fillRect(0, 0, W, H); c.save(); c.translate(320, 180); c.scale(1, k); if (!n7cP(c, 'k_card', -w / 2, -39)) n7cBox(c, -w / 2, -h / 2, w, h, '#000', G, 3); if (k >= 1) { n6xMid(c, 'ОТКРЫТО', 0, -20, 2, G); n6xMid(c, C.o.open.s, 0, 5, bmpWidth(C.o.open.s, 2) > w - 24 ? 1 : 2, '#fff'); } c.restore(); }
+    if (C.st === 'show' && C.o.open) { var k = Math.min(1, C.t * 5), w = 440, h = 62; c.fillStyle = 'rgba(0,0,0,0.6)'; c.fillRect(0, 0, W, H); c.save(); c.translate(320, 180); c.scale(1, k); if (!n7cP(c, 'k_card', -w / 2, -39)) n7cBox(c, -w / 2, -h / 2, w, h, '#000', G, 3); if (k >= 1) { n6xMid(c, _L('ОТКРЫТО'), 0, -20, 2, G); n6xMid(c, C.o.open.s, 0, 5, bmpWidth(C.o.open.s, 2) > w - 24 ? 1 : 2, '#fff'); } c.restore(); }
     if (C.st === 'wheel0' || C.st === 'wheel' || C.st === 'show' && C.o.k === 'bonus' && !C.o.open && C.t < 0.8) n7cWheel(c, S, C, G, R);
     if (dark) { c.fillStyle = 'rgba(0,0,0,' + (0.55 * dark).toFixed(3) + ')'; c.fillRect(0, 0, W, H); if (C.stop[2]) { var rn = C.li < 1 && C.sh > 0, px = rn ? Math.round(Math.sin(t * 60) * 3) : 0; if (!n7cP(c, rn && N7X_IM.k_tel1 ? 'k_tel1' : 'k_tel0', 324 + px, 94)) n7cImg(c, 'phone', 338 + px, 108); } var l = N7X_CALL[C.li]; if (l && l[1]) { var s = l[1].slice(0, Math.floor((C.t - C.lt) * 34)); c.fillStyle = '#000'; c.fillRect(0, 306, W, 54); n6Txt(c, s, Math.round(320 - bmpWidth(l[1], 2) / 2), 326, 2, '#ece4cc'); } }
-    if (C.st === 'n7') { var a = Math.min(1, C.t * 2); c.fillStyle = 'rgba(0,0,0,' + (0.9 * a).toFixed(3) + ')'; c.fillRect(0, 0, W, H); if (N7X_IM.k_n7) { c.globalAlpha = a; n7cBg(c, 'k_n7', t); c.globalAlpha = 1; } if (a >= 1) { n6xMid(c, 'НОЧЬ 7', 320, 108, 6, '#d8d2bc'); n6xMid(c, 'СОРОК ШЕСТОЙ', 320, 172, 3, N7X_IM.k_n7 ? '#ff4a38' : '#a02418'); n6xMid(c, 'ОТКРЫТА', 320, 206, 2, G); if (C.t > 1.4) { n7cBtn(c, S, 'НАЧАТЬ', 152, 246, 160, 44, n7cStart, 1, '#8a1020'); n7cBtn(c, S, 'ПОЗЖЕ', 328, 246, 160, 44, function () { C.st = 'idle'; C.all = false; C.msg = 'СТАВКИ СНОВА ОБЫЧНЫЕ.'; C.r = ['four', 'six', 'phone']; n7cMus(true); }, 1); } } }
+    if (C.st === 'n7') { var a = Math.min(1, C.t * 2); c.fillStyle = 'rgba(0,0,0,' + (0.9 * a).toFixed(3) + ')'; c.fillRect(0, 0, W, H); if (N7X_IM.k_n7) { c.globalAlpha = a; n7cBg(c, 'k_n7', t); c.globalAlpha = 1; } if (a >= 1) { n6xMid(c, _L('НОЧЬ 7'), 320, 108, 6, '#d8d2bc'); n6xMid(c, _L('СОРОК ШЕСТОЙ'), 320, 172, 3, N7X_IM.k_n7 ? '#ff4a38' : '#a02418'); n6xMid(c, _L('ОТКРЫТА'), 320, 206, 2, G); if (C.t > 1.4) { n7cBtn(c, S, _L('НАЧАТЬ'), 152, 246, 160, 44, n7cStart, 1, '#8a1020'); n7cBtn(c, S, _L('ПОЗЖЕ'), 328, 246, 160, 44, function () { C.st = 'idle'; C.all = false; C.msg = _L('СТАВКИ СНОВА ОБЫЧНЫЕ.'); C.r = ['four', 'six', 'phone']; n7cMus(true); }, 1); } } }
   }
   function n7cInk(c, s, x, y, sc, col, left) { var X = left ? x : Math.round(x - bmpWidth(s, sc) / 2), b = bmpText(s, sc, '#000000'); [[-2, 0], [2, 0], [0, -2], [0, 2], [-2, -2], [2, 2], [-2, 2], [2, -2]].forEach(function (d) { c.drawImage(b, X + d[0], y + d[1]); }); c.drawImage(bmpText(s, sc, col), X, y); }   // надпись с чёрной обводкой
   function n7cEdge(c, im, x, y) {   // значок с белой обводкой: на тёмных секторах чёрный рисунок иначе не виден
@@ -29222,8 +29224,8 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     for (i = 0; i < 8; i++) { a = -1.5708 + i * 0.7854; var q = N7X_WH[i]; if (!kw) { c.fillStyle = '#fff'; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r, a - 0.3927, a + 0.3927); c.fill(); c.fillStyle = q[0] === 'n' ? '#a87818' : q[0] === 'c' ? '#a01828' : i % 4 === 1 ? '#000' : '#22121a'; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r - 2, a - 0.3727, a + 0.3727); c.fill(); } }
     c.restore();   // подписи не вращаются вместе с колесом: только едут по кругу, поэтому всегда ровные
     for (i = 0; i < 8; i++) { a = -1.5708 + i * 0.7854 + (C.wa || 0); var g = N7X_WH[i], gx = Math.round(x + Math.cos(a) * 79), gy = Math.round(y + Math.sin(a) * 79); if (g[0] === 'n') { n7cEdge(c, N7X_IM.k_inight || N7X_IM.key, gx, gy - 9); n7cInk(c, g[1], gx, gy + 11, 2, '#fff'); } else if (g[0] === 'c') n7cEdge(c, N7X_IM.k_ichal || N7X_IM.tape, gx, gy); else if (g[0] === 'm') n7cEdge(c, N7X_IM.k_ilock || N7X_IM.six, gx, gy); else n7cInk(c, g[1].toUpperCase(), gx, gy - 10, 3, G); }
-    var u = N7X_WH[((Math.round(-(C.wa || 0) / 0.7854) % 8) + 8) % 8]; n7cP(c, 'k_bonus', 10, 66); n7cP(c, 'k_res', 10, 105 + (N7X_IM.k_bonus ? 13 : 0)); n7cInk(c, u[0] === 'n' ? 'НОЧЬ' : u[0] === 'c' ? 'ЧЕЛЛЕНДЖ' : u[0] === 'm' ? 'УСЛОЖНЕНИЕ' : 'СТАВКА ' + u[1].toUpperCase(), 92, 114 + (N7X_IM.k_bonus ? 13 : 0), 2, '#fff');
-    if (!n7cP(c, 'k_hub', x - 18, y - 18)) { c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 16, 0, 7); c.fill(); c.fillStyle = G; c.beginPath(); c.arc(x, y, 13, 0, 7); c.fill(); } if (!n7cP(c, 'k_ptr', x - 17, y - r - 30)) { c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x - 15, y - r - 24); c.lineTo(x + 15, y - r - 24); c.lineTo(x, y - r + 8); c.fill(); c.fillStyle = R; c.beginPath(); c.moveTo(x - 10, y - r - 21); c.lineTo(x + 10, y - r - 21); c.lineTo(x, y - r + 1); c.fill(); } n6xMid(c, 'БОНУС', 92, 76, 4, G); if (C.st === 'wheel0') n7cBtn(c, S, 'КРУТИТЬ', 466, 164, 160, 44, n7cSpin, 1, '#8a1020');
+    var u = N7X_WH[((Math.round(-(C.wa || 0) / 0.7854) % 8) + 8) % 8]; n7cP(c, 'k_bonus', 10, 66); n7cP(c, 'k_res', 10, 105 + (N7X_IM.k_bonus ? 13 : 0)); n7cInk(c, u[0] === 'n' ? _L('НОЧЬ') : u[0] === 'c' ? _L('ЧЕЛЛЕНДЖ') : u[0] === 'm' ? _L('УСЛОЖНЕНИЕ') : _L('СТАВКА ') + u[1].toUpperCase(), 92, 114 + (N7X_IM.k_bonus ? 13 : 0), 2, '#fff');
+    if (!n7cP(c, 'k_hub', x - 18, y - 18)) { c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 16, 0, 7); c.fill(); c.fillStyle = G; c.beginPath(); c.arc(x, y, 13, 0, 7); c.fill(); } if (!n7cP(c, 'k_ptr', x - 17, y - r - 30)) { c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x - 15, y - r - 24); c.lineTo(x + 15, y - r - 24); c.lineTo(x, y - r + 8); c.fill(); c.fillStyle = R; c.beginPath(); c.moveTo(x - 10, y - r - 21); c.lineTo(x + 10, y - r - 21); c.lineTo(x, y - r + 1); c.fill(); } n6xMid(c, _L('БОНУС'), 92, 76, 4, G); if (C.st === 'wheel0') n7cBtn(c, S, _L('КРУТИТЬ'), 466, 164, 160, 44, n7cSpin, 1, '#8a1020');
   }
   function n7cStart() { var S = n6.X; n7cOut(); if (S.mus) { pcFade(S.mus, 0.2); S.mus = null; } n6xExit(); setTimeout(function () { if (!MN.on && !n6.on || MN.on) n7Cont(); }, 60); }
   function n7cKey(k) { var S = n6.X, C = S.C; if (C.st === 'n7') { if (C.t > 1.4 && (k === 'Enter' || k === 'Space')) n7cStart(); else if (k === 'Escape') { C.st = 'idle'; C.all = false; n7cMus(true); } return; } if (k === 'Escape' || k === 'Backspace') return n7cBack(); if (k === 'Enter' || k === 'Space') return n7cSpin(); if (k === 'ArrowLeft' || k === 'KeyA' || k === 'ArrowDown' || k === 'KeyS') n7cBet(-1); else if (k === 'ArrowRight' || k === 'KeyD' || k === 'ArrowUp' || k === 'KeyW') n7cBet(1); else if (k === 'Tab') { n7cBack(); } }
@@ -29231,21 +29233,21 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var Q = cnSet(n), L = CN_CH[n], N = L.length, y = 303, o = L.filter(function (q) { return n7xC(n, q[0]); }).length, k = S.lk && L.filter(function (q) { return q[0] === S.lk; })[0], cur = k ? S.lk : Q.sel, s, h, i;
     S.hot.forEach(function (b) { if (b.w === 72 && b.h === 70) { var f = b.f; b.f = function () { S.lk = ''; f(); }; } });
     if (k) {
-      c.drawImage(uiSheet('slip', 446, 46, '#d3c8a6', ['#cabf9c', '#dbd1b1'], '#b3a67e'), 19, y); c.fillStyle = 'rgba(92,66,28,0.32)'; c.fillRect(19, y, 446, 46); cnArr(c, 31, y + 19, -1, '#5d5140'); cnArr(c, 445, y + 19, 1, '#5d5140'); var im = N7X_IM.k_tlock; if (im) c.drawImage(im, 58, y + 9); uiInk(c, k[1], 242, y + 8, 2, '#3f3119', true); uiInk(c, 'ЗАКРЫТ. КАССЕТА ВЫПАДАЕТ В АВТОМАТЕ.', 242, y + 28, 1, '#47381d', true);
-      for (i = 0; i < S.hot.length; i++) if (S.hot[i].x === 476 && S.hot[i].y === y) { S.hot[i].f = function () { n7xCas('cn'); }; h = S.hv === i; } c.fillStyle = '#927a4e'; c.fillRect(476, y, 146, 46); c.fillStyle = h ? UI.pen : UI.ink; [[476, y, 146, 2], [476, y + 44, 146, 2], [476, y, 2, 46], [620, y, 2, 46]].forEach(function (q) { c.fillRect(q[0], q[1], q[2], q[3]); }); uiInk(c, 'В КАЗИНО', 549, y + 16, 2, h ? UI.pen : UI.ink, true);
+      c.drawImage(uiSheet('slip', 446, 46, '#d3c8a6', ['#cabf9c', '#dbd1b1'], '#b3a67e'), 19, y); c.fillStyle = 'rgba(92,66,28,0.32)'; c.fillRect(19, y, 446, 46); cnArr(c, 31, y + 19, -1, '#5d5140'); cnArr(c, 445, y + 19, 1, '#5d5140'); var im = N7X_IM.k_tlock; if (im) c.drawImage(im, 58, y + 9); uiInk(c, k[1], 242, y + 8, 2, '#3f3119', true); uiInk(c, _L('ЗАКРЫТ. КАССЕТА ВЫПАДАЕТ В АВТОМАТЕ.'), 242, y + 28, 1, '#47381d', true);
+      for (i = 0; i < S.hot.length; i++) if (S.hot[i].x === 476 && S.hot[i].y === y) { S.hot[i].f = function () { n7xCas('cn'); }; h = S.hv === i; } c.fillStyle = '#927a4e'; c.fillRect(476, y, 146, 46); c.fillStyle = h ? UI.pen : UI.ink; [[476, y, 146, 2], [476, y + 44, 146, 2], [476, y, 2, 46], [620, y, 2, 46]].forEach(function (q) { c.fillRect(q[0], q[1], q[2], q[3]); }); uiInk(c, _L('В КАЗИНО'), 549, y + 16, 2, h ? UI.pen : UI.ink, true);
     }
     L.forEach(function (q, j) { var x = 242 - N * 4 + j * 8, on = q[0] === cur; c.fillStyle = on ? UI.ink : Q.done[q[0]] ? UI.pen : '#857a5a'; c.fillRect(x, y + 39, 5, 3); if (!n7xC(n, q[0])) { c.fillStyle = '#d3c8a6'; c.fillRect(x + 1, y + 40, 3, 1); } });
-    s = 'ОТКРЫТО ' + o + ' ИЗ ' + N; uiInk(c, s, 430 - bmpWidth(s, 1), y + 37, 1, '#5d5140');
+    s = _L('ОТКРЫТО ') + o + _L(' ИЗ ') + N; uiInk(c, s, 430 - bmpWidth(s, 1), y + 37, 1, '#5d5140');
   }
   // ---------------------------------------------------------------- подключение: вкладки, клавиши, замки, меню
   setTimeout(function () {
     uiTabs = function (c, S) {
       var x = 8; c.fillStyle = '#0c0a08'; c.fillRect(0, 0, 640, 360);
-      [['ПЕРСОНАЖИ', 0], ['СКРИМЕРЫ', 1], ['КАСТОМ НАЙТ', 2], ['ИГРЫ', 3], ['КАЗИНО', 4]].forEach(function (b) {
+      [[_L('ПЕРСОНАЖИ'), 0], [_L('СКРИМЕРЫ'), 1], [_L('КАСТОМ НАЙТ'), 2], [_L('ИГРЫ'), 3], [_L('КАЗИНО'), 4]].forEach(function (b) {
         var w = bmpWidth(b[0], 2) + 12, on = S.tab === b[1], hv = uiHot(S, x, 4, w, 27, function () { n6xSnd('n6XTab'); if (b[1] > 2) return n7xGo(b[1] === 3 ? 'gm' : 'cas'); if (b[1] === 2) return cnOpen(); if (S.pg === 'cn') saveWrite(); S.tab = b[1]; n6xList(); }), y = on ? 5 : hv ? 7 : 9;
         c.fillStyle = on ? '#927a4e' : hv ? '#8a7248' : '#75603a'; c.fillRect(x + 4, y, w - 8, 1); c.fillRect(x + 2, y + 1, w - 4, 2); c.fillRect(x, y + 3, w, 30); if (on) { c.fillStyle = '#a88f61'; c.fillRect(x + 4, y, w - 8, 1); } uiInk(c, b[0], x + 6, on ? 13 : y + 5, 2, on ? UI.ink : b[1] === 4 ? '#6a1408' : '#1d150a'); x += w + 3;
       });
-      var m = 'МЕНЮ', mw = bmpWidth(m, 2), mh = uiHot(S, 618 - mw, 5, mw + 18, 24, S.pg === 'cn' ? cnQuit : n6xExit); c.drawImage(bmpText(m, 2, mh ? '#ffffff' : UI.dim), 626 - mw, 11); if (mh) uiLine(c, 625 - mw, 27, mw + 2, UI.red); c.drawImage(uiFolder(), 0, 30);
+      var m = _L('МЕНЮ'), mw = bmpWidth(m, 2), mh = uiHot(S, 618 - mw, 5, mw + 18, 24, S.pg === 'cn' ? cnQuit : n6xExit); c.drawImage(bmpText(m, 2, mh ? '#ffffff' : UI.dim), 626 - mw, 11); if (mh) uiLine(c, 625 - mw, 27, mw + 2, UI.red); c.drawImage(uiFolder(), 0, 30);
     };
     var dr = n6xDraw; n6xDraw = function (c) { var S = n6.X; if (S && S.pg === 'gm') { S.hot = []; uiTabs(c, S); return n7xGames(c, S); } if (S && S.pg === 'cas') { S.hot = []; if (S.C) n7cDraw(c, S); return; } return dr.apply(this, arguments); };
     var ky = n6xKey; n6xKey = function (e) {
@@ -29259,7 +29261,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var od = cnDraw; cnDraw = function (c) {
       var S = n6.X, n = S.cn, i0 = S.hot.length; od.apply(this, arguments); for (var j = 1, J = save.n7done ? 7 : 6; j <= J; j++) { c.fillStyle = j === n ? UI.pen : n7xN(j) ? UI.ink : '#7c6840'; c.fillRect(76 - J * 4 + (j - 1) * 8, 59, 5, 2); }   /* какие ночи открыты */
       if (n7xN(n)) return n7xSlip(c, S, n);
-      S.hot.length = i0 + 2; c.fillStyle = 'rgba(28,18,8,0.80)'; c.fillRect(0, 66, 640, 294); c.fillStyle = '#927a4e'; c.fillRect(150, 38, 490, 24); c.drawImage(uiSheet('n7lock', 330, 124, '#d3c8a6', ['#cabf9c', '#dbd1b1'], '#a99a70'), 155, 128); var im = N7X_IM.k_ilock || N7X_IM.key; if (im) c.drawImage(im, 174, 154, 68, 68); uiInk(c, 'НОЧЬ ' + n + ' ЗАКРЫТА', 352, 152, 2, UI.pen, true); uiInk(c, 'КЛЮЧ ВЫПАДАЕТ В АВТОМАТЕ', 352, 176, 1, UI.ink, true); uiLink(c, S, 'В КАЗИНО', 352 - (bmpWidth('В КАЗИНО', 2) >> 1), 206, function () { n7xCas('cn'); }, 2);
+      S.hot.length = i0 + 2; c.fillStyle = 'rgba(28,18,8,0.80)'; c.fillRect(0, 66, 640, 294); c.fillStyle = '#927a4e'; c.fillRect(150, 38, 490, 24); c.drawImage(uiSheet('n7lock', 330, 124, '#d3c8a6', ['#cabf9c', '#dbd1b1'], '#a99a70'), 155, 128); var im = N7X_IM.k_ilock || N7X_IM.key; if (im) c.drawImage(im, 174, 154, 68, 68); uiInk(c, _L('НОЧЬ ') + n + _L(' ЗАКРЫТА'), 352, 152, 2, UI.pen, true); uiInk(c, _L('КЛЮЧ ВЫПАДАЕТ В АВТОМАТЕ'), 352, 176, 1, UI.ink, true); uiLink(c, S, _L('В КАЗИНО'), 352 - (bmpWidth(_L('В КАЗИНО'), 2) >> 1), 206, function () { n7xCas('cn'); }, 2);
     };
     var fix = function (n) { var Q = cnSet(n); if (Q.sel && !n7xC(n, Q.sel)) Q.sel = ''; };
     cnChal = function (d) {   // листаются все готовые наборы; закрытый только показан, врагов он не трогает (S.lk)
@@ -29269,13 +29271,13 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     ['cnAi', 'cnHr'].forEach(function () {}); var ai = cnAi, hr = cnHr; cnAi = function () { if (n7xN(n6.X.cn) && (n6.X.lk = '', 1)) return ai.apply(this, arguments); }; cnHr = function () { if (n7xN(n6.X.cn) && (n6.X.lk = '', 1)) return hr.apply(this, arguments); };
     // пункт меню. ПРОДОЛЖИТЬ ведёт туда, где играли последним: ночь 7 (save.n7act) или прежнее место; начал «СЛОЖНУЮ НОЧЬ» — снова она
     var ck6 = n6Ck; n6Ck = function () { save.n7act = 0; return ck6.apply(this, arguments); };
-    var ps = poStage; poStage = function () { return save.n7act ? (N7_ST[save.n7seg] || 'НОЧЬ 7') : ps.apply(this, arguments); };
-    var mr = mnRows; mnRows = function () { var R = mr(), i = 0; if (save.n7act) R.forEach(function (r) { if (r.id === 'cont') r.disabled = false; }); if (MN.vol || !save.n7open || !R.length || R[0].id === 'sl') return R; while (i < R.length && R[i].id !== 'extra' && R[i].id !== 'fs') i++; R.splice(i, 0, { id: 'n7', label: 'НОЧЬ 7', disabled: false, x: MN.LX, y: 0, w: UA_MW, h: 24 }); R.forEach(function (r, q) { r.y = 172 + q * 26; r.h = 23; }); return R; };
+    var ps = poStage; poStage = function () { return save.n7act ? (N7_ST[save.n7seg] || _L('НОЧЬ 7')) : ps.apply(this, arguments); };
+    var mr = mnRows; mnRows = function () { var R = mr(), i = 0; if (save.n7act) R.forEach(function (r) { if (r.id === 'cont') r.disabled = false; }); if (MN.vol || !save.n7open || !R.length || R[0].id === 'sl') return R; while (i < R.length && R[i].id !== 'extra' && R[i].id !== 'fs') i++; R.splice(i, 0, { id: 'n7', label: _L('НОЧЬ 7'), disabled: false, x: MN.LX, y: 0, w: UA_MW, h: 24 }); R.forEach(function (r, q) { r.y = 172 + q * 26; r.h = 23; }); return R; };
     var ma = mnAct; mnAct = function (id) { if (id === 'cont' && save.n7act) { if (PL.on || !MN.on) return; MN.conf = null; try { resumeAudio(); pzPlay('pauseClick'); } catch (e) {} n7Cont(); return; } if (id !== 'n7') return ma.apply(this, arguments); if (PL.on || !MN.on || !save.n7open) return; try { resumeAudio(); pzPlay('pauseClick'); } catch (e) {}
       if (n7Prog() && !(MN.conf && MN.conf.id === 'n7' && MN.conf.t > MN.t)) { MN.conf = { id: 'n7', t: MN.t + 4 }; return; } MN.conf = null; n7New(); };   // как «СЛОЖНАЯ НОЧЬ»: сброс со второго клика, рядом «ВЫ УВЕРЕНЫ?» if (MN.on) mnLayout();
   }, 0);
   __dv.n7Bon = function (v) { n7xS().bb = Math.max(0, n7xS().bb + (v == null ? 460 : v)); if (n6.X && n6.X.C) n6.X.C.bb = save.n7x.bb; saveWrite(); return save.n7x.bb + ' BB'; };
-  __dv.n7Cas = function (pg) { save.n6done = true; if (!n6.X) n6xStart(); n7xGo(pg || 'cas'); return 'экстра'; };
+  __dv.n7Cas = function (pg) { save.n6done = true; if (!n6.X) n6xStart(); n7xGo(pg || 'cas'); return _L('экстра'); };
   // allOpen() — весь прогресс второй части: ночи, концовки, «Экстра», кастом с казино, мини-игры, все звёзды. allOpen(0) — вернуть сейв, каким он был до команды
   __dv.allOpen = function (v) {
     var BK = 'bh2_save_bak', k, n; if (cnC) return 'сначала выйди из кастомной ночи';
@@ -29291,8 +29293,8 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   // КАСТОМ НАЙТ: ночь 7 (после её прохождения, save.n7done) и УСЛОЖНЕНИЯ — механические штрафы для любой ночи 1–7.
   //   Усложнения лежат в настройках ночи: save.n6cn['n3'].mod = { cam: 1, … }, в игре — cnC.mod. Обычные ночи не меняются: без cnC ничего не работает.
   // ===================================================================================================
-  CN_R[7] = [['sbro', 'СЛОПНЫЙ БРАТ', N7_NAME.sbro], ['incel', 'ИНЦЕЛЬ- СКИЙ СЛОП', N7_NAME.incel], ['toilet', 'УЖАСНЕЙ- ШИЙ СЛОП', N7_NAME.toilet], ['dancer', 'СЛОПНЫЙ ТАНЦОР', N7_NAME.dancer], ['noodle', 'ЛАПШИНЫЙ ВАРВАР', N7_NAME.noodle], ['foldy', 'СЛОПНЫЙ ФОЛДИ', N7_NAME.foldy], ['lord', 'ЛОРД ОЧКОВ', N7_NAME.lord], ['dev', 'РАЗРА- БОТЧИК', N7_NAME.dev], ['bread', 'ЗОЛОТОЙ ХЛЕБОДЕЛ', N7_NAME.bread], ['shangel', 'ТЕНЕВОЙ НАЗАД', N7_NAME.shangel], ['main', 'ГЛАВНЫЙ СЛОП', N7_NAME.main], ['svoke', 'СЛОПНЫЙ ВОУК', N7_NAME.svoke]];
-  CN_CH[7] = [['q', 'ТИХАЯ СМЕНА', 'ВСЕ ПОНЕМНОГУ. ДЛЯ НАЧАЛА.', { '*': 5 }], ['a', 'СВЕТИ ИЛИ УМРИ', 'ТРОИМ НУЖЕН СВЕТ. ЧЕТВЁРТОМУ НЕЛЬЗЯ.', { dancer: 14, shangel: 16, svoke: 14, bread: 12 }], ['b', 'НЕ ОТКРЫВАЙ', 'СТУЧАТ ВСЕ. ЭНЕРГИИ НА ВСЕХ НЕ ХВАТИТ.', { sbro: 18, main: 16, toilet: 14, dev: 14 }], ['c', 'ГЛАЗ НЕ СПУСКАЙ', 'ЭТИХ ДЕРЖАТ ТОЛЬКО КАМЕРЫ.', { incel: 18, lord: 16, foldy: 16, main: 8 }], ['l', 'ПОЗДНИЕ ГОСТИ', 'ПУСТО ДО 3 AM. ПОТОМ ВСЕ СРАЗУ.', { '*': 15 }, { '*': 3 }], ['x', '12/20 ХАОС', 'ВСЕ НА МАКСИМУМЕ. УДАЧИ.', { '*': 20 }]];
+  CN_R[7] = [['sbro', _L('СЛОПНЫЙ БРАТ'), N7_NAME.sbro], ['incel', _L('ИНЦЕЛЬ- СКИЙ СЛОП'), N7_NAME.incel], ['toilet', _L('УЖАСНЕЙ- ШИЙ СЛОП'), N7_NAME.toilet], ['dancer', _L('СЛОПНЫЙ ТАНЦОР'), N7_NAME.dancer], ['noodle', _L('ЛАПШИНЫЙ ВАРВАР'), N7_NAME.noodle], ['foldy', _L('СЛОПНЫЙ ФОЛДИ'), N7_NAME.foldy], ['lord', _L('ЛОРД ОЧКОВ'), N7_NAME.lord], ['dev', _L('РАЗРА- БОТЧИК'), N7_NAME.dev], ['bread', _L('ЗОЛОТОЙ ХЛЕБОДЕЛ'), N7_NAME.bread], ['shangel', _L('ТЕНЕВОЙ НАЗАД'), N7_NAME.shangel], ['main', _L('ГЛАВНЫЙ СЛОП'), N7_NAME.main], ['svoke', _L('СЛОПНЫЙ ВОУК'), N7_NAME.svoke]];
+  CN_CH[7] = [['q', _L('ТИХАЯ СМЕНА'), _L('ВСЕ ПОНЕМНОГУ. ДЛЯ НАЧАЛА.'), { '*': 5 }], ['a', _L('СВЕТИ ИЛИ УМРИ'), _L('ТРОИМ НУЖЕН СВЕТ. ЧЕТВЁРТОМУ НЕЛЬЗЯ.'), { dancer: 14, shangel: 16, svoke: 14, bread: 12 }], ['b', _L('НЕ ОТКРЫВАЙ'), _L('СТУЧАТ ВСЕ. ЭНЕРГИИ НА ВСЕХ НЕ ХВАТИТ.'), { sbro: 18, main: 16, toilet: 14, dev: 14 }], ['c', _L('ГЛАЗ НЕ СПУСКАЙ'), _L('ЭТИХ ДЕРЖАТ ТОЛЬКО КАМЕРЫ.'), { incel: 18, lord: 16, foldy: 16, main: 8 }], ['l', _L('ПОЗДНИЕ ГОСТИ'), _L('ПУСТО ДО 3 AM. ПОТОМ ВСЕ СРАЗУ.'), { '*': 15 }, { '*': 3 }], ['x', _L('12/20 ХАОС'), _L('ВСЕ НА МАКСИМУМЕ. УДАЧИ.'), { '*': 20 }]];
   function n7cOn() { return !!(cnC && cnC.n === 7 && !cnC.f6); }
   function n7cOff(k) { return n7cOn() && !cnC.ai[k]; }
   function n7cK(Q, calm) { if (!n7cOn()) return n7.hour >= Q.F.h ? 1 : 0; var ai = cnC.ai[Q.k], m = cnMul(ai); if (!ai || n7.hour < cnC.st[Q.k]) return 0; return calm ? m : m < 1 ? 0.6 + 0.4 * m : 1 + (m - 1) * 0.45; }   // 0 — его нет; у двери ускоряется слабее, чем вдали
@@ -29302,14 +29304,14 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
 
   // ---------------------------------------------------------------- усложнения: [id, название, описание, рисунок 16×12]
   var CN_MOD = [
-    ['cam', 'СЛЕПЫЕ КАМЕРЫ', 'НА ЭКРАНЕ ПОЧТИ ОДИН СНЕГ.', '..############..|.#............#.|.#.#..#.#..#.#.|.#..#.#..#.#..#|.#.#..#.##..#.#|.#..#..#..#.#.#|.#.##.#.#..#..#|.#............#.|..############..|......####......|....########....|................'],
-    ['eye', 'УЗКИЙ ВЗГЛЯД', 'ВИДНО ТОЛЬКО ВОКРУГ СЕБЯ.', '################|#####......#####|###..........###|##............##|#......##......#|#.....####.....#|#.....####.....#|#......##......#|##............##|###..........###|#####......#####|################'],
-    ['bat', 'ДОХЛЫЕ БАТАРЕЙКИ', 'ФОНАРИК САДИТСЯ ВДВОЕ БЫСТРЕЕ.', '................|.............##.|.############.##|.#..........#.##|.#.##.......#.##|.#.##.......####|.#.##.......####|.#.##.......#.##|.#..........#.##|.############.##|.............##.|................'],
-    ['blk', 'ПЛОХОЙ КОНТАКТ', 'ФОНАРИК ГАСНЕТ САМ. ВКЛЮЧАЙ ЗАНОВО.', '........###.....|.......###......|......###.......|.....###........|....########....|.......###......|......###.......|.....###........|....###.........|...###..........|...##...........|...#............'],
-    ['sta', 'ОДЫШКА', 'БЕЖАТЬ МОЖНО ВДВОЕ МЕНЬШЕ.', '..###......###..|.#####....#####.|.######..######.|.######..######.|.######..######.|.#####.##.#####.|.#####.##.#####.|.####..##..####.|.####..##..####.|.###...##...###.|..#....##....#..|................'],
-    ['ear', 'ЗАЛОЖИЛО УШИ', 'ШАГИ И СТУК СЛЫШНО ЕЛЕ-ЕЛЕ.', '.....#####......|....##...##.....|...##.....##....|...##.###.##....|...##.#.#.##.#.#|...##..##.##..#.|....#.##..##.#.#|......#..##.....|...##...##......|...##..##.......|....####........|................'],
-    ['hud', 'БЕЗ ПРИБОРОВ', 'СКОЛЬКО ОСТАЛОСЬ, УГАДЫВАЙ САМ.', '................|.##############.|.#............#.|.#.#...#......#.|.#..#.#.......#.|.#...#...####.#.|.#..#.#.......#.|.#.#...#......#.|.#............#.|.##############.|................|................'],
-    ['len', 'ДОЛГАЯ СМЕНА', 'КАЖДЫЙ ЧАС ДЛИННЕЕ НА ТРЕТЬ.', '.....######.....|...##......##...|..#....##....#..|..#....##....#..|.#.....##.....#.|.#.....##.....#.|.#.....#####..#.|..#..........#..|..#..........#..|...##......##...|.....######.....|................']];
+    ['cam', _L('СЛЕПЫЕ КАМЕРЫ'), _L('НА ЭКРАНЕ ПОЧТИ ОДИН СНЕГ.'), '..############..|.#............#.|.#.#..#.#..#.#.|.#..#.#..#.#..#|.#.#..#.##..#.#|.#..#..#..#.#.#|.#.##.#.#..#..#|.#............#.|..############..|......####......|....########....|................'],
+    ['eye', _L('УЗКИЙ ВЗГЛЯД'), _L('ВИДНО ТОЛЬКО ВОКРУГ СЕБЯ.'), '################|#####......#####|###..........###|##............##|#......##......#|#.....####.....#|#.....####.....#|#......##......#|##............##|###..........###|#####......#####|################'],
+    ['bat', _L('ДОХЛЫЕ БАТАРЕЙКИ'), _L('ФОНАРИК САДИТСЯ ВДВОЕ БЫСТРЕЕ.'), '................|.............##.|.############.##|.#..........#.##|.#.##.......#.##|.#.##.......####|.#.##.......####|.#.##.......#.##|.#..........#.##|.############.##|.............##.|................'],
+    ['blk', _L('ПЛОХОЙ КОНТАКТ'), _L('ФОНАРИК ГАСНЕТ САМ. ВКЛЮЧАЙ ЗАНОВО.'), '........###.....|.......###......|......###.......|.....###........|....########....|.......###......|......###.......|.....###........|....###.........|...###..........|...##...........|...#............'],
+    ['sta', _L('ОДЫШКА'), _L('БЕЖАТЬ МОЖНО ВДВОЕ МЕНЬШЕ.'), '..###......###..|.#####....#####.|.######..######.|.######..######.|.######..######.|.#####.##.#####.|.#####.##.#####.|.####..##..####.|.####..##..####.|.###...##...###.|..#....##....#..|................'],
+    ['ear', _L('ЗАЛОЖИЛО УШИ'), _L('ШАГИ И СТУК СЛЫШНО ЕЛЕ-ЕЛЕ.'), '.....#####......|....##...##.....|...##.....##....|...##.###.##....|...##.#.#.##.#.#|...##..##.##..#.|....#.##..##.#.#|......#..##.....|...##...##......|...##..##.......|....####........|................'],
+    ['hud', _L('БЕЗ ПРИБОРОВ'), _L('СКОЛЬКО ОСТАЛОСЬ, УГАДЫВАЙ САМ.'), '................|.##############.|.#............#.|.#.#...#......#.|.#..#.#.......#.|.#...#...####.#.|.#..#.#.......#.|.#.#...#......#.|.#............#.|.##############.|................|................'],
+    ['len', _L('ДОЛГАЯ СМЕНА'), _L('КАЖДЫЙ ЧАС ДЛИННЕЕ НА ТРЕТЬ.'), '.....######.....|...##......##...|..#....##....#..|..#....##....#..|.#.....##.....#.|.#.....##.....#.|.#.....#####..#.|..#..........#..|..#..........#..|...##......##...|.....######.....|................']];
   function cnMods(n) { var Q = cnSet(n); if (!Q.mod || typeof Q.mod !== 'object') Q.mod = {}; CN_MOD.forEach(function (q) { if (Q.mod[q[0]] && !n7xM(q[0])) delete Q.mod[q[0]]; }); return Q.mod; }   // закрытое в казино не действует
   function cnModN(M) { return CN_MOD.filter(function (q) { return M && M[q[0]]; }).length; }
   function cnM(k) { return !!(cnC && cnC.mod && cnC.mod[k]); }
@@ -29345,48 +29347,48 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function cnmSet(i) { var S = n6.X, M = cnMods(S.cn), k = CN_MOD[i][0]; if (!n7xM(k)) { S.sel = i; sfx.deny && sfx.deny(); return; } if (M[k]) delete M[k]; else M[k] = 1; S.sel = i; n6xSnd(); saveWrite(); }
   function cnmPay(k, sum, mx) { return Math.round(k * 25 * Math.min(1, sum / (mx * 0.35))); }
   function cnmDraw(c, S) {
-    var n = S.cn, M = cnMods(n), k = cnModN(M), Q = cnSet(n), t; uiInk(c, 'НОЧЬ ' + n + ': УСЛОЖНЕНИЯ', 24, 43, 2, UI.ink); var op = CN_MOD.filter(function (q) { return n7xM(q[0]); }).length; t = k ? 'ВЫБРАНО ' + k + ' ИЗ ' + op : 'ОТКРЫТО ' + op + ' ИЗ ' + CN_MOD.length; uiInk(c, t, 622 - bmpWidth(t, 2), 43, 2, k ? UI.pen : '#46371d');
+    var n = S.cn, M = cnMods(n), k = cnModN(M), Q = cnSet(n), t; uiInk(c, _L('НОЧЬ ') + n + _L(': УСЛОЖНЕНИЯ'), 24, 43, 2, UI.ink); var op = CN_MOD.filter(function (q) { return n7xM(q[0]); }).length; t = k ? _L('ВЫБРАНО ') + k + _L(' ИЗ ') + op : _L('ОТКРЫТО ') + op + _L(' ИЗ ') + CN_MOD.length; uiInk(c, t, 622 - bmpWidth(t, 2), 43, 2, k ? UI.pen : '#46371d');
     CN_MOD.forEach(function (q, i) {
       var X = 20 + (i % 4) * 153, Y = 70 + (i >> 2) * 118, on = !!M[q[0]], lk = !n7xM(q[0]), hv = uiHot(S, X, Y, 142, 108, function () { cnmSet(i); }) || S.sel === i, y = Y + (hv ? -2 : 0), r, x; c.fillStyle = 'rgba(28,16,4,0.4)'; c.fillRect(X + 3, Y + 4, 142, 108); c.drawImage(uiSheet('cnm' + i % 3, 142, 108, '#c9bd98', ['#cabf9c', '#d6cba9'], '#a99a70'), X, y); if (lk) { c.fillStyle = 'rgba(92,66,28,0.42)'; c.fillRect(X, y, 142, 108); }
       q[3].split('|').forEach(function (s, j) { for (x = 0; x < 16; x++) if (s.charAt(x) === '#') { c.fillStyle = lk ? '#6b5733' : on ? UI.pen : hv ? UI.ink : '#6d5f45'; c.fillRect(X + 10 + x * 3, y + 9 + j * 3, 3, 3); } });
       if (lk) { if (N7X_IM.k_tlock) c.drawImage(N7X_IM.k_tlock, X + 108, y + 7); } else { c.fillStyle = on || hv ? UI.pen : UI.ink; c.fillRect(X + 114, y + 10, 18, 18); c.fillStyle = '#d3c8a6'; c.fillRect(X + 116, y + 12, 14, 14); } if (on) { c.fillStyle = UI.pen; for (r = 0; r < 12; r++) { c.fillRect(X + 116 + r, y + 12 + r, 3, 2); c.fillRect(X + 127 - r, y + 12 + r, 3, 2); } }
       r = n6xWrap(q[1], 10); r.forEach(function (s, j) { uiInk(c, s, X + 9, y + (r.length > 1 ? 47 : 55) + j * 17, 2, lk ? '#3f3119' : on ? UI.pen : UI.ink); }); n6xWrap(q[2], 21).slice(0, 2).forEach(function (s, j) { uiInk(c, s, X + 9, y + 84 + j * 10, 1, lk ? '#47381d' : '#5d5140'); }); });
-    var ls = S.sel >= 0 && !n7xM(CN_MOD[S.sel][0]); t = ls ? 'ЗАКРЫТО. ВЫПАДАЕТ НА ТРЁХ ШЕСТЁРКАХ.' : k ? '+' + cnmPay(k, cnSum(n, Q), cnRs(n).length * 20) + ' BB ЗА ПОБЕДУ С ЭТИМ НАБОРОМ' : 'ЗА ПОБЕДУ С УСЛОЖНЕНИЯМИ ПЛАТЯТ МОНЕТАМИ BB'; uiInk(c, t, 24, 326, 1, k || ls ? UI.pen : '#5d5140'); if (Q.modn) uiInk(c, 'РЕКОРД: ' + Q.modn + ' СРАЗУ', 24, 340, 1, '#5d5140'); uiLink(c, S, 'К НОЧИ', 622 - bmpWidth('К НОЧИ', 2), 322, cnmBack, 2); if (op < CN_MOD.length) uiLink(c, S, 'В КАЗИНО', 526 - bmpWidth('В КАЗИНО', 2), 322, function () { saveWrite(); n7xCas('cnm'); }, 2); if (k) uiLink(c, S, 'СНЯТЬ ВСЕ', 406 - bmpWidth('СНЯТЬ ВСЕ', 2), 322, function () { cnSet(n).mod = {}; n6xSnd(); saveWrite(); }, 2);
+    var ls = S.sel >= 0 && !n7xM(CN_MOD[S.sel][0]); t = ls ? _L('ЗАКРЫТО. ВЫПАДАЕТ НА ТРЁХ ШЕСТЁРКАХ.') : k ? '+' + cnmPay(k, cnSum(n, Q), cnRs(n).length * 20) + _L(' BB ЗА ПОБЕДУ С ЭТИМ НАБОРОМ') : _L('ЗА ПОБЕДУ С УСЛОЖНЕНИЯМИ ПЛАТЯТ МОНЕТАМИ BB'); uiInk(c, t, 24, 326, 1, k || ls ? UI.pen : '#5d5140'); if (Q.modn) uiInk(c, _L('РЕКОРД: ') + Q.modn + _L(' СРАЗУ'), 24, 340, 1, '#5d5140'); uiLink(c, S, _L('К НОЧИ'), 622 - bmpWidth(_L('К НОЧИ'), 2), 322, cnmBack, 2); if (op < CN_MOD.length) uiLink(c, S, _L('В КАЗИНО'), 526 - bmpWidth(_L('В КАЗИНО'), 2), 322, function () { saveWrite(); n7xCas('cnm'); }, 2); if (k) uiLink(c, S, _L('СНЯТЬ ВСЕ'), 406 - bmpWidth(_L('СНЯТЬ ВСЕ'), 2), 322, function () { cnSet(n).mod = {}; n6xSnd(); saveWrite(); }, 2);
   }
   function cnmKey(e) { var S = n6.X, k = e.code, s = S.sel; try { e.preventDefault(); } catch (x) {} if (k === 'Escape' || k === 'Backspace') return cnmBack(); if (k === 'Tab') { saveWrite(); n6xSnd('n6XTab'); return n7xGo('gm'); } if (k === 'ArrowRight' || k === 'KeyD') s = Math.min(7, s + 1); else if (k === 'ArrowLeft' || k === 'KeyA') s = Math.max(0, s - 1); else if (k === 'ArrowDown' || k === 'KeyS') s = s < 0 ? 0 : s < 4 ? s + 4 : s; else if (k === 'ArrowUp' || k === 'KeyW') s = s > 3 ? s - 4 : Math.max(0, s); else if ((k === 'Enter' || k === 'Space') && s >= 0) return cnmSet(s); if (s !== S.sel) n6xHov(); S.sel = s; }
 
   // ---------------------------------------------------------------- герои ночи 7 для «Экстры»: [ключ модели, описание, как отбиться, раздел: 8 — ночь, 9 — её побег, 7 — люди]
-  var N7_XO = [0, 1, 2, 3, 4, 5, 8, 6, 9, 7], N7_XT = ['1', '2', '3', '4', '5', '6', '7', 'ПОБЕГ 6', 'ПОБЕГ 7', 'ЛЮДИ'], N7_XE = [
-    ['sbro', 'ХОТЕЛИ СГЕНЕРИТЬ БРАТА, ВЫШЛО ПОХОЖЕ. ПОМНИТ ОДНО СЛОВО И СТУЧИТ, ПОКА ЕМУ НЕ ОТВЕТЯТ.', 'ЗАКРОЙ ЗАПАДНУЮ ДВЕРЬ И ТЕРПИ СТУК.', 8],
-    ['incel', 'СИДИТ В КЛЕТКЕ И ЖДЁТ ВНИМАНИЯ. БЕЗ НЕГО ОБИЖАЕТСЯ И БЕЖИТ РАЗБИРАТЬСЯ.', 'ПОГЛЯДЫВАЙ НА КАМЕРУ 5. ПОБЕЖАЛ — СРАЗУ ДВЕРЬ.', 8],
-    ['toilet', 'ЖИВЁТ В ТРУБАХ ПОД САНУЗЛОМ. ПОКА В БАЧКЕ ЕСТЬ ВОДА, ЕМУ ХОРОШО. ДВЕРИ ЕГО НЕ ДЕРЖАТ.', 'КАЧАЙ НАСОС, НЕ ДАВАЙ БАЧКУ ОПУСТЕТЬ.', 8],
-    ['dancer', 'ВЫУЧИЛ ОДИН ТАНЕЦ И ИЩЕТ ЗРИТЕЛЯ. ЗАКРЫТУЮ ДВЕРЬ СЧИТАЕТ ОСКОРБЛЕНИЕМ.', 'ДВЕРЬ НЕ ЗАКРЫВАЙ. СВЕТИ, ПОКА ПОЗИРУЕТ.', 8],
-    ['noodle', 'ТЕЧЁТ ПО ВЕНТИЛЯЦИИ И НИЧЕГО НЕ ВИДИТ. ЗАТО СЛЫШИТ, КАК ТЫ ДЫШИШЬ.', 'ЗАМРИ И НЕ СВЕТИ, ПОКА НЕ УЙДЁТ.', 8],
-    ['foldy', 'СЛОЖЕН НЕПРАВИЛЬНО, ПОЭТОМУ ПРОХОДИТ ТАМ, ГДЕ ДРУГИЕ НЕ ПРОЛЕЗУТ. ДВЕРИ ДЛЯ НЕГО РИСУНОК.', 'ВСПЫШКА КАМЕРЫ НА ПЛАНШЕТЕ.', 8],
-    ['lord', 'РЕКЛАМА, КОТОРУЮ НЕ ЗАКРЫЛИ ВОВРЕМЯ. САМ НЕ ХОДИТ: ЗА НЕГО ХОДЯТ ОКНА.', 'ЗАКРОЙ ВСЕ ЕГО ОКНА НА ПЛАНШЕТЕ.', 8],
-    ['dev', 'ГОВОРИТ, ЧТО СДЕЛАЛ ЭТУ ИГРУ. ЛУЧ ФОНАРИКА ПРИНИМАЕТ ЗА СООБЩЕНИЕ ОБ ОШИБКЕ И ИДЁТ ЧИНИТЬ.', 'ЗАКРОЙ ВОСТОЧНУЮ ДВЕРЬ И НЕ СВЕТИ.', 8],
-    ['bread', 'ПЕЧЁТ В ТЕМНОТЕ. ПРИХОДИТ, КОГДА СВЕТА ПОЧТИ НЕ ОСТАЛОСЬ, И НЕ ЛЮБИТ, КОГДА СМОТРЯТ НА ТЕСТО.', 'ОТВЕРНИСЬ И НЕ СВЕТИ. БЕРЕГИ ЭНЕРГИЮ.', 8],
-    ['shangel', 'НАЗАД ЕМУ НЕЛЬЗЯ, ПОЭТОМУ ОН ИДЁТ ТОЛЬКО ВПЕРЁД. НА СВЕТУ СТОИТ, В ТЕМНОТЕ ШАГАЕТ.', 'ДЕРЖИ В ЛУЧЕ, ПОКА НЕ РАСТАЕТ.', 8],
-    ['main', 'СТОИТ У ЯДРА. ВСЁ, ЧТО ВЫБРОСИЛИ, СТЕКАЕТСЯ К НЕМУ. ВЗГЛЯД С КАМЕРЫ ОН ЧУВСТВУЕТ.', 'НЕ СМОТРИ НА КАМЕРУ 6 ДОЛЬШЕ ТРЁХ СЕКУНД.', 8],
-    ['svoke', 'КОПИЯ ВОУКА, КОТОРУЮ ОН САМ ВЫБРОСИЛ. ОБИДЕЛАСЬ И ЛОМАЕТ ДВЕРИ. ВЫХОДИТ В 4 УТРА.', 'СВЕТИ В МОРДУ И НЕ ОТПУСКАЙ.', 8],
-    ['twin', 'БРАТ БЛИЗНЕЦ НИКОГО. ХОДИТ ПО АРХИВУ ГОЛОСОВ И ЗАМИРАЕТ, КОГДА ЕГО ВИДНО.', 'ДЕРЖИ В ЛУЧЕ И ОТХОДИ.', 8, 1],
-    ['mutant', 'К СВЕТУ ПРИВЫК, ГЛАЗА ДАВНО НЕ НУЖНЫ. ИДЁТ НА ТОПОТ.', 'НЕ БЕГАЙ РЯДОМ С НИМ.', 8, 1],
-    ['singer', 'ПОЁТ, ПОКА ВСЁ ГОРИТ. НЕ ВЫНОСИТ, КОГДА В ПАУЗЕ КТО-ТО ШЕВЕЛИТСЯ.', 'ПОЁТ — ИДИ. ЗАМОЛЧАЛ — ЗАМРИ.', 9],
-    ['pirate', 'ОДИН ГЛАЗ, ОДНА НОГА, НИ ОДНОГО КОРАБЛЯ. ВИДИТ ТОЛЬКО ПЕРЕД СОБОЙ.', 'СЛУШАЙ НОГУ И ОБХОДИ СО СПИНЫ.', 9],
-    ['cat', 'НЕ УБИВАЕТ. ПРОСТО ВОРУЕТ БАТАРЕЙКИ И УБЕГАЕТ, ДОВОЛЬНЫЙ.', 'ПОСВЕТИ, И ОН ИСПУГАЕТСЯ.', 9],
-    ['spirit', 'ВСЁ, ЧТО ОСТАЛОСЬ ОТ УДАЛЁННОГО ФАЙЛА. ИДЁТ ПРЯМО СКВОЗЬ СТОЙКИ.', 'ПРОГОНЯЙ ЛУЧОМ.', 9],
-    ['photo', 'ЗАСТЫВАЕТ В ПОЗЕ, ПОКА НА НЕГО СМОТРЯТ. ОТВЕРНЁШЬСЯ — ПОДОЙДЁТ БЛИЖЕ.', 'НЕ СВОДИ ГЛАЗ. ЛУЧ ВМЕСТО ВСПЫШКИ.', 9],
-    ['rooster', 'СНАЧАЛА КРИЧИТ, ПОТОМ БЕЖИТ. ПОВОРАЧИВАТЬ НЕ УМЕЕТ.', 'УСЛЫШАЛ КРИК — УЙДИ С ПРЯМОЙ.', 9],
-    ['diver', 'ПЛАВАЕТ ПОД ПОЛОМ, КУДА СТЕКЛА ВОДА С ПОЖАРА. ВИДНО ТОЛЬКО ТРУБКУ.', 'ПОШЛИ ПУЗЫРИ — ОТОЙДИ ОТ ЛУЖИ.', 9],
-    ['wheel', 'РАЗГОНЯЕТСЯ НА ЗВУК БЕГА, А ТОРМОЗОВ НЕТ. СТЕНЫ НАХОДИТ ЛИЦОМ.', 'НЕ БЕГАЙ. ПОЕХАЛ — ОТОЙДИ ВБОК.', 9],
-    ['nazar', 'СОРОК ШЕСТОЙ. СИДИТ В ПОДВАЛЕ БЕЗ ДВЕРИ И ЗВОНИТ НОВЕНЬКИМ. СВОЙ ГОЛОС У НЕГО УКРАЛИ, ГОВОРИТ ЧЕРЕЗ АППАРАТ.', '', 7],
-    ['kotya', 'КОСТЮМ, В КОТОРОМ НАЗАР ОТРАБОТАЛ ТРИ СМЕНЫ. ПОТОМ ОН ВЫЛЕЗ И ОСТАВИЛ ЕГО В КРЕСЛЕ.', '', 7]];
+  var N7_XO = [0, 1, 2, 3, 4, 5, 8, 6, 9, 7], N7_XT = ['1', '2', '3', '4', '5', '6', '7', _L('ПОБЕГ 6'), _L('ПОБЕГ 7'), _L('ЛЮДИ')], N7_XE = [
+    ['sbro', _L('ХОТЕЛИ СГЕНЕРИТЬ БРАТА, ВЫШЛО ПОХОЖЕ. ПОМНИТ ОДНО СЛОВО И СТУЧИТ, ПОКА ЕМУ НЕ ОТВЕТЯТ.'), _L('ЗАКРОЙ ЗАПАДНУЮ ДВЕРЬ И ТЕРПИ СТУК.'), 8],
+    ['incel', _L('СИДИТ В КЛЕТКЕ И ЖДЁТ ВНИМАНИЯ. БЕЗ НЕГО ОБИЖАЕТСЯ И БЕЖИТ РАЗБИРАТЬСЯ.'), _L('ПОГЛЯДЫВАЙ НА КАМЕРУ 5. ПОБЕЖАЛ — СРАЗУ ДВЕРЬ.'), 8],
+    ['toilet', _L('ЖИВЁТ В ТРУБАХ ПОД САНУЗЛОМ. ПОКА В БАЧКЕ ЕСТЬ ВОДА, ЕМУ ХОРОШО. ДВЕРИ ЕГО НЕ ДЕРЖАТ.'), _L('КАЧАЙ НАСОС, НЕ ДАВАЙ БАЧКУ ОПУСТЕТЬ.'), 8],
+    ['dancer', _L('ВЫУЧИЛ ОДИН ТАНЕЦ И ИЩЕТ ЗРИТЕЛЯ. ЗАКРЫТУЮ ДВЕРЬ СЧИТАЕТ ОСКОРБЛЕНИЕМ.'), _L('ДВЕРЬ НЕ ЗАКРЫВАЙ. СВЕТИ, ПОКА ПОЗИРУЕТ.'), 8],
+    ['noodle', _L('ТЕЧЁТ ПО ВЕНТИЛЯЦИИ И НИЧЕГО НЕ ВИДИТ. ЗАТО СЛЫШИТ, КАК ТЫ ДЫШИШЬ.'), _L('ЗАМРИ И НЕ СВЕТИ, ПОКА НЕ УЙДЁТ.'), 8],
+    ['foldy', _L('СЛОЖЕН НЕПРАВИЛЬНО, ПОЭТОМУ ПРОХОДИТ ТАМ, ГДЕ ДРУГИЕ НЕ ПРОЛЕЗУТ. ДВЕРИ ДЛЯ НЕГО РИСУНОК.'), _L('ВСПЫШКА КАМЕРЫ НА ПЛАНШЕТЕ.'), 8],
+    ['lord', _L('РЕКЛАМА, КОТОРУЮ НЕ ЗАКРЫЛИ ВОВРЕМЯ. САМ НЕ ХОДИТ: ЗА НЕГО ХОДЯТ ОКНА.'), _L('ЗАКРОЙ ВСЕ ЕГО ОКНА НА ПЛАНШЕТЕ.'), 8],
+    ['dev', _L('ГОВОРИТ, ЧТО СДЕЛАЛ ЭТУ ИГРУ. ЛУЧ ФОНАРИКА ПРИНИМАЕТ ЗА СООБЩЕНИЕ ОБ ОШИБКЕ И ИДЁТ ЧИНИТЬ.'), _L('ЗАКРОЙ ВОСТОЧНУЮ ДВЕРЬ И НЕ СВЕТИ.'), 8],
+    ['bread', _L('ПЕЧЁТ В ТЕМНОТЕ. ПРИХОДИТ, КОГДА СВЕТА ПОЧТИ НЕ ОСТАЛОСЬ, И НЕ ЛЮБИТ, КОГДА СМОТРЯТ НА ТЕСТО.'), _L('ОТВЕРНИСЬ И НЕ СВЕТИ. БЕРЕГИ ЭНЕРГИЮ.'), 8],
+    ['shangel', _L('НАЗАД ЕМУ НЕЛЬЗЯ, ПОЭТОМУ ОН ИДЁТ ТОЛЬКО ВПЕРЁД. НА СВЕТУ СТОИТ, В ТЕМНОТЕ ШАГАЕТ.'), _L('ДЕРЖИ В ЛУЧЕ, ПОКА НЕ РАСТАЕТ.'), 8],
+    ['main', _L('СТОИТ У ЯДРА. ВСЁ, ЧТО ВЫБРОСИЛИ, СТЕКАЕТСЯ К НЕМУ. ВЗГЛЯД С КАМЕРЫ ОН ЧУВСТВУЕТ.'), _L('НЕ СМОТРИ НА КАМЕРУ 6 ДОЛЬШЕ ТРЁХ СЕКУНД.'), 8],
+    ['svoke', _L('КОПИЯ ВОУКА, КОТОРУЮ ОН САМ ВЫБРОСИЛ. ОБИДЕЛАСЬ И ЛОМАЕТ ДВЕРИ. ВЫХОДИТ В 4 УТРА.'), _L('СВЕТИ В МОРДУ И НЕ ОТПУСКАЙ.'), 8],
+    ['twin', _L('БРАТ БЛИЗНЕЦ НИКОГО. ХОДИТ ПО АРХИВУ ГОЛОСОВ И ЗАМИРАЕТ, КОГДА ЕГО ВИДНО.'), _L('ДЕРЖИ В ЛУЧЕ И ОТХОДИ.'), 8, 1],
+    ['mutant', _L('К СВЕТУ ПРИВЫК, ГЛАЗА ДАВНО НЕ НУЖНЫ. ИДЁТ НА ТОПОТ.'), _L('НЕ БЕГАЙ РЯДОМ С НИМ.'), 8, 1],
+    ['singer', _L('ПОЁТ, ПОКА ВСЁ ГОРИТ. НЕ ВЫНОСИТ, КОГДА В ПАУЗЕ КТО-ТО ШЕВЕЛИТСЯ.'), _L('ПОЁТ — ИДИ. ЗАМОЛЧАЛ — ЗАМРИ.'), 9],
+    ['pirate', _L('ОДИН ГЛАЗ, ОДНА НОГА, НИ ОДНОГО КОРАБЛЯ. ВИДИТ ТОЛЬКО ПЕРЕД СОБОЙ.'), _L('СЛУШАЙ НОГУ И ОБХОДИ СО СПИНЫ.'), 9],
+    ['cat', _L('НЕ УБИВАЕТ. ПРОСТО ВОРУЕТ БАТАРЕЙКИ И УБЕГАЕТ, ДОВОЛЬНЫЙ.'), _L('ПОСВЕТИ, И ОН ИСПУГАЕТСЯ.'), 9],
+    ['spirit', _L('ВСЁ, ЧТО ОСТАЛОСЬ ОТ УДАЛЁННОГО ФАЙЛА. ИДЁТ ПРЯМО СКВОЗЬ СТОЙКИ.'), _L('ПРОГОНЯЙ ЛУЧОМ.'), 9],
+    ['photo', _L('ЗАСТЫВАЕТ В ПОЗЕ, ПОКА НА НЕГО СМОТРЯТ. ОТВЕРНЁШЬСЯ — ПОДОЙДЁТ БЛИЖЕ.'), _L('НЕ СВОДИ ГЛАЗ. ЛУЧ ВМЕСТО ВСПЫШКИ.'), 9],
+    ['rooster', _L('СНАЧАЛА КРИЧИТ, ПОТОМ БЕЖИТ. ПОВОРАЧИВАТЬ НЕ УМЕЕТ.'), _L('УСЛЫШАЛ КРИК — УЙДИ С ПРЯМОЙ.'), 9],
+    ['diver', _L('ПЛАВАЕТ ПОД ПОЛОМ, КУДА СТЕКЛА ВОДА С ПОЖАРА. ВИДНО ТОЛЬКО ТРУБКУ.'), _L('ПОШЛИ ПУЗЫРИ — ОТОЙДИ ОТ ЛУЖИ.'), 9],
+    ['wheel', _L('РАЗГОНЯЕТСЯ НА ЗВУК БЕГА, А ТОРМОЗОВ НЕТ. СТЕНЫ НАХОДИТ ЛИЦОМ.'), _L('НЕ БЕГАЙ. ПОЕХАЛ — ОТОЙДИ ВБОК.'), 9],
+    ['nazar', _L('СОРОК ШЕСТОЙ. СИДИТ В ПОДВАЛЕ БЕЗ ДВЕРИ И ЗВОНИТ НОВЕНЬКИМ. СВОЙ ГОЛОС У НЕГО УКРАЛИ, ГОВОРИТ ЧЕРЕЗ АППАРАТ.'), '', 7],
+    ['kotya', _L('КОСТЮМ, В КОТОРОМ НАЗАР ОТРАБОТАЛ ТРИ СМЕНЫ. ПОТОМ ОН ВЫЛЕЗ И ОСТАВИЛ ЕГО В КРЕСЛЕ.'), '', 7]];
   var n7lX = null;
   function n7lSync() {   // показать или убрать их из картотеки
-    if (!n7lX) n7lX = N7_XE.map(function (e) { var k = e[0], nm = N7_NAME[k] || { cat: 'ФУРРИ ФЕМБОЙЧИК', nazar: 'НАЗАР', kotya: 'ИКСКОТЯ' }[k]; var Q = [nm, e[1], e[2], [[nm, e[3], e[3] === 7 || k === 'cat' ? null : 'n7' + k, function () { var g = n7Model(k, k === 'kotya' ? 0.02 : 0.12); if (!g) return null; if (k === 'kotya') g.userData.mat.color.setHex(0x8a8892);   /* белый плюш под витринным светом выгорал в пятно */ return { o: g, u: function (dt) { n7Anim(g, dt, 0, ''); } }; }]]]; Q.n7 = e[3]; Q.vc = e[4]; return Q; }), n7lX[n7lX.length - 1][3][0].ref = n7lX[n7lX.length - 2][3][0];   /* Котя — это Назар в костюме: масштаб общий, уши торчат выше */
+    if (!n7lX) n7lX = N7_XE.map(function (e) { var k = e[0], nm = N7_NAME[k] || { cat: _L('ФУРРИ ФЕМБОЙЧИК'), nazar: _L('НАЗАР'), kotya: _L('ИКСКОТЯ') }[k]; var Q = [nm, e[1], e[2], [[nm, e[3], e[3] === 7 || k === 'cat' ? null : 'n7' + k, function () { var g = n7Model(k, k === 'kotya' ? 0.02 : 0.12); if (!g) return null; if (k === 'kotya') g.userData.mat.color.setHex(0x8a8892);   /* белый плюш под витринным светом выгорал в пятно */ return { o: g, u: function (dt) { n7Anim(g, dt, 0, ''); } }; }]]]; Q.n7 = e[3]; Q.vc = e[4]; return Q; }), n7lX[n7lX.length - 1][3][0].ref = n7lX[n7lX.length - 2][3][0];   /* Котя — это Назар в костюме: масштаб общий, уши торчат выше */
     if (!n7lX.cut && n6xTA) { n7lX.cut = 1; n6xThCut(n7lX); }
     var on = N6X.indexOf(n7lX[0]) >= 0; if (save.n7done && !on) N6X.push.apply(N6X, n7lX); else if (!save.n7done && on) n7lX.forEach(function (Q) { var i = N6X.indexOf(Q); if (i >= 0) N6X.splice(i, 1); });
-    N6X_SEC[8] = 'НОЧЬ 7'; N6X_SEC[9] = 'ПОБЕГ НОЧИ 7';
+    N6X_SEC[8] = _L('НОЧЬ 7'); N6X_SEC[9] = _L('ПОБЕГ НОЧИ 7');
   }
 
   // ---------------------------------------------------------------- подключение (после замков казино: они тоже ставятся через setTimeout, раньше)
@@ -29399,19 +29401,19 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var la = cnLaunch; cnLaunch = function (n) {
       cmHours(false); var M = Object.assign({}, cnMods(n)); if (M.len) cmHours(true); cmS.b = cmS.s = null; cmS.bl = 8;
       if (n !== 7) { la.apply(this, arguments); if (cnC) cnC.mod = M; return; }
-      var Q = cnSet(7), snap = cnC ? cnC.snap : JSON.parse(JSON.stringify(save)), op = cnC ? cnC.op : n6.prevStage; cnC = { n: 7, ai: Object.assign({}, Q.ai), st: Object.assign({}, Q.st), sum: cnSum(7, Q), sel: Q.sel, snap: snap, op: op, seen: {}, due: {}, hid: {}, h: 0, mod: M }; saveWrite(); n6.on = false; el.boot.classList.add('hidden'); n7Load(true); n6.ldTitle = 'КАСТОМ НАЙТ · НОЧЬ 7';
+      var Q = cnSet(7), snap = cnC ? cnC.snap : JSON.parse(JSON.stringify(save)), op = cnC ? cnC.op : n6.prevStage; cnC = { n: 7, ai: Object.assign({}, Q.ai), st: Object.assign({}, Q.st), sum: cnSum(7, Q), sel: Q.sel, snap: snap, op: op, seen: {}, due: {}, hid: {}, h: 0, mod: M }; saveWrite(); n6.on = false; el.boot.classList.add('hidden'); n7Load(true); n6.ldTitle = _L('КАСТОМ НАЙТ · НОЧЬ 7');
     };
     var ns = n7Start; n7Start = function (retry, seg) { var r = ns.apply(this, arguments); if (n7cOn() && !seg) n7cBegin(); return r; };
     var nw = n7Win; n7Win = function () { if (!n7cOn()) return nw.apply(this, arguments); n2.won = { t: 0 }; if (n2.mon) n2MonClose(); n7SpamClear(); n7Dock(false); n7.pump = false; state.flashOn = false; n7U0(); n2aStop(0.05); NA2.t = null; if (n7.amb) { pcFade(n7.amb, 0.3); n7.amb = null; } if (n7.hum) { pcFade(n7.hum, 0.3); n7.hum = null; } stopAmbient(); flushGameAudio(); cnOver(); };
     var dn = cnDown; cnDown = function () { cmHours(false); cmEye(false); cmEar(false); return dn.apply(this, arguments); };
     var wo = cnWon; cnWon = function () { var M = cnC.mod || {}, k = cnModN(M), n = cnNum(cnC), r = wo.apply(this, arguments), Q = cnSet(n), W = cnC.res; if (k && W) { W.mod = k; W.pay = cnmPay(k, W.sum, W.max); Q.modn = Math.max(Q.modn | 0, k); n7xS().bb += W.pay; if (cnC.snap) cnC.snap.n7x = JSON.parse(JSON.stringify(save.n7x)); saveWrite(); } return r; };
-    var rd = cnResDraw; cnResDraw = function (c) { rd.apply(this, arguments); var W = n6.X.res; if (W && W.mod) n6Txt(c, 'УСЛОЖНЕНИЙ: ' + W.mod + '   +' + W.pay + ' BB', 320, 242, 2, '#ff9a70', true); };
+    var rd = cnResDraw; cnResDraw = function (c) { rd.apply(this, arguments); var W = n6.X.res; if (W && W.mod) n6Txt(c, _L('УСЛОЖНЕНИЙ: ') + W.mod + '   +' + W.pay + ' BB', 320, 242, 2, '#ff9a70', true); };
     // --- ночь 7 в списке ночей
     var N = function () { return save.n7done ? 7 : 6; }; cnGo = function (d) { n6xSnd('n6XTab'); cnOpen((n6.X.cn - 1 + d + N()) % N() + 1); };
     var op = cnOpen; cnOpen = function (n) { if ((n || (save.n6cn || {}).n) === 7 && !save.n7done) n = 1; return op.call(this, n); };
     var ck = cnKey; cnKey = function (k) { if (k === 'Digit7' && n6.X.pg === 'cn' && save.n7done) { n6xSnd(); return cnOpen(7); } if (k === 'KeyR' && n6.X.pg === 'cn' && n7xN(n6.X.cn)) return cnmOpen(); return ck.apply(this, arguments); };
     // --- экран
-    var od = cnDraw; cnDraw = function (c) { od.apply(this, arguments); var S = n6.X, k; if (!n7xN(S.cn)) return; k = cnModN(cnMods(S.cn)); uiLink(c, S, 'УСЛОЖНЕНИЯ' + (k ? ' ' + k : ''), 352, 43, cnmOpen, 2, k ? UI.pen : '#46371d'); };
+    var od = cnDraw; cnDraw = function (c) { od.apply(this, arguments); var S = n6.X, k; if (!n7xN(S.cn)) return; k = cnModN(cnMods(S.cn)); uiLink(c, S, _L('УСЛОЖНЕНИЯ') + (k ? ' ' + k : ''), 352, 43, cnmOpen, 2, k ? UI.pen : '#46371d'); };
     var dr = n6xDraw; n6xDraw = function (c) { var S = n6.X; if (S && S.pg === 'cnm') { S.hot = []; uiTabs(c, S); return cnmDraw(c, S); } return dr.apply(this, arguments); };
     var ky = n6xKey; n6xKey = function (e) {
       var S = n6.X, k = e.code, i; if (S && !S.sc0 && S.pg === 'cnm') return cnmKey(e);
@@ -29424,17 +29426,17 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
       var n = n6.X.cn, Q = cnSet(n), lk = cnLock(n), v = lk && (Q.pre === 10 || Q.pre === 20) && cnRs(n).every(function (r) { return Q.ai[r[0]] === Q.pre; }) ? Q.pre : 0, A = uiArr, L = uiLink, I = uiInk; if (!lk) return pd.apply(this, arguments);
       uiArr = function (c, S, x, y, w, h) { if (w === 20 && h === 15) return; return A.apply(this, arguments); };   // стрелок у часов нет
       uiLink = function (c, S, s, x, y, f, sc, col, on) { return L(c, S, s, x, y, f, sc, col, on || v && s === String(v)); };
-      uiInk = function (c, s) { var a = [].slice.call(arguments); if (v && s === 'СВОЙ НАБОР') a[1] = 'ВСЕ ПО ' + v; else if (s === 'НАСТРОЙ КАЖДОГО КАК ХОЧЕШЬ.') a[1] = v === 10 ? 'КАЖДЫЙ ПРИХОДИТ В СВОЙ ЧАС, КАК В ОБЫЧНОЙ НОЧИ.' : v ? 'ВСЕ С ПОЛУНОЧИ, НА МАКСИМУМЕ.' : 'ЧАСЫ ОТ ГОТОВОГО НАБОРА. ДЛЯ СВОИХ НАЖМИ ВСЕМ 0.'; return I.apply(this, a); };
+      uiInk = function (c, s) { var a = [].slice.call(arguments); if (v && s === _L('СВОЙ НАБОР')) a[1] = _L('ВСЕ ПО ') + v; else if (s === _L('НАСТРОЙ КАЖДОГО КАК ХОЧЕШЬ.')) a[1] = v === 10 ? _L('КАЖДЫЙ ПРИХОДИТ В СВОЙ ЧАС, КАК В ОБЫЧНОЙ НОЧИ.') : v ? _L('ВСЕ С ПОЛУНОЧИ, НА МАКСИМУМЕ.') : _L('ЧАСЫ ОТ ГОТОВОГО НАБОРА. ДЛЯ СВОИХ НАЖМИ ВСЕМ 0.'); return I.apply(this, a); };
       try { return pd.apply(this, arguments); } finally { uiArr = A; uiLink = L; uiInk = I; } };
     // --- «Экстра»: герои ночи 7. В списке и в кастом найте — только после прохождения всей ночи
     n6xInN = function (Q, z) { var R = z === 8 ? CN_R[7] : z < 6 ? CN_R[z + 1] : null; return !!(R && R.some(function (r) { return r[2] === Q[0]; })); };   // раздел 6 — побег ночи 6, а не «ночь 7»
     var li = n6xList; n6xList = function () { if (n6.X && n6.X.sec > 7 && !save.n7done) n6.X.sec = 0; n7lSync(); return li.apply(this, arguments); };
     var op2 = cnOpen; cnOpen = function () { n7lSync(); return op2.apply(this, arguments); };
     var ul = uiList; uiList = function (c, S) {   // с ночью 7 разделов десять: ряд рисуется заново, карточки — прежние
-      if (!save.n7done) return ul.apply(this, arguments); var T = N6X_TAB, x = 24; N6X_TAB = []; try { ul.apply(this, arguments); } finally { N6X_TAB = T; } x += bmpWidth('НОЧЬ', 2) + 18;
+      if (!save.n7done) return ul.apply(this, arguments); var T = N6X_TAB, x = 24; N6X_TAB = []; try { ul.apply(this, arguments); } finally { N6X_TAB = T; } x += bmpWidth(_L('НОЧЬ'), 2) + 18;
       N7_XO.forEach(function (i, q) { if (q === 7) x += 12; x += uiLink(c, S, N7_XT[q], x, 43, function () { S.sec = i; n6xSnd('n6XTab'); n6xList(); }, 2, UI.ink, S.sec === i) + (q < 7 ? 16 : 22); }); };
-    var nm = n6xName; n6xName = function (s) { return s === N7_NAME.lord ? ['ЛОРД СПАМ-', 'НЫХ ОЧКОВ'] : s === N7_NAME.shangel ? ['ТЕНЕВОЙ НА-', 'ЗАДНЕЛЬЗИЧ'] : s === N7_NAME.singer ? ['ВЕЛИКОЛЕП-', 'НЫЙ ПЕВЕЦ'] : s === N7_NAME.photo ? ['ФОТОГЕ-', 'НИЧНЫЙ'] : nm(s); };
-    var uc = uiChar; uiChar = function (c, S) { uc.apply(this, arguments); var z = S.Q.n7; if (z && z !== 7) uiInk(c, 'ВСТРЕЧАЕТСЯ: ' + (z === 9 ? 'ПОБЕГ НОЧИ 7' : S.Q.vc ? 'НОЧЬ 7, АРХИВ' : 'НОЧЬ 7'), 336, 298, 1, '#5d5140'); };
+    var nm = n6xName; n6xName = function (s) { return s === N7_NAME.lord ? [_L('ЛОРД СПАМ-'), _L('НЫХ ОЧКОВ')] : s === N7_NAME.shangel ? [_L('ТЕНЕВОЙ НА-'), _L('ЗАДНЕЛЬЗИЧ')] : s === N7_NAME.singer ? [_L('ВЕЛИКОЛЕП-'), _L('НЫЙ ПЕВЕЦ')] : s === N7_NAME.photo ? [_L('ФОТОГЕ-'), _L('НИЧНЫЙ')] : nm(s); };
+    var uc = uiChar; uiChar = function (c, S) { uc.apply(this, arguments); var z = S.Q.n7; if (z && z !== 7) uiInk(c, _L('ВСТРЕЧАЕТСЯ: ') + (z === 9 ? _L('ПОБЕГ НОЧИ 7') : S.Q.vc ? _L('НОЧЬ 7, АРХИВ') : _L('НОЧЬ 7')), 336, 298, 1, '#5d5140'); };
   }, 0);
   __dv.n7Mod = function (o) { if (cnC) { cnC.mod = o || {}; return Object.keys(cnC.mod).join(' ') || 'сняты'; } return 'не в кастоме'; };   // усложнения на ходу
   window.__n7l = { c: function () { return cnC; }, save: function () { return save; }, X: function () { return n6.X; }, open: function (n) { cnOpen(n); }, mods: cnmOpen, set: cnmSet, start: function () { cnStart(); }, sec: function (i) { n6.X.tab = 0; n6.X.sec = i; n6xList(); }, pick: function (i) { n6xPick(i); }, sc: function (k) { n6xScare(k); }, n: function () { return N6X.length; }, win: function () { n7Win(); }, sph: function () { return [SECONDS_PER_HOUR, N6_H]; }, hot: function () { return n6.X.hot.map(function (h) { return [h.x, h.y, h.w, h.h]; }); }, foes: function () { return n7.Q.map(function (Q) { return Q.k + ':' + Q.st + ':' + Math.round(Q.cd || 0); }).join(' '); } };
@@ -29568,24 +29570,24 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   }
   // ---- вещи: [коробка нажатия x, y, z, w, h, d, дальность], звук, что качается, реплики по кругу. Очередь реплик живёт, пока открыта игра: после выхода и возвращения не повторяется
   var N7_TH = {
-    bed: { b: [-3.1, 0.35, 1.9, 1.3, 0.6, 2.1, 1.1], s: ['n7ThBed', 'squelch'], v: 0.5, t: [[[2.8, '— Матрас. Поролон помнит всех, кто на нём не спал.']], [[3.0, '— Ложусь головой к двери. Чтобы первым услышать.']], [[2.2, '— Потом. Всё потом.']], [[2.6, '— Одеяло колется. Зато своё.']]] },
-    lamp: { b: [-2.05, 0.95, 2.75, 0.5, 1.7, 0.5, 1.2], s: ['n7ThLamp', 'n6Switch'], v: 0.6, fl: 0.9, c: [-2.4, 0.032, 2.45, -1.75, 1.62, 3.1], pv: [-2.05, 0.03, 2.75], a: 0.09, t: [[[2.6, '— Моргает. Значит, где-то ещё включили свет.']], [[2.8, '— Торшер с помойки. Мы с ним похожи.']], [[2.4, '— Не выключаю. Проверял — хуже.']]] },
-    rack: { b: [-3.5, 1.2, -2.6, 0.9, 2.3, 0.9, 1.3], s: ['n7ThRack', 'n7Hum'], v: 0.55, fl: 0.5, t: [[[3.2, '— БАДДИ-0. Самый первый. Ещё ни на кого не похож.']], [[3.0, '— Он без сети. Если подключу — он узнает, где я.']], [[2.8, '— Тёплый. Зимой я об него грелся.']], [[2.8, '— Иногда он пишет сам себе. Я не читаю.']]] },
-    rec: { b: [-0.78, 0.95, -2.75, 0.45, 0.45, 0.4, 1.3], s: ['n7ThRec', 'n6Switch'], v: 0.7, t: [[[2.4, '«...алло? Никого нет дома...»'], [2.6, '— Мой голос. Пока ещё мой.']], [[3.0, '— Двадцать дублей «алло». Живым вышел ни один.']], [[2.6, '— Микрофон держится на изоленте. Как и я.']]] },
-    tv: { b: [3.6, 2.1, 1.95, 0.5, 0.5, 0.6, 1.6], s: ['n7ThTv', 'n3CamStatic', 'camStatic'], v: 0.45, c: [3.2, 1.88, 1.5, 3.99, 2.5, 2.4], pv: [3.62, 1.9, 1.95], a: 0.1, t: [[[2.4, '— Показывает снег. Лучший канал.']], [[3.0, '— Раз в ночь снег складывается в лицо. Я отворачиваюсь.']], [[2.4, '— Стукнул — не помогло. Обоим.']]] },
-    can: { b: [3.6, 0.85, 1.55, 0.6, 0.5, 1.1, 1.3], s: ['n7ThCan'], v: 0.6, t: [[[2.6, '— Горошек. Горошек. Снова горошек.']], [[2.8, '— Наушники сорок четвёртого. Там до сих пор кто-то дышит.']], [[2.8, '— Книги про котов. Готовился к роли.']]] },
-    frdg: { b: [1.55, 0.8, -2.8, 0.7, 1.6, 0.7, 1.3], s: ['n7ThFridge', 'doorClose'], v: 0.45, fl: 0.3, t: [[[2.6, '— Холодильник. Свет внутри есть. Еды нет.']], [[2.8, '— Записка: «не ешь моё». Подпись — сорок пятый.']], [[2.6, '— Гудит в той же ноте, что и я.']]] },
-    sink: { b: [3.85, 1.1, -0.9, 0.5, 1.2, 0.8, 1.3], s: ['n7ThTap', 'n6Drip', 'n4Drip'], v: 0.7, t: [[[2.8, '— Зеркало. Ну привет, ошибка.']], [[2.8, '— Вода ржавая. Умываться ею — только портить.']], [[3.0, '— Без костюма меня никто не узнаёт. Я тоже.']], [[2.4, '— Очки не снимаю. Так спокойнее.']]] },
-    heat: { b: [1.7, 0.3, 2.75, 0.6, 0.6, 0.6, 1.3], s: ['n7ThHeat', 'n5GrateRattle'], v: 0.5, fl: 0.35, c: [1.38, 0.002, 2.45, 2.02, 0.5, 3.12], pv: [1.7, 0, 2.85], a: 0.05, t: [[[2.4, '— Печка. Греет одну ногу.']], [[2.8, '— Она или компьютер. Вместе — темно.']], [[2.4, '— Пахнет палёной шерстью. Это не она.']]] },
-    barr: { b: [-0.9, 0.5, 2.8, 0.7, 1.0, 0.6, 1.2], s: ['n7ThBarrel', 'n4DoorBang'], v: 0.4, c: [-1.29, 0.002, 2.42, -0.5, 1.2, 3.19], pv: [-0.9, 0, 2.8], a: 0.035, t: [[[2.4, '— Пустая. Звенит честно.']], [[2.6, '— Здесь прятался сорок четвёртый. Недолго.']], [[2.4, '— Не открываю. Она и так всё сказала.']]] },
-    cat: { b: [-3.95, 1.6, 0.8, 0.3, 0.9, 1.3, 1.3], s: ['n7ThPoster', 'n7Page', 'n6FinPaper'], v: 0.5, c: [-3.9995, 1.2, 0.2, -3.93, 2.15, 1.6], pv: [-3.99, 1.95, 0.9], a: 0.05, ax: 'z', t: [[[2.8, '— Кот на плакате улыбается. Ему платили.']], [[2.6, '— Учился по нему ходить. Хвост так и не дался.']], [[2.4, '— Не смотри так.']]] },
-    post: { b: [-3.95, 1.65, 2.2, 0.3, 0.8, 0.7, 2.0], s: ['n7ThPoster', 'n7Page', 'n6FinPaper'], v: 0.5, t: [[[2.8, '— «Приходи работать». Я пришёл.']], [[2.6, '— Закрывает дыру. В дыре — ещё один такой же.']]] },
-    shift: { b: [-0.35, 1.72, -3.1, 0.55, 0.6, 0.3, 1.5], s: ['n7Page', 'n6FinPaper'], v: 0.5, t: [[[3.0, '— График смен. Сорок шесть строк зачёркнуто.']], [[2.8, '— Сорок седьмую вписали карандашом.']], [[2.6, '— Выходных в графике нет. Я искал.']]] },
-    alrm: { b: [1.9, 2.3, -3.1, 0.35, 0.4, 0.3, 1.6], s: ['n7ThLamp', 'n6Switch'], v: 0.4, t: [[[2.6, '— Провод я перекусил. Выла каждую ночь.']], [[2.6, '— Молчит. Это хорошо. Наверное.']]] },
-    hope: { b: [-2.6, 2.0, 3.12, 1.5, 0.6, 0.3, 1.4], s: ['n6FinPaper'], v: 0.25, t: [[[2.8, '— Надпись была до меня. Краска ещё липла.']], [[2.6, '— Почерк мой. А я не писал.']]] },
-    plush: { b: [-2.05, 0.15, 0.75, 0.6, 0.35, 0.6, 0.9], s: ['n7ThPlush', 'squelch'], v: 0.45, c: [-2.4, 0.002, 0.42, -1.72, 0.3, 1.08], pv: [-2.05, 0, 0.75], a: 0.12, t: [[[2.6, '— Кошачья лежанка. Кота нет. Лежанка есть.']], [[2.4, '— Мял лапой — успокаивает. Рукой уже не то.']]] },
-    map: { b: null, s: ['n7Page', 'n6FinPaper'], v: 0.5, t: [[[3.6, '— Карта от сорок пятого. Рисовал он хорошо. Бегал хуже.']], [[2.8, '— Архив — вот. Дальше он не дорисовал.']], [[2.6, '— Крестик — это я. Или то, где я буду.']]] },
-    hood: { b: null, s: ['n7ThPlush', 'squelch'], v: 0.35, c: [0.75, 0.002, -0.35, 1.85, 1.35, 0.75], pv: [1.3, 0, 0.2], a: 0.03, t: [[[3.0, '— Запасная. Для следующего.']], [[2.6, '— Синяя. Чтобы не путали с зелёным.']], [[2.6, '— Повесил на стул — и чуть не поздоровался.']]] } }, n7ThN = {};
+    bed: { b: [-3.1, 0.35, 1.9, 1.3, 0.6, 2.1, 1.1], s: ['n7ThBed', 'squelch'], v: 0.5, t: [[[2.8, _L('— Матрас. Поролон помнит всех, кто на нём не спал.')]], [[3.0, _L('— Ложусь головой к двери. Чтобы первым услышать.')]], [[2.2, _L('— Потом. Всё потом.')]], [[2.6, _L('— Одеяло колется. Зато своё.')]]] },
+    lamp: { b: [-2.05, 0.95, 2.75, 0.5, 1.7, 0.5, 1.2], s: ['n7ThLamp', 'n6Switch'], v: 0.6, fl: 0.9, c: [-2.4, 0.032, 2.45, -1.75, 1.62, 3.1], pv: [-2.05, 0.03, 2.75], a: 0.09, t: [[[2.6, _L('— Моргает. Значит, где-то ещё включили свет.')]], [[2.8, _L('— Торшер с помойки. Мы с ним похожи.')]], [[2.4, _L('— Не выключаю. Проверял — хуже.')]]] },
+    rack: { b: [-3.5, 1.2, -2.6, 0.9, 2.3, 0.9, 1.3], s: ['n7ThRack', 'n7Hum'], v: 0.55, fl: 0.5, t: [[[3.2, _L('— БАДДИ-0. Самый первый. Ещё ни на кого не похож.')]], [[3.0, _L('— Он без сети. Если подключу — он узнает, где я.')]], [[2.8, _L('— Тёплый. Зимой я об него грелся.')]], [[2.8, _L('— Иногда он пишет сам себе. Я не читаю.')]]] },
+    rec: { b: [-0.78, 0.95, -2.75, 0.45, 0.45, 0.4, 1.3], s: ['n7ThRec', 'n6Switch'], v: 0.7, t: [[[2.4, _L('«...алло? Никого нет дома...»')], [2.6, _L('— Мой голос. Пока ещё мой.')]], [[3.0, _L('— Двадцать дублей «алло». Живым вышел ни один.')]], [[2.6, _L('— Микрофон держится на изоленте. Как и я.')]]] },
+    tv: { b: [3.6, 2.1, 1.95, 0.5, 0.5, 0.6, 1.6], s: ['n7ThTv', 'n3CamStatic', 'camStatic'], v: 0.45, c: [3.2, 1.88, 1.5, 3.99, 2.5, 2.4], pv: [3.62, 1.9, 1.95], a: 0.1, t: [[[2.4, _L('— Показывает снег. Лучший канал.')]], [[3.0, _L('— Раз в ночь снег складывается в лицо. Я отворачиваюсь.')]], [[2.4, _L('— Стукнул — не помогло. Обоим.')]]] },
+    can: { b: [3.6, 0.85, 1.55, 0.6, 0.5, 1.1, 1.3], s: ['n7ThCan'], v: 0.6, t: [[[2.6, _L('— Горошек. Горошек. Снова горошек.')]], [[2.8, _L('— Наушники сорок четвёртого. Там до сих пор кто-то дышит.')]], [[2.8, _L('— Книги про котов. Готовился к роли.')]]] },
+    frdg: { b: [1.55, 0.8, -2.8, 0.7, 1.6, 0.7, 1.3], s: ['n7ThFridge', 'doorClose'], v: 0.45, fl: 0.3, t: [[[2.6, _L('— Холодильник. Свет внутри есть. Еды нет.')]], [[2.8, _L('— Записка: «не ешь моё». Подпись — сорок пятый.')]], [[2.6, _L('— Гудит в той же ноте, что и я.')]]] },
+    sink: { b: [3.85, 1.1, -0.9, 0.5, 1.2, 0.8, 1.3], s: ['n7ThTap', 'n6Drip', 'n4Drip'], v: 0.7, t: [[[2.8, _L('— Зеркало. Ну привет, ошибка.')]], [[2.8, _L('— Вода ржавая. Умываться ею — только портить.')]], [[3.0, _L('— Без костюма меня никто не узнаёт. Я тоже.')]], [[2.4, _L('— Очки не снимаю. Так спокойнее.')]]] },
+    heat: { b: [1.7, 0.3, 2.75, 0.6, 0.6, 0.6, 1.3], s: ['n7ThHeat', 'n5GrateRattle'], v: 0.5, fl: 0.35, c: [1.38, 0.002, 2.45, 2.02, 0.5, 3.12], pv: [1.7, 0, 2.85], a: 0.05, t: [[[2.4, _L('— Печка. Греет одну ногу.')]], [[2.8, _L('— Она или компьютер. Вместе — темно.')]], [[2.4, _L('— Пахнет палёной шерстью. Это не она.')]]] },
+    barr: { b: [-0.9, 0.5, 2.8, 0.7, 1.0, 0.6, 1.2], s: ['n7ThBarrel', 'n4DoorBang'], v: 0.4, c: [-1.29, 0.002, 2.42, -0.5, 1.2, 3.19], pv: [-0.9, 0, 2.8], a: 0.035, t: [[[2.4, _L('— Пустая. Звенит честно.')]], [[2.6, _L('— Здесь прятался сорок четвёртый. Недолго.')]], [[2.4, _L('— Не открываю. Она и так всё сказала.')]]] },
+    cat: { b: [-3.95, 1.6, 0.8, 0.3, 0.9, 1.3, 1.3], s: ['n7ThPoster', 'n7Page', 'n6FinPaper'], v: 0.5, c: [-3.9995, 1.2, 0.2, -3.93, 2.15, 1.6], pv: [-3.99, 1.95, 0.9], a: 0.05, ax: 'z', t: [[[2.8, _L('— Кот на плакате улыбается. Ему платили.')]], [[2.6, _L('— Учился по нему ходить. Хвост так и не дался.')]], [[2.4, _L('— Не смотри так.')]]] },
+    post: { b: [-3.95, 1.65, 2.2, 0.3, 0.8, 0.7, 2.0], s: ['n7ThPoster', 'n7Page', 'n6FinPaper'], v: 0.5, t: [[[2.8, _L('— «Приходи работать». Я пришёл.')]], [[2.6, _L('— Закрывает дыру. В дыре — ещё один такой же.')]]] },
+    shift: { b: [-0.35, 1.72, -3.1, 0.55, 0.6, 0.3, 1.5], s: ['n7Page', 'n6FinPaper'], v: 0.5, t: [[[3.0, _L('— График смен. Сорок шесть строк зачёркнуто.')]], [[2.8, _L('— Сорок седьмую вписали карандашом.')]], [[2.6, _L('— Выходных в графике нет. Я искал.')]]] },
+    alrm: { b: [1.9, 2.3, -3.1, 0.35, 0.4, 0.3, 1.6], s: ['n7ThLamp', 'n6Switch'], v: 0.4, t: [[[2.6, _L('— Провод я перекусил. Выла каждую ночь.')]], [[2.6, _L('— Молчит. Это хорошо. Наверное.')]]] },
+    hope: { b: [-2.6, 2.0, 3.12, 1.5, 0.6, 0.3, 1.4], s: ['n6FinPaper'], v: 0.25, t: [[[2.8, _L('— Надпись была до меня. Краска ещё липла.')]], [[2.6, _L('— Почерк мой. А я не писал.')]]] },
+    plush: { b: [-2.05, 0.15, 0.75, 0.6, 0.35, 0.6, 0.9], s: ['n7ThPlush', 'squelch'], v: 0.45, c: [-2.4, 0.002, 0.42, -1.72, 0.3, 1.08], pv: [-2.05, 0, 0.75], a: 0.12, t: [[[2.6, _L('— Кошачья лежанка. Кота нет. Лежанка есть.')]], [[2.4, _L('— Мял лапой — успокаивает. Рукой уже не то.')]]] },
+    map: { b: null, s: ['n7Page', 'n6FinPaper'], v: 0.5, t: [[[3.6, _L('— Карта от сорок пятого. Рисовал он хорошо. Бегал хуже.')]], [[2.8, _L('— Архив — вот. Дальше он не дорисовал.')]], [[2.6, _L('— Крестик — это я. Или то, где я буду.')]]] },
+    hood: { b: null, s: ['n7ThPlush', 'squelch'], v: 0.35, c: [0.75, 0.002, -0.35, 1.85, 1.35, 0.75], pv: [1.3, 0, 0.2], a: 0.03, t: [[[3.0, _L('— Запасная. Для следующего.')]], [[2.6, _L('— Синяя. Чтобы не путали с зелёным.')]], [[2.6, _L('— Повесил на стул — и чуть не поздоровался.')]]] } }, n7ThN = {};
   function n7ThIA(p) { Object.keys(N7_TH).forEach(function (k) { var T = N7_TH[k]; if (T.b) p.IA.push([k].concat(T.b, 1)); if (T.c) n7Cut(p.G, 'th_' + k, T.c, T.pv, ['card', 'rug']);   /* ковёр под стулом и коробка у бочки не качаются */ }); p.wb = {}; }
   function n7ThUse(N) {
     var p = n7.p, T = N7_TH[N], i; if (!T) return false; if (p.thT > 0) return true; p.thT = 0.45; i = n7ThN[N] = n7ThN[N] == null ? 0 : (n7ThN[N] + 1) % T.t.length; if (T.s) n7Snd(T.s, T.v); if (T.fl) p.fl = T.fl; if (T.a) p.wb[N] = 0; n7Line(T.t[i]); return true;
@@ -29897,8 +29899,8 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   //   рот открывается на гласных, закрывается на «м/п/б», пробелах и когда строка допечаталась. Молчит — модель выглядит как раньше.
   //   Глеб (обе модели) и Золотой Бадди — рот из геометрии. Назар, Воук и Настя — тремя вариантами текстуры (mthTex).
   // ===================================================================================================
-  var MTH = { v: {}, L: [], cur: null, lock: false }, MTH_WHO = { 'ГЛЕБ': 'gleb', 'БАДДИ': 'gold', 'ЗОЛОТОЙ': 'gold', 'НАЗАР': 'nazar', 'ВОУК': 'voke', 'НАСТЯ': 'nastya' };
-  function mthChar(ch) { ch = ch.toLowerCase(); return 'аояёэ'.indexOf(ch) >= 0 ? 1 : 'еуюи'.indexOf(ch) >= 0 ? 0.72 : 'ы'.indexOf(ch) >= 0 ? 0.55 : /[а-яa-z0-9]/.test(ch) && 'мпбmpb'.indexOf(ch) < 0 ? 0.3 : 0; }
+  var MTH = { v: {}, L: [], cur: null, lock: false }, MTH_WHO = { [_L("ГЛЕБ")]: 'gleb', [_L("БАДДИ")]: 'gold', [_L("ЗОЛОТОЙ")]: 'gold', [_L("НАЗАР")]: 'nazar', [_L("ВОУК")]: 'voke', [_L("НАСТЯ")]: 'nastya' };
+  function mthChar(ch) { ch = ch.toLowerCase(); return 'аояёэao'.indexOf(ch) >= 0 ? 1 : 'еуюиeui'.indexOf(ch) >= 0 ? 0.72 : 'ыy'.indexOf(ch) >= 0 ? 0.55 : /[а-яa-z0-9]/.test(ch) && 'мпбmpb'.indexOf(ch) < 0 ? 0.3 : 0; }
   function mthSay(who, s, n, cps) {   // n — сколько букв уже напечатано
     var w = who ? MTH_WHO[who] : 'gleb', C = MTH.cur, now = performance.now(), i, g, o = 0; if (!w || !s || s.charAt(0) === '[') return; n = Math.floor(n);
     if (!C || C.s !== s || C.w !== w) C = MTH.cur = { s: s, w: w, n: -1, t: now, o: 0 }; if (n !== C.n) { C.n = n; C.t = now; }
@@ -29962,26 +29964,26 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function snE(N, k) { var Q = N && N.E && N.E[k]; return Q ? [Q.m, Q.mm, Q.m3] : []; }
   function snB(k) { var Q = n2.bros && n2.bros[k]; return Q ? [Q.m] : []; }
   var SN_WHO = {
-    'ВОУК|0': [/^(v|n[23]vm?|n[2345]voke\w*|n4m3)$/, function () { return [enemyMeshes.voke, n2.vokeM, n5.vR, n5.vC].concat(snE(n3, 'voke'), snE(n4, 'voke')); }],
-    'БАДИХОРРОР|0': [/^[^qgswkbmvo]$/, function () { return [enemyMeshes.buddy]; }],
-    'МИНДЕР|0': [/^(m|n4minder)$/, function () { return [enemyMeshes.minder].concat(snE(n4, 'minder')); }],
-    'СОВА|0': [/^w$/, function () { return [enemyMeshes.owl]; }],
+    [_L("ВОУК|0")]: [/^(v|n[23]vm?|n[2345]voke\w*|n4m3)$/, function () { return [enemyMeshes.voke, n2.vokeM, n5.vR, n5.vC].concat(snE(n3, 'voke'), snE(n4, 'voke')); }],
+    [_L("БАДИХОРРОР|0")]: [/^[^qgswkbmvo]$/, function () { return [enemyMeshes.buddy]; }],
+    [_L("МИНДЕР|0")]: [/^(m|n4minder)$/, function () { return [enemyMeshes.minder].concat(snE(n4, 'minder')); }],
+    [_L("СОВА|0")]: [/^w$/, function () { return [enemyMeshes.owl]; }],
     'BILL CIPHER|0': [/^b$/, function () { return [enemyMeshes.bill]; }],
-    'ГРИФ|0': [/^n2rub$/, function () { return snB('rub'); }],
-    'ПРОТЕИН|0': [/^n2pose$/, function () { return snB('pose'); }],
-    'СЛЕПОЙ БРАТ|0': [/^n2blind$/, function () { return snB('blind'); }],
-    'ТЕАНИН|0': [/^n[24]teanin$/, function () { return snB('teanin').concat(snE(n4, 'teanin')); }],
-    'РУШАНЧИК|0': [/^n[34]rush$/, function () { return snE(n3, 'rush').concat(snE(n4, 'rush')); }],
-    'НАТАЛЬЯ|0': [/^n[34]natalya$/, function () { return snE(n3, 'natalya').concat(snE(n4, 'natalya')); }],
-    'АНДРИАНА|0': [/^n[34]andriana$/, function () { return snE(n3, 'andriana').concat(snE(n4, 'andriana')); }],
-    'СИПА|1': [/^n4sipa$/, function () { return snE(n4, 'sipa'); }],
-    'ТЕСТОСТЕРОН|1': [/^n4testo$/, function () { return snE(n4, 'testo'); }],
-    'РЕЖИССЁР|0': [/^n5director$/, function () { return snE(n5, 'director'); }],
-    'ХЛОПУШКА|0': [/^n5clap$/, function () { return snE(n5, 'clap'); }],
-    'ДЛИННЫЙ|0': [/^n6tall$/, function () { return [SN.tall]; }],
-    'ТЕНЕВОЙ БАДДИ|0': [/^n6shadow$/, function () { return [SN.shad].concat((n6.shadows || []).map(function (r) { return r.userData.n6sh && r.userData.n6sh.m; })); }],
-    'СЛОПНЫЙ ТАНЦОР|0': [/^n7dancer$/, function () { return snE(n7, 'dancer'); }],
-    'ГЛАВНЫЙ СЛОП|0': [/^n7main$/, function () { return snE(n7, 'main'); }]
+    [_L("ГРИФ|0")]: [/^n2rub$/, function () { return snB('rub'); }],
+    [_L("ПРОТЕИН|0")]: [/^n2pose$/, function () { return snB('pose'); }],
+    [_L("СЛЕПОЙ БРАТ|0")]: [/^n2blind$/, function () { return snB('blind'); }],
+    [_L("ТЕАНИН|0")]: [/^n[24]teanin$/, function () { return snB('teanin').concat(snE(n4, 'teanin')); }],
+    [_L("РУШАНЧИК|0")]: [/^n[34]rush$/, function () { return snE(n3, 'rush').concat(snE(n4, 'rush')); }],
+    [_L("НАТАЛЬЯ|0")]: [/^n[34]natalya$/, function () { return snE(n3, 'natalya').concat(snE(n4, 'natalya')); }],
+    [_L("АНДРИАНА|0")]: [/^n[34]andriana$/, function () { return snE(n3, 'andriana').concat(snE(n4, 'andriana')); }],
+    [_L("СИПА|1")]: [/^n4sipa$/, function () { return snE(n4, 'sipa'); }],
+    [_L("ТЕСТОСТЕРОН|1")]: [/^n4testo$/, function () { return snE(n4, 'testo'); }],
+    [_L("РЕЖИССЁР|0")]: [/^n5director$/, function () { return snE(n5, 'director'); }],
+    [_L("ХЛОПУШКА|0")]: [/^n5clap$/, function () { return snE(n5, 'clap'); }],
+    [_L("ДЛИННЫЙ|0")]: [/^n6tall$/, function () { return [SN.tall]; }],
+    [_L("ТЕНЕВОЙ БАДДИ|0")]: [/^n6shadow$/, function () { return [SN.shad].concat((n6.shadows || []).map(function (r) { return r.userData.n6sh && r.userData.n6sh.m; })); }],
+    [_L("СЛОПНЫЙ ТАНЦОР|0")]: [/^n7dancer$/, function () { return snE(n7, 'dancer'); }],
+    [_L("ГЛАВНЫЙ СЛОП|0")]: [/^n7main$/, function () { return snE(n7, 'main'); }]
   };
   function snAll() { if (!SN.v) { try { SN.v = JSON.parse(localStorage.getItem('bh2_seen_v1') || '{}') || {}; } catch (e) { SN.v = {}; } } return SN.v; }
   function snPut(k) { snAll(); if (SN.v[k]) return; SN.v[k] = Date.now(); try { localStorage.setItem('bh2_seen_v1', JSON.stringify(SN.v)); } catch (e) {} }
@@ -30024,28 +30026,28 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   var n5i = { on: false, call: null };
   var N5_CALL_KEY = 'phoneCall5Home', N5_CALL_DUR = 18.8;   // звонок дома (tools/night5/CALL_NIGHT5.md, звонок 1): phone/phone_call_night5_home.ogg, тайминги — по словам (vosk)
   var N5_CALL_SUBS = [
-    [0.05, 2.47, "НАЗАР: Глеб! Глеб, слышишь?"],
-    [2.53, 5.68, "НАЗАР: Не трогай дверь. Она не откроется."],
-    [5.80, 10.00, "НАЗАР: Он не ждёт тебя на смене. Он пришёл к тебе сам."],
-    [10.60, 12.61, "НАЗАР: Я ночью позвонить не смогу."],
-    [12.73, 14.95, "НАЗАР: Если позвонят — это не я."],
-    [15.43, 18.76, "???: Сорок седьмой. Дубль пятый. Мотор."]
+    [0.05, 2.47, _L("НАЗАР: Глеб! Глеб, слышишь?")],
+    [2.53, 5.68, _L("НАЗАР: Не трогай дверь. Она не откроется.")],
+    [5.80, 10.00, _L("НАЗАР: Он не ждёт тебя на смене. Он пришёл к тебе сам.")],
+    [10.60, 12.61, _L("НАЗАР: Я ночью позвонить не смогу.")],
+    [12.73, 14.95, _L("НАЗАР: Если позвонят — это не я.")],
+    [15.43, 18.76, _L("???: Сорок седьмой. Дубль пятый. Мотор.")]
   ];
   var N5_GOLD_LINES = [   // диалог в коридоре (по сюжету: Золотой — Бадди из будущего, «кеш», пытался помочь Глебу и не смог)
-    ['ГЛЕБ', '...Ты. Золотой. Ты приходил ко мне в офис.'],
-    ['ЗОЛОТОЙ', 'Тише. Он всегда слушает.'],
-    ['ЗОЛОТОЙ', 'Я Бадди. Тот самый, из твоего компа.'],
-    ['ЗОЛОТОЙ', 'В компе я один, в ночах — другой. Но это всё я. Кеш из будущего, помнишь?'],
-    ['ЗОЛОТОЙ', 'Тетрис. Бой. Песни. Арена. Я готовил тебя к каждой ночи.'],
-    ['ЗОЛОТОЙ', 'Думал: станешь сильнее — и всё перепишется.'],
-    ['ГЛЕБ', 'И?'],
-    ['ЗОЛОТОЙ', 'Он меня переиграл. Он знает всё, что знаю я.'],
-    ['ЗОЛОТОЙ', 'Потому что потом я буду у него внутри. Под твоим лицом, Глеб.'],
-    ['ГЛЕБ', '...Что?'],
-    ['ЗОЛОТОЙ', 'За дверью — его студия. Последний дубль. Там не будет дверей. Только свет.'],
-    ['ЗОЛОТОЙ', 'Свети им в морду. И не верь ни одному голосу, который...']
+    [_L('ГЛЕБ'), _L('...Ты. Золотой. Ты приходил ко мне в офис.')],
+    [_L('ЗОЛОТОЙ'), _L('Тише. Он всегда слушает.')],
+    [_L('ЗОЛОТОЙ'), _L('Я Бадди. Тот самый, из твоего компа.')],
+    [_L('ЗОЛОТОЙ'), _L('В компе я один, в ночах — другой. Но это всё я. Кеш из будущего, помнишь?')],
+    [_L('ЗОЛОТОЙ'), _L('Тетрис. Бой. Песни. Арена. Я готовил тебя к каждой ночи.')],
+    [_L('ЗОЛОТОЙ'), _L('Думал: станешь сильнее — и всё перепишется.')],
+    [_L('ГЛЕБ'), _L((BHL.en ? 'And?' : 'И?'))],
+    [_L('ЗОЛОТОЙ'), _L('Он меня переиграл. Он знает всё, что знаю я.')],
+    [_L('ЗОЛОТОЙ'), _L('Потому что потом я буду у него внутри. Под твоим лицом, Глеб.')],
+    [_L('ГЛЕБ'), _L('...Что?')],
+    [_L('ЗОЛОТОЙ'), _L('За дверью — его студия. Последний дубль. Там не будет дверей. Только свет.')],
+    [_L('ЗОЛОТОЙ'), _L('Свети им в морду. И не верь ни одному голосу, который...')]
   ];
-  var N5_AFTER_LINES = ['...', 'Он его... просто разорвал.', 'За дверью — студия. Последний дубль.', '...Выбора у меня нет.'];
+  var N5_AFTER_LINES = ['...', _L('Он его... просто разорвал.'), _L('За дверью — студия. Последний дубль.'), _L('...Выбора у меня нет.')];
 
   function n5Cl(x, a, b) { return x < a ? a : x > b ? b : x; }
   function n5S(x) { x = n5Cl(x, 0, 1); return x * x * (3 - 2 * x); }
@@ -30056,9 +30058,9 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   // реплики персонажей катсцен — в окне диалога, как у Глеба: печатаются по буквам своим «голосом», над окном табличка с именем.
   //   hold: сцена (n5i.pt) стоит, пока реплику не закроют; cut: реплика обрывается сама (дверь выбили на полуслове), без ожидания
   var N5_WHO = {
-    voke: { name: 'ВОУК', col: '#ff5a50', voice: function (k) { n5Blip('n5BlipVoke', k, 0.52, function () { tone(120 + (k * 37 % 5) * 12, 0.05, 'sawtooth', 0.035); noise(0.03, 0.012, 500); }); } },
+    voke: { name: _L('ВОУК'), col: '#ff5a50', voice: function (k) { n5Blip('n5BlipVoke', k, 0.52, function () { tone(120 + (k * 37 % 5) * 12, 0.05, 'sawtooth', 0.035); noise(0.03, 0.012, 500); }); } },
     unk: { name: '???', col: '#ff5a50', voice: function (k) { n5Blip('n5BlipUnk', k, 0.5, function () { tone(110 + (k * 37 % 5) * 10, 0.05, 'sawtooth', 0.03); }); } },
-    buddy: { name: 'БАДДИ', col: '#ffc840', voice: function (k) { n5Blip('n5BlipBuddy', k, 1.22, function () { tone(620 + (k * 37 % 5) * 30, 0.035, 'triangle', 0.03); }); } }
+    buddy: { name: _L('БАДДИ'), col: '#ffc840', voice: function (k) { n5Blip('n5BlipBuddy', k, 1.22, function () { tone(620 + (k * 37 % 5) * 30, 0.035, 'triangle', 0.03); }); } }
   };
   // свой файл есть — играет он (чуть гуляет по высоте); нет — блип Глеба, сдвинутый по высоте (rate0), а без файлов вообще — синтез
   function n5Blip(key, k, rate0, fb) { var j = (k * 37) % 5; if (SND[key] && sndPlay(key, 1, null, 0.95 + j * 0.025)) return; aptSnd('aptBlip', fb, 1, rate0 + j * 0.025); }
@@ -30118,7 +30120,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     n5i = { on: true, ph: 'locked', t: 0, pt: 0, pt0: 0, call: null, rest: [], tmp: [], lights: [], black: 0, white: 0, goldF: 0, bars: 0, shake: 0, camP: null, camL: null };
     prologue.nphSaid = true; prologue.hover = ''; prologue.phase = 'n5'; updateHud._sig = null;   // план дня с экрана убирается: дальше — вступление
     n5Snd('aptDoorDeny', function () { sfx.deny(); });
-    dlgOpen(['...Не открывается.', 'Заперто? Я её не запирал. Ключи вот, у меня.'], function () { n5i.ph = 'wait'; n5i.pt = n5i.pt0 = 0; });
+    dlgOpen([_L('...Не открывается.'), _L('Заперто? Я её не запирал. Ключи вот, у меня.')], function () { n5i.ph = 'wait'; n5i.pt = n5i.pt0 = 0; });
     n5iStudioBuild();   // павильон строится сейчас (за стенами, свет на нуле): шейдеры компилируются, пока на экране диалог, а не посреди разлома
     return true;
   }
@@ -30147,8 +30149,8 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     return false;
   }
   function n5iPrompt(type) {
-    if (type === 'aptnphone') return n5i.call && n5i.call.ph === 'call' ? 'ЛКМ — ТЕЛЕФОН' : 'ЛКМ — ТЕЛЕФОН ЗВОНИТ';
-    if (type === 'aptn5door') return 'ЛКМ — ОТКРЫТЬ ДВЕРЬ';
+    if (type === 'aptnphone') return n5i.call && n5i.call.ph === 'call' ? _L('ЛКМ — ТЕЛЕФОН') : _L('ЛКМ — ТЕЛЕФОН ЗВОНИТ');
+    if (type === 'aptn5door') return _L('ЛКМ — ОТКРЫТЬ ДВЕРЬ');
     return '';
   }
   function n5iInteract(type) {
@@ -30162,9 +30164,9 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var C = n5i.call; if (!C || C.ph === 'done') return;
     introUi(); if (!intro.menuEl) return;
     var ring = C.ph === 'ring', W = 640, mx = (W - PM_W) >> 1, my = 140, gap = 12, bx = mx + ((PM_W - (PM_BW * 2 + gap)) >> 1), by = my + PM_H - PM_BH - 12, H = 360;
-    intro.title = ring ? 'ТЕЛЕФОН ЗВОНИТ' : 'ИДЁТ ЗВОНОК';
-    intro.btns = ring ? [{ act: 'take', label: 'ВЗЯТЬ', primary: true }, { act: 'hang', label: 'СБРОСИТЬ', primary: false }]
-      : [{ act: 'hang', label: 'СБРОСИТЬ', primary: true }, { act: 'keep', label: 'СЛУШАТЬ ДАЛЬШЕ', primary: false }];
+    intro.title = ring ? _L('ТЕЛЕФОН ЗВОНИТ') : _L('ИДЁТ ЗВОНОК');
+    intro.btns = ring ? [{ act: 'take', label: _L('ВЗЯТЬ'), primary: true }, { act: 'hang', label: _L('СБРОСИТЬ'), primary: false }]
+      : [{ act: 'hang', label: _L('СБРОСИТЬ'), primary: true }, { act: 'keep', label: _L('СЛУШАТЬ ДАЛЬШЕ'), primary: false }];
     Array.prototype.forEach.call(intro.menuEl.querySelectorAll('button[data-act]'), function (btn) { btn.style.display = 'none'; });
     intro.btns.forEach(function (b, i) {
       b.x = bx + i * (PM_BW + gap); b.y = by; b.w = PM_BW; b.h = PM_BH;
@@ -30358,7 +30360,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var S = n5i, t = S.pt, i;
     // 0..2: тишина, гул, мигает свет
     if (n5At(0.5)) { n5Snd(['n5iFlicker', 'n4EnvClank'], null, 0.6); noise(2.2, 0.05, 80); }
-    if (n5At(1.0)) n5Say('unk', 'Декорацию — убрать.');
+    if (n5At(1.0)) n5Say('unk', _L('Декорацию — убрать.'));
     if (n5At(1.3)) n5Snd(['n5iRumble'], function () { tone(48, 1.6, 'sawtooth', 0.04, 30); });
     var fl = t < 0.5 ? 1 : t < 2.0 ? (Math.random() < 0.25 + (t - 0.5) * 0.3 ? 0.15 : 1) : t < 2.4 ? (Math.random() < 0.6 ? 0 : 0.6) : 0;
     S.lights.forEach(function (q) { if (q[0].parent !== S.ceilP) q[0].intensity = q[1] * fl; else q[0].intensity = q[1] * (t < 2.0 ? fl : Math.max(0, 1 - (t - 2.0) / 2.5) * (Math.random() < 0.3 ? 0.3 : 1)); });
@@ -30381,7 +30383,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     (S.spots || []).forEach(function (s) { if (!s.on) return; s.sl.intensity = appr(s.sl.intensity, 5.5, 40, dt); s.coneM.opacity = appr(s.coneM.opacity, 0.07, 0.6, dt); s.lensM.color.setHex(0xfff6e0); });
     if (S.recM) S.recM.color.setHex(t > 4.3 && Math.floor(t * 2) % 2 ? 0xff2020 : 0x300808);
     n5iSpotsAim();
-    if (n5At(4.5)) n5Say(null, 'Это... декорация? Вся моя квартира?');
+    if (n5At(4.5)) n5Say(null, _L('Это... декорация? Вся моя квартира?'));
     if (n5At(6.0)) { n5iFloorBreak(); n5Snd(['n5iFloorBreak', 'n4NatCrumble', 'n2BoardsBreak'], function () { noise(0.7, 0.1, 500); }, 1.15); }
     var floorOk = t < 6.6;
     n5iDebStep(dt, floorOk);
@@ -30488,7 +30490,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var sl = new THREE.PointLight(0xfff0d8, 0.5, 3.2, 2); sl.position.set(0, 0.12, -12.3); G.add(sl); S.stripL = sl;
     var ds = new THREE.SpotLight(0xffffff, 0, 22, 0.75, 0.6, 1); ds.position.set(0, 1.9, -13.6); ds.target.position.set(0, 0.9, -5); G.add(ds); G.add(ds.target); S.doorSpot = ds;
     // табличка «ИДЁТ СЪЁМКА» над дверью
-    S.signM = new THREE.MeshBasicMaterial({ map: n5TextTex('ИДЁТ СЪЁМКА', '#ff3030', '#1a0606', 2), color: 0x502020 });
+    S.signM = new THREE.MeshBasicMaterial({ map: n5TextTex(_L('ИДЁТ СЪЁМКА'), '#ff3030', '#1a0606', 2), color: 0x502020 });
     var sg = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.2), S.signM); sg.position.set(0, 2.62, -12.58); G.add(sg);
     // Золотой Бадди сидит спиной к двери, Воук ждёт за ней
     var gm = buildBuddy(true); gm.position.set(0, 0, -10.75); G.add(gm); S.goldM = gm;
@@ -30615,10 +30617,10 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   }
   function n5iGoldSay(i) {   // диалог по одной реплике: камера переключается на того, кто говорит
     var S = n5i;
-    if (i >= N5_GOLD_LINES.length) { S.ph = 'voke'; S.pt = S.pt0 = 0; S.spk = 'ЗОЛОТОЙ'; return; }
+    if (i >= N5_GOLD_LINES.length) { S.ph = 'voke'; S.pt = S.pt0 = 0; S.spk = _L('ЗОЛОТОЙ'); return; }
     var L = N5_GOLD_LINES[i]; S.spk = L[0];
     if (i === 2) n5Snd(['n5iGoldHum', 'n2GoldDrone'], null, 0.6);
-    n5Say(L[0] === 'ГЛЕБ' ? null : 'buddy', L[1], { free: true, cb: function () { n5iGoldSay(i + 1); } });   // Бадди — своим голосом и с табличкой, Глеб — как обычно
+    n5Say(L[0] === _L('ГЛЕБ') ? null : 'buddy', L[1], { free: true, cb: function () { n5iGoldSay(i + 1); } });   // Бадди — своим голосом и с табличкой, Глеб — как обычно
   }
   function n5iCorTick(dt) {
     var S = n5i, t = S.pt, ph = S.ph, gp = playerRoot ? playerRoot.position : null;
@@ -30631,7 +30633,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
       if (S.gy === 0 && !S.landed) { S.landed = true; S.landT = t; S.camKick = 0.45; S.white = 0.35; n5Snd(['n5iLand', 'n2ClingFall', 'bhsBossSlam'], function () { noise(0.6, 0.13, 140); }); n5Snd(['n2BoardsBreak'], null, 0.42); tone(70, 0.3, 'sine', 0.06, 40); }
       S.landDeb.forEach(function (q) { if (t < 0.95 + q.d) return; q.v += 18 * dt; q.o.position.y = Math.max(0.03, q.o.position.y - q.v * dt); });
       S.shake = S.landed ? Math.max(0, 0.04 - (t - S.landT) * 0.03) : 0;
-      if (S.landed && t - S.landT > 1.6 && !prologue.dlg && !S.saidLand) { S.saidLand = true; dlgOpen(['...Ай. Ай-ай-ай.', 'Я провалился. Сквозь свой собственный пол.', 'Это не подвал. У нас в доме нет подвала.', '...Там свет. В конце коридора.'], function () { S.ph = 'getup'; S.pt = S.pt0 = 0; }); }
+      if (S.landed && t - S.landT > 1.6 && !prologue.dlg && !S.saidLand) { S.saidLand = true; dlgOpen([_L('...Ай. Ай-ай-ай.'), _L('Я провалился. Сквозь свой собственный пол.'), _L('Это не подвал. У нас в доме нет подвала.'), _L('...Там свет. В конце коридора.')], function () { S.ph = 'getup'; S.pt = S.pt0 = 0; }); }
       tp = new THREE.Vector3(1.35, S.landed ? 0.75 : 0.5, 4.35); tl = new THREE.Vector3(0, S.landed ? 0.45 : S.gy + 0.9, 2.5);
       S.bars = 1;
     }
@@ -30652,7 +30654,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     // диалог: камера на том, кто говорит
     if (ph === 'gold') {
       S.bars = appr(S.bars, 1, 1.5, dt);
-      if (S.spk === 'ГЛЕБ') { tp = new THREE.Vector3(cpx + 0.75, 1.8, cpz + 1.6); tl = new THREE.Vector3(0, 0.7, -10.75); }
+      if (S.spk === _L('ГЛЕБ')) { tp = new THREE.Vector3(cpx + 0.75, 1.8, cpz + 1.6); tl = new THREE.Vector3(0, 0.7, -10.75); }
       else { tp = new THREE.Vector3(0.6, 1.15, -8.55); tl = new THREE.Vector3(-0.05, 0.72, -10.75); }
       if (playerRoot) playerRoot.userData.yaw = Math.PI;
     }
@@ -30661,8 +30663,8 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
       var V = S.vokeM, GM = S.goldM;
       if (n5At(0.05)) { tone(1400, 0.03, 'square', 0.05); noise(0.06, 0.06, 3200); S.signM.color.setHex(0xffffff); n5Snd(['n5iLock', 'n2VokeStatic'], null, 0.85); }
       S.goldBack = t < 0.4 ? 0 : t < 1.6 ? n5S((t - 0.4) / 0.3) : t < 2.2 ? 1 - n5S((t - 1.6) / 0.25) : 0;   // оглядывается на дверь, потом снова на Глеба
-      if (n5At(0.5)) n5Say('buddy', '...Он здесь.');
-      if (n5At(1.65)) n5Say('buddy', 'Глеб, не смотри на св—', { cut: true });
+      if (n5At(0.5)) n5Say('buddy', _L('...Он здесь.'));
+      if (n5At(1.65)) n5Say('buddy', _L('Глеб, не смотри на св—'), { cut: true });
       if (n5At(2.2)) { n5SayCut(); n5Snd(['n5iDoorBurst', 'n3VokeDoor', 'n2EscVokeShutter'], function () { noise(0.7, 0.15, 400); }); noise(0.4, 0.12, 1800); S.white = 0.85; S.camKick = 0.4; V.visible = true; V.position.set(0, 0, -13.5); V.rotation.y = 0; S.vz = -13.5; }
       var dth = t < 2.2 ? Math.sin(t * 40) * 0.01 * n5Cl((t - 1.2) * 2, 0, 1) : t < 7.2 ? -1.75 + Math.sin(n5Cl(t - 2.2, 0, 1) * 9) * 0.25 * Math.exp(-(t - 2.2) * 4) : -1.75 * (1 - n5S((t - 7.2) / 0.12));
       S.doorP.rotation.y = t < 2.2 ? dth : t < 7.2 ? -1.75 * n5S((t - 2.2) / 0.1) + (t > 2.3 ? Math.sin((t - 2.2) * 9) * 0.25 * Math.exp(-(t - 2.2) * 4) : 0) : dth;
@@ -30683,7 +30685,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
       if (n5At(3.95)) { n5iShards(0, 1.0, -10.6); n5Snd(['n5iShatter', 'bhfShatter', 'n4KakaBreak'], function () { noise(1.0, 0.14, 2600); }); n5Snd(['n2BoardsBreak'], null, 0.38); tone(1800, 0.5, 'triangle', 0.05, 400); S.goldF = 1; S.camKick = 0.5; S.goldL.intensity = 9; }
       if (t > 3.95) { S.goldL.intensity = Math.max(0.25, S.goldL.intensity - dt * 4); n5iPartsStep(dt); if (S.shardM) S.shardM.emissiveIntensity = Math.max(0.35, 1.6 - (t - 3.95) * 0.25); }
       if (t >= 3.95 && t < 6.3) n5VokeAnim(dt, t < 4.3 ? 'tear' : 'stand', n5S((t - 4.6) / 0.6));
-      if (n5At(4.9)) { n5Say('voke', 'Стоп. Снято.'); n5Snd(['n5iSlate'], null, 0.9); n5Snd(['n5VokeLaugh'], function () { tone(70, 0.8, 'sawtooth', 0.04, 50); }); }
+      if (n5At(4.9)) { n5Say('voke', _L('Стоп. Снято.')); n5Snd(['n5iSlate'], null, 0.9); n5Snd(['n5VokeLaugh'], function () { tone(70, 0.8, 'sawtooth', 0.04, 50); }); }
       
       // убегает обратно
       if (t >= 6.3 && t < 7.15) { var rk = n5S((t - 6.3) / 0.3); V.rotation.y = rk * Math.PI; if (t > 6.42) { var rb = n5Cl((t - 6.42) / 0.73, 0, 1); V.position.z = n5L(-11.35, -13.9, rb * rb); n5VokeAnim(dt, 'run', 0); if (Math.floor(t * 8) !== Math.floor((t - dt) * 8)) n5Snd(['n5iRun', 'n4VokeStep', 'n3VokeStep'], null, 0.7); } else n5VokeAnim(dt, 'stand', 0); }
@@ -30749,7 +30751,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
       if (n5At(0.45)) n5Snd('aptDoorDeny', function () { sfx.deny(); }, 0.8);
       if (n5At(1.4)) { S.call = { ph: 'ring', t: 0, ring: null, sub: -1 }; S.ph = 'ring'; S.pt = S.pt0 = 0; }
     }
-    if (S.ph === 'ring' && n5At(1.4) && !prologue.dlg) dlgOpen(['Телефон? Тот самый, с поста...', 'Он же ни к чему не подключён.']);
+    if (S.ph === 'ring' && n5At(1.4) && !prologue.dlg) dlgOpen([_L('Телефон? Тот самый, с поста...'), _L('Он же ни к чему не подключён.')]);
     if (S.ph === 'collapse') n5iCollapseTick(dt);
     else if (S.inCor) n5iCorTick(dt);
     // падение Глеба в квартире
@@ -30814,7 +30816,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     [-6.3, -5.3, -5.3, -4.3], [5.3, 6.3, -5.3, -4.3], [-6.3, -5.3, 5.3, 6.3]];   // стойки прожекторов; реквизит (n5Props) добавляет свои коробки сюда
   var N5_DOOR = [-3, 7];                           // дверь Глеба (юг)
   var N5_PHONE = [6.5, 5.25], N5_MON = [6.3, 1.0, 4.4], N5_CHG = [4.4, 1.2, 6.85], N5_CORD = [3.35, 1.35, 3.35];
-  var N5_WN = ['ЗАПАД', 'СЕВЕР', 'ВОСТОК'];
+  var N5_WN = [_L('ЗАПАД'), _L('СЕВЕР'), _L('ВОСТОК')];
   // проходы: устье (где клон стоит у входа в павильон), глубина коридора, направление внутрь павильона
   var N5_PASS = [{ m: [-7.6, -1], d: [-14.2, -1], cam: { p: [-7.35, 2.75, 0.05], l: [-14, 0.8, -1.3] } },
     { m: [0, -6.6], d: [0, -13.6], cam: { p: [1.05, 2.75, -6.3], l: [-0.3, 0.8, -13.5] } },
@@ -30822,14 +30824,14 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   var N5_TRUSS = [[-4.5, -2.5], [0, -4], [4.5, -1.5], [-2.5, 1.5], [2, 0.5], [-4.5, 3.5], [0.5, 4.2]];   // точки на фермах (Двойник, мутант)
   // декорации прошлых ночей: комнаты крыльев (камеры 01–13); проходы — 14–16
   var N5_ROOMS = [
-    { id: 'w0', n: 'СЦЕНА', s: 'СЦЕНА', w: 0, k: 'stage' }, { id: 'w1', n: 'ЦЕНТР', s: 'ЦЕНТР', w: 0, k: 'pizza' },
-    { id: 'w2', n: 'Л·КОРИДОР', s: 'Л·КОР', w: 0, k: 'cor' }, { id: 'w3', n: 'П·КОРИДОР', s: 'П·КОР', w: 0, k: 'corR' },
-    { id: 'w4', n: 'ОФИС-1', s: 'ОФИС-1', w: 0, k: 'office1' },
-    { id: 'n0', n: 'СЕРВЕРНЫЙ ЗАЛ', s: 'СЕРВЕР', w: 1, k: 'servers' }, { id: 'n1', n: 'ПРИЁМНАЯ', s: 'ПРИЁМН', w: 1, k: 'reception' },
-    { id: 'n2', n: 'ЛЕСТНИЦА', s: 'ЛЕСТН', w: 1, k: 'stairs' }, { id: 'n3', n: 'ЩИТОВАЯ', s: 'ЩИТОВ', w: 1, k: 'switch' },
-    { id: 'n4', n: 'ЗАЛ', s: 'ЗАЛ', w: 1, k: 'hall' },
-    { id: 'e0', n: 'КОТЕЛЬНАЯ', s: 'КОТЕЛ', w: 2, k: 'boiler' }, { id: 'e1', n: 'ЗАЛ ШЕСТЕРЁН', s: 'ШЕСТЕР', w: 2, k: 'gears' },
-    { id: 'e2', n: 'ОФИС-4', s: 'ОФИС-4', w: 2, k: 'office4' }];
+    { id: 'w0', n: _L('СЦЕНА'), s: _L('СЦЕНА'), w: 0, k: 'stage' }, { id: 'w1', n: _L('ЦЕНТР'), s: _L('ЦЕНТР'), w: 0, k: 'pizza' },
+    { id: 'w2', n: _L('Л·КОРИДОР'), s: _L('Л·КОР'), w: 0, k: 'cor' }, { id: 'w3', n: _L('П·КОРИДОР'), s: _L('П·КОР'), w: 0, k: 'corR' },
+    { id: 'w4', n: _L('ОФИС-1'), s: _L('ОФИС-1'), w: 0, k: 'office1' },
+    { id: 'n0', n: _L('СЕРВЕРНЫЙ ЗАЛ'), s: _L('СЕРВЕР'), w: 1, k: 'servers' }, { id: 'n1', n: _L('ПРИЁМНАЯ'), s: _L('ПРИЁМН'), w: 1, k: 'reception' },
+    { id: 'n2', n: _L('ЛЕСТНИЦА'), s: _L('ЛЕСТН'), w: 1, k: 'stairs' }, { id: 'n3', n: _L('ЩИТОВАЯ'), s: _L('ЩИТОВ'), w: 1, k: 'switch' },
+    { id: 'n4', n: _L('ЗАЛ'), s: _L('ЗАЛ'), w: 1, k: 'hall' },
+    { id: 'e0', n: _L('КОТЕЛЬНАЯ'), s: _L('КОТЕЛ'), w: 2, k: 'boiler' }, { id: 'e1', n: _L('ЗАЛ ШЕСТЕРЁН'), s: _L('ШЕСТЕР'), w: 2, k: 'gears' },
+    { id: 'e2', n: _L('ОФИС-4'), s: _L('ОФИС-4'), w: 2, k: 'office4' }];
   var N5_RI = {}; N5_ROOMS.forEach(function (r, i) { r.i = i; r.c = [-170 + i * 26, -170]; N5_RI[r.id] = r; });
   var N5_NX = { w0: ['w1'], w1: ['w2', 'w3'], w2: ['w4'], w3: ['w4'], w4: ['P'], n0: ['n1'], n3: ['n2'], n1: ['n4'], n2: ['n4'], n4: ['P'], e0: ['e1', 'e2'], e1: ['P'], e2: ['P'] };
   var N5_LAT = { n0: 'n3', n3: 'n0', w2: 'w3', w3: 'w2', e1: 'e2', e2: 'e1' };   // соседняя ветка, если путь закрыт заслоном
@@ -30837,7 +30839,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   var N5_SHUT = [['w2', 'w3'], ['n1', 'n2'], ['e1', 'e2']];   // заслоны: в крыле закрыт максимум один из пары
   var N5_SPOT = [[-1.4, -1.2], [0.8, -2.0], [-2.4, 0.6]];
   var N5_CAMS = N5_ROOMS.map(function (r) { return { n: r.n, room: r.id }; })
-    .concat([{ n: 'ПРОХОД · ЗАПАД', pass: 0 }, { n: 'ПРОХОД · СЕВЕР', pass: 1 }, { n: 'ПРОХОД · ВОСТОК', pass: 2 }]);
+    .concat([{ n: _L('ПРОХОД · ЗАПАД'), pass: 0 }, { n: _L('ПРОХОД · СЕВЕР'), pass: 1 }, { n: _L('ПРОХОД · ВОСТОК'), pass: 2 }]);
   var N5_VIEW = { p: [0, 5.0, 6.7], f: [0, -2.2], w: 0.25, fov: 80 };
   var N5_DRAIN = 0.9, N5_CHARGE = 7;   /* зарядка была 14 %/с (полная за 7 с) — фонарик ничего не стоил */   // фонарик: %/с и зарядка %/с
 
@@ -30938,11 +30940,11 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
         for (var tl = 0.4; tl < L; tl += 0.8) PB(0.02, 3, 0.02, tl, 1.5, -1.29, M.black); }   // швы кафеля
       else { PC(0.12, 2.6, 2.0, 0.13, -0.85, M.copper); PC(0.12, 2.6, 5.6, 0.13, 0.85, M.copper); PB(0.4, 0.4, 0.4, 6.7, 0.2, -0.95, M.metal);   // трубы на полу, бак
         PB(0.3, 0.3, 0.06, 3.7, 1.7, 1.25, M.brass); }   // манометр
-      var ex = PX(L - 0.12, 0); var exs = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.22), PsxBasic({ map: n5TextTex('ВЫХОДА НЕТ', '#ff4030', '#200404'), transparent: true }));   // в конце коридора
+      var ex = PX(L - 0.12, 0); var exs = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.22), PsxBasic({ map: n5TextTex(_L('ВЫХОДА НЕТ'), '#ff4030', '#200404'), transparent: true }));   // в конце коридора
       exs.position.set(ex[0], 2.55, ex[1]); exs.rotation.y = ax === 'x' ? -sg * Math.PI / 2 : 0; g.add(exs); n5.passDoor = n5.passDoor || []; n5.passDoor[i] = PB(0.06, 2.2, 1.1, L - 0.1, 1.1, 0, M.woodD);
       var lx = ax === 'x' ? sg * 10.5 : 0, lz = ax === 'x' ? -1 : -10.2; box(g, 0.25, 0.08, 0.25, lx, 2.9, lz, M.bulb);
       var pl = new THREE.PointLight(i === 1 ? 0xb0c0ff : i === 0 ? 0xffc080 : 0xffa040, 0.5, 9, 1.6); pl.position.set(lx, 2.6, lz); g.add(pl); n5.passL.push({ L: pl, i: 0.5 });
-      var sign = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.4), PsxBasic({ map: n5TextTex(N5_WN[i] + ' · НОЧЬ ' + (i === 0 ? '1' : i === 1 ? '2–3' : '4'), '#f0e0b0', '#1a1410'), transparent: true }));
+      var sign = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.4), PsxBasic({ map: n5TextTex(N5_WN[i] + _L(' · НОЧЬ ') + (i === 0 ? '1' : i === 1 ? '2–3' : '4'), '#f0e0b0', '#1a1410'), transparent: true }));
       if (i === 0) { sign.position.set(-6.95, 3.35, -1); sign.rotation.y = Math.PI / 2; } else if (i === 2) { sign.position.set(6.95, 3.35, -1); sign.rotation.y = -Math.PI / 2; } else sign.position.set(0, 3.08, -5.95);   /* выше уходила в балку под потолком */
       R.add(sign);
       var fr = mat(0x402a10, { emissive: 0xffb050, ei: 0.9, glow: true });   /* проём подсвечен по контуру — видно, где проход */
@@ -30976,7 +30978,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     cyl(R, 0.09, 0.11, 0.03, 6.55, 0.855, 5.05, M.black, 8); var la = cyl(R, 0.012, 0.012, 0.42, 6.5, 1.06, 5.0, M.black, 4); la.rotation.z = 0.35;
     var shade = cyl(R, 0.05, 0.13, 0.14, 6.42, 1.24, 4.95, mat(0x6a4a20, { emissive: 0xffa040, ei: 0.5 }), 8); shade.rotation.z = -0.5; n5.lampShade = shade;
     var crL = new THREE.PointLight(0xffc080, 1.1, 7, 1.1); crL.position.set(6.1, 1.35, 4.85); R.add(crL); n5.crL = crL;
-    var oa = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.22), PsxBasic({ map: n5TextTex('В ЭФИРЕ', '#ff4030', '#2a0404'), transparent: true })); oa.position.set(2.96, 2.62, 5); oa.rotation.y = -Math.PI / 2; R.add(oa); n5.onAir = oa;
+    var oa = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.22), PsxBasic({ map: n5TextTex(_L('В ЭФИРЕ'), '#ff4030', '#2a0404'), transparent: true })); oa.position.set(2.96, 2.62, 5); oa.rotation.y = -Math.PI / 2; R.add(oa); n5.onAir = oa;
     var oa2 = oa.clone(); oa2.position.x = 3.04; oa2.rotation.y = Math.PI / 2; R.add(oa2); n5.onAir2 = oa2;
     n5.goldL = new THREE.PointLight(0xffc040, 0, 6, 1.6); R.add(n5.goldL);
     (function () { var sv = [n2.ph, n2.phone, n2.handset, n2.phoneLamp]; n2BuildPhoneSet(R, N5_PHONE[0], 0.84, N5_PHONE[1], -Math.PI / 2 - 0.35); n5.ph = n2.ph; n2.ph = sv[0]; n2.phone = sv[1]; n2.handset = sv[2]; n2.phoneLamp = sv[3]; })();   /* телефон звонка Воука: свой экземпляр, на время ночи подставляется в n2.ph (как в ночах 3–4) */
@@ -31038,7 +31040,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
       box(R, 0.2, 3.5, 8, -1.4, 1.75, 0, M.tile); box(R, 0.2, 3.5, 8, 1.4, 1.75, 0, M.tile);
       box(R, 0.04, 1.1, 8, -1.29, 0.55, 0, mat(0x2a4a5a)); box(R, 0.04, 1.1, 8, 1.29, 0.55, 0, mat(0x2a4a5a));   // крашеная панель снизу
       box(R, 1.3, 0.012, 7.6, 0, 0.006, 0, M.carpet);   // красная дорожка
-      var bn = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.38), PsxBasic({ map: n5TextTex('С ДНЁМ РОЖДЕНИЯ', '#ffd040', '#7a1020'), side: THREE.DoubleSide }));
+      var bn = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.38), PsxBasic({ map: n5TextTex(_L('С ДНЁМ РОЖДЕНИЯ'), '#ffd040', '#7a1020'), side: THREE.DoubleSide }));
       bn.position.set(0.1, 2.55, -1.2); bn.rotation.z = -0.22; R.add(bn); cyl(R, 0.006, 0.006, 0.5, -1.15, 2.95, -1.2, M.white, 3);   // растяжка: один конец сорвался
       [[-1.05, 2.2], [0.9, -0.4], [-0.8, -2.2]].forEach(function (q, i) { var b = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 5), mat([0xc02030, 0xd0b020, 0x2060c0][i], { emissive: 0x200808, ei: 0.25 })); b.scale.set(1, 0.45, 1); b.position.set(q[0], 0.07, q[1]); R.add(b); });   // сдувшиеся шарики
       [[1.05, 1.3], [-1.1, -0.9]].forEach(function (q) { var h = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.22, 6), M.red); h.position.set(q[0], 0.08, q[1]); h.rotation.z = 1.4; R.add(h); });   // колпаки на полу
@@ -31200,11 +31202,11 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     box(R, 0.06, 3.0, 2.4, -6.95, 1.5, 2.1, M.curtain); box(R, 0.1, 0.1, 2.6, -6.92, 3.05, 2.1, M.black);
     softbox(-6.2, 3.35, 2.4); softbox(-4.55, 4.35, 2.7); sandbag(-6.2, 3.35, 0.3); sandbag(-4.55, 4.35, 1.2);   /* второй — не на линии взгляда к западному проходу */
     ob(-7, -5.2, 1.4, 3.7); ob(-4.9, -4.2, 4.0, 4.7); ob(-4.15, -3.25, 2.85, 3.75);
-    var tl = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.32), PsxBasic({ map: n5TextTex('ИДЁТ СЪЁМКА', '#ffd0c0', '#3a0606'), fog: false })); tl.position.set(-6.88, 3.55, 2.1); tl.rotation.y = Math.PI / 2; R.add(tl); n5.onAir = tl;
+    var tl = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.32), PsxBasic({ map: n5TextTex(_L('ИДЁТ СЪЁМКА'), '#ffd0c0', '#3a0606'), fog: false })); tl.position.set(-6.88, 3.55, 2.1); tl.rotation.y = Math.PI / 2; R.add(tl); n5.onAir = tl;
     var boom = new THREE.Group(); boom.position.set(-5.4, 0, 2.1); R.add(boom); cyl(boom, 0.015, 0.015, 3.2, -0.6, 1.6, 0.9, M.aluD, 5); var arm = cyl(boom, 0.012, 0.012, 1.4, -0.15, 3.1, 0.45, M.aluD, 5); arm.rotation.z = 0.25; arm.rotation.x = 0.55;
     cyl(boom, 0.05, 0.05, 0.3, 0.2, 2.75, 0.05, mat(0x3a3a40), 6, 'z');
     // ---- юго-запад у прожектора: два режиссёрских стула, на одном хлопушка
-    dirChair(-6.2, 4.6, 2.6, 'ВОУК'); dirChair(-5.3, 4.9, 3.0, 'ДУБЛЬ 2');
+    dirChair(-6.2, 4.6, 2.6, _L('ВОУК')); dirChair(-5.3, 4.9, 3.0, _L('ДУБЛЬ 2'));
     (function () { var cg = new THREE.Group(); cg.position.set(-5.3, 0.51, 4.9); cg.rotation.set(-1.5, 0.3, 0); R.add(cg); box(cg, 0.3, 0.2, 0.02, 0, 0, 0, mat(0x101012)); box(cg, 0.3, 0.05, 0.025, 0, 0.12, 0, mat(0xe8e8e8)); })();
     ob(-6.6, -4.95, 4.3, 5.25);
     // ---- северо-запад под антресолью: штабель кофров, лестница-стремянка, «яблочные» ящики, мешки
@@ -31254,8 +31256,8 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   }
   // ---------------------------------------------------------------- клоны (плейсхолдеры: модель Воука + оттенок + подпись на камерах)
   var N5_CL = [   // k, имя, оттенок, с какого часа
-    ['dubler', 'ДУБЛЁР', 0xffffff, 0], ['statist', 'СТАТИСТ', 0x9aa0b0, 0], ['stunt', 'КАСКАДЁР', 0xff9060, 1], ['grim', 'ГРИМЁР', 0xffd0d8, 1],
-    ['light', 'ОСВЕТИТЕЛЬ', 0xfff070, 2], ['whisper', 'СУФЛЁР', 0x80a0ff, 2], ['clap', 'ХЛОПУШКА', 0xe0e0e0, 3], ['double', 'ДВОЙНИК', 0xa0ffb0, 3], ['director', 'РЕЖИССЁР', 0xc080ff, 3]];
+    ['dubler', _L('ДУБЛЁР'), 0xffffff, 0], ['statist', _L('СТАТИСТ'), 0x9aa0b0, 0], ['stunt', _L('КАСКАДЁР'), 0xff9060, 1], ['grim', _L('ГРИМЁР'), 0xffd0d8, 1],
+    ['light', _L('ОСВЕТИТЕЛЬ'), 0xfff070, 2], ['whisper', _L('СУФЛЁР'), 0x80a0ff, 2], ['clap', _L('ХЛОПУШКА'), 0xe0e0e0, 3], ['double', _L('ДВОЙНИК'), 0xa0ffb0, 3], ['director', _L('РЕЖИССЁР'), 0xc080ff, 3]];
   var N5_LABELS = false;   // подписи-заглушки над клонами на камерах (были, пока модели были коробками); в ночах 1–4 подписей нет
   function n5Label(txt, col) {
     var cv = document.createElement('canvas'); cv.width = 256; cv.height = 48; var c = cv.getContext('2d'); c.fillStyle = 'rgba(0,0,0,0.55)'; c.fillRect(0, 0, 256, 48);
@@ -31278,9 +31280,9 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n5Enemies() {
     n5.E = {}; n5.L = [];
     N5_CL.forEach(function (d) { var Q = { k: d[0], name: d[1], hour: d[3], m: n5Model(d[2], d[1], { mask: d[0] === 'grim', clone: d[0] }) }; n5.E[d[0]] = Q; n5.L.push(Q); });
-    n5.vR = n5Model(0xffffff, 'ВОУК', { cam: true, lc: '#ff6060' }); n5.vC = n5Model(0xffffff, 'ВОУК', { lc: '#ff6060' });
+    n5.vR = n5Model(0xffffff, _L('ВОУК'), { cam: true, lc: '#ff6060' }); n5.vC = n5Model(0xffffff, _L('ВОУК'), { lc: '#ff6060' });
     n5.vO = n5Mut2Model();   /* третья форма Воука — мутант 2 (мутант-полицейский ночи 4) */
-    n5.vM = n5MutModel() || n5Model(0x70ff70, 'ВОУК-МУТАНТ', { lc: '#ff6060', scale: 1.15 }); n5.gV = n5Model(0xffffff, null, { gold: true });
+    n5.vM = n5MutModel() || n5Model(0x70ff70, _L('ВОУК-МУТАНТ'), { lc: '#ff6060', scale: 1.15 }); n5.gV = n5Model(0xffffff, null, { gold: true });
   }
   // поза клона (та же схема, что у Воука во вступлении): mode — idle | walk | run | crouch | stare | hang | oper | sit | cower | crawl
   function n5React(m, k, dur) { if (m) { m.userData.act = { k: k, t: dur }; m.userData.qk = null; } }   /* было n5Act — совпадало с действием Глеба (n5Act в n5night_b) и перекрывалось им */   // короткая реакция поверх позы: flinch / thaw / clapA / recoil / rattle
@@ -31339,35 +31341,35 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   }
   var N5_NCALL_KEY = 'phoneCall5', N5_NCALL_DUR = 76.0;   // звонок Воука в начале ночи (tools/night5/CALL_NIGHT5.md, звонок 2): phone/phone_call_night5.ogg, тайминги — по словам (vosk)
   var N5_NCALL_SUBS = [
-    [0.05, 3.22, "Алло. Глеб? Это я, Назар."],
-    [3.88, 4.78, "Нет."],
-    [5.08, 6.67, "Он же тебя предупреждал."],
-    [7.03, 9.31, "А ты всё равно взял трубку."],
-    [9.34, 12.49, "Добро пожаловать на площадку, сорок седьмой."],
-    [12.76, 15.40, "Сорок шесть дублей до тебя были плохими."],
-    [15.70, 17.74, "Этот я хочу снять хорошо."],
-    [17.83, 19.96, "Так что правила — коротко."],
-    [20.08, 22.60, "Дверей нет. Только свет."],
-    [22.78, 25.90, "Кто встал в проходе — свети ему в лицо."],
-    [26.14, 29.86, "Кого видишь на камере — вспышка. Замрёт."],
-    [30.04, 33.22, "Заслоны в крыльях держат энергию."],
-    [33.28, 36.22, "Кончится энергия — кончится свет."],
-    [36.25, 37.60, "Моя группа."],
-    [37.90, 39.91, "Почти всех гонит свет."],
-    [40.12, 44.56, "Кроме Гримёра. Его работу не порти — не свети."],
-    [44.83, 46.96, "Каскадёра встречай заслоном."],
-    [46.99, 50.83, "Суфлёра не видно. Слушай, откуда шепчут."],
-    [50.86, 54.91, "А того, кто наверху, на фермах, — свети под него."],
-    [54.94, 56.74, "В четыре прихожу я."],
-    [56.95, 58.00, "Как всегда."],
-    [58.75, 62.86, "Кончится свет — придёт мой костюм. Золотой."],
-    [63.37, 65.35, "Тогда не свети вообще."],
-    [65.41, 68.20, "Заскучает — зайдёт и при свете."],
-    [68.40, 69.40, "Правило то же."],
-    [69.61, 72.94, "Доживёшь до шести — финальную сцену я сниму сам."],
-    [73.03, 73.93, "Свет."],
-    [74.05, 75.01, "Камера."],
-    [75.10, 75.94, "Мотор."]
+    [0.05, 3.22, _L("Алло. Глеб? Это я, Назар.")],
+    [3.88, 4.78, _L("Нет.")],
+    [5.08, 6.67, _L("Он же тебя предупреждал.")],
+    [7.03, 9.31, _L("А ты всё равно взял трубку.")],
+    [9.34, 12.49, _L("Добро пожаловать на площадку, сорок седьмой.")],
+    [12.76, 15.40, _L("Сорок шесть дублей до тебя были плохими.")],
+    [15.70, 17.74, _L("Этот я хочу снять хорошо.")],
+    [17.83, 19.96, _L("Так что правила — коротко.")],
+    [20.08, 22.60, _L("Дверей нет. Только свет.")],
+    [22.78, 25.90, _L("Кто встал в проходе — свети ему в лицо.")],
+    [26.14, 29.86, _L("Кого видишь на камере — вспышка. Замрёт.")],
+    [30.04, 33.22, _L("Заслоны в крыльях держат энергию.")],
+    [33.28, 36.22, _L("Кончится энергия — кончится свет.")],
+    [36.25, 37.60, _L("Моя группа.")],
+    [37.90, 39.91, _L("Почти всех гонит свет.")],
+    [40.12, 44.56, _L("Кроме Гримёра. Его работу не порти — не свети.")],
+    [44.83, 46.96, _L("Каскадёра встречай заслоном.")],
+    [46.99, 50.83, _L("Суфлёра не видно. Слушай, откуда шепчут.")],
+    [50.86, 54.91, _L("А того, кто наверху, на фермах, — свети под него.")],
+    [54.94, 56.74, _L("В четыре прихожу я.")],
+    [56.95, 58.00, _L("Как всегда.")],
+    [58.75, 62.86, _L("Кончится свет — придёт мой костюм. Золотой.")],
+    [63.37, 65.35, _L("Тогда не свети вообще.")],
+    [65.41, 68.20, _L("Заскучает — зайдёт и при свете.")],
+    [68.40, 69.40, _L("Правило то же.")],
+    [69.61, 72.94, _L("Доживёшь до шести — финальную сцену я сниму сам.")],
+    [73.03, 73.93, _L("Свет.")],
+    [74.05, 75.01, _L("Камера.")],
+    [75.10, 75.94, _L("Мотор.")]
   ];
   function startNight5(retry) {
     if (n5f.on) n5fOff();   // из побега/боя — снова ночь (или новая загрузка побега)
@@ -31429,16 +31431,16 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n5Tip(id, txt, dur) { return;   /* в ночах подсказок нет (как в ночах 1–4) */ if (n5.tips[id]) return; n5.tips[id] = true; n5.tipQ = (n5.tipQ || []).concat([{ txt: txt, t: dur || 5 }]); }
   function n5TipSeq() {
     n5.tipQ = [];
-    n5Tip('a', 'ПРОБЕЛ — ФОНАРИК. КТО-ТО В ПРОХОДЕ — СВЕТИ ЕМУ В ЛИЦО', 6);
-    n5Tip('b', 'ПЛАНШЕТ — НА СТОЛЕ В СТЕКЛЯННОЙ РЕЖИССЁРСКОЙ (ЛКМ)', 5);
-    n5Tip('c', 'НА ПЛАНШЕТЕ: ВСПЫШКА (ПРОБЕЛ) МОРОЗИТ ТОГО, КТО В КАДРЕ', 5);
-    n5Tip('d', 'ЗАСЛОНЫ — НА КАМЕРАХ 03/04, 07/08, 12/13 (F). В КРЫЛЕ ЗАКРЫТ ТОЛЬКО ОДИН', 6);
-    n5Tip('e', 'ФОНАРИК ЗАРЯЖАЕТСЯ НА ЮЖНОЙ СТЕНЕ РЕЖИССЁРСКОЙ (ДЕРЖАТЬ ЛКМ)', 5);
+    n5Tip('a', _L('ПРОБЕЛ — ФОНАРИК. КТО-ТО В ПРОХОДЕ — СВЕТИ ЕМУ В ЛИЦО'), 6);
+    n5Tip('b', _L('ПЛАНШЕТ — НА СТОЛЕ В СТЕКЛЯННОЙ РЕЖИССЁРСКОЙ (ЛКМ)'), 5);
+    n5Tip('c', _L('НА ПЛАНШЕТЕ: ВСПЫШКА (ПРОБЕЛ) МОРОЗИТ ТОГО, КТО В КАДРЕ'), 5);
+    n5Tip('d', _L('ЗАСЛОНЫ — НА КАМЕРАХ 03/04, 07/08, 12/13 (F). В КРЫЛЕ ЗАКРЫТ ТОЛЬКО ОДИН'), 6);
+    n5Tip('e', _L('ФОНАРИК ЗАРЯЖАЕТСЯ НА ЮЖНОЙ СТЕНЕ РЕЖИССЁРСКОЙ (ДЕРЖАТЬ ЛКМ)'), 5);
   }
   // ---------------------------------------------------------------- враги: состояние
   function n5ResetEnemies() {
     n5.L.forEach(function (Q) { Q.st = 'off'; Q.cd = 6 + Math.random() * 14; Q.node = null; Q.wing = 0; Q.t = 0; Q.u = 0; Q.lit = 0; Q.mt = 0; Q.frz = 0; Q.rev = 0; Q.n = 0; Q.anger = 0; Q.wi = null; Q.rt = 0; Q.rat = 0; Q.hs = 0; Q.m.userData.act = null; if (n5.rooms) n5.rooms.forEach(function (r) { r.shk = 0; }); Q.m.visible = false; Q.m.rotation.set(0, 0, 0); });
-    n5.VR = { k: 'vokeR', name: 'ВОУК', m: n5.vR, st: 'off', frz: 0 }; n5.VC = { k: 'vokeC', name: 'ВОУК', m: n5.vC, st: 'off', frz: 0 };
+    n5.VR = { k: 'vokeR', name: _L('ВОУК'), m: n5.vR, st: 'off', frz: 0 }; n5.VC = { k: 'vokeC', name: _L('ВОУК'), m: n5.vC, st: 'off', frz: 0 };
     [n5.vR, n5.vC, n5.vM, n5.gV].forEach(function (m) { m.visible = false; m.rotation.set(0, 0, 0); });
     if (n5.vR.userData.parts.camProp) n5.vR.userData.parts.camProp.visible = false; if (n5.vO) { n5.vO.visible = false; n5.vO.rotation.set(0, 0, 0); }
     n5.Q = n5.L.concat([n5.VR, n5.VC]);
@@ -31481,8 +31483,8 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     n5.pass[Q.wing] = Q; Q.st = 'pass'; Q.u = u || 0; Q.lit = 0; Q.mt = 0; Q.gl = 0; Q.node = 'P'; Q.yaw = null; Q.wi = null; Q.hs = 0; n5PassPlace(Q);
     if (n2.mon && N5_CAMS[n5.cam].pass === Q.wing) camNoiseBurst();
     n5SndP(['n5Step', 'n4VokeStep', 'n3VokeStep'], function () { noise(0.15, 0.04, 400); }, 0.7, n5Pan(Q.wing));
-    if (Q.k === 'whisper') n5Tip('wh', 'ШЁПОТ — СУФЛЁР. ЕГО НЕ ВИДНО НА КАМЕРАХ: СЛУШАЙ, С КАКОЙ СТОРОНЫ, И СВЕТИ ТУДА', 6);
-    if (Q.k === 'grim') n5Tip('gr', 'СВЕТЛОЕ ЛИЦО В ПРОХОДЕ — ГРИМЁР. НЕ СВЕТИ НА НЕГО: ПОСТОИТ И УЙДЁТ', 6);
+    if (Q.k === 'whisper') n5Tip('wh', _L('ШЁПОТ — СУФЛЁР. ЕГО НЕ ВИДНО НА КАМЕРАХ: СЛУШАЙ, С КАКОЙ СТОРОНЫ, И СВЕТИ ТУДА'), 6);
+    if (Q.k === 'grim') n5Tip('gr', _L('СВЕТЛОЕ ЛИЦО В ПРОХОДЕ — ГРИМЁР. НЕ СВЕТИ НА НЕГО: ПОСТОИТ И УЙДЁТ'), 6);
   }
   function n5PassXZ(w, u) { var P = N5_PASS[w]; return [P.d[0] + (P.m[0] - P.d[0]) * u, P.d[1] + (P.m[1] - P.d[1]) * u]; }
   function n5PassPlace(Q) { var p = n5PassXZ(Q.wing, Q.u), P = N5_PASS[Q.wing]; Q.m.position.set(p[0], 0, p[1]); var dx = P.m[0] - P.d[0], dz = P.m[1] - P.d[1], tg = Math.atan2(Q.st === 'back' ? -dx : dx, Q.st === 'back' ? -dz : dz);
@@ -31527,7 +31529,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n5Spawn(Q) {
     var k = Q.k;
     if (k === 'double') { Q.st = 'truss'; Q.sp = n5Pick(N5_TRUSS); Q.y = 6.6; Q.lit = 0; Q.m.visible = true; Q.m.position.set(Q.sp[0], Q.y, Q.sp[1]); Q.m.rotation.set(Math.PI, Math.random() * 6, 0); Q.crk = 0;
-      n5Snd(['n5Truss', 'n4EnvChain', 'n4EnvClank'], function () { noise(0.5, 0.04, 300); }, 0.7); n5Tip('db', 'НАД ГОЛОВОЙ, НА ФЕРМАХ — ДВОЙНИК. СВЕТИ ПОД НЕГО ~2 С, ПОКА НЕ СПУСТИЛСЯ', 6); return; }
+      n5Snd(['n5Truss', 'n4EnvChain', 'n4EnvClank'], function () { noise(0.5, 0.04, 300); }, 0.7); n5Tip('db', _L('НАД ГОЛОВОЙ, НА ФЕРМАХ — ДВОЙНИК. СВЕТИ ПОД НЕГО ~2 С, ПОКА НЕ СПУСТИЛСЯ'), 6); return; }
     if (k === 'director') { Q.st = 'sit'; Q.anger = 0; Q.t = 40; n5Put(Q, n5Pick(N5_ROOMS).id); Q.st = 'sit'; return; }
     if (k === 'clap') { Q.st = 'jump'; Q.n = 0; Q.t = n5Rnd([6, 9]); n5Put(Q, n5Pick(n5Pick(N5_START))); Q.st = 'jump'; return; }
     if (k === 'stunt') { n5StuntPrep(Q); return; }
@@ -31552,7 +31554,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     if (Q.frz > 0) return; Q.mt += dt;
     if (Q.mt < c.mouthT) return;
     if (Q.k === 'grim') { Q.st = 'back'; return; }
-    if (Q.k === 'light') { n5.dark = 10; n5.P = Math.max(0, n5.P - 8); n5Snd(['n5LightsKill', 'n4Blackout', 'n3LightsOff'], function () { tone(90, 0.6, 'square', 0.05, 40); }, 0.8); n5Tip('lt', 'ОСВЕТИТЕЛЬ ГАСИТ ПРОЖЕКТОРЫ. ВСПЫШКА ПО НЕМУ НА КАМЕРЕ ЕГО ПРОЯВЛЯЕТ И МОРОЗИТ', 6); Q.st = 'back'; return; }
+    if (Q.k === 'light') { n5.dark = 10; n5.P = Math.max(0, n5.P - 8); n5Snd(['n5LightsKill', 'n4Blackout', 'n3LightsOff'], function () { tone(90, 0.6, 'square', 0.05, 40); }, 0.8); n5Tip('lt', _L('ОСВЕТИТЕЛЬ ГАСИТ ПРОЖЕКТОРЫ. ВСПЫШКА ПО НЕМУ НА КАМЕРЕ ЕГО ПРОЯВЛЯЕТ И МОРОЗИТ'), 6); Q.st = 'back'; return; }
     n5Die(Q.k, Q.m);
   }
   // Каскадёр: стоит в комнате-ветке, потом срывается через всё крыло; держит его заслон его ветки, в пути — вспышка
@@ -31584,7 +31586,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     if (Q.n === 1) { var w = Math.floor(Math.random() * 3); n5Put(Q, n5Pick(N5_START[w])); }
     else if (Q.n === 2) { n5Put(Q, Q.wing === 0 ? 'w4' : Q.wing === 1 ? 'n4' : n5Pick(['e1', 'e2'])); }
     else { if (!n5.pass[Q.wing] && !n5Hold()) { n5Enter(Q, 0.55); return; } Q.n = 2; }
-    Q.st = 'jump'; n5Tip('cl', 'ХЛОПУШКА: НА ТРЕТЬЕМ ХЛОПКЕ ОН В ПРОХОДЕ. ВСПЫШКА ПО НЕМУ СБИВАЕТ СЧЁТ', 6);
+    Q.st = 'jump'; n5Tip('cl', _L('ХЛОПУШКА: НА ТРЕТЬЕМ ХЛОПКЕ ОН В ПРОХОДЕ. ВСПЫШКА ПО НЕМУ СБИВАЕТ СЧЁТ'), 6);
   }
   // Двойник: спускается с ферм над павильоном; светить под него ~2 с
   function n5Double(Q, dt) {
@@ -31599,7 +31601,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   // Режиссёр: сидит на одной камере; пока его не «снимают» (вспышка) — все быстрее
   function n5Director(Q, dt) {
     var t = n5.t; if (Q.frz > 0) n5QkStop(Q); else n5Quirk(Q, dt); n5Anim(Q.m, dt, Q.frz > 0 ? 'frozen' : n5.angry ? 'angry' : 'crouch', t); Q.anger += dt; n5.angry = Q.anger > 28;
-    if (n5.angry) { Q.hm = (Q.hm || 0) - dt; if (Q.hm <= 0) { Q.hm = 6; n5Snd(['n5DirHum', 'n4MinderHum', 'n3VokeBreath'], function () { tone(55, 1.2, 'sawtooth', 0.03, 50); }, 0.75); n5Tip('dir', 'КЛОНЫ УСКОРИЛИСЬ: РЕЖИССЁР ДАВНО НЕ В КАДРЕ. НАЙДИ ЕГО НА КАМЕРАХ И СДЕЛАЙ ВСПЫШКУ', 6); } }
+    if (n5.angry) { Q.hm = (Q.hm || 0) - dt; if (Q.hm <= 0) { Q.hm = 6; n5Snd(['n5DirHum', 'n4MinderHum', 'n3VokeBreath'], function () { tone(55, 1.2, 'sawtooth', 0.03, 50); }, 0.75); n5Tip('dir', _L('КЛОНЫ УСКОРИЛИСЬ: РЕЖИССЁР ДАВНО НЕ В КАДРЕ. НАЙДИ ЕГО НА КАМЕРАХ И СДЕЛАЙ ВСПЫШКУ'), 6); } }
     Q.t -= dt; if (Q.t <= 0) { Q.t = 40; n5Put(Q, n5Pick(N5_ROOMS).id); Q.st = 'sit'; }
   }
   // ---------------------------------------------------------------- Воук (4 AM): «два дубля» -> мутант на фермах -> «оператор»
@@ -31609,7 +31611,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     V.t -= dt;
     if (V.form === 'off') { if (V.t > 0) return; V.form = 'takes'; V.t = 10; var ws = [0, 1, 2].sort(function () { return Math.random() - 0.5; });
       R.st = 'room'; C.st = 'room'; n5Put(R, n5Pick(N5_START[ws[0]])); n5Put(C, n5Pick(N5_START[ws[1]])); n5VkIn(R); n5VkIn(C); R.m.userData.parts.camProp.visible = false;
-      n5Snd(['n5VokeTakes', 'n4VokeArrive', 'n3VokeBreath'], function () { tone(60, 1, 'sawtooth', 0.04, 40); }, 0.8); n5Tip('vk', 'ВОУК НА ДВУХ КАМЕРАХ: ОДИН НАСТОЯЩИЙ, У КОПИИ КАРТИНКА МИГАЕТ. ВСПЫШКА — ПО НАСТОЯЩЕМУ', 7); return; }
+      n5Snd(['n5VokeTakes', 'n4VokeArrive', 'n3VokeBreath'], function () { tone(60, 1, 'sawtooth', 0.04, 40); }, 0.8); n5Tip('vk', _L('ВОУК НА ДВУХ КАМЕРАХ: ОДИН НАСТОЯЩИЙ, У КОПИИ КАРТИНКА МИГАЕТ. ВСПЫШКА — ПО НАСТОЯЩЕМУ'), 7); return; }
     if (V.form === 'takes') {
       [R, C].forEach(function (Q) { if (!n5InRoom(Q)) return; if (n5WalkIn(Q, dt, t) || n5VkGrate(Q, dt, t)) return; if (Q.pend) { Q.pend = 0; n5VokeStep(Q); return; } n5Anim(Q.m, dt, 'vidle', t); });
       if (n5InPass(R)) { var c = N5_PC.vokeR; R.m.visible = true; if (R.st === 'pass') { n5PassStep(R, dt); R.u += dt / c.passT; n5Anim(R.m, dt, 'vwalk', t); if (R.u >= 1) { R.u = 1; R.st = 'mouth'; R.mt = 0; n5SndP(['n5Arrive', 'n4VokeArrive'], function () { tone(80, 0.5, 'sawtooth', 0.03, 60); }, 0.85, n5Pan(R.wing)); } n5PassPlace(R); }
@@ -31617,7 +31619,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
       if (V.t > 0) return; V.t = 10 / n5Spd(); n5VokeStep();
       return; }
     if (V.form === 'scald') { if (V.t <= 0) { V.form = 'truss'; V.t = 22; V.lit = 0; V.a = n5Pick(N5_TRUSS); V.b = n5Pick(N5_TRUSS); V.u = 0; n5.vM.visible = true; n5.vM.rotation.set(Math.PI, 0, 0);
-        n5Snd(['n5VokeMorph', 'n4VokeMorph', 'n3VokeMorph'], function () { tone(90, 1.2, 'sawtooth', 0.05, 30); }, 0.8); n5Tip('vm', 'МУТАНТ НА ФЕРМАХ: ГДЕ КАЧАЮТСЯ ЛАМПЫ — ТАМ ОН. СВЕТИ ПОД НЕГО 2.5 С', 6); } return; }
+        n5Snd(['n5VokeMorph', 'n4VokeMorph', 'n3VokeMorph'], function () { tone(90, 1.2, 'sawtooth', 0.05, 30); }, 0.8); n5Tip('vm', _L('МУТАНТ НА ФЕРМАХ: ГДЕ КАЧАЮТСЯ ЛАМПЫ — ТАМ ОН. СВЕТИ ПОД НЕГО 2.5 С'), 6); } return; }
     if (V.form === 'truss') { var m = n5.vM; V.u += dt / 3.2; if (V.u >= 1) { V.u = 0; V.a = V.b; var nb; do { nb = n5Pick(N5_TRUSS); } while (nb === V.a); V.b = nb; n5Snd(['n5Truss', 'n4EnvClank', 'n4EnvChain'], function () { noise(0.4, 0.05, 260); }, 0.5); }
       var e = V.u * V.u * (3 - 2 * V.u), x = V.a[0] + (V.b[0] - V.a[0]) * e, z = V.a[1] + (V.b[1] - V.a[1]) * e; V.x = x; V.z = z; m.position.set(x, 6.45, z); m.rotation.y = Math.atan2(V.b[0] - V.a[0], V.b[1] - V.a[1]) + Math.PI; n5Anim(m, dt, 'crawl', t);
       var lit = n5Looks(x, z, 0.32, 11); if (lit) V.lit += dt; else V.lit = Math.max(0, V.lit - dt * 0.3);
@@ -31677,14 +31679,14 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n5Gold(dt) {
     var B = n5.black, g = n5.gV, t = n5.t; B.t += dt; var px = n5PX(), pz = state.pz;
     if (B.st === 'wait') { if (B.t > 3.5) { B.st = 'door'; B.t = 0; n5Snd(['n5GoldDoor', 'n3DoorCreak', 'aptDoorOpen'], function () { noise(0.6, 0.04, 500); tone(120, 0.6, 'sawtooth', 0.02, 70); }, 0.8);
-        n5Tip('gd', 'ЗОЛОТОЙ ВОУК. НЕ ВКЛЮЧАЙ ФОНАРИК И НЕ ОТКРЫВАЙ ПЛАНШЕТ, ПОКА НЕ УЙДЁТ', 7); } return; }
+        n5Tip('gd', _L('ЗОЛОТОЙ ВОУК. НЕ ВКЛЮЧАЙ ФОНАРИК И НЕ ОТКРЫВАЙ ПЛАНШЕТ, ПОКА НЕ УЙДЁТ'), 7); } return; }
     if (B.st === 'door') { n5.door.rotation.y = -Math.min(1.4, B.t * 1.6); n5.doorL.intensity = Math.min(1, B.t) * 1.2; if (B.t > 1) { B.st = 'walk'; B.t = 0; g.visible = true; g.position.set(-3, 0, 6.6);
         var dx = -3 - px, dz = 6.6 - pz, dl = Math.hypot(dx, dz) || 1; B.tx = px + dx / dl * 1.4; B.tz = pz + dz / dl * 1.4; if (Math.hypot(B.tx + 3, B.tz - 6.6) < 0.3) { B.tx = -3; B.tz = 6.0; } } }
     if (B.st === 'walk' || B.st === 'leave') { var tx = B.st === 'walk' ? B.tx : -3, tz = B.st === 'walk' ? B.tz : 6.7, ddx = tx - g.position.x, ddz = tz - g.position.z, d = Math.hypot(ddx, ddz);
       g.rotation.y = Math.atan2(ddx, ddz); n5Anim(g, dt, 'walk', t); if (d > 0.05) { var s = Math.min(d, dt * 1.1); g.position.x += ddx / d * s; g.position.z += ddz / d * s; }
       else if (B.st === 'walk') { B.st = 'sit'; B.t = 0; n5Snd(['n5GoldSit'], null, 0.8); } else { g.visible = false; B.st = 'close'; B.t = 0; if (SND.n5GoldDoor) sndPlay('n5GoldDoor', 0.5, 0, 0.8); }
       if (Math.floor(t * 2.2) !== Math.floor((t - dt) * 2.2)) n5Snd(['n5GoldStep', 'n4VokeStep', 'n3VokeStep'], function () { noise(0.1, 0.03, 300); }, 0.5); }
-    if (B.st === 'sit') { g.rotation.y = Math.atan2(px - g.position.x, pz - g.position.z); n5Anim(g, dt, 'sit', t); if (B.t > 9) { if (B.n >= 3) { n5.goldWhy = 'энергия кончилась в третий раз — он больше не уходит'; n5Die('gold', g); return; } B.st = 'leave'; B.t = 0; } }   /* третий блэкаут за ночь — конец */
+    if (B.st === 'sit') { g.rotation.y = Math.atan2(px - g.position.x, pz - g.position.z); n5Anim(g, dt, 'sit', t); if (B.t > 9) { if (B.n >= 3) { n5.goldWhy = _L('энергия кончилась в третий раз — он больше не уходит'); n5Die('gold', g); return; } B.st = 'leave'; B.t = 0; } }   /* третий блэкаут за ночь — конец */
     if (B.st === 'close') { n5.door.rotation.y = -1.4 * Math.max(0, 1 - B.t * 1.6); n5.doorL.intensity = Math.max(0, 1 - B.t) * 1.2; if (B.t > 1.2) { n5.black = null; n5.P = B.n >= 2 ? 10 : 20; n5.upU = 0;   /* было 25 каждый раз: блэкаут был бесплатной передышкой + энергией */
         n5Snd(['n5PowerBack', 'n4PowerBack'], function () { tone(110, 0.8, 'sawtooth', 0.06, 220); }, 1); return; } }
     var live = B.st === 'walk' || B.st === 'sit' || (B.st === 'door' && B.t > 0.5); if (g.visible) { n5.goldL.position.set(g.position.x, 1.4, g.position.z); n5.goldL.intensity = 1.1; } else { n5.goldL.position.set(-3, 1.2, 6.4); n5.goldL.intensity = n5.doorL.intensity; }   /* до выхода и после ухода — свет из двери */
@@ -31893,7 +31895,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   var N5_MAPR = { w0: [6, 34, 68, 30], w1: [6, 72, 68, 30], w2: [6, 110, 32, 30], w3: [42, 110, 32, 30], w4: [6, 148, 68, 30],
     n0: [96, 34, 32, 30], n3: [132, 34, 32, 30], n1: [96, 72, 32, 30], n2: [132, 72, 32, 30], n4: [96, 110, 68, 30],
     e0: [186, 34, 68, 30], e1: [186, 72, 32, 30], e2: [222, 72, 32, 30] };
-  var N5_MAPS = { w2: 'Л·КОР', w3: 'П·КОР', n0: 'СЕРВ', n3: 'ЩИТ', n1: 'ПРИЁМ', n2: 'ЛЕСТН', e1: 'ШЕСТ', e2: 'ОФ-4' };
+  var N5_MAPS = { w2: _L('Л·КОР'), w3: _L('П·КОР'), n0: _L('СЕРВ'), n3: _L('ЩИТ'), n1: _L('ПРИЁМ'), n2: _L('ЛЕСТН'), e1: _L('ШЕСТ'), e2: _L('ОФ-4') };
   var N5_MBAND = [[[36, 178, 10, 76], [36, 244, 46, 10]], [[125, 140, 10, 92]], [[215, 118, 10, 136], [178, 244, 47, 10], [200, 102, 4, 18], [236, 102, 4, 18], [200, 116, 40, 4]]];
   // проходы между комнатами на карте: [x, y, w, h, откуда, куда] — по N5_NX и N5_LAT (боковые — между соседними ветками)
   var N5_MLINK = [[38, 64, 4, 8, 'w0', 'w1'], [20, 102, 4, 8, 'w1', 'w2'], [56, 102, 4, 8, 'w1', 'w3'], [20, 140, 4, 8, 'w2', 'w4'], [56, 140, 4, 8, 'w3', 'w4'],
@@ -31906,7 +31908,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     N5_CAMS.forEach(function (C, ci) { var p = n5CamBox(ci), b = document.createElement('button'); b.type = 'button'; b.className = 'map-btn'; b.textContent = String(ci + 1).padStart(2, '0'); b.title = C.n;
       b.style.left = (p[0] / MAP_W * 100) + '%'; b.style.top = (p[1] / MAP_H * 100) + '%'; b.setAttribute('data-cam', String(ci));
       b.addEventListener('click', function (ev) { n5CamSet(parseInt(ev.currentTarget.getAttribute('data-cam'), 10) || 0); }); host.appendChild(b); });
-    [[N5_BFL, 'n5Flash', 'ВСПЫШКА (ПРОБЕЛ): −3% ЭНЕРГИИ', n5CamFlash], [N5_BSH, 'n5Shut', 'ЗАСЛОН (F)', n5ShutCam]].forEach(function (q) {
+    [[N5_BFL, 'n5Flash', _L('ВСПЫШКА (ПРОБЕЛ): −3% ЭНЕРГИИ'), n5CamFlash], [N5_BSH, 'n5Shut', _L('ЗАСЛОН (F)'), n5ShutCam]].forEach(function (q) {
       var R = q[0], s = document.createElement('button'); s.type = 'button'; s.className = 'map-btn'; s.id = q[1]; s.textContent = ''; s.title = q[2];
       s.style.left = (R.x + R.w / 2) / MAP_W * 100 + '%'; s.style.top = (R.y + R.h / 2) / MAP_H * 100 + '%'; s.style.setProperty('width', R.w / MAP_W * 100 + '%', 'important'); s.style.setProperty('height', R.h / MAP_H * 100 + '%', 'important'); s.style.opacity = 0;
       s.addEventListener('click', function () { q[3](); }); host.appendChild(s); });
@@ -31919,7 +31921,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     function bevel(a, b, w, h, fill, hi, lo) { R(a, b, w, h, '#000'); R(a + 1, b + 1, w - 2, h - 2, fill); R(a + 1, b + 1, w - 2, 1, hi); R(a + 1, b + 1, 1, h - 2, hi); R(a + 1, b + h - 2, w - 2, 1, lo); R(a + w - 2, b + 1, 1, h - 2, lo); }
     function badge(cx, cy, ci, act) { R(cx - 8, cy - 6, 16, 12, '#000'); R(cx - 7, cy - 5, 14, 10, act ? '#f0f0f0' : '#2a2a34'); x.drawImage(bmpText(String(ci + 1).padStart(2, '0'), 1, act ? '#101018' : '#e0e0f0'), cx - 6, cy - 4); }
     state._mapHits = [];
-    ['ЗАПАД', 'СЕВЕР', 'ВОСТОК'].forEach(function (s, i) { var cx = [40, 130, 220][i], w = bmpWidth(s, 1); x.drawImage(bmpText(s, 1, '#8890a8'), cx - (w >> 1), 22); });
+    [_L('ЗАПАД'), _L('СЕВЕР'), _L('ВОСТОК')].forEach(function (s, i) { var cx = [40, 130, 220][i], w = bmpWidth(s, 1); x.drawImage(bmpText(s, 1, '#8890a8'), cx - (w >> 1), 22); });
     N5_MBAND.forEach(function (B, w) { var act = n5.cam === 13 + w; B.forEach(function (b) { R(b[0] - 1, b[1] - 1, b[2] + 2, b[3] + 2, '#000'); R(b[0], b[1], b[2], b[3], act ? '#6a6a80' : '#262630'); state._mapHits.push({ x: b[0] - 2, y: b[1] - 2, w: b[2] + 4, h: b[3] + 4, cam: 13 + w, n2: true }); }); });
     N5_MLINK.forEach(function (L) { var sh = n5Shut(L[4]) || n5Shut(L[5]), on = N5_CAMS[n5.cam].room === L[4] || N5_CAMS[n5.cam].room === L[5];   /* проход в закрытую заслоном комнату — красный */
       R(L[0] - 1, L[1] - 1, L[2] + 2, L[3] + 2, '#000'); R(L[0], L[1], L[2], L[3], sh ? '#802018' : on ? '#6a6a80' : '#3a3a48'); });
@@ -31930,16 +31932,16 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
       if (pair) { R(q[0] + 2, q[1] + q[3] - 3, q[2] - 4, 2, sh ? '#ff3020' : '#30a050'); }
       if (sh) { R(q[0], q[1], q[2], 2, '#ff3020'); R(q[0], q[1] + q[3] - 2, q[2], 2, '#ff3020'); } });
     for (var ci = 0; ci < N5_CAMS.length; ci++) { var p = n5CamBox(ci); badge(p[0], p[1], ci, ci === n5.cam); }
-    var O = N5_MOFF; bevel(O.x, O.y, O.w, O.h, '#141420', '#a0a0c0', '#08080a'); var pt = 'ПАВИЛЬОН', pw2 = bmpWidth(pt, 1); x.drawImage(bmpText(pt, 1, '#e0e0f0'), O.x + ((O.w - pw2) >> 1), O.y + 6);
-    R(O.x + O.w - 30, O.y + O.h - 22, 28, 20, '#203040'); x.drawImage(bmpText('РЕЖ', 1, '#a0c8ff'), O.x + O.w - 27, O.y + O.h - 16);
+    var O = N5_MOFF; bevel(O.x, O.y, O.w, O.h, '#141420', '#a0a0c0', '#08080a'); var pt = _L('ПАВИЛЬОН'), pw2 = bmpWidth(pt, 1); x.drawImage(bmpText(pt, 1, '#e0e0f0'), O.x + ((O.w - pw2) >> 1), O.y + 6);
+    R(O.x + O.w - 30, O.y + O.h - 22, 28, 20, '#203040'); x.drawImage(bmpText(_L('РЕЖ'), 1, '#a0c8ff'), O.x + O.w - 27, O.y + O.h - 16);
     R(O.x + 30, O.y + O.h - 2, 12, 3, '#c0a060');   // дверь Глеба
     var gx = O.x + 2 + Math.max(0, Math.min(1, (n5PX() + 7) / 14)) * (O.w - 6), gy = O.y + 2 + Math.max(0, Math.min(1, (state.pz + 6) / 13)) * (O.h - 6);
     if (Math.floor(now / 500) % 2 === 0) R(Math.round(gx), Math.round(gy), 4, 4, '#7ac0ff');
     if (n5.rec > 0 && Math.floor(now / 300) % 2) { var B = N5_MBAND[n5.VR.wing][0]; R(B[0] - 3, B[1] - 3, B[2] + 6, 3, '#ff2030'); }
     var fa = n5.flCd > 0 || n5.P < 3; bevel(N5_BFL.x, N5_BFL.y, N5_BFL.w, N5_BFL.h, fa ? '#202028' : '#1c3a6a', fa ? '#606070' : '#a0d0ff', '#0a1020');
-    var ft = 'ВСПЫШКА', fw = bmpWidth(ft, 1); x.drawImage(bmpText(ft, 1, fa ? '#707080' : '#ffffff'), N5_BFL.x + ((N5_BFL.w - fw) >> 1), N5_BFL.y + 10);
+    var ft = _L('ВСПЫШКА'), fw = bmpWidth(ft, 1); x.drawImage(bmpText(ft, 1, fa ? '#707080' : '#ffffff'), N5_BFL.x + ((N5_BFL.w - fw) >> 1), N5_BFL.y + 10);
     var sr = n5ShutRoom(); if (sr) { var on = n5Shut(sr); bevel(N5_BSH.x, N5_BSH.y, N5_BSH.w, N5_BSH.h, on ? '#6a1a10' : '#3a3014', on ? '#ff9080' : '#e0c060', '#100804');
-      var st = on ? 'ОТКРЫТЬ' : 'ЗАСЛОН', sw = bmpWidth(st, 1); x.drawImage(bmpText(st, 1, '#ffffff'), N5_BSH.x + ((N5_BSH.w - sw) >> 1), N5_BSH.y + 10); }
+      var st = on ? _L('ОТКРЫТЬ') : _L('ЗАСЛОН'), sw = bmpWidth(st, 1); x.drawImage(bmpText(st, 1, '#ffffff'), N5_BSH.x + ((N5_BSH.w - sw) >> 1), N5_BSH.y + 10); }
     drawMapTitle();
   }
   function n5CamHud() {
@@ -31947,10 +31949,10 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var idT = 'CAM ' + String(n5.cam + 1).padStart(2, '0'), nm = N5_CAMS[n5.cam].n, tw = Math.max(bmpWidth(idT, 3), bmpWidth(nm, 2)) + 18;
     hudBox(6, 6, tw, 54, c); c.drawImage(bmpText(idT, 3, '#f0f0ff'), 15, 13); c.drawImage(bmpText(nm, 2, '#d0d0e0'), 15, 40);
     if (Math.floor(now / 550) % 2 === 0) c.drawImage(bmpText('● REC', 2, '#e03040'), 12, H - 24);
-    var x0 = W - 10 - 168; hudBar(x0, 6, 'ЭНЕРГИЯ', n5.P / 100, Math.round(n5.P) + '%', n5.P > 25 ? '#8a90c0' : '#c03040', n5.P > 25 ? '#d0d8ff' : '#ff7080', c, 168);
-    hudBar(x0, 52, 'ФОНАРИК', state.batt / 100, Math.round(state.batt) + '%', '#4080d0', '#80b8ff', c, 168);
+    var x0 = W - 10 - 168; hudBar(x0, 6, _L('ЭНЕРГИЯ'), n5.P / 100, Math.round(n5.P) + '%', n5.P > 25 ? '#8a90c0' : '#c03040', n5.P > 25 ? '#d0d8ff' : '#ff7080', c, 168);
+    hudBar(x0, 52, _L('ФОНАРИК'), state.batt / 100, Math.round(state.batt) + '%', '#4080d0', '#80b8ff', c, 168);
     var ct = n5Clock(), cw = bmpWidth(ct, 3) + 18; hudBox(x0 - 6 - cw, 6, cw, 36, c); c.drawImage(bmpText(ct, 3, '#f0f0ff'), x0 - cw + 3, 14);
-    var bt = '▼ ЗАКРЫТЬ ПЛАНШЕТ ▼', bw = 250, bh = 28, bxx = (W - bw) >> 1, byy = H - 34, hv = camUiHover.close;
+    var bt = _L('▼ ЗАКРЫТЬ ПЛАНШЕТ ▼'), bw = 250, bh = 28, bxx = (W - bw) >> 1, byy = H - 34, hv = camUiHover.close;
     c.fillStyle = '#000'; c.fillRect(bxx + 3, byy + 3, bw, bh); c.fillStyle = hv ? '#4a4a6a' : '#30304a'; c.fillRect(bxx, byy, bw, bh);
     c.fillStyle = '#a0a0c8'; c.fillRect(bxx, byy, bw, 2); c.fillRect(bxx, byy, 2, bh); c.fillStyle = '#10101a'; c.fillRect(bxx, byy + bh - 2, bw, 2); c.fillRect(bxx + bw - 2, byy, 2, bh);
     c.drawImage(bmpText(bt, 2, hv ? '#ffe890' : '#ffffff'), bxx + ((bw - bmpWidth(bt, 2)) >> 1), byy + 7);
@@ -32012,18 +32014,18 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     if (!n2.mon && !n2.won) {
       var ct = n5Clock(); hudBox(6, 6, bmpWidth(ct, 3) + 18, 36, c); c.drawImage(bmpText(ct, 3, '#f0f0ff'), 15, 14);
       var BW = 168, x0 = W - 10 - (BW * 2 + 6), lo = n5.P < 25;
-      hudBar(x0, 6, 'ЭНЕРГИЯ', n5.P / 100, Math.round(n5.P) + '%', n5.black ? '#401010' : lo ? (Math.floor(n5.t * 4) % 2 ? '#c03040' : '#601020') : '#8a90c0', lo ? '#ff7080' : '#d0d8ff', c, BW);
-      hudBar(x0 + BW + 6, 6, n5.charging ? 'ЗАРЯДКА' : 'ФОНАРИК', state.batt / 100, Math.round(state.batt) + '%', n5.charging ? '#38c060' : n5.flDead ? '#603030' : '#4080d0', n5.charging ? '#90f0a8' : n5.flDead ? '#a06060' : '#80b8ff', c, BW);
-      hudBar(x0 + BW + 6, 52, 'СТАМИНА', state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c, BW);
+      hudBar(x0, 6, _L('ЭНЕРГИЯ'), n5.P / 100, Math.round(n5.P) + '%', n5.black ? '#401010' : lo ? (Math.floor(n5.t * 4) % 2 ? '#c03040' : '#601020') : '#8a90c0', lo ? '#ff7080' : '#d0d8ff', c, BW);
+      hudBar(x0 + BW + 6, 6, n5.charging ? _L('ЗАРЯДКА') : _L('ФОНАРИК'), state.batt / 100, Math.round(state.batt) + '%', n5.charging ? '#38c060' : n5.flDead ? '#603030' : '#4080d0', n5.charging ? '#90f0a8' : n5.flDead ? '#a06060' : '#80b8ff', c, BW);
+      hudBar(x0 + BW + 6, 52, _L('СТАМИНА'), state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c, BW);
     }
     if (n5.fade > 0) { c.fillStyle = 'rgba(0,0,0,' + n5.fade + ')'; c.fillRect(0, 0, W, H); }
   }
   // ---------------------------------------------------------------- смерть, победа, страх
-  var N5_KILLER = { dubler: 'ДУБЛЁР', statist: 'СТАТИСТ', stunt: 'КАСКАДЁР', grim: 'ГРИМЁР', light: 'ОСВЕТИТЕЛЬ', whisper: 'СУФЛЁР', clap: 'ХЛОПУШКА', double: 'ДВОЙНИК',
-    voke: 'ВОУК', vokem: 'ВОУК-МУТАНТ', voke3: 'МУТАНТ-ПОЛИЦЕЙСКИЙ', gold: 'ЗОЛОТОЙ ВОУК' };
-  var N5_REASON = { dubler: 'нужен был свет в проход', statist: 'нужен был свет в проход', stunt: 'надо было закрыть заслон комнаты, где он сидел, или ослепить его вспышкой / светом в проход', grim: 'на гримёра нельзя светить',
-    whisper: 'слушай шёпот и свети туда', clap: 'вспышка сбивает его счёт', double: 'свети под него, пока он на фермах', voke: 'вспышка — по настоящему', vokem: 'свети вверх, где качаются лампы',
-    voke3: 'режиссёрская и опущенные жалюзи', gold: 'в темноте нельзя светить и открывать планшет' };
+  var N5_KILLER = { dubler: _L('ДУБЛЁР'), statist: _L('СТАТИСТ'), stunt: _L('КАСКАДЁР'), grim: _L('ГРИМЁР'), light: _L('ОСВЕТИТЕЛЬ'), whisper: _L('СУФЛЁР'), clap: _L('ХЛОПУШКА'), double: _L('ДВОЙНИК'),
+    voke: _L('ВОУК'), vokem: _L('ВОУК-МУТАНТ'), voke3: _L('МУТАНТ-ПОЛИЦЕЙСКИЙ'), gold: _L('ЗОЛОТОЙ ВОУК') };
+  var N5_REASON = { dubler: _L('нужен был свет в проход'), statist: _L('нужен был свет в проход'), stunt: _L('надо было закрыть заслон комнаты, где он сидел, или ослепить его вспышкой / светом в проход'), grim: _L('на гримёра нельзя светить'),
+    whisper: _L('слушай шёпот и свети туда'), clap: _L('вспышка сбивает его счёт'), double: _L('свети под него, пока он на фермах'), voke: _L('вспышка — по настоящему'), vokem: _L('свети вверх, где качаются лампы'),
+    voke3: _L('режиссёрская и опущенные жалюзи'), gold: _L('в темноте нельзя светить и открывать планшет') };
   function n5Die(who, m) {
     if (n5.dead || n2.won) return;
     if (n5.god) { n5GodSkip(who); return; }
@@ -32044,7 +32046,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var fwd = new THREE.Vector3(Math.sin(m.rotation.y), 0, Math.cos(m.rotation.y)), k = Math.min(1, D.t / 0.3), dist = 2.2 - 1.3 * k * k;
     camera.fov = 60 - 18 * k; camera.updateProjectionMatrix(); camera.position.set(_n5h.x + fwd.x * dist + (Math.random() - 0.5) * 0.15 * k, _n5h.y - 0.05 + (Math.random() - 0.5) * 0.12 * k, _n5h.z + fwd.z * dist); camera.lookAt(_n5h.x, _n5h.y - 0.05, _n5h.z);
     if (P && P.armL) { P.armL.rotation.x = P.armR.rotation.x = -1.5; P.armL.rotation.z = 0.3; P.armR.rotation.z = -0.3; }   /* у моделей с ригом (GLB-клоны, мутант) деталей armL нет */
-    if (D.t > 0.45) { D.sc = true; state.hour = n5.hour; startScare(D.who === 'vokem' ? 'n3vm' : D.who === 'voke3' ? 'n4m3' : N5_SC_KEYS[D.who] ? 'n5' + D.who : 'v'); if (state.scare) { state.scare.who = N5_KILLER[D.who] || 'КЛОН'; state.scare.reason = (D.who === 'gold' && n5.goldWhy) || N5_REASON[D.who] || ''; } }
+    if (D.t > 0.45) { D.sc = true; state.hour = n5.hour; startScare(D.who === 'vokem' ? 'n3vm' : D.who === 'voke3' ? 'n4m3' : N5_SC_KEYS[D.who] ? 'n5' + D.who : 'v'); if (state.scare) { state.scare.who = N5_KILLER[D.who] || _L('КЛОН'); state.scare.reason = (D.who === 'gold' && n5.goldWhy) || N5_REASON[D.who] || ''; } }
   }
   function n5Win() {
     n2.won = { t: 0 }; n5.cordHold = false; n5.chgHold = false; flushGameAudio(); n2aStop(0.05); NA2.t = null; if (n2.mon) n2MonClose(); state.flashOn = false; n5Amb(false);
@@ -32262,11 +32264,11 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   // мутант — та же модель, что в ночи 3 (js/voke_mutant.js, n3Model('voke_mutant')), а не перекрашенный Воук; скример — его 'n3vm'
   function n5MutModel() {
     var m = null; try { m = n3Model('voke_mutant', 2.3); } catch (e) { m = null; } if (!m || !m.userData.rig) return null;
-    if (N5_LABELS) { var lb = n5Label('ВОУК-МУТАНТ', '#ff6060'); m.add(lb); m.userData.label = lb; } m.visible = false; m.userData.seed = Math.random() * 9; n5.root.add(m); return m;
+    if (N5_LABELS) { var lb = n5Label(_L('ВОУК-МУТАНТ'), '#ff6060'); m.add(lb); m.userData.label = lb; } m.visible = false; m.userData.seed = Math.random() * 9; n5.root.add(m); return m;
   }
   function n5Mut2Model() {   // мутант 2 — модель ночи 4 (n4Model('voke_m3')) с его лицом; нет модели — Воук с камерой, как раньше
     var m = null; try { m = n4Model('voke_m3'); n4M3Face(m, 0); } catch (e) { m = null; } if (!m || !m.userData.rig) return null;
-    if (N5_LABELS) { var lb = n5Label('МУТАНТ-ПОЛИЦЕЙСКИЙ', '#ff6060'); m.add(lb); m.userData.label = lb; } m.visible = false; m.userData.seed = Math.random() * 9; n5.root.add(m); return m;
+    if (N5_LABELS) { var lb = n5Label(_L('МУТАНТ-ПОЛИЦЕЙСКИЙ'), '#ff6060'); m.add(lb); m.userData.label = lb; } m.visible = false; m.userData.seed = Math.random() * 9; n5.root.add(m); return m;
   }
   // поза рига для режимов n5Anim (Золотой): walk | idle | sit | stare
   function n5RigAnim(m, dt, mode, t) {
@@ -32449,8 +32451,8 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   //   n5z_end.js — гигант разваливается, клоны придавливают Глеба, Воук и нож, телефон, Настенька, титры, звезда в меню.
   //   Модели гиганта и Насти — js/n5_fin.js (tools/night5/fin). Свои звуки — n5f* в tools/sounds.json (нет файла — запасной).
   var n5f = { on: false, mode: null, built: false, fade: 0, t: 0 };
-  N5_WHO.nastya = { name: 'НАСТЯ', col: '#ff9ec8', voice: function (k) { n5Blip('n5fBlipNastya', k, 1.38, function () { tone(760 + (k * 37 % 5) * 34, 0.03, 'triangle', 0.028); }); } };
-  N5_WHO.gleb = { name: 'ГЛЕБ', col: '#7cf09a', voice: null };
+  N5_WHO.nastya = { name: _L('НАСТЯ'), col: '#ff9ec8', voice: function (k) { n5Blip('n5fBlipNastya', k, 1.38, function () { tone(760 + (k * 37 % 5) * 34, 0.03, 'triangle', 0.028); }); } };
+  N5_WHO.gleb = { name: _L('ГЛЕБ'), col: '#7cf09a', voice: null };
   function n5fSay(who, lines, cb) {
     dlgOpen([].concat(lines), cb || null); var d = prologue.dlg, W = who ? N5_WHO[who] : null;
     if (W) { d.who = W.name; d.whoCol = W.col; d.voice = W.voice; }
@@ -32483,15 +32485,15 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   // ---------------------------------------------------------------- три крыла: ячейки 8x8 (i — на восток, j — на север), связи — проёмы
   //   btn — ячейка с кнопкой (тупик в глубине), vk — где Воук ждёт и убегает к люку; nm — названия для HUD
   var N5F_WINGS = [
-    { n: 'ЗАПАД', th: 'pizza', base: [N5X + 300, 40], lc: 0xffb070,
+    { n: _L('ЗАПАД'), th: 'pizza', base: [N5X + 300, 40], lc: 0xffb070,
       rooms: [[0, 0], [0, 1], [-1, 1], [1, 1], [1, 2], [-1, 2], [-1, 3], [0, 3]], links: [[0, 1], [1, 2], [1, 3], [3, 4], [2, 5], [5, 6], [6, 7]], btn: 7,
-      nm: ['ГАРДЕРОБ', 'ОБЕДЕННЫЙ ЗАЛ', 'ИГРОВАЯ', 'КУХНЯ', 'ХОЛОДИЛЬНИК', 'ПРАЗДНИЧНАЯ', 'ЗА СЦЕНОЙ', 'ЩИТОВАЯ ПИЦЦЕРИИ'] },
-    { n: 'СЕВЕР', th: 'office', base: [N5X + 400, 40], lc: 0xb8ccff,
+      nm: [_L('ГАРДЕРОБ'), _L('ОБЕДЕННЫЙ ЗАЛ'), _L('ИГРОВАЯ'), _L('КУХНЯ'), _L('ХОЛОДИЛЬНИК'), _L('ПРАЗДНИЧНАЯ'), _L('ЗА СЦЕНОЙ'), _L('ЩИТОВАЯ ПИЦЦЕРИИ')] },
+    { n: _L('СЕВЕР'), th: 'office', base: [N5X + 400, 40], lc: 0xb8ccff,
       rooms: [[0, 0], [0, 1], [0, 2], [-1, 2], [1, 2], [1, 3], [-1, 3], [-2, 3]], links: [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5], [3, 6], [6, 7]], btn: 7,
-      nm: ['ПРОХОДНАЯ', 'КОРИДОР', 'ОПЕН-СПЕЙС', 'БУХГАЛТЕРИЯ', 'ПЕРЕГОВОРНАЯ', 'КАБИНЕТ', 'АРХИВ', 'СЕРВЕРНАЯ'] },
-    { n: 'ВОСТОК', th: 'boiler', base: [N5X + 500, 40], lc: 0xff9040,
+      nm: [_L('ПРОХОДНАЯ'), _L('КОРИДОР'), _L('ОПЕН-СПЕЙС'), _L('БУХГАЛТЕРИЯ'), _L('ПЕРЕГОВОРНАЯ'), _L('КАБИНЕТ'), _L('АРХИВ'), _L('СЕРВЕРНАЯ')] },
+    { n: _L('ВОСТОК'), th: 'boiler', base: [N5X + 500, 40], lc: 0xff9040,
       rooms: [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2], [0, 2], [0, 3], [1, 3]], links: [[0, 1], [1, 2], [2, 3], [3, 4], [1, 5], [5, 6], [6, 7]], btn: 4,
-      nm: ['ТАМБУР', 'НАСОСНАЯ', 'ТРУБНЫЙ ЗАЛ', 'КОТЁЛ №2', 'ЗАДВИЖКИ', 'ШЕСТЕРНИ', 'СКЛАД УГЛЯ', 'БОЙЛЕРНАЯ'] }];
+      nm: [_L('ТАМБУР'), _L('НАСОСНАЯ'), _L('ТРУБНЫЙ ЗАЛ'), _L('КОТЁЛ №2'), _L('ЗАДВИЖКИ'), _L('ШЕСТЕРНИ'), _L('СКЛАД УГЛЯ'), _L('БОЙЛЕРНАЯ')] }];
   var N5F_DIR = { E: [1, 0], W: [-1, 0], N: [0, 1], S: [0, -1] }, N5F_OPP = { E: 'W', W: 'E', N: 'S', S: 'N' };
   function n5fCellXZ(W, c) { return [W.base[0] + c[0] * 8, W.base[1] - c[1] * 8]; }
   function n5fWingPrep(W) {   // ячейки, проёмы, глубина (BFS от входа), путь к кнопке
@@ -32528,7 +32530,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
         seg(0.2, -1.15, 1.39, 2.78, M.black, 0.3); seg(0.2, 1.15, 1.39, 2.78, M.black, 0.3); seg(2.54, 0, 2.85, 0.15, M.black, 0.3);   /* стойки выступают на 5 см за торец стены, перемычка ниже низа стены над проёмом: раньше их грани лежали в одной плоскости с кирпичом и полосили */   // рама проёма: толще стены и не в её плоскости (иначе мерцала по стене)
         if (c.door[d] === 'back') {   // проём назад, в проход павильона: темнота и табличка
           n5fB(g, 2.4, 2.8, 0.2, px, 1.4, pz + 0.7, M.black);
-          var sg = n5fSign('ПАВИЛЬОН', '#f0e0b0', '#1a1410', 1.6, 0.3); sg.position.set(px, 3.05, pz - 0.12); sg.rotation.y = Math.PI; g.add(sg);
+          var sg = n5fSign(_L('ПАВИЛЬОН'), '#f0e0b0', '#1a1410', 1.6, 0.3); sg.position.set(px, 3.05, pz - 0.12); sg.rotation.y = Math.PI; g.add(sg);
         }
       });
       for (var li = 0; li < 2; li++) { var lp = n5fB(g, 1.1, 0.06, 0.22, c.x + (li ? 1.4 : -1.4), 3.57, c.z, (c.i + li) % 3 === 2 ? M.black : X.lamp); }   // лампы (каждая третья мертва)
@@ -32540,7 +32542,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     n5fB(bg, 1.1, 1.5, 0.08, 0, 1.45, 0, M.hazard); n5fB(bg, 0.7, 0.8, 0.22, 0, 1.4, 0.14, M.aluD);
     var cap = n5fC(bg, 0.17, 0.2, 0.14, 0, 1.4, 0.3, mat(0x500a06, { emissive: 0xff2010, ei: 1.0 }), 10, 'z');
     var lampM = mat(0x500a06, { emissive: 0xff2010, ei: 1.4, glow: true }), lamp = n5fC(bg, 0.12, 0.12, 0.16, 0, 2.45, 0.1, lampM, 8);
-    var sg2 = n5fSign('ЛИФТ · ' + (wi + 1) + '/3', '#ffe890', '#201808', 0.9, 0.18); sg2.position.set(0, 2.1, 0.06); bg.add(sg2);
+    var sg2 = n5fSign(_L('ЛИФТ · ') + (wi + 1) + '/3', '#ffe890', '#201808', 0.9, 0.18); sg2.position.set(0, 2.1, 0.06); bg.add(sg2);
     W.btnO = { g: bg, cap: cap, lampM: lampM, x: bx - bnx * 0.5, z: bz - bnz * 0.5, cx: bx, cz: bz, nx: bnx, nz: bnz };
     W.obst.push([bx - 0.6 - Math.abs(bnz) * 0.2, bx + 0.6 + Math.abs(bnz) * 0.2, bz - 0.6 - Math.abs(bnx) * 0.2, bz + 0.6 + Math.abs(bnx) * 0.2].map(function (q, k) { return q; }));
     // люк, в который уходит Воук: в ячейке кнопки, у стены рядом
@@ -32608,7 +32610,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     [[0, -1.45, 3.0, 0.12], [0, 1.45, 3.0, 0.12], [-1.45, 0, 0.12, 3.0], [1.45, 0, 0.12, 3.0]].forEach(function (q) { n5fB(plate, q[2], 0.11, q[3], q[0], 0.05, q[1], M.hazard); });
     for (var i = -1; i <= 1; i++) n5fB(plate, 2.7, 0.105, 0.05, 0, 0.05, i * 0.7, M.aluD);
     var bm = []; [[-1.6, -1.6], [1.6, -1.6], [-1.6, 1.6], [1.6, 1.6]].forEach(function (q) { n5fB(g, 0.12, 1.1, 0.12, q[0], 0.55, q[1], M.hazard); var lm = mat(0x500a06, { emissive: 0xff2010, ei: 1.3, glow: true }); n5fC(g, 0.1, 0.1, 0.16, q[0], 1.18, q[1], lm, 8); bm.push(lm); });
-    var sg = n5fSign('ГРУЗОВОЙ ЛИФТ · НИЖНИЙ ПАВИЛЬОН', '#ffe890', '#201808', 2.2, 0.2); sg.position.set(0, 0.62, -1.62); sg.rotation.y = 0; g.add(sg);
+    var sg = n5fSign(_L('ГРУЗОВОЙ ЛИФТ · НИЖНИЙ ПАВИЛЬОН'), '#ffe890', '#201808', 2.2, 0.2); sg.position.set(0, 0.62, -1.62); sg.rotation.y = 0; g.add(sg);
     var L = new THREE.PointLight(0xff2010, 0, 6, 1.5); L.position.set(0, 1.6, 0); g.add(L);
     // пол павильона с проёмом под платформу и шахта под ним: раньше платформа с Глебом просто уходила сквозь бетон
     var HX = 1.53, lx = N5F_LIFT[0], lz = N5F_LIFT[1], fk = 1 / 1.4, fl = new THREE.Group(); g.add(fl);
@@ -32653,9 +32655,9 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   }
   // ---------------------------------------------------------------- старт побега
   var N5F_TXT = {
-    start: ['Шесть утра. Смена окончена, Глеб.', 'Хочешь домой? Выход один — грузовой лифт. Он прямо посреди павильона.', 'Лифт поедет, когда в трёх крыльях нажмут три кнопки. Запад. Север. Восток.', 'Мы тебя не тронем. Нам незачем.', 'А вот кнопки стережёт Стоп-кадр. Пока на него смотришь — он просто кадр.', 'Отвернёшься — плёнка пойдёт дальше.'],
-    all: ['Три из трёх. Браво.', 'Лифт ждёт тебя, Глеб. Мы — тоже.'],
-    vk: ['Хи-хи... не догонишь!', 'Ой! Не свети, не свети!', 'Рано, Глеб. Ещё рано.']
+    start: [_L('Шесть утра. Смена окончена, Глеб.'), _L('Хочешь домой? Выход один — грузовой лифт. Он прямо посреди павильона.'), _L('Лифт поедет, когда в трёх крыльях нажмут три кнопки. Запад. Север. Восток.'), _L('Мы тебя не тронем. Нам незачем.'), _L('А вот кнопки стережёт Стоп-кадр. Пока на него смотришь — он просто кадр.'), _L('Отвернёшься — плёнка пойдёт дальше.')],
+    all: [_L('Три из трёх. Браво.'), _L('Лифт ждёт тебя, Глеб. Мы — тоже.')],
+    vk: [_L('Хи-хи... не догонишь!'), _L('Ой! Не свети, не свети!'), _L('Рано, Глеб. Ещё рано.')]
   };
   function startEscape5(fromSave) {
     n5f.boot = true; try { startNight5(true); } finally { n5f.boot = false; }
@@ -32861,7 +32863,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n5fEscDeadTick(dt) {
     var D = n5f.dead; D.t += dt; if (D.sc) return; var m = n5f.hm; if (m) { m.rotation.y = Math.atan2(state.px - m.position.x, state.pz - m.position.z); n5fStillPose(m, 1); n5fStillFace(m, 0, 2); }
     var k = Math.min(1, D.t / 0.35); camera.fov = 60 - 14 * k; camera.updateProjectionMatrix(); if (m) { camera.position.set(state.px + (Math.random() - 0.5) * 0.05, 1.5, state.pz); camera.lookAt(m.position.x, 1.45, m.position.z); }
-    if (D.t > 0.4) { D.sc = true; state.hour = 6; startScare('n5still'); if (state.scare) { state.scare.who = 'СТОП-КАДР'; state.scare.reason = 'двигается, когда на него не смотрят'; } }
+    if (D.t > 0.4) { D.sc = true; state.hour = 6; startScare('n5still'); if (state.scare) { state.scare.who = _L('СТОП-КАДР'); state.scare.reason = _L('двигается, когда на него не смотрят'); } }
   }
   function n5fTrans(fn) { if (n5f.tr) return; n5f.tr = { t: 0, fn: fn, done: false }; }   // затемнение -> fn() -> просветление
   function n5fTrTick(dt) { var T = n5f.tr; if (!T) return; T.t += dt; if (!T.done) { n5f.fade = Math.min(1, T.t / 0.35); if (T.t >= 0.4) { T.done = true; T.fn(); T.t2 = 0; } } else { T.t2 += dt; n5f.fade = Math.max(0, 1 - T.t2 / 0.45); if (T.t2 >= 0.45) n5f.tr = null; } }
@@ -33025,9 +33027,9 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   var N5F_AX = N5X + 660, N5F_GZ = -6, N5F_GH = 7.2;
   var N5F_BT = { wind: [0.95, 0.82, 0.7], stuck: [2.3, 2.0, 1.7], burn: [0.95, 1.1, 1.25], glare: [1.0, 0.85, 0.7], spd: [1.9, 2.4, 2.9], gap: [1.05, 0.75, 0.5], sweepW: [1.0, 0.9, 0.8], rush: [6.6, 7.4, 8.2], nThrow: [1, 2, 3], combo: [0, 1, 2], hunt: [0, 2, 3] };   // бой: гигант гонится, издалека бросает клонов на упреждение и бросается в рывок — отсидеться вдали нельзя
   var N5F_BOSS_TXT = {
-    intro: [['voke', 'Нижний павильон. Добро пожаловать на финальную сцену, Глеб.'], ['voke', 'Думал, лифт везёт домой? Лифт везёт туда, куда нужно режиссёру.'],
-      ['voke', 'Знакомься. Массовка. Каскадёры. Дублёры. Все — я.'], ['voke', 'А это... главная роль.'], ['voke', 'Пока — голый каркас. Но массовка своё дело знает.'],
-      ['voke', 'Я ПОКАЖУ ТЕБЕ ЭТО ТЕЛО, И ТЫ УВИДИШЬ ХОРРОР, ГЛЕБ...'], ['gleb', 'Это... это же просто куча тебя в фуражках.'], ['voke', 'Мотор!']]
+    intro: [['voke', _L('Нижний павильон. Добро пожаловать на финальную сцену, Глеб.')], ['voke', _L('Думал, лифт везёт домой? Лифт везёт туда, куда нужно режиссёру.')],
+      ['voke', _L('Знакомься. Массовка. Каскадёры. Дублёры. Все — я.')], ['voke', _L('А это... главная роль.')], ['voke', _L('Пока — голый каркас. Но массовка своё дело знает.')],
+      ['voke', _L('Я ПОКАЖУ ТЕБЕ ЭТО ТЕЛО, И ТЫ УВИДИШЬ ХОРРОР, ГЛЕБ...')], ['gleb', _L('Это... это же просто куча тебя в фуражках.')], ['voke', _L('Мотор!')]]
   };
   function n5fBossBuild() {
     var M = n5.M, A = new THREE.Group(); A.visible = false; n5f.root.add(A); n5f.arena = A; var X = N5F_AX, rnd = n3Rng(8821);
@@ -33036,7 +33038,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     for (var tx = -16; tx <= 16; tx += 8) n5fB(A, 0.5, 0.7, 38, X + tx, 16.5, -2, M.aluD); for (var tz = -18; tz <= 14; tz += 8) n5fB(A, 40, 0.5, 0.4, X, 16.2, tz, M.aluD);   // фермы под потолком
     // разметка: круг съёмочной площадки, крест под гигантом, «ПАВИЛЬОН 0» на стене
     for (var a = 0; a < 40; a++) { var an = a / 40 * Math.PI * 2, s = n5fB(A, 1.2, 0.012, 0.09, X + Math.cos(an) * 11, 0.006, N5F_GZ + 4 + Math.sin(an) * 11, M.yellow); s.rotation.y = -an + Math.PI / 2; }
-    var sg = n5fSign('ПАВИЛЬОН 0', '#d8d0b0', '#0c0c10', 9, 1.6, 4); sg.position.set(X, 12, -20.75); A.add(sg);
+    var sg = n5fSign(_L('ПАВИЛЬОН 0'), '#d8d0b0', '#0c0c10', 9, 1.6, 4); sg.position.set(X, 12, -20.75); A.add(sg);
     // по краям — старая техника: прожекторы на стойках, ящики, рельсы тележки, кабели
     [[-15, -14], [15, -14], [-15, 8], [15, 8], [-9, -17], [9, -17]].forEach(function (q, i) { var g = new THREE.Group(); g.position.set(X + q[0], 0, q[1]); A.add(g);
       [0, 2.1, 4.2].forEach(function (b) { var l = n5fB(g, 0.06, 3.2, 0.06, Math.cos(b) * 0.4, 1.5, Math.sin(b) * 0.4, M.black); l.rotation.z = Math.cos(b) * 0.25; l.rotation.x = -Math.sin(b) * 0.25; });
@@ -33086,7 +33088,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var M = n5.M, rnd = n3Rng(9931), vel = tmat('curtain', 0x6a0a12, 1), velD = tmat('curtain', 0x3a060a, 1);
     for (var c = 0; c < 16; c++) n5fB(A, 2.5, 13, 0.35, X - 18.75 + c * 2.5, 6.5, -20.55 + (c % 2) * 0.25, c % 2 ? velD : vel);   // складки занавеса
     n5fB(A, 40, 1.2, 0.6, X, 13.4, -20.4, M.black); for (var t = 0; t < 20; t++) n5fB(A, 0.6, 0.5, 0.65, X - 19 + t * 2, 12.55, -20.4, t % 2 ? M.yellow : M.black);   // ламбрекен
-    var tb = n5fSign('ТИШИНА! ИДЁТ СЪЁМКА', '#ff3a30', '#120404', 7, 1.0, 3); tb.position.set(X, 15.2, -20.3); tb.userData.live = true; A.add(tb); n5f.tablo = tb;
+    var tb = n5fSign(_L('ТИШИНА! ИДЁТ СЪЁМКА'), '#ff3a30', '#120404', 7, 1.0, 3); tb.position.set(X, 15.2, -20.3); tb.userData.live = true; A.add(tb); n5f.tablo = tb;
     n5fB(A, 7.4, 1.3, 0.2, X, 15.2, -20.5, M.black);
     // строительные леса вдоль стен (по ним Воуки смотрят на бой — пока пусто)
     [-1, 1].forEach(function (sd) { var x0 = X + sd * 19.1;
@@ -33098,7 +33100,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var arm = n5fC(cr, 0.12, 0.12, 7, 0, 3.6, -2.4, M.aluD, 6); arm.rotation.x = 1.15; n5fB(cr, 0.7, 0.6, 1.0, 0, 5.1, -5.6, M.black); n5fC(cr, 0.18, 0.18, 0.3, 0, 5.1, -6.2, mat(0x101820, { emissive: 0x304060, ei: 0.6 }), 10, 'z'); n5fB(cr, 0.6, 0.6, 0.9, 0, 2.1, 1.6, M.metal);
     for (var ch = 0; ch < 4; ch++) { var g = new THREE.Group(); g.position.set(X + 15.6 - ch * 1.0, 0, 13.6 + (ch % 2) * 0.3); g.rotation.y = Math.PI + 0.3; A.add(g);
       [[-0.22, -0.2], [0.22, -0.2], [-0.22, 0.2], [0.22, 0.2]].forEach(function (q) { n5fB(g, 0.04, 0.9, 0.04, q[0], 0.45, q[1], M.woodD); }); n5fB(g, 0.5, 0.04, 0.42, 0, 0.62, 0, tmat('curtain', 0x202020, 1)); n5fB(g, 0.5, 0.3, 0.03, 0, 1.0, 0.2, tmat('curtain', 0x202020, 1));
-      var lbl = n5fSign(['РЕЖИССЁР', 'ВОУК', 'ВОУК', 'ВОУК'][ch], '#f0e8d0', '#202020', 0.46, 0.12, 2); lbl.position.set(0, 1.0, 0.222); lbl.rotation.y = 0; g.add(lbl); }
+      var lbl = n5fSign([_L('РЕЖИССЁР'), _L('ВОУК'), _L('ВОУК'), _L('ВОУК')][ch], '#f0e8d0', '#202020', 0.46, 0.12, 2); lbl.position.set(0, 1.0, 0.222); lbl.rotation.y = 0; g.add(lbl); }
     var mc = new THREE.Group(); mc.position.set(X + 12.2, 0, 14.6); mc.rotation.y = Math.PI; A.add(mc); n5fB(mc, 2.4, 0.9, 0.7, 0, 0.45, 0, M.black);
     for (var mo = 0; mo < 3; mo++) { n5fB(mc, 0.7, 0.5, 0.12, -0.8 + mo * 0.8, 1.2, 0, M.black); n5fB(mc, 0.6, 0.4, 0.02, -0.8 + mo * 0.8, 1.2, 0.07, mat(0x0a1410, { emissive: [0x40a060, 0x6080c0, 0xc04030][mo], ei: 0.7, glow: true })); }
     // колонны с полосами по углам площадки, цепи и кабели с ферм
@@ -33610,7 +33612,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var P = n5fGP('slamDn', 1); P.aRz = 0.2; P.aLz = -0.2; P.aRy = -1.2; P.aLy = 1.2; P.headX = -0.7; n5fGPose(P, Math.min(1, dt * 6)); G.updateMatrixWorld(true); S.headC.getWorldPosition(_n5fH);
     var k = Math.min(1, D.t / 0.4), fx = Math.sin(G.rotation.y), fz = Math.cos(G.rotation.y), dist = 4.5 - 2.8 * k * k;
     camera.fov = 62 - 16 * k; camera.updateProjectionMatrix(); camera.position.set(_n5fH.x + fx * dist + (Math.random() - 0.5) * 0.2 * k, _n5fH.y - 0.3 + (Math.random() - 0.5) * 0.2 * k, _n5fH.z + fz * dist); camera.lookAt(_n5fH.x, _n5fH.y, _n5fH.z);
-    if (D.t > 0.5) { D.sc = true; state.hour = 6; startScare('n5giant'); if (state.scare) { state.scare.who = 'ГИГАНТ'; state.scare.reason = 'от удара сверху — отбегай из тени, лицо — свети, когда рука застряла в полу'; } }
+    if (D.t > 0.5) { D.sc = true; state.hour = 6; startScare('n5giant'); if (state.scare) { state.scare.who = _L('ГИГАНТ'); state.scare.reason = _L('от удара сверху — отбегай из тени, лицо — свети, когда рука застряла в полу'); } }
   }
   // скример гиганта: огромное лицо в упор, голова дёргается, глаза горят (руки спрятаны — иначе лезут в кадр осколками)
   function n5fFaceBox(G) {   // рамка настоящего лица гиганта: вся развёртка head_faces в сегменте головы (это верхняя голова; лица ниже — клоны из 'heads')
@@ -33642,20 +33644,20 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   // ---------------------------------------------------------------- ФИНАЛ: гигант разваливается, клоны придавливают Глеба, Воук и нож,
   //   телефон (рука из темноты пишет Настеньке), Настя у двери «БАДДИ ИНДЕВ КОМПАНИ», титры. После титров — звезда и «СЛОЖНАЯ НОЧЬ» в меню.
   var N5F_END_TXT = {
-    voke: ['Тш-ш-ш. Не дёргайся. Посмотри на меня.', 'Пять ночей, Глеб. Пять дублей. Ты бегал, светил, жал на кнопки...', '...и всё равно лежишь здесь. Лицом в пол. Как и было в сценарии.', 'Я победил. Слышишь? Я. Победил.', 'Последняя сцена. Крупный план. Мотор.'],
-    nastya: ['...«Бадди Индев Компани».', 'Глеб, если это опять твой дурацкий розыгрыш — я тебя убью. Честно.', 'Пять дней ни слуху ни духу, а теперь «помоги мне»...', '...Глеб?', 'Ладно. Захожу.'],
-    sms: 'настя приди пожалуйста. помоги мне. бадди индев компани. я внутри',
-    old: [['in', 'Глеб, ты где? Ты пятый день не отвечаешь'], ['in', 'Глеб???'], ['in', 'Я волнуюсь. Позвони, как увидишь']],
-    reply: 'Еду. Держись.'
+    voke: [_L('Тш-ш-ш. Не дёргайся. Посмотри на меня.'), _L('Пять ночей, Глеб. Пять дублей. Ты бегал, светил, жал на кнопки...'), _L('...и всё равно лежишь здесь. Лицом в пол. Как и было в сценарии.'), _L('Я победил. Слышишь? Я. Победил.'), _L('Последняя сцена. Крупный план. Мотор.')],
+    nastya: [_L('...«Бадди Индев Компани».'), _L('Глеб, если это опять твой дурацкий розыгрыш — я тебя убью. Честно.'), _L('Пять дней ни слуху ни духу, а теперь «помоги мне»...'), _L('...Глеб?'), _L('Ладно. Захожу.')],
+    sms: _L('настя приди пожалуйста. помоги мне. бадди индев компани. я внутри'),
+    old: [['in', _L('Глеб, ты где? Ты пятый день не отвечаешь')], ['in', _L('Глеб???')], ['in', _L('Я волнуюсь. Позвони, как увидишь')]],
+    reply: _L('Еду. Держись.')
   };
   // титры: правьте здесь (строки сверху вниз; '' — пустая строка, '#' в начале — крупный заголовок)
-  var N5F_CREDITS = ['@', '', '', '', '', '', '', '', 'В РОЛЯХ', '', 'ГЛЕБ', 'ВОУК', 'НАСТЕНЬКА', 'НАЗАР', 'БАДДИ', 'ЗОЛОТОЙ ВОУК', '', '',
-    'НОЧЬ 1 · ПЕРВАЯ СМЕНА', '', 'БАДДИХОРРОР', 'ЗОЛОТОЙ БАДДИХОРРОР', 'СОВА', 'ОБЕСИТИ', 'СИКССЕВЕН', 'ГУСЕНИЦЫ', 'MINDER', 'MIND2.EXE', 'BILL CIPHER', 'ВОУК', 'НАЗАР — ПО ТЕЛЕФОНУ', '', '',
-    'НОЧЬ 2 · СТАРОЕ КРЫЛО', '', 'ГРИФ', 'ДРОПСЕТ', 'ПРОТЕИН', 'СЛЕПОЙ БРАТ', 'ТЕСТОСТЕРОН', 'МАГНИЙ САХУР', 'ТЕАНИН', 'ВОУК', 'ЗОЛОТОЙ БАДДИХОРРОР', 'НАЗАР — ПО ТЕЛЕФОНУ', '', '',
-    'НОЧЬ 3 · ХОЛОДНОЕ ЯДРО', '', 'РУШАНЧИК', 'МОГЗ', 'КОШКИ', 'СИПА', 'ПИСМИЛЯХ', 'ЯША', 'НАТАЛЬЯ', 'ДЖОН ДЖУРИК', 'АНДРИАНА', 'ВОУК', 'ВОУК-МУТАНТ', 'ЗОЛОТОЙ БАДДИХОРРОР', 'НАЗАР — ПО ТЕЛЕФОНУ', '', '',
-    'НОЧЬ 4 · ПАРОВОЙ ПОДВАЛ', '', 'МИНДЕР', 'СИПА', 'MIND2.EXE', 'РУШАНЧИК', 'ТЕСТОСТЕРОН', 'ДЖОН ДЖУРИК', 'ТЕАНИН', 'АНДРИАНА', 'НАТАЛЬЯ', 'ВОУК', 'ВОУК-МУТАНТ', 'МУТАНТ-ПОЛИЦЕЙСКИЙ', 'ЗОЛОТОЙ БАДДИХОРРОР', 'НАЗАР — ПО ТЕЛЕФОНУ', '', '',
-    'НОЧЬ 5 · ПАВИЛЬОН', '', 'ДУБЛЁР · СТАТИСТ · КАСКАДЁР', 'ГРИМЁР · ОСВЕТИТЕЛЬ · СУФЛЁР', 'ХЛОПУШКА · ДВОЙНИК · РЕЖИССЁР', '', 'ВОУК', 'ВОУК-МУТАНТ', 'МУТАНТ-ПОЛИЦЕЙСКИЙ', 'ЗОЛОТОЙ ВОУК', 'ЗОЛОТОЙ — В КОРИДОРЕ', 'НАСТЯ — В ФИНАЛЕ', '', 'СТОП-КАДР', '', 'ГИГАНТ', 'ТРИДЦАТЬ ШЕСТЬ ВОУКОВ В ФУРАЖКАХ', '', '',
-    'ОСОБАЯ БЛАГОДАРНОСТЬ', '', 'НАЗАРУ', 'КОТОРЫЙ ВСЁ ЭТО ВИДЕЛ', '', '', 'БАДДИ ИНДЕВ КОМПАНИ', 'ПРОСИТ НЕ ПОКИДАТЬ ПОМЕЩЕНИЕ', '', '', '', '#СПАСИБО, ЧТО ИГРАЛИ', '', '', '', '', '#КОНЕЦ'];
+  var N5F_CREDITS = ['@', '', '', '', '', '', '', '', _L('В РОЛЯХ'), '', _L('ГЛЕБ'), _L('ВОУК'), _L('НАСТЕНЬКА'), _L('НАЗАР'), _L('БАДДИ'), _L('ЗОЛОТОЙ ВОУК'), '', '',
+    _L('НОЧЬ 1 · ПЕРВАЯ СМЕНА'), '', _L('БАДДИХОРРОР'), _L('ЗОЛОТОЙ БАДДИХОРРОР'), _L('СОВА'), _L('ОБЕСИТИ'), _L('СИКССЕВЕН'), _L('ГУСЕНИЦЫ'), 'MINDER', 'MIND2.EXE', 'BILL CIPHER', _L('ВОУК'), _L('НАЗАР — ПО ТЕЛЕФОНУ'), '', '',
+    _L('НОЧЬ 2 · СТАРОЕ КРЫЛО'), '', _L('ГРИФ'), _L('ДРОПСЕТ'), _L('ПРОТЕИН'), _L('СЛЕПОЙ БРАТ'), _L('ТЕСТОСТЕРОН'), _L('МАГНИЙ САХУР'), _L('ТЕАНИН'), _L('ВОУК'), _L('ЗОЛОТОЙ БАДДИХОРРОР'), _L('НАЗАР — ПО ТЕЛЕФОНУ'), '', '',
+    _L('НОЧЬ 3 · ХОЛОДНОЕ ЯДРО'), '', _L('РУШАНЧИК'), _L('МОГЗ'), _L('КОШКИ'), _L('СИПА'), _L('ПИСМИЛЯХ'), _L('ЯША'), _L('НАТАЛЬЯ'), _L('ДЖОН ДЖУРИК'), _L('АНДРИАНА'), _L('ВОУК'), _L('ВОУК-МУТАНТ'), _L('ЗОЛОТОЙ БАДДИХОРРОР'), _L('НАЗАР — ПО ТЕЛЕФОНУ'), '', '',
+    _L('НОЧЬ 4 · ПАРОВОЙ ПОДВАЛ'), '', _L('МИНДЕР'), _L('СИПА'), 'MIND2.EXE', _L('РУШАНЧИК'), _L('ТЕСТОСТЕРОН'), _L('ДЖОН ДЖУРИК'), _L('ТЕАНИН'), _L('АНДРИАНА'), _L('НАТАЛЬЯ'), _L('ВОУК'), _L('ВОУК-МУТАНТ'), _L('МУТАНТ-ПОЛИЦЕЙСКИЙ'), _L('ЗОЛОТОЙ БАДДИХОРРОР'), _L('НАЗАР — ПО ТЕЛЕФОНУ'), '', '',
+    _L('НОЧЬ 5 · ПАВИЛЬОН'), '', _L('ДУБЛЁР · СТАТИСТ · КАСКАДЁР'), _L('ГРИМЁР · ОСВЕТИТЕЛЬ · СУФЛЁР'), _L('ХЛОПУШКА · ДВОЙНИК · РЕЖИССЁР'), '', _L('ВОУК'), _L('ВОУК-МУТАНТ'), _L('МУТАНТ-ПОЛИЦЕЙСКИЙ'), _L('ЗОЛОТОЙ ВОУК'), _L('ЗОЛОТОЙ — В КОРИДОРЕ'), _L('НАСТЯ — В ФИНАЛЕ'), '', _L('СТОП-КАДР'), '', _L('ГИГАНТ'), _L('ТРИДЦАТЬ ШЕСТЬ ВОУКОВ В ФУРАЖКАХ'), '', '',
+    _L('ОСОБАЯ БЛАГОДАРНОСТЬ'), '', _L('НАЗАРУ'), _L('КОТОРЫЙ ВСЁ ЭТО ВИДЕЛ'), '', '', _L('БАДДИ ИНДЕВ КОМПАНИ'), _L('ПРОСИТ НЕ ПОКИДАТЬ ПОМЕЩЕНИЕ'), '', '', '', _L('#СПАСИБО, ЧТО ИГРАЛИ'), '', '', '', '', _L('#КОНЕЦ')];
   var N5F_SX = N5X + 760;   // улица с проходом (Настя)
   function n5fEndBuild() {
     var M = n5.M, R = new THREE.Group(); R.visible = false; n5f.root.add(R); n5f.street = R; var X = N5F_SX, rnd = n3Rng(4242);
@@ -33672,7 +33674,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     n5fB(R, 1.5, 2.6, 0.2, X, 1.3, -0.95, M.black); n5fB(R, 0.12, 2.5, 0.3, X - 0.66, 1.25, -0.9, M.aluD); n5fB(R, 0.12, 2.5, 0.3, X + 0.66, 1.25, -0.9, M.aluD); n5fB(R, 1.44, 0.12, 0.3, X, 2.5, -0.9, M.aluD);
     var hinge = new THREE.Group(); hinge.position.set(X - 0.6, 0, -0.82); hinge.userData.live = true; R.add(hinge); n5fB(hinge, 1.2, 2.38, 0.07, 0.6, 1.19, 0, tmat('metal', 0x4a4e52, 0.6)); n5fB(hinge, 0.06, 0.24, 0.06, 1.08, 1.1, 0.06, M.brass);
     n5f.door = hinge;
-    var signTex = n5TextTex('БАДДИ ИНДЕВ КОМПАНИ', '#d8ff70', '#0c1406', 3), signM = PsxBasic({ map: signTex, transparent: true }), sign = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 0.42), signM); sign.position.set(X, 3.05, -0.72); sign.userData.live = true; R.add(sign); n5f.sign = sign; n5f.signM = signM;
+    var signTex = n5TextTex(_L('БАДДИ ИНДЕВ КОМПАНИ'), '#d8ff70', '#0c1406', 3), signM = PsxBasic({ map: signTex, transparent: true }), sign = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 0.42), signM); sign.position.set(X, 3.05, -0.72); sign.userData.live = true; R.add(sign); n5f.sign = sign; n5f.signM = signM;
     n5fB(R, 3.0, 0.55, 0.12, X, 3.05, -0.82, M.black);
     var dl = new THREE.PointLight(0xc8ff80, 1.1, 7, 1.6); dl.position.set(X, 2.7, 0.2); R.add(dl); n5f.doorL = dl;
     var fl = new THREE.PointLight(0xffd0b0, 0.8, 3.2, 1.5); fl.position.set(X + 0.5, 1.7, 0.4); R.add(fl);   // мягкий свет на лицо Насти у двери
@@ -33719,11 +33721,11 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var led = mat(0x400000, { emissive: 0xff1010, ei: 1.5, glow: true }), lm = n5fB(cam, 0.03, 0.03, 0.02, 0.04, -0.1, 0.48, led); cam.userData.live = true; n5f.camLed = led;
     n5fB(R, 0.16, 0.26, 0.05, X + 0.95, 1.3, -0.7, M.black); n5fB(R, 0.1, 0.03, 0.02, X + 0.95, 1.36, -0.67, M.led);   // домофон
     // объявление о пропаже и граффити
-    var ps = n5fSign('ПРОПАЛ ЧЕЛОВЕК', '#201810', '#e2dac6', 0.9, 0.2, 2); ps.position.set(X - 1.48, 1.75, 4.0); ps.rotation.y = Math.PI / 2; R.add(ps);
-    var pn = n5fSign('ГЛЕБ · 5 ДНЕЙ', '#201810', '#e2dac6', 0.9, 0.2, 2); pn.position.set(X - 1.48, 1.55, 4.0); pn.rotation.y = Math.PI / 2; R.add(pn);
+    var ps = n5fSign(_L('ПРОПАЛ ЧЕЛОВЕК'), '#201810', '#e2dac6', 0.9, 0.2, 2); ps.position.set(X - 1.48, 1.75, 4.0); ps.rotation.y = Math.PI / 2; R.add(ps);
+    var pn = n5fSign(_L('ГЛЕБ · 5 ДНЕЙ'), '#201810', '#e2dac6', 0.9, 0.2, 2); pn.position.set(X - 1.48, 1.55, 4.0); pn.rotation.y = Math.PI / 2; R.add(pn);
     n5fB(R, 0.01, 0.75, 0.62, X - 1.495, 1.45, 4.0, mat(0xe2dac6)); var ph = n5fB(R, 0.012, 0.22, 0.3, X - 1.49, 1.27, 4.0, mat(0x30a050)); ph.userData.live = true;   // «фото»: зелёный Глеб
-    var gr = n5fSign('НЕ ВХОДИ', '#c81818', 'rgba(0,0,0,0)', 1.6, 0.4, 3); gr.position.set(X - 1.47, 1.1, 1.2); gr.rotation.y = Math.PI / 2; gr.rotation.z = 0.06; R.add(gr);
-    var g2 = n5fSign('ОН ВИДИТ', '#d8d8d0', 'rgba(0,0,0,0)', 1.2, 0.3, 3); g2.position.set(X + 1.47, 0.9, 3.6); g2.rotation.y = -Math.PI / 2; g2.rotation.z = -0.05; R.add(g2);
+    var gr = n5fSign(_L('НЕ ВХОДИ'), '#c81818', 'rgba(0,0,0,0)', 1.6, 0.4, 3); gr.position.set(X - 1.47, 1.1, 1.2); gr.rotation.y = Math.PI / 2; gr.rotation.z = 0.06; R.add(gr);
+    var g2 = n5fSign(_L('ОН ВИДИТ'), '#d8d8d0', 'rgba(0,0,0,0)', 1.2, 0.3, 3); g2.position.set(X + 1.47, 0.9, 3.6); g2.rotation.y = -Math.PI / 2; g2.rotation.z = -0.05; R.add(g2);
     // мусор: коробки, пакеты, газеты
     for (var b = 0; b < 7; b++) { var bx = X + (rnd() < 0.5 ? -1 : 1) * (1.0 + rnd() * 0.35), bz = 2 + rnd() * 13; if (rnd() < 0.5) { var bb = n5fB(R, 0.4 + rnd() * 0.3, 0.3 + rnd() * 0.3, 0.4 + rnd() * 0.2, bx, 0.2, bz, M.crate); bb.rotation.y = rnd(); }
       else { var bag = new THREE.Mesh(new THREE.SphereGeometry(0.3, 7, 5), mat(0x101a12)); bag.scale.set(1, 0.7, 1.1); bag.position.set(bx, 0.2, bz); R.add(bag); } }
@@ -33882,18 +33884,18 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     c.fillStyle = '#0c0c10'; c.fillRect(px - 8, py - 8, pw + 16, ph2 + 16); c.fillStyle = '#1c1c22'; c.fillRect(px - 6, py - 6, pw + 12, ph2 + 12);
     c.fillStyle = '#0e1218'; c.fillRect(px, py, pw, ph2);
     // шапка чата
-    c.fillStyle = '#18202c'; c.fillRect(px, py, pw, 30); c.fillStyle = '#e06a9a'; c.fillRect(px + 8, py + 7, 16, 16); c.drawImage(bmpText('Н', 2, '#ffffff'), px + 11, py + 9);
-    c.drawImage(bmpText('НАСТЕНЬКА', 2, '#e8eef8'), px + 30, py + 6); c.drawImage(bmpText(E.stage === 'wait' && E.t2 > 0.8 ? 'ПЕЧАТАЕТ...' : 'БЫЛА НЕДАВНО', 1, '#7a8aa0'), px + 30, py + 21);
+    c.fillStyle = '#18202c'; c.fillRect(px, py, pw, 30); c.fillStyle = '#e06a9a'; c.fillRect(px + 8, py + 7, 16, 16); c.drawImage(bmpText(BHL.en ? 'N' : 'Н', 2, '#ffffff'), px + 11, py + 9);
+    c.drawImage(bmpText(_L('НАСТЕНЬКА'), 2, '#e8eef8'), px + 30, py + 6); c.drawImage(bmpText(E.stage === 'wait' && E.t2 > 0.8 ? _L('ПЕЧАТАЕТ...') : _L('БЫЛА НЕДАВНО'), 1, '#7a8aa0'), px + 30, py + 21);
     // сообщения
     var y = py + 40, bub = function (side, txt, col, tc) { var lines = aptWrap(txt.toUpperCase(), 22), w = 0; lines.forEach(function (l) { w = Math.max(w, bmpWidth(l, 1)); }); w += 12; var h = lines.length * 10 + 8, x = side === 'in' ? px + 6 : px + pw - 6 - w;
       c.fillStyle = col; c.fillRect(x, y, w, h); lines.forEach(function (l, i) { c.drawImage(bmpText(l, 1, tc), x + 6, y + 5 + i * 10); }); y += h + 6; return [x, y]; };
     N5F_END_TXT.old.forEach(function (q) { bub(q[0], q[1], '#2a3242', '#d8e0ec'); });
-    if (E.sent) { var b = bub('out', full, '#2a5a3a', '#e8fff0'); c.drawImage(bmpText(E.stage === 'send' && E.t2 < 1.6 ? 'ДОСТАВЛЕНО' : 'ПРОЧИТАНО', 1, '#6a8a7a'), px + pw - 70, y - 4); y += 6; }
+    if (E.sent) { var b = bub('out', full, '#2a5a3a', '#e8fff0'); c.drawImage(bmpText(E.stage === 'send' && E.t2 < 1.6 ? _L('ДОСТАВЛЕНО') : _L('ПРОЧИТАНО'), 1, '#6a8a7a'), px + pw - 70, y - 4); y += 6; }
     if (E.stage === 'reply') { var k = Math.min(1, E.t2 / 0.3); c.globalAlpha = on * k; bub('in', N5F_END_TXT.reply, '#3a2a40', '#ffe0f0'); c.globalAlpha = on; }
     // поле ввода и клавиатура
     var iy = py + ph2 - 118; c.fillStyle = '#18202c'; c.fillRect(px, iy, pw, 22);
     if (!E.sent) { var tl = full.slice(0, E.typed).toUpperCase(), sl = tl.length > 26 ? tl.slice(-26) : tl; c.drawImage(bmpText(sl + (Math.floor(E.t * 2) % 2 ? '_' : ''), 1, '#e0e8f0'), px + 6, iy + 8); }
-    var ky = iy + 26; c.fillStyle = '#121620'; c.fillRect(px, ky, pw, 92); var rows = ['ЙЦУКЕНГШЩЗ', 'ФЫВАПРОЛДЖ', 'ЯЧСМИТЬБЮ'];
+    var ky = iy + 26; c.fillStyle = '#121620'; c.fillRect(px, ky, pw, 92); var rows = [_L('ЙЦУКЕНГШЩЗ'), _L('ФЫВАПРОЛДЖ'), _L('ЯЧСМИТЬБЮ')];
     rows.forEach(function (r, ri) { for (var i = 0; i < r.length; i++) { var kx = px + 5 + i * 17 + ri * 6, kyy = ky + 5 + ri * 21; c.fillStyle = '#262c38'; c.fillRect(kx, kyy, 14, 17); c.drawImage(bmpText(r[i], 1, '#c0c8d8'), kx + 4, kyy + 5); } });
     c.fillStyle = '#262c38'; c.fillRect(px + 34, ky + 70, 100, 16);
     // кровь на экране
@@ -33961,7 +33963,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n5fCreditsDraw(c, W, H, E) {
     c.fillStyle = '#000'; c.fillRect(0, 0, W, H); var y0 = H + 20 - E.y;
     N5F_CREDITS.forEach(function (l, i) { if (l === '@') { if (UA.im.logo && y0 > -150 && y0 < H) c.drawImage(UA.im.logo, (W - UA.im.logo.width) >> 1, Math.round(y0)); return; } var y = y0 + i * 22, big = l[0] === '#', txt = big ? l.slice(1) : l, sc = big ? 3 : 2; if (i === N5F_CREDITS.length - 1) y = Math.max(y, H / 2 - 12); if (!txt || y < -30 || y > H + 10) return;
-      if (i === N5F_CREDITS.length - 1) { if (E.end > 5) { var pt = 'НАЖМИТЕ ЛЮБУЮ КНОПКУ, ЧТОБЫ ВЫЙТИ', a = Math.min(1, (E.end - 5) / 1.2) * (0.55 + 0.45 * Math.sin(n5f.t * 2.6)); c.globalAlpha = a; c.drawImage(bmpText(pt, 2, '#a8a090'), (W - bmpWidth(pt, 2)) >> 1, H - 40); c.globalAlpha = 1; } }
+      if (i === N5F_CREDITS.length - 1) { if (E.end > 5) { var pt = _L('НАЖМИТЕ ЛЮБУЮ КНОПКУ, ЧТОБЫ ВЫЙТИ'), a = Math.min(1, (E.end - 5) / 1.2) * (0.55 + 0.45 * Math.sin(n5f.t * 2.6)); c.globalAlpha = a; c.drawImage(bmpText(pt, 2, '#a8a090'), (W - bmpWidth(pt, 2)) >> 1, H - 40); c.globalAlpha = 1; } }
       c.drawImage(bmpText(txt, sc, big ? '#f2ecd0' : txt === txt.toUpperCase() && i > 0 && N5F_CREDITS[i - 1] === '' && N5F_CREDITS[i + 1] === '' ? '#ff6a60' : '#c8c0b0'), ((W - bmpWidth(txt, sc)) >> 1), y); });
   }
   function n5fFinish() {   // игра пройдена: звезда в меню, «СЛОЖНАЯ НОЧЬ»
@@ -33986,7 +33988,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n5fThreat() { if (n5f.mode !== 'boss' || !n5f.B || n5f.dead) return 0; var G = n5f.G; return Math.max(0, Math.min(1, 1.2 - Math.hypot(state.px - G.position.x, state.pz - G.position.z) / 10)); }
   function n5fPlace() {
     if (n5f.area === 'wing') { var W = N5F_WINGS[n5f.wing], c = n5fCellAt(W, state.px, state.pz); return (c ? c.name : '') + ' · ' + W.n; }
-    var x = state.px - N5X, z = state.pz; return x < -7.0 ? 'ПРОХОД · ЗАПАД' : x > 7.0 ? 'ПРОХОД · ВОСТОК' : z < -6.2 ? 'ПРОХОД · СЕВЕР' : 'ПАВИЛЬОН';
+    var x = state.px - N5X, z = state.pz; return x < -7.0 ? _L('ПРОХОД · ЗАПАД') : x > 7.0 ? _L('ПРОХОД · ВОСТОК') : z < -6.2 ? _L('ПРОХОД · СЕВЕР') : _L('ПАВИЛЬОН');
   }
   function n5fDraw() {
     var c = n2.ctx; if (!c) return; var W = 640, H = 360; c.clearRect(0, 0, W, H);
@@ -34002,13 +34004,13 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
         n5fBattHud(c, W);
       } else if (n5f.mode === 'boss' && n5f.B) {
         n5fBattHud(c, W);
-        var B = n5f.B, bw = 220, bx = (W - bw) >> 1; hudBox(bx, 6, bw, 30, c); c.drawImage(bmpText('ГИГАНТ', 2, '#ff7a6a'), bx + 10, 14);
+        var B = n5f.B, bw = 220, bx = (W - bw) >> 1; hudBox(bx, 6, bw, 30, c); c.drawImage(bmpText(_L('ГИГАНТ'), 2, '#ff7a6a'), bx + 10, 14);
         for (var h = 0; h < 4; h++) { c.fillStyle = h < B.hp ? (B.st === 'hurt' && h === B.hp && Math.floor(n5f.t * 10) % 2 ? '#ffffff' : '#c02028') : '#301010'; c.fillRect(bx + 92 + h * 31, 13, 27, 14); }
-        if (n5f.hits > 0) { var rw = bmpWidth('РАНЕН', 2) + 18, hk = Math.min(1, (n5f.heal || 0) / N5F_HEAL); hudBox(6, 6, rw, 32, c); c.fillStyle = '#300a0e'; c.fillRect(12, 31, rw - 12, 3); c.fillStyle = '#e04050'; c.fillRect(12, 31, Math.round((rw - 12) * hk), 3); }   /* полоска заживления */
-        if (n5f.hits > 0 && Math.floor(performance.now() / 400) % 2 === 0) { var rw = bmpWidth('РАНЕН', 2) + 18; c.drawImage(bmpText('РАНЕН', 2, '#ff4050'), 15, 12); }
+        if (n5f.hits > 0) { var rw = bmpWidth(_L('РАНЕН'), 2) + 18, hk = Math.min(1, (n5f.heal || 0) / N5F_HEAL); hudBox(6, 6, rw, 32, c); c.fillStyle = '#300a0e'; c.fillRect(12, 31, rw - 12, 3); c.fillStyle = '#e04050'; c.fillRect(12, 31, Math.round((rw - 12) * hk), 3); }   /* полоска заживления */
+        if (n5f.hits > 0 && Math.floor(performance.now() / 400) % 2 === 0) { var rw = bmpWidth(_L('РАНЕН'), 2) + 18; c.drawImage(bmpText(_L('РАНЕН'), 2, '#ff4050'), 15, 12); }
         if (n5f.hits > 0) { var vg = c.createRadialGradient(W / 2, H / 2, 120, W / 2, H / 2, 380); vg.addColorStop(0, 'rgba(120,0,10,0)'); vg.addColorStop(1, 'rgba(120,0,10,' + (0.35 + 0.1 * Math.sin(n5f.t * 4)).toFixed(2) + ')'); c.fillStyle = vg; c.fillRect(0, 0, W, H); }
       }
-      hudBar(W - 170, 6, 'СТАМИНА', state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c, 164);
+      hudBar(W - 170, 6, _L('СТАМИНА'), state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c, 164);
       if (n5f.bark && n5f.bark.t > 0) { var bt = n5f.bark.txt.toUpperCase(), bw2 = bmpWidth(bt, 2); c.globalAlpha = Math.min(1, n5f.bark.t * 2); c.drawImage(bmpText(bt, 2, '#ff6a5a'), (W - bw2) >> 1, H - 70); c.globalAlpha = 1; }
     } else { c.fillStyle = '#000'; c.fillRect(0, 0, W, 30); c.fillRect(0, H - 30, W, 30); }
     if (n5f.hurtFx > 0) { c.fillStyle = 'rgba(200,0,10,' + (n5f.hurtFx * 0.4).toFixed(2) + ')'; c.fillRect(0, 0, W, H); }
@@ -34034,7 +34036,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n5fClick(e) { if (n5f.dead) return; if (prologue.dlg) { dlgAdvance(); return; } if (n5f.mode === 'end') { n5fCreditsExit(); return; } if (n5f.cut) return; if (n5f.mode === 'esc' || n5f.mode === 'boss') { var ix = e.clientX / innerWidth * 640, iy = e.clientY / innerHeight * 360, IB = N5F_INV_BTN; if (ix >= IB[0] && ix <= IB[0] + IB[2] && iy >= IB[1] && iy <= IB[1] + IB[3]) { n5fBattInsert(); return; } } n5fAct(); }
   var N5F_INV_BTN = [6, 324, 96, 30];
   function n5fBattHud(c, W) {   // фонарик и карман с батарейками: побег и бой с гигантом (бой — часть побега)
-        hudBar(W - 170, 52, 'ФОНАРИК', state.batt / 100, Math.round(state.batt) + '%', state.batt < 15 ? '#603030' : '#4080d0', state.batt < 15 ? '#a06060' : '#80b8ff', c, 164);
+        hudBar(W - 170, 52, _L('ФОНАРИК'), state.batt / 100, Math.round(state.batt) + '%', state.batt < 15 ? '#603030' : '#4080d0', state.batt < 15 ? '#a06060' : '#80b8ff', c, 164);
         var IB = N5F_INV_BTN, ni = n5f.inv | 0, fl2 = n5f.invFlash > 0 && Math.floor(n5f.invFlash * 10) % 2 === 0; hudBox(IB[0], IB[1], IB[2], IB[3], c);   // карман с батарейками (как в первом побеге)
         if (fl2) { c.fillStyle = 'rgba(120,255,140,0.25)'; c.fillRect(IB[0] + 3, IB[1] + 3, IB[2] - 6, IB[3] - 6); }
         c.fillStyle = ni > 0 ? '#30c050' : '#3a4a3e'; c.fillRect(IB[0] + 9, IB[1] + 9, 20, 12); c.fillStyle = ni > 0 ? '#d0d0d0' : '#555'; c.fillRect(IB[0] + 29, IB[1] + 12, 3, 6);
@@ -34095,14 +34097,14 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     ['z', -21, 19.6, 21.4, 0, 2.6]   /* ворота выхода (откуда приходят) */
   ];
   var N4_CAMS = [
-    { n: 'ВЫХОД', p: [23.4, 3.05, -14.55], l: [18.5, 0.8, -20.2] }, { n: 'КОТЕЛЬНАЯ', p: [17.6, 3.05, -6.6], l: [21.6, 0.8, -11.6] },
-    { n: 'ЗАЛ ШЕСТЕРЁН', p: [13.4, 3.05, -6.55], l: [7.2, 0.7, -12.8] }, { n: 'КЛАДОВАЯ', p: [5.3, 2.45, -2.0], l: [2.4, 0.5, -5.6] },
-    { n: 'ПРЕССОВАЯ', p: [2.45, 3.05, -7.55], l: [-2.0, 0.7, -13.2] }, { n: 'ТРУБНАЯ', p: [-6.55, 3.05, -13.45], l: [-12.6, 0.7, -7.2] },
-    { n: 'РЫЧАЖНАЯ', p: [13.4, 3.05, -14.55], l: [6.6, 0.7, -19.2] }, { n: 'ЧАСОВОЙ ЗАЛ', p: [-3.0, 3.6, -14.55], l: [2.6, 0.9, -19.4] },
-    { n: 'ПРОХОД 9', p: [-3.45, 2.3, -9.85], l: [-6.6, 0.9, -10.5] }, { n: 'ПРОХОД 10', p: [16.55, 2.3, -9.85], l: [13.4, 0.9, -10.5] },
-    { n: 'ПРОХОД 11', p: [4.6, 2.3, -7.1], l: [4.0, 0.6, -10.9] }, { n: 'ПРОХОД 12', p: [10.05, 2.3, 4.35], l: [4.6, 1.0, 3.9] },
-    { n: 'ПРОХОД 13', p: [-10.05, N4_F2 + 2.3, 4.35], l: [-4.6, N4_F2 + 1.0, 3.9] },
-    { n: 'ОФИС · 1 ЭТАЖ', p: [3.85, 2.55, 0.75], l: [-1.2, 0.9, 4.0] }, { n: 'ОФИС · 2 ЭТАЖ', p: [-3.85, N4_F2 + 2.45, 0.75], l: [1.2, N4_F2 + 0.9, 4.0] }   /* офисные: видно призраков, ВСПЫШКА их гонит */
+    { n: _L('ВЫХОД'), p: [23.4, 3.05, -14.55], l: [18.5, 0.8, -20.2] }, { n: _L('КОТЕЛЬНАЯ'), p: [17.6, 3.05, -6.6], l: [21.6, 0.8, -11.6] },
+    { n: _L('ЗАЛ ШЕСТЕРЁН'), p: [13.4, 3.05, -6.55], l: [7.2, 0.7, -12.8] }, { n: _L('КЛАДОВАЯ'), p: [5.3, 2.45, -2.0], l: [2.4, 0.5, -5.6] },
+    { n: _L('ПРЕССОВАЯ'), p: [2.45, 3.05, -7.55], l: [-2.0, 0.7, -13.2] }, { n: _L('ТРУБНАЯ'), p: [-6.55, 3.05, -13.45], l: [-12.6, 0.7, -7.2] },
+    { n: _L('РЫЧАЖНАЯ'), p: [13.4, 3.05, -14.55], l: [6.6, 0.7, -19.2] }, { n: _L('ЧАСОВОЙ ЗАЛ'), p: [-3.0, 3.6, -14.55], l: [2.6, 0.9, -19.4] },
+    { n: _L('ПРОХОД 9'), p: [-3.45, 2.3, -9.85], l: [-6.6, 0.9, -10.5] }, { n: _L('ПРОХОД 10'), p: [16.55, 2.3, -9.85], l: [13.4, 0.9, -10.5] },
+    { n: _L('ПРОХОД 11'), p: [4.6, 2.3, -7.1], l: [4.0, 0.6, -10.9] }, { n: _L('ПРОХОД 12'), p: [10.05, 2.3, 4.35], l: [4.6, 1.0, 3.9] },
+    { n: _L('ПРОХОД 13'), p: [-10.05, N4_F2 + 2.3, 4.35], l: [-4.6, N4_F2 + 1.0, 3.9] },
+    { n: _L('ОФИС · 1 ЭТАЖ'), p: [3.85, 2.55, 0.75], l: [-1.2, 0.9, 4.0] }, { n: _L('ОФИС · 2 ЭТАЖ'), p: [-3.85, N4_F2 + 2.45, 0.75], l: [1.2, N4_F2 + 0.9, 4.0] }   /* офисные: видно призраков, ВСПЫШКА их гонит */
   ];
   // точки маршрутов (x, z) и рёбра; у какой камеры какая точка
   var N4_N = {
@@ -34368,7 +34370,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
         for (i = 0; i < 6; i++) { c.beginPath(); c.arc(20 + i * 12, 30 + (i % 2) * 8, 6 + (i % 3) * 3, 0, Math.PI * 2); c.stroke(); } c.strokeRect(4, 4, 88, 56); c.beginPath(); c.moveTo(8, 52); c.lineTo(88, 52); c.stroke(); }
       else if (kind === 'map') { c.fillStyle = '#c8b890'; c.fillRect(0, 0, 96, 64); c.strokeStyle = '#3a2a14'; c.lineWidth = 2; [[8, 8, 20, 14], [34, 8, 22, 18], [62, 10, 26, 16], [10, 36, 18, 18], [40, 38, 18, 14], [66, 34, 22, 20]].forEach(function (r) { c.strokeRect(r[0], r[1], r[2], r[3]); });
         c.lineWidth = 1; c.beginPath(); c.moveTo(28, 15); c.lineTo(34, 15); c.moveTo(56, 17); c.lineTo(62, 17); c.moveTo(47, 26); c.lineTo(47, 38); c.stroke(); c.fillStyle = '#a01010'; c.fillRect(46, 50, 4, 4); }
-      else { c.fillStyle = '#b89a5a'; c.fillRect(0, 0, 96, 64); c.fillStyle = '#5a1a0a'; c.fillRect(6, 6, 84, 14); c.fillStyle = '#e8d8a8'; c.font = 'bold 10px monospace'; c.textAlign = 'center'; c.fillText('ДАВЛЕНИЕ', 48, 17);
+      else { c.fillStyle = '#b89a5a'; c.fillRect(0, 0, 96, 64); c.fillStyle = '#5a1a0a'; c.fillRect(6, 6, 84, 14); c.fillStyle = '#e8d8a8'; c.font = 'bold 10px monospace'; c.textAlign = 'center'; c.fillText(_L('ДАВЛЕНИЕ'), 48, 17);
         c.fillStyle = '#3a2a10'; c.beginPath(); c.arc(48, 42, 14, 0, Math.PI * 2); c.fill(); c.strokeStyle = '#e8d8a8'; c.lineWidth = 2; c.beginPath(); c.moveTo(48, 42); c.lineTo(58, 34); c.stroke(); }
       for (i = 0; i < 60; i++) { c.fillStyle = 'rgba(40,20,0,' + (Math.random() * 0.2).toFixed(2) + ')'; c.fillRect(Math.random() * 96, Math.random() * 64, 3, 2); }
       var tx = new THREE.CanvasTexture(cv); tx.magFilter = tx.minFilter = THREE.NearestFilter; tx.generateMipmaps = false; return dec(mat(0xffffff, { map: tx })); }
@@ -34407,7 +34409,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     // (муляж телефона убран — на его месте настоящий телефон звонка, см. N4_PHONE)
     cyl(0.05, 0.06, 0.02, 3.6, 0.82, 0.55, M.ironD, 7); cyl(0.012, 0.012, 0.3, 1.82, 0.97, 0.5, M.brassD, 5); (function () { var sh = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.1, 7, 1, true), M.brass); sh.position.set(1.82, 1.13, 0.5); R.add(sh); })();
     // чертёж и плакат на северной стене, табличка над пультом
-    poster('blue', -1.3, 1.9, 0.215, 0, 1.2, 0.8); poster('press', -0.1, 1.55, 0.215, 0, 0.55, 0.38); sign('ПУЛЬТ', 2.7, 2.15, 0.215, 0, 0.6, 0.15, '#2a2a20', '#d8c070');
+    poster('blue', -1.3, 1.9, 0.215, 0, 1.2, 0.8); poster('press', -0.1, 1.55, 0.215, 0, 0.55, 0.38); sign(_L('ПУЛЬТ'), 2.7, 2.15, 0.215, 0, 0.6, 0.15, '#2a2a20', '#d8c070');
     // уголь у котла и лопата; ведро
     coal(-2.35, 0.55, 0.38); shovel(-2.0, 0.32, 0, 0.3); obst(1, -2.75, -1.95, 0.22, 0.9);
     cyl(0.16, 0.13, 0.32, -2.0, 0.16, 1.05, M.iron, 8); cyl(0.165, 0.165, 0.02, -2.0, 0.32, 1.05, M.ironD, 8);
@@ -34437,16 +34439,16 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     // табурет у верстака
     cyl(0.18, 0.18, 0.04, -0.2, F + 0.55, 1.25, M.woodD, 8); [[-0.1, -0.1], [0.1, -0.1], [-0.1, 0.1], [0.1, 0.1]].forEach(function (q) { box(0.03, 0.53, 0.03, -0.2 + q[0], F + 0.27, 1.25 + q[1], M.ironD); });
     // схема подвала на западной стене, табличка над дверью, цепи и трубы под потолком
-    poster('map', -4.29, F + 1.75, 1.3, Math.PI / 2, 1.0, 0.68); sign('ВЫХОДА НЕТ', -4.29, F + 2.6, 3.9, Math.PI / 2, 0.9, 0.18, '#5a1008', '#e8c890');
-    sign('ПАР', -3.4, F + 1.85, 0.21, 0, 0.5, 0.14, '#2a2a20', '#d8c070');
+    poster('map', -4.29, F + 1.75, 1.3, Math.PI / 2, 1.0, 0.68); sign(_L('ВЫХОДА НЕТ'), -4.29, F + 2.6, 3.9, Math.PI / 2, 0.9, 0.18, '#5a1008', '#e8c890');
+    sign(_L('ПАР'), -3.4, F + 1.85, 0.21, 0, 0.5, 0.14, '#2a2a20', '#d8c070');
     chain(1.0, F + 2.95, F + 2.1, 2.2); chain(-2.4, F + 2.95, F + 2.4, 3.6); sag(-4.2, F + 2.7, 1.6, 0.8, F + 2.7, 4.3, 0.4); pipe(-4.3, F + 2.75, 0.55, 4.3, F + 2.75, 0.55, 0.045, M.brassD);
     // ================= ЗАЛЫ НА КАМЕРАХ =================
     // r1 ВЫХОД: разметка у ворот, табличка, цепи, ящики с тросом, тележка
-    hazard(20.5, -19.7, 3.2, 0.25); hazard(20.5, -18.3, 3.2, 0.25); sign('ВЫХОД', 20.5, 3.05, -20.79, 0, 1.0, 0.25, '#3a0a06', '#ffb070'); chain(18.6, N4_RH - 0.05, 1.6, -18.6); chain(22.5, N4_RH - 0.05, 2.0, -17.0);
+    hazard(20.5, -19.7, 3.2, 0.25); hazard(20.5, -18.3, 3.2, 0.25); sign(_L('ВЫХОД'), 20.5, 3.05, -20.79, 0, 1.0, 0.25, '#3a0a06', '#ffb070'); chain(18.6, N4_RH - 0.05, 1.6, -18.6); chain(22.5, N4_RH - 0.05, 2.0, -17.0);
     trolley(23.0, -16.5, 1.2); sack(17.9, -17.6); sack(18.2, -17.2); scrap(19.0, -15.5, 6); puddle(21.8, -16.4, 1.4, 0.9); shelf(17.4, -16.5, Math.PI / 2, 1.6, 1.8, 0, 'box');
     sag(17.2, 3.1, -20.6, 23.8, 3.1, -20.6, 0.3, 0.03);
     // r2 КОТЕЛЬНАЯ: горы угля, лопата, тачка, трубы, табличка
-    coal(18.3, -12.3, 0.7); coal(18.4, -7.6, 0.55); shovel(18.9, -11.8, 0, 1.2); shovel(19.2, -7.4, 0, -0.6); sign('ОПАСНО · ПАР', 22.6, 2.0, -13.76, 0, 1.3, 0.22, '#c8a030', '#1a0a04');
+    coal(18.3, -12.3, 0.7); coal(18.4, -7.6, 0.55); shovel(18.9, -11.8, 0, 1.2); shovel(19.2, -7.4, 0, -0.6); sign(_L('ОПАСНО · ПАР'), 22.6, 2.0, -13.76, 0, 1.3, 0.22, '#c8a030', '#1a0a04');
     pipe(23.8, 2.9, -13.8, 23.8, 2.9, -6.2, 0.14, M.copper); pipe(22.6, 3.2, -12.2, 22.6, 3.2, -8.2, 0.1, M.brassD); locker(23.6, -6.5, -Math.PI / 2, 2); puddle(19.0, -10.4, 1.2, 0.8); scrap(18.6, -12.0, 5);
     // r3 ЗАЛ ШЕСТЕРЁН: верстак с деталями, ремень между шестернями, масло, ящики
     box(1.8, 0.08, 0.7, 12.6, 0.86, -13.55, M.wood); box(1.7, 0.82, 0.05, 12.6, 0.42, -13.85, M.woodD); [[12.0, 0.95], [12.6, 0.92], [13.2, 0.97]].forEach(function (q) { var c = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.04, 8), M.brassD); c.position.set(q[0], q[1], -13.5); R.add(c); });
@@ -34459,14 +34461,14 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     // r4 КЛАДОВАЯ: мешки, ещё полка с банками
     sack(2.0, -5.9); sack(2.5, -6.0); sack(2.2, -5.4); sack(1.95, -4.6); scrap(3.2, -4.6, 3);
     // r5 ПРЕССОВАЯ: гора обрезков, разметка вокруг пресса, шкафчики
-    scrap(1.2, -12.8, 10); scrap(-2.6, -9.0, 6); hazard(-1.8, -11.6, 2.0, 0.18); hazard(-1.8, -13.6, 2.0, 0.18); locker(-2.72, -8.15, Math.PI / 2, 2); sign('НЕ СТОЯТЬ ПОД ПРЕССОМ', -1.8, 2.9, -13.79, 0, 1.6, 0.2, '#c8a030', '#1a0a04');
+    scrap(1.2, -12.8, 10); scrap(-2.6, -9.0, 6); hazard(-1.8, -11.6, 2.0, 0.18); hazard(-1.8, -13.6, 2.0, 0.18); locker(-2.72, -8.15, Math.PI / 2, 2); sign(_L('НЕ СТОЯТЬ ПОД ПРЕССОМ'), -1.8, 2.9, -13.79, 0, 1.6, 0.2, '#c8a030', '#1a0a04');
     // r6 ТРУБНАЯ: лужи, вентили на стене, висящие трубы, бочки
     puddle(-10.5, -11.5, 1.8, 1.2); puddle(-8.0, -8.0, 1.0, 0.8); barrel(-13.3, -7.6); barrel(-12.6, -6.7); pipe(-6.3, 3.25, -13.0, -6.3, 3.25, -6.4, 0.08, M.copper); pipe(-10, 3.4, -13.8, -10, 2.4, -13.8, 0.06, M.brassD);
-    sign('КЛАПАНЫ 1–9', -13.78, 2.6, -10.5, Math.PI / 2, 1.0, 0.2, '#2a2a20', '#d8c070');
+    sign(_L('КЛАПАНЫ 1–9'), -13.78, 2.6, -10.5, Math.PI / 2, 1.0, 0.2, '#2a2a20', '#d8c070');
     // r7 РЫЧАЖНАЯ: кабельные короба по полу, шкаф реле с огоньками, стул
     for (var ci = 0; ci < 3; ci++) pipe(7.6 + ci * 2.4, 0.06, -19.6, 7.6 + ci * 2.4, 0.06, -15.0, 0.04, T.cable); box(0.5, 1.9, 0.7, 6.3, 0.95, -15.4, M.iron); for (var rl = 0; rl < 6; rl++) box(0.02, 0.06, 0.06, 6.56, 1.3 + rl * 0.1, -15.6 + (rl % 3) * 0.18, rl % 2 ? M.green : M.red);
     (function () { var g = new THREE.Group(); g.position.set(11.3, 0, -15.3); g.rotation.y = 2.6;   /* табурет — не на маршруте r3n → r7 (x 10) */ R.add(g); addBox(g, 0.46, 0.05, 0.44, 0, 0.46, 0, M.woodD); addBox(g, 0.46, 0.5, 0.05, 0, 0.72, 0.2, M.woodD); [[-0.2, -0.18], [0.2, -0.18], [-0.2, 0.18], [0.2, 0.18]].forEach(function (q) { addBox(g, 0.04, 0.45, 0.04, q[0], 0.225, q[1], M.ironD); }); })();
-    sign('РЕЛЕ', 6.56, 2.05, -15.4, Math.PI / 2, 0.5, 0.14, '#2a2a20', '#d8c070');
+    sign(_L('РЕЛЕ'), 6.56, 2.05, -15.4, Math.PI / 2, 0.5, 0.14, '#2a2a20', '#d8c070');
     // r8 ЧАСОВОЙ ЗАЛ: верстак часовщика, шестерёнки на полу, гиря на цепи
     box(1.4, 0.08, 0.6, 0.9, 0.86, -19.6, M.wood); box(1.3, 0.82, 0.05, 0.9, 0.42, -19.85, M.woodD); for (var gi = 0; gi < 7; gi++) { var c2 = new THREE.Mesh(new THREE.CylinderGeometry(0.04 + rnd() * 0.06, 0.04 + rnd() * 0.06, 0.02, 8), M.brassD); c2.position.set(0.4 + rnd() * 1.0, 0.91, -19.5 + rnd() * 0.3); R.add(c2); }
     scrap(2.0, -15.6, 4); chain(2.6, 4.15, 1.2, -18.0); cyl(0.12, 0.12, 0.35, 2.6, 1.0, -18.0, M.brass, 8); sack(3.0, -14.8); scrap(0.5, -18.2, 5); shelf(3.15, -19.15, -Math.PI / 2, 1.1, 2.0, 0, 'box');
@@ -35375,177 +35377,177 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   //   Озвучено по кускам в fish.audio и склеено; тайминги — по словам (vosk, выровнено с текстом). В скобках капсом — голос из-за двери (вставка пользователя)
   var N4_CALL_KEY = 'phoneCall4', N4_CALL_DUR = 346;
   var N4_CALL_SUBS = [
-    [0.04, 0.94, "Алло."],
-    [1.00, 1.90, "Глеб."],
-    [2.29, 3.25, "Слышишь меня?"],
-    [4.48, 6.28, "Ага. Я тебя тоже."],
-    [6.52, 8.23, "Плохо, но слышу."],
-    [8.77, 9.76, "Ты внизу."],
-    [9.85, 11.53, "Под ядром, под всем."],
-    [11.92, 13.03, "Тут котельная."],
-    [13.12, 17.08, "Старая, ещё с завода, на котором это всё построили."],
-    [17.26, 19.33, "Пар отсюда греет весь корпус."],
-    [19.42, 20.17, "И крутит."],
-    [20.20, 23.62, "Шестерни, двери, лампы. Всё на паре."],
-    [24.04, 25.51, "Короче, слушай."],
-    [26.47, 28.12, "Главное тут — давление."],
-    [28.15, 29.44, "Стрелка на котле."],
-    [29.47, 31.21, "Двери у тебя на пару."],
-    [31.30, 33.31, "Закрытая дверь давление ест."],
-    [33.34, 36.16, "Обе открыты — котёл сам подкачивает."],
-    [36.73, 39.97, "Мало — крути вентиль у котла, на первом этаже."],
-    [40.00, 41.65, "Зажми и держи."],
-    [41.77, 44.11, "И долго дверь закрытой не держи."],
-    [44.41, 46.33, "Перегреется — сама откроется."],
-    [47.29, 49.72, "Лампа над ней замигает — значит, скоро."],
-    [49.78, 52.21, "Открой сам, пока она тебе не открыла."],
-    [53.05, 54.91, "На планшете есть кнопка «ПАР»."],
-    [55.27, 58.45, "Даёт струю пара в комнату, на которую смотришь."],
-    [58.54, 60.43, "Давления жрёт много."],
-    [60.46, 61.36, "Так что не балуйся."],
-    [61.90, 64.81, "Фонарик заряжай наверху, на втором этаже."],
-    [64.93, 67.24, "Наверху ещё три рычага на стене."],
-    [67.42, 70.45, "Первые два — пар в коридоры к дверям."],
-    [70.63, 72.55, "Там все идут медленнее."],
-    [73.21, 74.11, "Но котёл и это кушает."],
-    [75.34, 76.93, "Третий — гудок."],
-    [77.29, 78.46, "Про гудок потом."],
-    [78.76, 80.56, "Теперь про тех, кто тут ходит."],
-    [81.07, 82.30, "Ты их узнаешь."],
-    [82.33, 83.92, "Ну... почти."],
-    [84.34, 86.68, "Видишь провода? Голову набок?"],
-    [86.83, 89.26, "Это он их собрал заново."],
-    [89.56, 91.15, "По тому, как ты их боялся."],
-    [91.18, 92.47, "Все три смены."],
-    [92.62, 94.87, "Ты боялся — он записывал."],
-    [95.11, 96.34, "Тут у него склад."],
-    [96.37, 97.45, "Черновики."],
-    [98.47, 99.37, "Рушанчик."],
-    [99.64, 101.17, "Идёт к двери — закрой."],
-    [101.44, 102.91, "Побьётся и уйдёт."],
-    [103.12, 104.77, "Тестостерон — наоборот."],
-    [104.80, 107.50, "Дверь не закрывай, он её выломает."],
-    [107.56, 110.23, "Встал в проёме — свети в морду."],
-    [110.59, 112.09, "Он не любит, когда его видно."],
-    [112.12, 113.98, "Странно, да? Качок."],
-    [114.13, 116.77, "Какашка сидит в кладовой. Четвёртая камера."],
-    [116.80, 117.85, "Злится."],
-    [118.57, 120.43, "Пока смотришь на него — остывает."],
-    [120.67, 122.74, "Сорвался — бежит к нижней двери."],
-    [122.77, 123.67, "Быстро."],
-    [123.70, 124.33, "Закрой."],
-    [124.36, 126.73, "Он об неё... ну, разваливается."],
-    [126.76, 127.78, "Не до конца."],
-    [127.81, 130.00, "И злится потом ещё быстрее."],
-    [130.30, 131.65, "С часу — Джон."],
-    [131.89, 134.29, "Ходит, только когда на него не смотрят."],
-    [134.38, 136.03, "Пришёл — закрой дверь."],
-    [136.06, 139.30, "Ничего нового. Он вообще не меняется."],
-    [139.33, 140.26, "И Миндер."],
-    [140.44, 142.81, "В темноте у двери видно только глаза."],
-    [142.84, 143.68, "Красные."],
-    [143.71, 144.67, "Не свети."],
-    [144.70, 146.14, "Вообще не свети."],
-    [146.20, 148.00, "Закрой дверь — уйдёт."],
-    [149.02, 151.18, "И с часу ещё... эти."],
-    [151.42, 152.32, "Помнишь их целыми?"],
-    [152.41, 153.49, "Вот они и есть — целые."],
-    [153.52, 155.80, "Какими были до того, как он их переделал."],
-    [155.86, 158.23, "Он их перезаписал, а они не ушли."],
-    [158.26, 160.90, "Ходят у тебя по офису. Синенькие."],
-    [161.02, 162.10, "Не убивают."],
-    [162.13, 163.03, "Пакостят."],
-    [163.15, 166.84, "Фонарик садят, свет гасят, толкаются."],
-    [166.87, 168.19, "Им обидно, Глеб."],
-    [168.22, 169.63, "Я бы тоже пакостил."],
-    [170.29, 171.22, "Я, наверное, и пакощу."],
-    [171.76, 172.66, "Выгнать просто."],
-    [172.81, 175.24, "Офисная камера, кнопка «ВСПЫШКА»."],
-    [175.33, 177.55, "Или гудок, третий рычаг наверху."],
-    [177.58, 179.41, "Гудок всех разгоняет."],
-    [179.44, 181.54, "Только давления берёт кусок."],
-    [181.57, 185.17, "И Какашку бесит. Ему в кладовой всё слышно."],
-    [185.20, 187.06, "И потом долго перезаряжается."],
-    [187.45, 189.19, "В два — Наталья."],
-    [190.09, 191.53, "Она не придёт в дверь."],
-    [191.56, 193.54, "Она уже будет у тебя."],
-    [193.57, 194.71, "За спиной."],
-    [194.80, 196.96, "Смотри на неё — стоит."],
-    [197.02, 199.45, "Отвернулся — подходит."],
-    [199.57, 202.54, "Посвети подольше — рассыплется."],
-    [202.57, 205.90, "И она ходит по лестнице. За тобой."],
-    [206.86, 207.76, "И Теанин."],
-    [208.15, 209.56, "Ему дверь до лампочки."],
-    [209.59, 212.50, "Встанет у закрытой — начнёт сосать давление."],
-    [212.68, 214.81, "Только пар. На его камеру."],
-    [214.84, 216.04, "Сразу, как увидел."],
-    [216.43, 218.11, "В три — Андриана."],
-    [218.14, 220.24, "Сидит где-то в зале, играет."],
-    [220.51, 221.83, "Не засматривайся."],
-    [221.86, 225.46, "Четыре секунды — и она визжит и бежит к двери."],
-    [225.49, 226.51, "Закрывай."],
-    [227.59, 229.27, "Но и совсем про неё не забывай."],
-    [229.77, 230.50, "Ей скучно."],
-    [230.53, 232.45, "Скучно ей — тоже прибежит."],
-    [232.51, 233.41, "И Сипа."],
-    [233.56, 234.88, "Его почти не видно на камерах."],
-    [235.21, 238.00, "Пришёл — дверь открыта, свет в проём."],
-    [238.99, 239.86, "Четыре часа."],
-    [239.89, 240.79, "Воук."],
-    [241.30, 243.49, "Тут он не дома, как в ядре."],
-    [243.64, 245.77, "Тут он... работает."],
-    [245.89, 247.57, "Обычный идёт по камерам."],
-    [247.60, 250.27, "Двери ему не помеха, решётку срывает."],
-    [250.72, 252.76, "Только пар на камеру, где он идёт."],
-    [252.85, 254.62, "Ошпаришь — он уйдёт в трубы."],
-    [255.49, 256.69, "Слушай трубы."],
-    [256.84, 258.94, "Залязгало — значит, лезет к тебе."],
-    [259.15, 260.86, "Вылезет из решётки в полу."],
-    [261.46, 262.84, "На том этаже, где ты."],
-    [262.87, 264.91, "Свет в морду и держи."],
-    [264.97, 265.96, "Держи, Глеб."],
-    [265.99, 267.25, "Ты же сам записал."],
-    [267.28, 268.27, "На бумажке."],
-    [268.30, 270.31, "«Свети ему в морду»."],
-    [270.64, 271.63, "...Откуда я знаю?"],
-    [271.66, 272.44, "Не знаю."],
-    [272.47, 273.91, "Знаю — и всё."],
-    [274.06, 275.11, "А третий..."],
-    [275.20, 277.66, "Третий придёт к двери и будет слушать."],
-    [277.69, 279.04, "Ничего не делай."],
-    [279.07, 283.48, "Не ходи, не свети, планшет не трогай, вентиль не трогай."],
-    [283.96, 285.46, "Он слушает, как ты дышишь."],
-    [285.49, 286.69, "Дыши тихо."],
-    [286.99, 288.70, "Постоит — уйдёт."],
-    [288.73, 291.25, "Хорошо хоть, в двери они по очереди."],
-    [291.28, 292.45, "Как в ядре."],
-    [293.53, 294.49, "Золотой."],
-    [294.67, 297.64, "Тут он приходит, только когда котёл глохнет."],
-    [297.91, 301.81, "Давление в ноль — свет гаснет, двери сами открываются."],
-    [301.90, 303.73, "И он рядом. В темноте."],
-    [304.00, 305.29, "Фонарик не включай."],
-    [305.32, 306.67, "Горит — выключи."],
-    [306.70, 307.60, "Сразу."],
-    [307.99, 310.15, "Дождись, пока котёл заведётся."],
-    [310.48, 311.83, "Знаешь, что странно?"],
-    [312.04, 314.02, "Везде он «не отсюда»."],
-    [314.65, 316.75, "А тут он будто дорогу знает."],
-    [316.90, 319.30, "Как будто он тут... бывал."],
-    [320.08, 320.98, "Глеб."],
-    [321.13, 322.66, "Запиши этот звонок."],
-    [322.69, 323.83, "На телефон."],
-    [324.07, 324.97, "Весь."],
-    [325.24, 327.52, "И если я когда-нибудь позвоню..."],
-    [327.79, 329.53, "и голос будет не мой..."],
-    [329.74, 330.76, "не бери."],
-    [330.91, 333.34, "Понял? Не бери трубку."],
-    [333.55, 336.29, "Хотя ты и сейчас не знаешь, мой он или нет."],
-    [336.32, 337.22, "Ха."],
-    [337.27, 337.96, "Ладно."],
-    [337.99, 339.25, "О, у меня чайник."],
-    [339.40, 341.29, "(ЭЭЭ, БРАТАН, ТЫ КУДА ПОЛЕЗ? ЭЭ, БЛЯ)"],
-    [341.34, 342.52, "У меня нет чайника."],
-    [342.55, 345.70, "Глеб, это у тебя. Давление!"]
+    [0.04, 0.94, _L("Алло.")],
+    [1.00, 1.90, _L("Глеб.")],
+    [2.29, 3.25, _L("Слышишь меня?")],
+    [4.48, 6.28, _L("Ага. Я тебя тоже.")],
+    [6.52, 8.23, _L("Плохо, но слышу.")],
+    [8.77, 9.76, _L("Ты внизу.")],
+    [9.85, 11.53, _L("Под ядром, под всем.")],
+    [11.92, 13.03, _L("Тут котельная.")],
+    [13.12, 17.08, _L("Старая, ещё с завода, на котором это всё построили.")],
+    [17.26, 19.33, _L("Пар отсюда греет весь корпус.")],
+    [19.42, 20.17, _L("И крутит.")],
+    [20.20, 23.62, _L("Шестерни, двери, лампы. Всё на паре.")],
+    [24.04, 25.51, _L("Короче, слушай.")],
+    [26.47, 28.12, _L("Главное тут — давление.")],
+    [28.15, 29.44, _L("Стрелка на котле.")],
+    [29.47, 31.21, _L("Двери у тебя на пару.")],
+    [31.30, 33.31, _L("Закрытая дверь давление ест.")],
+    [33.34, 36.16, _L("Обе открыты — котёл сам подкачивает.")],
+    [36.73, 39.97, _L("Мало — крути вентиль у котла, на первом этаже.")],
+    [40.00, 41.65, _L("Зажми и держи.")],
+    [41.77, 44.11, _L("И долго дверь закрытой не держи.")],
+    [44.41, 46.33, _L("Перегреется — сама откроется.")],
+    [47.29, 49.72, _L("Лампа над ней замигает — значит, скоро.")],
+    [49.78, 52.21, _L("Открой сам, пока она тебе не открыла.")],
+    [53.05, 54.91, _L("На планшете есть кнопка «ПАР».")],
+    [55.27, 58.45, _L("Даёт струю пара в комнату, на которую смотришь.")],
+    [58.54, 60.43, _L("Давления жрёт много.")],
+    [60.46, 61.36, _L("Так что не балуйся.")],
+    [61.90, 64.81, _L("Фонарик заряжай наверху, на втором этаже.")],
+    [64.93, 67.24, _L("Наверху ещё три рычага на стене.")],
+    [67.42, 70.45, _L("Первые два — пар в коридоры к дверям.")],
+    [70.63, 72.55, _L("Там все идут медленнее.")],
+    [73.21, 74.11, _L("Но котёл и это кушает.")],
+    [75.34, 76.93, _L("Третий — гудок.")],
+    [77.29, 78.46, _L("Про гудок потом.")],
+    [78.76, 80.56, _L("Теперь про тех, кто тут ходит.")],
+    [81.07, 82.30, _L("Ты их узнаешь.")],
+    [82.33, 83.92, _L("Ну... почти.")],
+    [84.34, 86.68, _L("Видишь провода? Голову набок?")],
+    [86.83, 89.26, _L("Это он их собрал заново.")],
+    [89.56, 91.15, _L("По тому, как ты их боялся.")],
+    [91.18, 92.47, _L("Все три смены.")],
+    [92.62, 94.87, _L("Ты боялся — он записывал.")],
+    [95.11, 96.34, _L("Тут у него склад.")],
+    [96.37, 97.45, _L("Черновики.")],
+    [98.47, 99.37, _L("Рушанчик.")],
+    [99.64, 101.17, _L("Идёт к двери — закрой.")],
+    [101.44, 102.91, _L("Побьётся и уйдёт.")],
+    [103.12, 104.77, _L("Тестостерон — наоборот.")],
+    [104.80, 107.50, _L("Дверь не закрывай, он её выломает.")],
+    [107.56, 110.23, _L("Встал в проёме — свети в морду.")],
+    [110.59, 112.09, _L("Он не любит, когда его видно.")],
+    [112.12, 113.98, _L("Странно, да? Качок.")],
+    [114.13, 116.77, _L("Какашка сидит в кладовой. Четвёртая камера.")],
+    [116.80, 117.85, _L("Злится.")],
+    [118.57, 120.43, _L("Пока смотришь на него — остывает.")],
+    [120.67, 122.74, _L("Сорвался — бежит к нижней двери.")],
+    [122.77, 123.67, _L("Быстро.")],
+    [123.70, 124.33, _L("Закрой.")],
+    [124.36, 126.73, _L("Он об неё... ну, разваливается.")],
+    [126.76, 127.78, _L("Не до конца.")],
+    [127.81, 130.00, _L("И злится потом ещё быстрее.")],
+    [130.30, 131.65, _L("С часу — Джон.")],
+    [131.89, 134.29, _L("Ходит, только когда на него не смотрят.")],
+    [134.38, 136.03, _L("Пришёл — закрой дверь.")],
+    [136.06, 139.30, _L("Ничего нового. Он вообще не меняется.")],
+    [139.33, 140.26, _L("И Миндер.")],
+    [140.44, 142.81, _L("В темноте у двери видно только глаза.")],
+    [142.84, 143.68, _L("Красные.")],
+    [143.71, 144.67, _L("Не свети.")],
+    [144.70, 146.14, _L("Вообще не свети.")],
+    [146.20, 148.00, _L("Закрой дверь — уйдёт.")],
+    [149.02, 151.18, _L("И с часу ещё... эти.")],
+    [151.42, 152.32, _L("Помнишь их целыми?")],
+    [152.41, 153.49, _L("Вот они и есть — целые.")],
+    [153.52, 155.80, _L("Какими были до того, как он их переделал.")],
+    [155.86, 158.23, _L("Он их перезаписал, а они не ушли.")],
+    [158.26, 160.90, _L("Ходят у тебя по офису. Синенькие.")],
+    [161.02, 162.10, _L("Не убивают.")],
+    [162.13, 163.03, _L("Пакостят.")],
+    [163.15, 166.84, _L("Фонарик садят, свет гасят, толкаются.")],
+    [166.87, 168.19, _L("Им обидно, Глеб.")],
+    [168.22, 169.63, _L("Я бы тоже пакостил.")],
+    [170.29, 171.22, _L("Я, наверное, и пакощу.")],
+    [171.76, 172.66, _L("Выгнать просто.")],
+    [172.81, 175.24, _L("Офисная камера, кнопка «ВСПЫШКА».")],
+    [175.33, 177.55, _L("Или гудок, третий рычаг наверху.")],
+    [177.58, 179.41, _L("Гудок всех разгоняет.")],
+    [179.44, 181.54, _L("Только давления берёт кусок.")],
+    [181.57, 185.17, _L("И Какашку бесит. Ему в кладовой всё слышно.")],
+    [185.20, 187.06, _L("И потом долго перезаряжается.")],
+    [187.45, 189.19, _L("В два — Наталья.")],
+    [190.09, 191.53, _L("Она не придёт в дверь.")],
+    [191.56, 193.54, _L("Она уже будет у тебя.")],
+    [193.57, 194.71, _L("За спиной.")],
+    [194.80, 196.96, _L("Смотри на неё — стоит.")],
+    [197.02, 199.45, _L("Отвернулся — подходит.")],
+    [199.57, 202.54, _L("Посвети подольше — рассыплется.")],
+    [202.57, 205.90, _L("И она ходит по лестнице. За тобой.")],
+    [206.86, 207.76, _L("И Теанин.")],
+    [208.15, 209.56, _L("Ему дверь до лампочки.")],
+    [209.59, 212.50, _L("Встанет у закрытой — начнёт сосать давление.")],
+    [212.68, 214.81, _L("Только пар. На его камеру.")],
+    [214.84, 216.04, _L("Сразу, как увидел.")],
+    [216.43, 218.11, _L("В три — Андриана.")],
+    [218.14, 220.24, _L("Сидит где-то в зале, играет.")],
+    [220.51, 221.83, _L("Не засматривайся.")],
+    [221.86, 225.46, _L("Четыре секунды — и она визжит и бежит к двери.")],
+    [225.49, 226.51, _L("Закрывай.")],
+    [227.59, 229.27, _L("Но и совсем про неё не забывай.")],
+    [229.77, 230.50, _L("Ей скучно.")],
+    [230.53, 232.45, _L("Скучно ей — тоже прибежит.")],
+    [232.51, 233.41, _L("И Сипа.")],
+    [233.56, 234.88, _L("Его почти не видно на камерах.")],
+    [235.21, 238.00, _L("Пришёл — дверь открыта, свет в проём.")],
+    [238.99, 239.86, _L("Четыре часа.")],
+    [239.89, 240.79, _L("Воук.")],
+    [241.30, 243.49, _L("Тут он не дома, как в ядре.")],
+    [243.64, 245.77, _L("Тут он... работает.")],
+    [245.89, 247.57, _L("Обычный идёт по камерам.")],
+    [247.60, 250.27, _L("Двери ему не помеха, решётку срывает.")],
+    [250.72, 252.76, _L("Только пар на камеру, где он идёт.")],
+    [252.85, 254.62, _L("Ошпаришь — он уйдёт в трубы.")],
+    [255.49, 256.69, _L("Слушай трубы.")],
+    [256.84, 258.94, _L("Залязгало — значит, лезет к тебе.")],
+    [259.15, 260.86, _L("Вылезет из решётки в полу.")],
+    [261.46, 262.84, _L("На том этаже, где ты.")],
+    [262.87, 264.91, _L("Свет в морду и держи.")],
+    [264.97, 265.96, _L("Держи, Глеб.")],
+    [265.99, 267.25, _L("Ты же сам записал.")],
+    [267.28, 268.27, _L("На бумажке.")],
+    [268.30, 270.31, _L("«Свети ему в морду».")],
+    [270.64, 271.63, _L("...Откуда я знаю?")],
+    [271.66, 272.44, _L("Не знаю.")],
+    [272.47, 273.91, _L("Знаю — и всё.")],
+    [274.06, 275.11, _L("А третий...")],
+    [275.20, 277.66, _L("Третий придёт к двери и будет слушать.")],
+    [277.69, 279.04, _L("Ничего не делай.")],
+    [279.07, 283.48, _L("Не ходи, не свети, планшет не трогай, вентиль не трогай.")],
+    [283.96, 285.46, _L("Он слушает, как ты дышишь.")],
+    [285.49, 286.69, _L("Дыши тихо.")],
+    [286.99, 288.70, _L("Постоит — уйдёт.")],
+    [288.73, 291.25, _L("Хорошо хоть, в двери они по очереди.")],
+    [291.28, 292.45, _L("Как в ядре.")],
+    [293.53, 294.49, _L("Золотой.")],
+    [294.67, 297.64, _L("Тут он приходит, только когда котёл глохнет.")],
+    [297.91, 301.81, _L("Давление в ноль — свет гаснет, двери сами открываются.")],
+    [301.90, 303.73, _L("И он рядом. В темноте.")],
+    [304.00, 305.29, _L("Фонарик не включай.")],
+    [305.32, 306.67, _L("Горит — выключи.")],
+    [306.70, 307.60, _L("Сразу.")],
+    [307.99, 310.15, _L("Дождись, пока котёл заведётся.")],
+    [310.48, 311.83, _L("Знаешь, что странно?")],
+    [312.04, 314.02, _L("Везде он «не отсюда».")],
+    [314.65, 316.75, _L("А тут он будто дорогу знает.")],
+    [316.90, 319.30, _L("Как будто он тут... бывал.")],
+    [320.08, 320.98, _L("Глеб.")],
+    [321.13, 322.66, _L("Запиши этот звонок.")],
+    [322.69, 323.83, _L("На телефон.")],
+    [324.07, 324.97, _L("Весь.")],
+    [325.24, 327.52, _L("И если я когда-нибудь позвоню...")],
+    [327.79, 329.53, _L("и голос будет не мой...")],
+    [329.74, 330.76, _L("не бери.")],
+    [330.91, 333.34, _L("Понял? Не бери трубку.")],
+    [333.55, 336.29, _L("Хотя ты и сейчас не знаешь, мой он или нет.")],
+    [336.32, 337.22, _L("Ха.")],
+    [337.27, 337.96, _L("Ладно.")],
+    [337.99, 339.25, _L("О, у меня чайник.")],
+    [339.40, 341.29, _L("(ЭЭЭ, БРАТАН, ТЫ КУДА ПОЛЕЗ? ЭЭ, БЛЯ)")],
+    [341.34, 342.52, _L("У меня нет чайника.")],
+    [342.55, 345.70, _L("Глеб, это у тебя. Давление!")]
   ];
   // ===================================================================================================
   // ===== ПОБЕГ ПОСЛЕ НОЧИ 4: ВОУК ПО СЛЕДУ ===========================================================
@@ -35561,9 +35563,9 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   var N4E_DT = 0.05, N4E_CAP = 1800;   // запись следа 20 раз в секунду, 90 с
   var N4E_LAG = [10.5, 9, 7.5, 6.2], N4E_LAG_OPEN = 4.8, N4E_CATCH = 0.68, N4E_FAST = 1.25;   /* облегчено: из тупиков (кладовая, часовой зал, трубная) надо успевать выйти навстречу следу и обойти его */   // задержка по числу открытых вентилей; догон после пара — ×1.38
   var N4E_WHEEL = [   // вентили сброса: колесо на стене (x, y, z, поворот), точка, где стоит Глеб, имя для HUD
-    { id: 'r4', w: [3.55, 1.25, -1.62, Math.PI], at: [3.55, -2.35], ck: [4.5, -10.3], n: 'КЛАДОВАЯ' },   /* чекпоинт — уже вне тупика, в проходе 11 */
-    { id: 'r8', w: [-3.38, 1.25, -17.6, Math.PI / 2], at: [-2.6, -17.6], n: 'ЧАСОВОЙ ЗАЛ' },
-    { id: 'r6', w: [-13.88, 1.25, -10.9, Math.PI / 2], at: [-13.1, -10.9], n: 'ТРУБНАЯ' }
+    { id: 'r4', w: [3.55, 1.25, -1.62, Math.PI], at: [3.55, -2.35], ck: [4.5, -10.3], n: _L('КЛАДОВАЯ') },   /* чекпоинт — уже вне тупика, в проходе 11 */
+    { id: 'r8', w: [-3.38, 1.25, -17.6, Math.PI / 2], at: [-2.6, -17.6], n: _L('ЧАСОВОЙ ЗАЛ') },
+    { id: 'r6', w: [-13.88, 1.25, -10.9, Math.PI / 2], at: [-13.1, -10.9], n: _L('ТРУБНАЯ') }
   ];
   var N4E_STEAM = [   // паровые краны: кран на стене (x, y, z, поворот), точка для Глеба, зона пара [x0, x1, z0, z1]
     { id: 'c11b', v: [3.72, 1.3, -8.1, Math.PI / 2], at: [4.3, -8.1], z: [3.7, 5.3, -9.4, -6.5] },
@@ -35575,11 +35577,11 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   var N4E_STEAM_T = 14, N4E_GATE = [20.5, -20.25];
   var N4E_BATT = [[12.42, -7.12], [-2.2, -11.2], [7.0, -18.8], [-7.2, -13.0], [2.42, -19.12]], N4E_DRAIN = 1.1, N4E_BATT_ADD = 35;   // батарейки на полу залов (как в побегах 1–3): фонарик садится, R — вставить из кармана
   var N4E_TXT = {
-    start: ['Шесть. Котёл встал — стрелка давления лежит на нуле.', 'Они замерли там, где их застало утро. Все.', 'Ворота выхода держат пневмозамки. Пока в трубах остался пар — не откроются.',
-      'На схеме у пульта: три вентиля сброса. КЛАДОВАЯ, ЧАСОВОЙ ЗАЛ, ТРУБНАЯ.', 'Открою все три — замки отпустят.'],
-    reveal: ['...Решётка в полу. Оттуда кто-то лезет.', 'Воук. Тот, длинный, что ночью стоял у двери и слушал.', 'Он не смотрит на меня. Он нюхает пол... мои следы.',
-      'Идёт ровно по ним. Шаг в шаг.', 'Стоять нельзя. И назад — нельзя.', 'Ночью от дверей их гнал пар... На стенах проходов — краны.'],
-    open: ['Ворота отпустило.', 'Свет. Настоящий. Иди и не оборачивайся.']
+    start: [_L('Шесть. Котёл встал — стрелка давления лежит на нуле.'), _L('Они замерли там, где их застало утро. Все.'), _L('Ворота выхода держат пневмозамки. Пока в трубах остался пар — не откроются.'),
+      _L('На схеме у пульта: три вентиля сброса. КЛАДОВАЯ, ЧАСОВОЙ ЗАЛ, ТРУБНАЯ.'), _L('Открою все три — замки отпустят.')],
+    reveal: [_L('...Решётка в полу. Оттуда кто-то лезет.'), _L('Воук. Тот, длинный, что ночью стоял у двери и слушал.'), _L('Он не смотрит на меня. Он нюхает пол... мои следы.'),
+      _L('Идёт ровно по ним. Шаг в шаг.'), _L('Стоять нельзя. И назад — нельзя.'), _L('Ночью от дверей их гнал пар... На стенах проходов — краны.')],
+    open: [_L('Ворота отпустило.'), _L('Свет. Настоящий. Иди и не оборачивайся.')]
   };
   var _n4eG = null, N4E_GX = -14.6, N4E_GZ = -21.6, N4E_NX = 396, N4E_NZ = 276;
   // ---------------------------------------------------------------- проходимость: сетка 10 см по треугольникам сцены (полоса 0.14–1.7 м над полом в этой точке)
@@ -35722,15 +35724,15 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var P = n4.escP; P.echo.visible = true; P.steam.forEach(function (s) { s.s.visible = true; }); P.prints[0].m.visible = true;   // прогрев шейдеров (иначе подвисание при первом появлении)
     try { renderer.compile(scene, camera); } catch (e) {} P.echo.visible = false; P.steam.forEach(function (s) { s.s.visible = false; }); P.prints[0].m.visible = false;
     if (!ck) setTimeout(function () { if (n4.esc === E && !n4.dead) escSay(N4E_TXT.start, function () { E.startAt = E.rt + 1.2; }); }, 1100);
-    else n4EscToast(n >= 3 ? 'ВОРОТА — CAM 01, НА ВОСТОКЕ' : 'ВЕНТИЛЕЙ ОТКРЫТО: ' + n + ' ИЗ 3', 2.6);
+    else n4EscToast(n >= 3 ? _L('ВОРОТА — CAM 01, НА ВОСТОКЕ') : _L('ВЕНТИЛЕЙ ОТКРЫТО: ') + n + _L(' ИЗ 3'), 2.6);
     if (n >= 3) n4EscGateOpen(true);
   }
   function n4EscCk(last) {
     var E = n4.esc; save.n4esc = { w: E.wheels.slice(), v: E.valves.slice(), last: last, seen: !!E.Q.said, batt: Math.max(45, state.batt), batts: E.batts.slice(), inv: E.inv | 0 }; save.stage = 'escape4'; saveWrite();
   }
   function n4EscToast(t, d) { var E = n4.esc; if (E) { E.msg = t; E.msgT = d || 2.4; } }
-  function n4EscObjective() { var E = n4.esc; if (E.out) return ''; if (E.gateOpen) return 'ВОРОТА ОТКРЫТЫ: ВЫХОД (CAM 01)';
-    var L = []; N4E_WHEEL.forEach(function (W, i) { if (!E.wheels[i]) L.push(W.n); }); return 'ВЕНТИЛИ СБРОСА ' + E.n + '/3: ' + L.join(', '); }
+  function n4EscObjective() { var E = n4.esc; if (E.out) return ''; if (E.gateOpen) return _L('ВОРОТА ОТКРЫТЫ: ВЫХОД (CAM 01)');
+    var L = []; N4E_WHEEL.forEach(function (W, i) { if (!E.wheels[i]) L.push(W.n); }); return _L('ВЕНТИЛИ СБРОСА ') + E.n + '/3: ' + L.join(', '); }
   // ---------------------------------------------------------------- след
   function n4EscRec(dt) {
     var E = n4.esc; E.trAcc += dt;
@@ -35789,7 +35791,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n4EscMelt(si) {
     var E = n4.esc, Q = E.Q; Q.st = 'melt'; Q.t = 0; Q.melt = si;
     n4Snd('n4VokeScreech', function () { tone(2000, 0.3, 'sawtooth', 0.04, 900); }, 1); n4Snd('n4VokeMorph', function () { noise(1.0, 0.08, 800); }, 0.8); n4Puff(Q.x, Q.y + 0.5, Q.z, true);
-    if (!E.meltSaid) { E.meltSaid = true; n4EscToast('ПАР ЗАГНАЛ ЕГО ПОД ПОЛ!', 2.0); }
+    if (!E.meltSaid) { E.meltSaid = true; n4EscToast(_L('ПАР ЗАГНАЛ ЕГО ПОД ПОЛ!'), 2.0); }
   }
   // ---------------------------------------------------------------- пар
   function n4EscSteam(dt) {
@@ -35809,16 +35811,16 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n4EscNear() {
     var E = n4.esc, x = n4PX(), z = state.pz, best = null, bd = 1e9; if (n2.y > 0.6 && !n4EscRoom(x, z)) return null;
     function c(id, p, r, t) { var d = Math.hypot(x - p[0], z - p[1]); if (d < r && d < bd) { bd = d; best = [id, t]; } }
-    N4E_WHEEL.forEach(function (W, i) { if (!E.wheels[i]) c('w' + i, W.at, 1.25, 'ЛКМ — КРУТИТЬ ВЕНТИЛЬ'); });
-    N4E_STEAM.forEach(function (S, i) { if (!E.valves[i]) c('s' + i, S.at, 1.1, 'ЛКМ — ПАР'); });
-    N4E_BATT.forEach(function (q, i) { if (E.batts[i]) c('b' + i, q, 1.2, 'ЛКМ — БАТАРЕЙКА'); });
+    N4E_WHEEL.forEach(function (W, i) { if (!E.wheels[i]) c('w' + i, W.at, 1.25, _L('ЛКМ — КРУТИТЬ ВЕНТИЛЬ')); });
+    N4E_STEAM.forEach(function (S, i) { if (!E.valves[i]) c('s' + i, S.at, 1.1, _L('ЛКМ — ПАР')); });
+    N4E_BATT.forEach(function (q, i) { if (E.batts[i]) c('b' + i, q, 1.2, _L('ЛКМ — БАТАРЕЙКА')); });
     return best;
   }
   function n4EscAct() {
     var E = n4.esc; if (!E || E.out || esc.dlg || n4.dead) return; E.lmb = true;
     var N = n4EscNear(); if (!N) return;
     if (N[0].charAt(0) === 'b') { var bi = +N[0].slice(1); E.batts[bi] = 0; n4.escP.batts[bi].visible = false; E.inv = (E.inv | 0) + 1; E.invFlash = 0.6; n4PressAnim(N4E_BATT[bi], 0.5); sfx.escBattPickup();
-      if (!save.battTip) { save.battTip = 1; saveWrite(); n4EscToast('БАТАРЕЙКА В КАРМАНЕ  (R — ЗАРЯДИТЬ)', 2.4); } else n4EscToast('+1 БАТАРЕЙКА', 1.4); return; }   /* подсказка про R — одна на всю игру (save.battTip) */
+      if (!save.battTip) { save.battTip = 1; saveWrite(); n4EscToast(_L('БАТАРЕЙКА В КАРМАНЕ  (R — ЗАРЯДИТЬ)'), 2.4); } else n4EscToast(_L('+1 БАТАРЕЙКА'), 1.4); return; }   /* подсказка про R — одна на всю игру (save.battTip) */
     if (N[0].charAt(0) === 's') { var i = +N[0].slice(1), S = N4E_STEAM[i], P = n4.escP; E.valves[i] = 1; E.steamT[i] = N4E_STEAM_T; P.st[i].wh.rotation.z = 1.6; P.st[i].lamp.material.emissive.setHex(0x101010);
       n4PressAnim(S.at, 0.6); n4Snd('n4eSteamValve', function () { tone(300, 0.1, 'square', 0.03, 200); noise(0.8, 0.09, 2400); }, 1);
       if (E.hiss) pcFade(E.hiss.h, 0.3); var hh = SND.n4eSteamLoop ? n2AmbLoop('n4eSteamLoop', 0.55, 0.3) : null; E.hiss = hh ? { h: hh, i: i } : null;
@@ -35827,8 +35829,8 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   }
   function n4EscCharge() {   // R / клик по карману: батарейка в фонарик
     var E = n4.esc; if (!E || E.out || n4.dead) return;
-    if (!(E.inv > 0)) { sfx.deny(); n4EscToast('БАТАРЕЕК НЕТ — ИЩИ ПО ЗАЛАМ', 1.8); return; }
-    if (state.batt >= 99.5) { sfx.deny(); n4EscToast('ФОНАРИК И ТАК ПОЛНЫЙ', 1.4); return; }
+    if (!(E.inv > 0)) { sfx.deny(); n4EscToast(_L('БАТАРЕЕК НЕТ — ИЩИ ПО ЗАЛАМ'), 1.8); return; }
+    if (state.batt >= 99.5) { sfx.deny(); n4EscToast(_L('ФОНАРИК И ТАК ПОЛНЫЙ'), 1.4); return; }
     E.inv--; state.batt = Math.min(100, state.batt + N4E_BATT_ADD); n4.flDead = false; sfx.escBattInsert(); E.invFlash = 0.4;
   }
   function n4EscHold(dt) {
@@ -35841,12 +35843,12 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
       n4Snd('n4eWheelDone', function () { noise(1.2, 0.08, 1500); tone(90, 0.5, 'square', 0.04, 60); setTimeout(function () { tone(700, 0.15, 'square', 0.03); }, 500); }, 1);
       for (var p = 0; p < 4; p++) n4Puff(W.w[0], W.w[1] + 0.8, W.w[2], true);
       n4EscCk(H.i);
-      if (E.n >= 3) n4EscGateOpen(false); else n4EscToast('ВЕНТИЛЬ ОТКРЫТ · ' + E.n + ' ИЗ 3. ОН ИДЁТ БЫСТРЕЕ', 2.6); }
+      if (E.n >= 3) n4EscGateOpen(false); else n4EscToast(_L('ВЕНТИЛЬ ОТКРЫТ · ') + E.n + _L(' ИЗ 3. ОН ИДЁТ БЫСТРЕЕ'), 2.6); }
   }
   function n4EscGateOpen(quiet) {
     var E = n4.esc; E.gateOpen = true; E.gateT = quiet ? 3 : 0;
     if (!quiet) { n4Snd('n4eGateOpen', function () { noise(2.0, 0.08, 400); tone(45, 2.2, 'sawtooth', 0.06, 30); for (var i = 0; i < 3; i++) setTimeout(function () { noise(0.3, 0.1, 900); }, 400 + i * 600); }, 1); n4.shake = 0.35;
-      n4EscToast('ЗАМКИ ОТПУЩЕНЫ. К ВОРОТАМ — CAM 01!', 3.0); }
+      n4EscToast(_L('ЗАМКИ ОТПУЩЕНЫ. К ВОРОТАМ — CAM 01!'), 3.0); }
   }
   // ---------------------------------------------------------------- такт побега (вместо n4Tick)
   function n4EscBlobs() {   /* пятна-тени побега: ночные пятна (враги спрятаны) гасим — раньше висели на месте; Глеб и мутант-эхо — каждый кадр, по высоте пола (лестницы, второй этаж) */
@@ -35930,7 +35932,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var D = n4.dead; D.t += dt; if (D.sc) return; var m = D.m; n4M3Face(m, 6); var head = n3HeadPos(m, _n4eH), fy = m.rotation.y, k = Math.min(1, D.t / 0.3), dist = 2.2 - 1.2 * k * k;
     camera.fov = 60 - 18 * k; camera.updateProjectionMatrix(); camera.position.set(head.x + Math.sin(fy) * dist + (Math.random() - 0.5) * 0.15 * k, head.y - 0.05 + (Math.random() - 0.5) * 0.12 * k, head.z + Math.cos(fy) * dist); camera.lookAt(head.x, head.y - 0.05, head.z);
     var P = n4Pz(); P.lax = P.rax = -1.5; P.laz = P.raz = 0.3; P.leb = P.reb = 0.4; P.nx = -0.2; P.sx = 0.2; n3PoseApply(m, P, Math.min(1, dt * 12));
-    if (D.t > 0.45) { D.sc = true; state.hour = 6; startScare('n4m3'); if (state.scare) { state.scare.who = 'ВОУК'; state.scare.reason = 'он шёл по твоим следам'; } }
+    if (D.t > 0.45) { D.sc = true; state.hour = 6; startScare('n4m3'); if (state.scare) { state.scare.who = _L('ВОУК'); state.scare.reason = _L('он шёл по твоим следам'); } }
   }
   // ---------------------------------------------------------------- выход
   function n4EscFinish() {
@@ -35943,10 +35945,10 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var c = n2.ctx; if (!c) return; var W = 640, H = 360, E = n4.esc, Q = E.Q; c.clearRect(0, 0, W, H);
     if (Q.st === 'walk' && !E.out) { var dd = Math.hypot(Q.x - n4PX(), Q.z - state.pz), kk = Math.max(0, 1 - dd / 5); if (kk > 0.05) { var a2 = Math.ceil((0.1 + 0.12 * Math.sin(E.t * 9)) * kk * 20) / 20; c.fillStyle = 'rgba(140,0,10,' + a2 + ')'; c.fillRect(0, 0, W, 10); c.fillRect(0, H - 10, W, 10); c.fillRect(0, 0, 10, H); c.fillRect(W - 10, 0, 10, H); } }
     if (!E.out || !E.out.walk) {
-      var x = n4PX(), R = n4EscRoom(x, state.pz), zn = R ? N4_CAMS[R.cam].n : n2.y > N4_F2 * 0.5 ? 'ОФИС · 2 ЭТАЖ' : 'ОФИС · 1 ЭТАЖ'; if (R && R.id === 'c11b') zn = 'ПРОХОД 11';
+      var x = n4PX(), R = n4EscRoom(x, state.pz), zn = R ? N4_CAMS[R.cam].n : n2.y > N4_F2 * 0.5 ? _L('ОФИС · 2 ЭТАЖ') : _L('ОФИС · 1 ЭТАЖ'); if (R && R.id === 'c11b') zn = _L('ПРОХОД 11');
       var zs = bmpWidth(zn, 3) + 18 > 300 ? 2 : 3, rnw = bmpWidth(zn, zs) + 18; hudBox(6, 6, rnw, 36, c); c.drawImage(bmpText(zn, zs, '#f4e0a0'), 15, zs === 3 ? 14 : 17);   /* как в побеге 3: комната — левый верх, задача под ней, фонарик и стамина справа */
-      hudBar(W - 316, 6, 'ФОНАРИК', Math.max(0, state.batt) / 100, Math.round(Math.max(0, state.batt)) + '%', n4.flDead ? '#603030' : '#4080d0', n4.flDead ? '#a06060' : '#88b8ff', c);
-      hudBar(W - 160, 6, 'СТАМИНА', state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c);
+      hudBar(W - 316, 6, _L('ФОНАРИК'), Math.max(0, state.batt) / 100, Math.round(Math.max(0, state.batt)) + '%', n4.flDead ? '#603030' : '#4080d0', n4.flDead ? '#a06060' : '#88b8ff', c);
+      hudBar(W - 160, 6, _L('СТАМИНА'), state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c);
       var ob = n4EscObjective(); if (ob) { var obl = bmpWidth(ob, 2) > 290 ? aptWrap(ob, 22) : [ob], ow = 0; obl.forEach(function (l) { ow = Math.max(ow, bmpWidth(l, 2)); }); ow += 22; hudBox(6, 46, ow, 12 + obl.length * 18, c); obl.forEach(function (l, li) { c.drawImage(bmpText(l, 2, '#f4e0a0'), 17, 52 + li * 18); }); }
       if (!esc.dlg) { var B = ESC_INV_BTN, n = E.inv | 0, act = n > 0 && state.batt < 99.5, fl = E.invFlash > 0 && Math.floor(E.invFlash * 10) % 2 === 0;   /* карман с батарейками — как в побегах 1–3 */
         hudBox(B[0], B[1], B[2], B[3], c); if (fl) { c.fillStyle = 'rgba(120,255,140,0.25)'; c.fillRect(B[0] + 3, B[1] + 3, B[2] - 6, B[3] - 6); }
@@ -36253,14 +36255,14 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   function n4CamUI() {
     el.camId.textContent = 'CAM ' + String(n4.cam + 1).padStart(2, '0'); el.camName.textContent = N4_CAMS[n4.cam].n;
     var host = document.getElementById('camButtons'); if (host) Array.prototype.forEach.call(host.querySelectorAll('button[data-cam]'), function (b) { b.classList.toggle('active', +b.getAttribute('data-cam') === n4.cam); });
-    var sb = document.getElementById('n4Blast'); if (sb) { sb.textContent = n4OfficeCam() ? 'ВСПЫШКА' : 'ПАР'; sb.title = n4OfficeCam() ? 'ВСПЫШКА (−8% ФОНАРИКА)' : 'ПАР НА КАМЕРУ (−30%)'; }
+    var sb = document.getElementById('n4Blast'); if (sb) { sb.textContent = n4OfficeCam() ? _L('ВСПЫШКА') : _L('ПАР'); sb.title = n4OfficeCam() ? _L('ВСПЫШКА (−8% ФОНАРИКА)') : _L('ПАР НА КАМЕРУ (−30%)'); }
     n4CamFeed(); n4Map(); n4CamHud();
   }
   // план: помещения в настоящей геометрии (масштаб 6.4 px/м), офис внизу; кнопки камер — на самом большом помещении каждой камеры
   // план ночи 4 — схема в стиле ночи 3 (плашки комнат по сетке, проходы полосами), по центру холста MAP_W x MAP_H; север сверху.
   //   Проходы-камеры 09–13 — полосы с номером посередине; 13 — подъём к Д2 на 2-м этаже (ступени), 12 — к Д1 на 1-м.
   var N4_PW = 44, N4_PH = 30, N4_MX = [4, 73, 142, 211], N4_MY = [50, 102, 154];
-  var N4_MAPR = [[7, 'ЧАСЫ', 1, 0], [6, 'РЫЧАГИ', 2, 0], [0, 'ВЫХОД', 3, 0], [5, 'ТРУБЫ', 0, 1], [4, 'ПРЕСС', 1, 1], [2, 'ШЕСТЕР', 2, 1], [1, 'КОТЕЛ', 3, 1], [3, 'КЛАДОВ', 1.5, 2]];
+  var N4_MAPR = [[7, _L('ЧАСЫ'), 1, 0], [6, _L('РЫЧАГИ'), 2, 0], [0, _L('ВЫХОД'), 3, 0], [5, _L('ТРУБЫ'), 0, 1], [4, _L('ПРЕСС'), 1, 1], [2, _L('ШЕСТЕР'), 2, 1], [1, _L('КОТЕЛ'), 3, 1], [3, _L('КЛАДОВ'), 1.5, 2]];
   var N4_MOFF = { x: 74, y: 222, w: 96, h: 52 };   // офис: верх — 2-й этаж (Д2 слева), низ — 1-й (Д1 справа)
   var N4_PAR = { x: 92, y: 292, w: 76, h: 22 };   // кнопка ПАР (рисуется на холсте, сверху — невидимая кнопка, как у камер)
   function n4MapRect(m) { return { x: Math.round(N4_MX[0] + m[2] * (N4_MX[1] - N4_MX[0])), y: N4_MY[m[3]], w: N4_PW, h: N4_PH }; }
@@ -36291,7 +36293,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     N4_CAMS.forEach(function (C, ci) { var p = n4CamBox(ci), b = document.createElement('button'); b.type = 'button'; b.className = 'map-btn'; b.textContent = String(ci + 1).padStart(2, '0'); b.title = C.n;
       b.style.left = (p[0] / MAP_W * 100) + '%'; b.style.top = (p[1] / MAP_H * 100) + '%'; b.setAttribute('data-cam', String(ci));
       b.addEventListener('click', function (ev) { n4CamSet(parseInt(ev.currentTarget.getAttribute('data-cam'), 10) || 0); }); host.appendChild(b); });
-    var s = document.createElement('button'); s.type = 'button'; s.className = 'map-btn'; s.id = 'n4Blast'; s.textContent = 'ПАР'; s.title = 'ПАР НА КАМЕРУ (−30%)';
+    var s = document.createElement('button'); s.type = 'button'; s.className = 'map-btn'; s.id = 'n4Blast'; s.textContent = _L('ПАР'); s.title = _L('ПАР НА КАМЕРУ (−30%)');
     s.style.left = (N4_PAR.x + N4_PAR.w / 2) / MAP_W * 100 + '%'; s.style.top = (N4_PAR.y + N4_PAR.h / 2) / MAP_H * 100 + '%'; s.style.setProperty('width', N4_PAR.w / MAP_W * 100 + '%', 'important'); s.style.setProperty('height', N4_PAR.h / MAP_H * 100 + '%', 'important');
     s.addEventListener('click', function () { if (n4OfficeCam()) n4CamFlash(); else n4Blast(); }); host.appendChild(s);
   }
@@ -36321,16 +36323,16 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     // офис: два этажа и лестница между ними
     var fl = n4Floor(), hh = O.h >> 1;
     var o2a = n4.cam === N4_CAM_OF2, o1a = n4.cam === N4_CAM_OF1; bevel(O.x, O.y, O.w, hh + 1, o2a ? '#8a5a14' : fl === 2 ? '#4a3414' : '#2e200c', o2a ? '#ffe090' : '#f0c870', '#1a1004'); bevel(O.x, O.y + hh, O.w, O.h - hh, o1a ? '#8a5a14' : fl === 1 ? '#4a3414' : '#2e200c', o1a ? '#ffe090' : '#f0c870', '#1a1004');   /* выбранная офисная камера подсвечивает свой этаж, как комната */
-    x.drawImage(bmpText('ОФИС 2 ЭТ', 1, '#f4e0a0'), O.x + 10, O.y + 9); x.drawImage(bmpText('ОФИС 1 ЭТ', 1, '#f4e0a0'), O.x + 10, O.y + hh + 9);
+    x.drawImage(bmpText(_L('ОФИС 2 ЭТ'), 1, '#f4e0a0'), O.x + 10, O.y + 9); x.drawImage(bmpText(_L('ОФИС 1 ЭТ'), 1, '#f4e0a0'), O.x + 10, O.y + hh + 9);
     var stx = O.x + O.w - 22; for (var k = 0; k < 5; k++) R(stx + k * 3, O.y + hh - 6 + k * 3 - 2, 4, 2, '#c0a070');   // лестница
-    [[O.x, O.y + 8, 1, 'Д2', -16], [O.x + O.w, O.y + O.h - 18, 0, 'Д1', 4]].forEach(function (q) { var D = n4.dr && n4.dr[q[2]], cl = D && D.c > 0.5;
+    [[O.x, O.y + 8, 1, _L((BHL.en ? 'D2' : 'Д2')), -16], [O.x + O.w, O.y + O.h - 18, 0, _L((BHL.en ? 'D1' : 'Д1')), 4]].forEach(function (q) { var D = n4.dr && n4.dr[q[2]], cl = D && D.c > 0.5;
       R(q[0] - 2, q[1] - 1, 4, 12, cl ? '#ff3020' : '#40c050'); x.drawImage(bmpText(q[3], 1, '#f0e0b0'), q[0] + q[4], q[1] + 13); });
     state._mapHits.push({ x: O.x, y: O.y, w: O.w, h: hh, cam: N4_CAM_OF2, n2: true }, { x: O.x, y: O.y + hh, w: O.w, h: O.h - hh, cam: N4_CAM_OF1, n2: true });   /* офис кликается целиком, как комнаты: верх — 2-й этаж, низ — 1-й */
     [N4_CAM_OF1, N4_CAM_OF2].forEach(function (ci) { var p = n4CamBox(ci); badge(p[0], p[1], ci, ci === n4.cam); state._mapHits.push({ x: p[0] - 8, y: p[1] - 6, w: 16, h: 12, cam: ci, n2: true }); });   /* офисные камеры — поверх плашки офиса */
     var gx = O.x + 4 + Math.max(0, Math.min(1, (n4PX() + 4.3) / 8.6)) * (O.w - 12), gy = fl === 2 ? O.y + 3 : O.y + hh + 3;   // Глеб
     if (Math.floor(now / 500) % 2 === 0) R(Math.round(gx), gy, 4, 4, '#7ac0ff');
     var ofc = n4OfficeCam(), pa = ofc ? n4.camFlashCd > 0 || state.batt < 8 : n4.blastCd > 0 || n4.P < 30, ph = N4_PAR; bevel(ph.x, ph.y, ph.w, ph.h, pa ? '#2a1e10' : ofc ? '#1c3a6a' : '#6a4410', pa ? '#806040' : ofc ? '#a0d0ff' : '#ffd070', '#2a1804');
-    var pt = ofc ? 'ВСПЫШКА' : 'ПАР', psz = ofc ? 1 : 2, ptw = bmpWidth(pt, psz); x.drawImage(bmpText(pt, psz, pa ? '#907050' : '#fff0c0'), ph.x + ((ph.w - ptw) >> 1), ph.y + (ofc ? 8 : 4));
+    var pt = ofc ? _L('ВСПЫШКА') : _L('ПАР'), psz = ofc ? 1 : 2, ptw = bmpWidth(pt, psz); x.drawImage(bmpText(pt, psz, pa ? '#907050' : '#fff0c0'), ph.x + ((ph.w - ptw) >> 1), ph.y + (ofc ? 8 : 4));
     drawMapTitle();
   }
   function n4CamHud() {
@@ -36338,11 +36340,11 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     var idT = 'CAM ' + String(n4.cam + 1).padStart(2, '0'), nm = N4_CAMS[n4.cam].n, tw = Math.max(bmpWidth(idT, 3), bmpWidth(nm, 2)) + 18;
     hudBox(6, 6, tw, 54, c); c.drawImage(bmpText(idT, 3, '#f4e0a0'), 15, 13); c.drawImage(bmpText(nm, 2, '#e0d0b0'), 15, 40);
     if (Math.floor(now / 550) % 2 === 0) c.drawImage(bmpText('● REC', 2, '#e03040'), 12, H - 24);
-    var x0 = W - 10 - 168; hudBar(x0, 6, 'ДАВЛЕНИЕ', n4.P / 100, Math.round(n4.P) + '%', n4.P > 30 ? '#c08a20' : '#c03040', n4.P > 30 ? '#ffd070' : '#ff7080', c, 168);
-    hudBar(x0, 52, 'ФОНАРИК', state.batt / 100, Math.round(state.batt) + '%', '#4080d0', '#80b8ff', c, 168);
+    var x0 = W - 10 - 168; hudBar(x0, 6, _L('ДАВЛЕНИЕ'), n4.P / 100, Math.round(n4.P) + '%', n4.P > 30 ? '#c08a20' : '#c03040', n4.P > 30 ? '#ffd070' : '#ff7080', c, 168);
+    hudBar(x0, 52, _L('ФОНАРИК'), state.batt / 100, Math.round(state.batt) + '%', '#4080d0', '#80b8ff', c, 168);
     var ct = n4Clock(), cw = bmpWidth(ct, 3) + 18; hudBox(x0 - 6 - cw, 6, cw, 36, c); c.drawImage(bmpText(ct, 3, '#f4e0a0'), x0 - cw + 3, 14);
     if (n4.blastFx > 0) { c.fillStyle = 'rgba(255,240,210,' + (n4.blastFx * 0.5).toFixed(2) + ')'; c.fillRect(0, 0, W, H); }
-    var bt = '▼ ЗАКРЫТЬ ПЛАНШЕТ ▼', bw = 250, bh = 28, bxx = (W - bw) >> 1, byy = H - 34, hv = camUiHover.close;
+    var bt = _L('▼ ЗАКРЫТЬ ПЛАНШЕТ ▼'), bw = 250, bh = 28, bxx = (W - bw) >> 1, byy = H - 34, hv = camUiHover.close;
     c.fillStyle = '#000'; c.fillRect(bxx + 3, byy + 3, bw, bh); c.fillStyle = hv ? '#a86a2a' : '#8a501c'; c.fillRect(bxx, byy, bw, bh);
     c.fillStyle = '#e0b888'; c.fillRect(bxx, byy, bw, 2); c.fillRect(bxx, byy, 2, bh); c.fillStyle = '#4a2a0c'; c.fillRect(bxx, byy + bh - 2, bw, 2); c.fillRect(bxx + bw - 2, byy, 2, bh);
     c.drawImage(bmpText(bt, 2, hv ? '#ffe890' : '#ffffff'), bxx + ((bw - bmpWidth(bt, 2)) >> 1), byy + 7);
@@ -36379,18 +36381,18 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     if (!n2.mon && !n2.won) {
       var ct = n4Clock(); hudBox(6, 6, bmpWidth(ct, 3) + 18, 36, c); c.drawImage(bmpText(ct, 3, '#f4e0a0'), 15, 14);
       var BW = 168, x0 = W - 10 - (BW * 2 + 6), lo = n4.P < 25;
-      hudBar(x0, 6, 'ДАВЛЕНИЕ', n4.P / 100, Math.round(n4.P) + '%', n4.black > 0 ? '#401010' : lo ? (Math.floor(n4.t * 4) % 2 ? '#c03040' : '#601020') : '#c08a20', lo ? '#ff7080' : '#ffd070', c, BW);
-      hudBar(x0 + BW + 6, 6, n4.charging ? 'ЗАРЯДКА' : 'ФОНАРИК', state.batt / 100, Math.round(state.batt) + '%', n4.charging ? '#38c060' : n4.flDead ? '#603030' : '#4080d0', n4.charging ? '#90f0a8' : n4.flDead ? '#a06060' : '#80b8ff', c, BW);
-      hudBar(x0 + BW + 6, 52, 'СТАМИНА', state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c, BW);
+      hudBar(x0, 6, _L('ДАВЛЕНИЕ'), n4.P / 100, Math.round(n4.P) + '%', n4.black > 0 ? '#401010' : lo ? (Math.floor(n4.t * 4) % 2 ? '#c03040' : '#601020') : '#c08a20', lo ? '#ff7080' : '#ffd070', c, BW);
+      hudBar(x0 + BW + 6, 6, n4.charging ? _L('ЗАРЯДКА') : _L('ФОНАРИК'), state.batt / 100, Math.round(state.batt) + '%', n4.charging ? '#38c060' : n4.flDead ? '#603030' : '#4080d0', n4.charging ? '#90f0a8' : n4.flDead ? '#a06060' : '#80b8ff', c, BW);
+      hudBar(x0 + BW + 6, 52, _L('СТАМИНА'), state.stamina / STAMINA_MAX, Math.round(state.stamina) + '%', state.exhausted ? '#c03040' : '#d0a830', state.exhausted ? '#ff7080' : '#f0d870', c, BW);
     }
     if (!n2.mon && !n2.won) n4GhostDraw(c, W, H);
     if (n4.fade > 0) { c.fillStyle = 'rgba(0,0,0,' + n4.fade + ')'; c.fillRect(0, 0, W, H); }
   }
   // ---------------------------------------------------------------- смерть, победа, страх
-  var N4_KILLER = { rush: 'РУШАНЧИК', testo: 'ТЕСТОСТЕРОН', minder: 'МИНДЕР', john: 'ДЖОН ДЖУРИК', sipa: 'СИПА', teanin: 'ТЕАНИН', kaka: 'MIND2.exe', andriana: 'АНДРИАНА', natalya: 'НАТАЛЬЯ',
-    voke: 'ВОУК', vokem: 'ВОУК-МУТАНТ', vokem3: 'МУТАНТ-ПОЛИЦЕЙСКИЙ', gold: 'ЗОЛОТОЙ БАДИХОРРОР' };
-  var N4_REASON = { rush: 'дверь была открыта', testo: 'нужен был свет в проёме', minder: 'его глаза не любят света', john: 'дверь была открыта', sipa: 'камеры её не видят — только свет', teanin: 'его гонит только пар',
-    kaka: 'ты перестал на него смотреть', andriana: 'ты слишком долго на неё смотрел', natalya: 'подошла, пока ты не смотрел', voke: 'двери его не держат', vokem: 'нужен был свет в морду', vokem3: 'он слышит каждое движение', gold: 'в темноте нельзя светить' };
+  var N4_KILLER = { rush: _L('РУШАНЧИК'), testo: _L('ТЕСТОСТЕРОН'), minder: _L('МИНДЕР'), john: _L('ДЖОН ДЖУРИК'), sipa: _L('СИПА'), teanin: _L('ТЕАНИН'), kaka: 'MIND2.exe', andriana: _L('АНДРИАНА'), natalya: _L('НАТАЛЬЯ'),
+    voke: _L('ВОУК'), vokem: _L('ВОУК-МУТАНТ'), vokem3: _L('МУТАНТ-ПОЛИЦЕЙСКИЙ'), gold: _L('ЗОЛОТОЙ БАДИХОРРОР') };
+  var N4_REASON = { rush: _L('дверь была открыта'), testo: _L('нужен был свет в проёме'), minder: _L('его глаза не любят света'), john: _L('дверь была открыта'), sipa: _L('камеры её не видят — только свет'), teanin: _L('его гонит только пар'),
+    kaka: _L('ты перестал на него смотреть'), andriana: _L('ты слишком долго на неё смотрел'), natalya: _L('подошла, пока ты не смотрел'), voke: _L('двери его не держат'), vokem: _L('нужен был свет в морду'), vokem3: _L('он слышит каждое движение'), gold: _L('в темноте нельзя светить') };
   var N4_SC = { rush: 'n3rush', john: 'n3john', natalya: 'n3natalya', andriana: 'n3andriana', sipa: 'n3sipa', testo: 'n2testo', teanin: 'n2teanin', kaka: 'k', minder: 'm', voke: 'v', vokem: 'n3vm', gold: 'q', vokem3: 'n4m3' };
   function n4Die(who) {
     if (n4.dead || n2.won) return;
@@ -36463,7 +36465,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   __dv.night4Now = function () { if (PL.on) return 'подожди загрузку'; save.stage = 'night4'; saveWrite(); startNightLoad('night4'); return 'ночь 4'; };
   __dv.n4Skip = function (h) { if (!n2.on || !n2.n4) return 'не в ночи 4'; n4.time = Math.max(0, Math.min(5, +h || 0)) * SECONDS_PER_HOUR + 0.01; return 'время: ' + (h || 0) + ' AM'; };
   __dv.n4State = function () { if (!n2.on || !n2.n4) return 'не в ночи 4'; var o = { x: +n4PX().toFixed(2), z: +state.pz.toFixed(2), y: +n2.y.toFixed(2), hour: n4.hour, P: Math.round(n4.P), batt: Math.round(state.batt), d1: n4.dr[0].c, d2: n4.dr[1].c, black: +n4.black.toFixed(1), dead: n4.dead && n4.dead.who };
-    for (var k in n4.E) { var Q = n4.E[k]; o[k] = Q.st + (Q.node ? '@' + Q.node : '') + (k === 'voke' ? ' ' + Q.form : '') + (k === 'kaka' && Q.p != null ? ' p' + Math.round(Q.p) + (Q.broke ? ' РАЗБИТА' : ' забегов ' + (Q.runs || 0)) : ''); }
+    for (var k in n4.E) { var Q = n4.E[k]; o[k] = Q.st + (Q.node ? '@' + Q.node : '') + (k === 'voke' ? ' ' + Q.form : '') + (k === 'kaka' && Q.p != null ? ' p' + Math.round(Q.p) + (Q.broke ? _L(' РАЗБИТА') : _L(' забегов ') + (Q.runs || 0)) : ''); }
     o.ghosts = n4GhostLive().map(function (G) { return G.k + ':' + G.st + '@' + G.fl; }).join(' '); return o; };
   __dv.n4Spawn = function (k, form) { if (!n2.on || !n2.n4) return 'не в ночи 4'; var Q = n4.E[k]; if (!Q) return 'нет врага ' + k; var need = k === 'voke' ? 4 : Q.cfg.hour || (k === 'natalya' ? 2 : k === 'andriana' ? 3 : 0);
     if (n4.hour < need) { n4.time = Math.max(n4.time, need * SECONDS_PER_HOUR + 0.01); n4.hour = need; } if (k === 'voke' && form) Q.form = form; if (k === 'gold') { n4.P = 0.01; return 'котёл глохнет'; } if (k === 'kaka' && Q.st === 'lair') { Q.p = 99; return 'какашка сейчас сорвётся'; }
@@ -36503,7 +36505,7 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
   __dv.n4Set = function (o) { if (!n2.on || !n2.n4) return 'не в ночи 4'; for (var k in o) n4[k] = o[k]; return __dv.n4State(); };
   __dv.camMapNow = function () {   // отладка: открыть планшет камер текущей ночи (для скриншотов карты), без наведения на монитор
     if (n2.on) { if (n2.pcOff || n2.pcBoot > 0) { n2.pcOff = false; n2.pcBoot = 0; } n2.power = true; if (n2.n4) n4MonOpen(); else if (n2.n3) n3MonOpen(); else n2MonOpen(); return n2.mon ? 'планшет открыт' : 'не открылся'; }
-    if (state.running) { openMonitor(); return 'ночь 1: планшет'; } return 'начни ночь сначала'; };
+    if (state.running) { openMonitor(); return 'ночь 1: планшет'; } return _L('начни ночь сначала'); };
   __dv.n4Camera = function (i) { if (!n2.on || !n2.n4) return 'не в ночи 4'; if (!n2.mon) { n2.mon = true; n2.monClosing = 0; el.camUI.classList.remove('hidden'); n2CamButtons(); } n4.cam = -1; n4CamSet(i | 0); return N4_CAMS[i | 0].n; };
   // ===== N4-END ========================================================================================
 
@@ -36641,15 +36643,15 @@ dancer: { a: 0.5, f: function (T, t) { var D = n3Pz(), i = Math.floor(t / 4) % 3
     h = Math.max(0, Math.min(5, +h || 0));
     if (n2.on && n2.n5) return __dv.n5Skip(h); if (n2.on && n2.n4 && __dv.n4Skip) return __dv.n4Skip(h);   /* N5-SKIPTO */
     if (n2.on) return __dv.n2Skip(h);   // ночь 2: та же команда
-    if (!state.running) return 'начни ночь сначала';
+    if (!state.running) return _L('начни ночь сначала');
     state.time = h * SECONDS_PER_HOUR + 0.01;
     return 'время: ' + h + ' AM';
   };
   __dv.introState = function () { return { phase: intro.phase, t: intro.callT, sub: intro.sub, menu: intro.menu, running: state.running, time: +state.time.toFixed(2), x: +state.px.toFixed(2), z: +state.pz.toFixed(2) }; };   // debug: introState() — что сейчас со звонком
   __dv.skipIntro = function () { if (n2.on) { if (n2.call && n2.call.ph !== 'done') { n2CallEnd(); return 'звонок пропущен'; } return 'звонка нет'; } if (!introActive()) return 'звонка нет'; phoneStreamStop(intro.ring); phoneStreamStop(intro.call); intro.ring = intro.call = null; introEnd(); return 'звонок пропущен'; };   // debug: пропустить звонок из консоли
-  __dv.sixNow = function () { if (!state.running) return 'начни ночь сначала'; __dv.skipTo(5); return 'Сикссевен скоро появится'; };
-  __dv.owlNow = function () { if (!state.running) return 'начни ночь сначала'; __dv.skipTo(3); owl.meter = 100; owl.cd = 0; return 'Сова скоро придёт'; };
-  __dv.powerOff = function () { if (n2.on && n2.n5) return __dv.n5Energy(0); /* N5-POWOFF */ if (n2.on) return __dv.n2Cut(); if (!state.running) return 'начни ночь сначала'; state.power = 0; return 'энергия: 0%'; };   // debug: powerOff() — энергия сразу в ноль (блэкаут)
+  __dv.sixNow = function () { if (!state.running) return _L('начни ночь сначала'); __dv.skipTo(5); return 'Сикссевен скоро появится'; };
+  __dv.owlNow = function () { if (!state.running) return _L('начни ночь сначала'); __dv.skipTo(3); owl.meter = 100; owl.cd = 0; return 'Сова скоро придёт'; };
+  __dv.powerOff = function () { if (n2.on && n2.n5) return __dv.n5Energy(0); /* N5-POWOFF */ if (n2.on) return __dv.n2Cut(); if (!state.running) return _L('начни ночь сначала'); state.power = 0; return 'энергия: 0%'; };   // debug: powerOff() — энергия сразу в ноль (блэкаут)
   // ---- хуки для стартового лоадера (js/splash.js): он подгружает этот файл и сам ведёт полоску по реальным этапам ----
   window.__bhBoot = {
     startSounds: function () { ensureAudio(); },                                                                  // контекст + декодирование и окрас всех звуков

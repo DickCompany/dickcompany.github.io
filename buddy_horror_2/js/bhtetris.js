@@ -30,10 +30,10 @@
   function glyph(ch, col) { var key = ch + col; if (gc[key] !== undefined) return gc[key]; var g = GL[ch]; if (!g) return (gc[key] = null);
     var c = document.createElement('canvas'); c.width = 5; c.height = 7; var x = c.getContext('2d'); x.fillStyle = col;
     for (var r = 0; r < 7; r++) for (var q = 0; q < 5; q++) if (g[r].charAt(q) === '1') x.fillRect(q, r, 1, 1); return (gc[key] = c); }
-  function txt(s, x, y, col, sc) { sc = sc || 2; x = Math.round(x); y = Math.round(y);
+  function txt(s, x, y, col, sc) { if (BHL.en) s = BHL.T(s); sc = sc || 2; x = Math.round(x); y = Math.round(y);
     for (var i = 0; i < s.length; i++) { var ch = s.charAt(i).toUpperCase(); ch = GA[ch] || ch; if (ch === ' ') continue; var g = glyph(ch, col || '#fff'); if (g) bx.drawImage(g, x + i * 6 * sc, y, 5 * sc, 7 * sc); } }
   function txtO(s, x, y, col, sc) { sc = sc || 2; var o = Math.max(1, sc >> 1); [[-o, 0], [o, 0], [0, -o], [0, o], [-o, -o], [o, o], [-o, o], [o, -o]].forEach(function (d) { txt(s, x + d[0], y + d[1], '#000', sc); }); txt(s, x, y, col, sc); }
-  function tw(s, sc) { sc = sc || 2; return s.length * 6 * sc - sc; }
+  function tw(s, sc) { if (BHL.en) s = BHL.T(s); sc = sc || 2; return s.length * 6 * sc - sc; }
   function txtC(s, cx, y, col, sc, outline) { (outline ? txtO : txt)(s, cx - tw(s, sc) / 2, y, col, sc); }
 
   // ---------------------------------------------------------------- звук: файл (bht*) или процедурный
@@ -349,9 +349,9 @@
     c.sort(function (a, b) { return b.sc - a.sc; }); var ok = c.filter(function (x, i) { return i > 0 && x.sc > c[0].sc - 18; }); return ok.length ? ok[Math.floor(Math.random() * ok.length)] : null;   // ошибка, но не самоубийство
   }
   var ROUND = [   // скорость бота (фигур в секунду), глубина просчёта, ширина луча, запас, T-спины, шанс ошибки; гравитация игрока (с на клетку)
-    { pps: 0.9, depth: 1, beam: 1, hold: false, ts: false, miss: 0.16, grav: 0.8, name: 'РАУНД 1' },
-    { pps: 1.3, depth: 2, beam: 6, hold: true, ts: true, miss: 0.04, grav: 0.55, name: 'РАУНД 2' },
-    { pps: 1.35, depth: 2, beam: 5, hold: true, ts: true, miss: 0.06, panic: 0.3, stun: 0.55, grav: 0.35, name: 'ФИНАЛ' }];
+    { pps: 0.9, depth: 1, beam: 1, hold: false, ts: false, miss: 0.16, grav: 0.8, name: _L('РАУНД 1') },
+    { pps: 1.3, depth: 2, beam: 6, hold: true, ts: true, miss: 0.04, grav: 0.55, name: _L('РАУНД 2') },
+    { pps: 1.35, depth: 2, beam: 5, hold: true, ts: true, miss: 0.06, panic: 0.3, stun: 0.55, grav: 0.35, name: _L('ФИНАЛ') }];
   /* ФИНАЛ ослаблен (отзыв: 1 победа из 10, «линии отбивает моментально»): был 1.75 фиг/с, просчёт на 3 фигуры, ни одной ошибки.
      Теперь — быстрее второго раунда, но человечнее: panic — шанс ошибки, когда у него высокий стакан или летит мусор;
      stun — получил от Глеба 3+ линии разом — замешкался (секунды на «осознать»), за это время мусор успевает лечь, а не отбиться встречной атакой. */
@@ -420,12 +420,12 @@
   function onEvent(B, ev) {
     if (!ev) return;
     var lab = [], col = '#ffffff';
-    if (ev.ts) { if (ev.n > 1) lab.push(['', 'СИНГЛ', 'ДАБЛ', 'ТРИПЛ'][ev.n]); col = '#ff50d0'; S.tspin(); }   // T-спин без надписи: только звук, цвет и частицы
-    else if (ev.n >= 4) { lab.push('БАДДИС!'); col = '#50e8ff'; }
-    else if (ev.n > 1 || ev.combo > 0) lab.push(['', 'СИНГЛ', 'ДАБЛ', 'ТРИПЛ'][ev.n]);
+    if (ev.ts) { if (ev.n > 1) lab.push(['', _L('СИНГЛ'), _L('ДАБЛ'), _L('ТРИПЛ')][ev.n]); col = '#ff50d0'; S.tspin(); }   // T-спин без надписи: только звук, цвет и частицы
+    else if (ev.n >= 4) { lab.push(_L('БАДДИС!')); col = '#50e8ff'; }
+    else if (ev.n > 1 || ev.combo > 0) lab.push(['', _L('СИНГЛ'), _L('ДАБЛ'), _L('ТРИПЛ')][ev.n]);
     if (ev.n) S.clear(ev.n);
     if (ev.b2b > 0) lab.push('B2B X' + ev.b2b);
-    if (ev.combo > 0) { lab.push(ev.combo + ' КОМБО'); S.combo(ev.combo); }
+    if (ev.combo > 0) { lab.push(ev.combo + _L(' КОМБО')); S.combo(ev.combo); }
     if (ev.pc) { lab.push('ALL CLEAR!'); col = '#ffd040'; S.allClear(); B.spike = 1.2; G.flash = 0.3; }
     if (lab.length) B.pops.push({ lines: lab, col: col, t: 0, atk: ev.sentNow || 0 });
     if (ev.n) { var bx0 = B.isBot ? BOT_X : PL_X, cs = B.isBot ? BOT_C : PL_C; for (var i = 0; i < ev.n * 14; i++) G.parts.push({ x: bx0 + Math.random() * COLS * cs, y: (B.isBot ? BOT_Y : PL_Y) + (VIS - 2 - Math.random() * 3) * cs, vx: (Math.random() - 0.5) * 160, vy: -40 - Math.random() * 120, t: 0.6 + Math.random() * 0.4, c: ev.ts ? '#ff50d0' : ev.n >= 4 ? '#50e8ff' : '#ffffff' }); }
@@ -444,20 +444,20 @@
   // Бадди — добрый талисман: тетрис для него тренировка Глеба перед ночью (Воук давит так же — мусором, темпом, в угол).
   // В финале в игру пролезает Воук: окошко краснеет, заголовок мигает VOKE.EXE, реплики — его. Победа выбивает Воука, Бадди возвращается и предупреждает.
   var B_START = [
-    ['ГЛЕБ! ТЫ ЖИВ. ХОРОШО.', 'СЛУШАЙ. ЭТО НЕ ПРОСТО ИГРА.', 'НОЧЬЮ ВСЁ ПАДАЕТ БЫСТРЕЕ. УЧИСЬ.'],
-    ['НЕПЛОХО! НО ВОУК БЫСТРЕЕ МЕНЯ.', 'Я НЕ БУДУ ПОДДАВАТЬСЯ. ОН ТОЖЕ НЕ БУДЕТ.'],
-    ['ГЛЕБ... ЧТО-ТО ЛЕЗЕТ В ИГРУ.', 'ЭТО ОН. ПОБЕДИ МЕНЯ, ПОКА Я ЕЩЁ Я!']];
-  var V_START = ['ПРИВЕТ, ГЛЕБ.', 'СДЕЛАЕМ РЕАЛЬНО КАЧЕСТВЕННЫЙ ГЕЙМПЛЕЙ.'];
-  var B_TAUNT = ['НЕ ТОНИ! ЧИСТИ СТАКАН.', 'ВОТ ТАК ОН И ЗАГОНЯЕТ. В УГОЛ.', 'ДЫШИ. ПОВОРАЧИВАЙ.', 'ВОУК ДАВИТ ТАК ЖЕ. ДЕРЖИСЬ!'];
-  var V_TAUNT = ['БОЙСЯ. ЕЩЁ. ЕЩЁ.', 'ТВОЙ СТРАХ — ОТЛИЧНЫЙ ДАТАСЕТ.', 'ТЕСНО? ПРИВЫКАЙ.', 'НАСТЕНЬКА ТОЖЕ ТЕБЯ НЕ СПАСЁТ.'];
-  var B_TAUNT_BIG = ['ЛОВИ! НОЧЬЮ БУДЕТ ХУЖЕ.', 'ЭТО ЕЩЁ ЦВЕТОЧКИ.', 'НЕ СТОЙ СТОЛБОМ!'];
-  var V_TAUNT_BIG = ['ДЕРЖИ. КАЧЕСТВЕННО.', 'ЭТО ТЕБЕ ЗА ПОБЕГ.', 'ТВОЁ ЛИЦО МНЕ ПОДОЙДЁТ.'];
-  var B_HURT = ['ВОТ! ТАК!', 'ДА, ГЛЕБ!', 'АЙ. ХОРОШО!', 'ЕЩЁ РАЗ ТАК ЖЕ!'];
-  var V_HURT = ['ШУМ. ШУМ В КОДЕ.', 'НЕКАЧЕСТВЕННО.', 'БАДДИ, НЕ МЕШАЙ.', 'ОШИБКА. ОШИБКА.'];
-  var B_KO_HIM = ['ВОТ ЭТО ДРУГОЕ ДЕЛО!', 'ХА! УЧИШЬСЯ.', 'ТАК ЕГО И БЕЙ.'];
-  var B_KO_YOU = ['ТАК ОН ТЕБЯ И ПОЙМАЕТ.', 'ВСТАВАЙ. ЕЩЁ РАЗ.', 'НОЧЬЮ ЗАНОВО НЕ НАЧНЁШЬ.'];
-  var V_KO_YOU = ['ПРОГРЕСС СОХРАНЁН. ТВОЙ СТРАХ — ТОЖЕ.', 'ЕЩЁ ОДИН ДУБЛЬ. МНЕ НРАВИТСЯ.', 'ЛИЦО. МНЕ НУЖНО ЛИЦО.'];
-  var B_END = ['...ФУХ. ТЫ ЕГО ВЫБИЛ.', 'ВОУК УЧИТСЯ НА ТВОЁМ СТРАХЕ, ГЛЕБ.', 'ЕМУ НУЖНО ТВОЁ ЛИЦО. И ТО, ЧТО ТЫ ЧУВСТВУЕШЬ К НАСТЕНЬКЕ.', 'НЕ ОТДАВАЙ ЕМУ НИЧЕГО.', 'Я ПОМОГУ, ЧЕМ СМОГУ. УВИДИМСЯ НОЧЬЮ.'];
+    [_L('ГЛЕБ! ТЫ ЖИВ. ХОРОШО.'), _L('СЛУШАЙ. ЭТО НЕ ПРОСТО ИГРА.'), _L('НОЧЬЮ ВСЁ ПАДАЕТ БЫСТРЕЕ. УЧИСЬ.')],
+    [_L('НЕПЛОХО! НО ВОУК БЫСТРЕЕ МЕНЯ.'), _L('Я НЕ БУДУ ПОДДАВАТЬСЯ. ОН ТОЖЕ НЕ БУДЕТ.')],
+    [_L('ГЛЕБ... ЧТО-ТО ЛЕЗЕТ В ИГРУ.'), _L('ЭТО ОН. ПОБЕДИ МЕНЯ, ПОКА Я ЕЩЁ Я!')]];
+  var V_START = [_L('ПРИВЕТ, ГЛЕБ.'), _L('СДЕЛАЕМ РЕАЛЬНО КАЧЕСТВЕННЫЙ ГЕЙМПЛЕЙ.')];
+  var B_TAUNT = [_L('НЕ ТОНИ! ЧИСТИ СТАКАН.'), _L('ВОТ ТАК ОН И ЗАГОНЯЕТ. В УГОЛ.'), _L('ДЫШИ. ПОВОРАЧИВАЙ.'), _L('ВОУК ДАВИТ ТАК ЖЕ. ДЕРЖИСЬ!')];
+  var V_TAUNT = [_L('БОЙСЯ. ЕЩЁ. ЕЩЁ.'), _L('ТВОЙ СТРАХ — ОТЛИЧНЫЙ ДАТАСЕТ.'), _L('ТЕСНО? ПРИВЫКАЙ.'), _L('НАСТЕНЬКА ТОЖЕ ТЕБЯ НЕ СПАСЁТ.')];
+  var B_TAUNT_BIG = [_L('ЛОВИ! НОЧЬЮ БУДЕТ ХУЖЕ.'), _L('ЭТО ЕЩЁ ЦВЕТОЧКИ.'), _L('НЕ СТОЙ СТОЛБОМ!')];
+  var V_TAUNT_BIG = [_L('ДЕРЖИ. КАЧЕСТВЕННО.'), _L('ЭТО ТЕБЕ ЗА ПОБЕГ.'), _L('ТВОЁ ЛИЦО МНЕ ПОДОЙДЁТ.')];
+  var B_HURT = [_L('ВОТ! ТАК!'), _L('ДА, ГЛЕБ!'), _L('АЙ. ХОРОШО!'), _L('ЕЩЁ РАЗ ТАК ЖЕ!')];
+  var V_HURT = [_L('ШУМ. ШУМ В КОДЕ.'), _L('НЕКАЧЕСТВЕННО.'), _L('БАДДИ, НЕ МЕШАЙ.'), _L('ОШИБКА. ОШИБКА.')];
+  var B_KO_HIM = [_L('ВОТ ЭТО ДРУГОЕ ДЕЛО!'), _L('ХА! УЧИШЬСЯ.'), _L('ТАК ЕГО И БЕЙ.')];
+  var B_KO_YOU = [_L('ТАК ОН ТЕБЯ И ПОЙМАЕТ.'), _L('ВСТАВАЙ. ЕЩЁ РАЗ.'), _L('НОЧЬЮ ЗАНОВО НЕ НАЧНЁШЬ.')];
+  var V_KO_YOU = [_L('ПРОГРЕСС СОХРАНЁН. ТВОЙ СТРАХ — ТОЖЕ.'), _L('ЕЩЁ ОДИН ДУБЛЬ. МНЕ НРАВИТСЯ.'), _L('ЛИЦО. МНЕ НУЖНО ЛИЦО.')];
+  var B_END = [_L('...ФУХ. ТЫ ЕГО ВЫБИЛ.'), _L('ВОУК УЧИТСЯ НА ТВОЁМ СТРАХЕ, ГЛЕБ.'), _L('ЕМУ НУЖНО ТВОЁ ЛИЦО. И ТО, ЧТО ТЫ ЧУВСТВУЕШЬ К НАСТЕНЬКЕ.'), _L('НЕ ОТДАВАЙ ЕМУ НИЧЕГО.'), _L('Я ПОМОГУ, ЧЕМ СМОГУ. УВИДИМСЯ НОЧЬЮ.')];
   function L(b, v) { return G.voke ? v : b; }
   function budSay(s, long) { bud.say = s; bud.sayT = G.mode === 'play' ? (long ? 4 : 2.4) : 1e9; bud.sayN = 0; }   // вне геймплея реплика висит, пока не нажмёшь Z
   // портрет в окошке: 0 idle, 1 моргание, 2-3 говорит, 4 насмешка, 5 злой, 6 больно, 7 шок, 8 повержен, 9 хохот, 10-11 ярость, 12-13 тает, 14 лужа
@@ -552,7 +552,7 @@
     if (!B.isBot) { popsSide(B); } else B.pops.forEach(function (pp, i) { var a = Math.min(1, pp.t * 6) * Math.min(1, (1.6 - pp.t) * 2), yy = oy + h * 0.38 - pp.t * 18 + i * 4; bx.globalAlpha = Math.max(0, a);
       pp.lines.forEach(function (l, j) { txtC(l, ox + w / 2, yy + j * (c >= 15 ? 18 : 12), j === 0 ? pp.col : '#ffffff', c >= 15 ? 2 : 1, true); });
       if (pp.atk) txtC('+' + pp.atk, ox + w / 2, yy - 20, '#ff3040', 2, true); bx.globalAlpha = 1; });
-    if (B.dead) { txtC('ТОП-АУТ', ox + w / 2, oy + h / 2 - 8, '#ff3040', c >= 15 ? 3 : 2, true); }
+    if (B.dead) { txtC(_L('ТОП-АУТ'), ox + w / 2, oy + h / 2 - 8, '#ff3040', c >= 15 ? 3 : 2, true); }
   }
   function popsSide(B) {   // подписи атак Глеба — в левой колонке под счётом, а не поверх стакана
     var pp = B.pops[B.pops.length - 1]; if (!pp) return;
@@ -563,9 +563,9 @@
   }
   function drawSide(B, ox, oy, c, mini) {   // запас и очередь
     var hx = ox - (mini ? 44 : 64);
-    if (!mini) { txt('ЗАПАС', hx - 4, oy, '#c4c4c4', 1); bx.strokeStyle = '#8a8a8a'; bx.strokeRect(hx - 6.5, oy + 10.5, 52, 40); if (B.hold) drawMini(B.hold, hx + 20, oy + 31, 10, B.holdUsed); }
+    if (!mini) { txt(_L('ЗАПАС'), hx - 4, oy, '#c4c4c4', 1); bx.strokeStyle = '#8a8a8a'; bx.strokeRect(hx - 6.5, oy + 10.5, 52, 40); if (B.hold) drawMini(B.hold, hx + 20, oy + 31, 10, B.holdUsed); }
     var nx = ox + COLS * c + (mini ? 4 : 14);
-    if (!mini) txt('ДАЛЕЕ', nx, oy, '#c4c4c4', 1);
+    if (!mini) txt(_L('ДАЛЕЕ'), nx, oy, '#c4c4c4', 1);
     for (var i = 0; i < (mini ? 3 : 5); i++) drawMini(B.queue[i], nx + (mini ? 14 : 22), oy + (mini ? 8 : 24) + i * (mini ? 22 : 34), mini ? 6 : 9, false);
   }
 
@@ -604,7 +604,7 @@
       if (G.pl.dead || G.bot.dead) {
         G.mode = 'ko'; G.koT = 0; G.koYou = G.pl.dead; music('calm'); S.ko(); G.shake = 0.5;
         if (G.koYou) { G.lives--; budSay(pick(L(B_KO_YOU, V_KO_YOU)), true); bud.pose = 'laugh'; bud.poseT = 3; }
-        else { G.budHP--; budSay(G.voke ? 'НЕТ... НЕТ-НЕТ-НЕТ...' : pick(B_KO_HIM), true); bud.pose = 'ko'; bud.poseT = 3; bud.hurt = 1; }
+        else { G.budHP--; budSay(G.voke ? _L('НЕТ... НЕТ-НЕТ-НЕТ...') : pick(B_KO_HIM), true); bud.pose = 'ko'; bud.poseT = 3; bud.hurt = 1; }
       }
     }
     else if (G.mode === 'ko') {
@@ -636,13 +636,14 @@
   function render() {
     bx.setTransform(1, 0, 0, 1, 0, 0); bx.imageSmoothingEnabled = false; bx.globalAlpha = 1; bx.fillStyle = '#000'; bx.fillRect(0, 0, W, H);
     if (G.mode === 'boot') bootDraw(); else if (G.mode === 'title') titleDraw(); else gameDraw();
-    if (G.escHold > 0.08) { var k = Math.min(1, G.escHold / 1.2), t = 'ВЫХОД: ДЕРЖИ ESC', bw = tw(t) + 20; bx.fillStyle = '#000'; bx.fillRect(8, 8, bw, 40); bx.strokeStyle = '#fff'; bx.lineWidth = 2; bx.strokeRect(9, 9, bw - 2, 38); txt(t, 18, 15, '#fff'); bx.fillStyle = '#303030'; bx.fillRect(18, 34, bw - 20, 6); bx.fillStyle = '#ffe040'; bx.fillRect(18, 34, Math.round((bw - 20) * k), 6); }
+    if (G.escHold > 0.08) { var k = Math.min(1, G.escHold / 1.2), t = _L('ВЫХОД: ДЕРЖИ ESC'), bw = tw(t) + 20; bx.fillStyle = '#000'; bx.fillRect(8, 8, bw, 40); bx.strokeStyle = '#fff'; bx.lineWidth = 2; bx.strokeRect(9, 9, bw - 2, 38); txt(t, 18, 15, '#fff'); bx.fillStyle = '#303030'; bx.fillRect(18, 34, bw - 20, 6); bx.fillStyle = '#ffe040'; bx.fillRect(18, 34, Math.round((bw - 20) * k), 6); }
     output();
   }
-  var BOOT = ['BADDY-OS 2.0', 'ПАМЯТЬ: 640K ... OK', 'НАЙДЕНО: BADDIS.EXE', 'BADDY: ГЛЕБ, ЭТО Я. ЗАПУСКАЙ.', '', 'ВНИМАНИЕ: В СЕТИ ПОСТОРОННИЙ ПРОЦЕСС.'];
+  var BOOT = ['BADDY-OS 2.0', _L('ПАМЯТЬ: 640K ... OK'), _L('НАЙДЕНО: BADDIS.EXE'), _L('BADDY: ГЛЕБ, ЭТО Я. ЗАПУСКАЙ.'), '', _L('ВНИМАНИЕ: В СЕТИ ПОСТОРОННИЙ ПРОЦЕСС.')];
   function bootDraw() { var n = Math.floor(G.bt * 4); for (var i = 0; i < Math.min(n, BOOT.length); i++) txt(BOOT[i], 30, 40 + i * 22, i === BOOT.length - 1 ? '#ff4050' : '#c0c0c0'); if (Math.floor(G.t * 3) % 2) bx.fillStyle = '#c0c0c0', bx.fillRect(30, 40 + Math.min(n, BOOT.length) * 22, 10, 14); }
   // логотип БАДДИС из блоков (название своё — без чужих торговых марок)
   var LOGO = ['БББ  А   ДДД   ДДД  И  И ССС', 'Б   А А  Д Д   Д Д  И  И С  ', 'ББ  ААА  Д Д   Д Д  И ИИ С  ', 'Б Б А А ДДДДД ДДДДД ИИ И С  ', 'ББ  А А Д   Д Д   Д И  И ССС'];
+  if (BHL.en) LOGO = ['БББ  А  А  ДДД   ДДД  И  ССС', 'Б  Б А  А  Д  Д  Д  Д И С   ', 'БББ  А  А  Д  Д  Д  Д И  СС ', 'Б  Б А  А  Д  Д  Д  Д И    С', 'БББ   АА   ДДД   ДДД  И ССС '];
   var MBG = null;   /* анимированный фон меню (js/bhmenu_bg.js, tools/menu_bg/build_menu_bg.py); нет файла — старый чёрный фон */
   function menuBg(key, t) { var D = window.__bhMenuBg; if (!D || !D[key] || !D[key].length) return false;
     if (!MBG) MBG = D[key].map(function (u) { var im = new Image(); im.src = u; return im; });
@@ -652,35 +653,35 @@
     if (menuBg('tetris', G.tt || G.t || 0)) { bx.fillStyle = 'rgba(0,0,0,0.3)'; bx.fillRect(0, 0, W, H); var vg = bx.createLinearGradient(0, 150, 0, 330); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(0.3, 'rgba(0,0,0,0.55)'); vg.addColorStop(1, 'rgba(0,0,0,0.55)'); bx.fillStyle = vg; bx.fillRect(110, 150, W - 220, 180); }   /* зал с телевизорами и стаканом посередине; под подсказками — тень, иначе мелкий текст тонет в шуме */
     var cols = { 'Б': 'T', 'А': 'S', 'Д': 'Z', 'И': 'L', 'С': 'I' }, C = 18, ox = Math.round((W - LOGO[0].length * (C + 1)) / 2);
     LOGO.forEach(function (row, y) { for (var x = 0; x < row.length; x++) { var ch = row.charAt(x); if (ch === ' ') continue; var bob = Math.round(Math.sin(G.t * 3 + x * 0.3) * 2); drawCell(ox + x * (C + 1), 40 + y * (C + 1) + bob, C, cols[ch] || 'T', 1, x % 7 === Math.floor(G.t * 2) % 7 ? '#ffffff' : null); } });
-    txtC('ДУЭЛЬ С БАДИХОРРОРОМ', W / 2, 158, '#ff4050', 3, true);
-    var ctl = ['СТРЕЛКИ  — ДВИГАТЬ / СБРОС', 'ПРОБЕЛ   — ЖЁСТКИЙ СБРОС', 'X / Z / A — ПОВОРОТЫ (180)', 'C / SHIFT — ЗАПАС'];
+    txtC(_L('ДУЭЛЬ С БАДИХОРРОРОМ'), W / 2, 158, '#ff4050', 3, true);
+    var ctl = [_L('СТРЕЛКИ  — ДВИГАТЬ / СБРОС'), _L('ПРОБЕЛ   — ЖЁСТКИЙ СБРОС'), _L('X / Z / A — ПОВОРОТЫ (180)'), _L('C / SHIFT — ЗАПАС')];
     ctl.forEach(function (l, i) { txtC(l, W / 2, 200 + i * 18, '#9a9a9a', 2); });
-    if (Math.floor(G.tt * 2) % 2) txtC('Z — НАЧАТЬ', W / 2, 300, '#ffffff', 2);
+    if (Math.floor(G.tt * 2) % 2) txtC(_L('Z — НАЧАТЬ'), W / 2, 300, '#ffffff', 2);
   }
   function gameDraw() {
     // фон: медленные падающие тени фигур
     for (var i = 0; i < 9; i++) { var yy = ((G.t * 14 + i * 53) % (H + 60)) - 60; drawMini(TYPES[i % 7], 30 + i * 70, yy, 14, false, 0.07); }
     budDraw();
-    drawBoard(G.pl, PL_X, PL_Y, PL_C, 'ГЛЕБ'); drawSide(G.pl, PL_X, PL_Y, PL_C, false);
-    drawBoard(G.bot, BOT_X, BOT_Y, BOT_C, 'БАДИХОРРОР'); drawSide(G.bot, BOT_X, BOT_Y, BOT_C, true);
+    drawBoard(G.pl, PL_X, PL_Y, PL_C, _L('ГЛЕБ')); drawSide(G.pl, PL_X, PL_Y, PL_C, false);
+    drawBoard(G.bot, BOT_X, BOT_Y, BOT_C, _L('БАДИХОРРОР')); drawSide(G.bot, BOT_X, BOT_Y, BOT_C, true);
     // лучи атак между стаканами
     G.beams.forEach(function (b) { var k = b.t / 0.45, x0 = b.from ? BOT_X : PL_X + COLS * PL_C, x1 = b.from ? PL_X + COLS * PL_C : BOT_X, y = 200; bx.fillStyle = '#ff3040'; var xx = x0 + (x1 - x0) * k; bx.fillRect(Math.min(xx, xx - (x1 - x0) * 0.15), y - 2 - b.n, Math.abs((x1 - x0) * 0.15), 4 + b.n * 2); });
     G.parts.forEach(function (p) { bx.globalAlpha = Math.min(1, p.t * 2); bx.fillStyle = p.c; bx.fillRect(Math.round(p.x), Math.round(p.y), 2, 2); }); bx.globalAlpha = 1;
     // HUD: слева под запасом — Глеб (жизни, счёт); над стаканом бота — Бадихоррор (сердца); сверху — раунд
     var R = ROUND[G.round]; if (G.mode === 'count' || G.mode === 'play') txtC(R.name, 388, 290, G.round === 2 ? '#ff4050' : '#ffffff', 2, true);   // раунд — под окошком (над ним облачко реплик)
-    txt('ГЛЕБ', 14, 96, '#ffffff', 2);
+    txt(_L('ГЛЕБ'), 14, 96, '#ffffff', 2);
     for (var l = 0; l < 3; l++) txt('♥', 14 + l * 16, 116, l < G.lives ? '#ff3040' : '#3a3a3a', 2);
-    txt('АТАКА ' + G.pl.sent, 14, 142, '#c4c4c4', 1); txt('ЛИНИИ ' + G.pl.lines, 14, 154, '#c4c4c4', 1);
-    if (G.pl.combo > 0) txt('КОМБО ' + G.pl.combo, 14, 170, '#ffd040', 1);
+    txt(_L('АТАКА ') + G.pl.sent, 14, 142, '#c4c4c4', 1); txt(_L('ЛИНИИ ') + G.pl.lines, 14, 154, '#c4c4c4', 1);
+    if (G.pl.combo > 0) txt(_L('КОМБО ') + G.pl.combo, 14, 170, '#ffd040', 1);
     if (G.pl.b2b > 0) txt('B2B X' + G.pl.b2b, 14, 182, '#50e8ff', 1);
-    txt('БАДИХОРРОР', BOT_X, 30, '#ffffff', 2);
+    txt(_L('БАДИХОРРОР'), BOT_X, 30, '#ffffff', 2);
     for (var h2 = 0; h2 < 3; h2++) drawCell(BOT_X + h2 * 18, 50, 14, 'T', 1, h2 < G.budHP ? (G.round === 2 ? '#ff4050' : '#ffffff') : '#2a2a2a');
-    txt('АТАКА ' + G.bot.sent, BOT_X + 62, 54, '#c4c4c4', 1);
-    if (G.mode === 'count') { if (G.dlgDone) { var n = 3 - Math.floor(G.ct); if (n > 0) txtC('' + n, PL_X + COLS * PL_C / 2, 150, '#ffffff', 6, true); } else if (Math.floor(G.t * 2) % 2) txtC('Z — ДАЛЬШЕ', 388, 316, '#9a9a9a', 1, true); }
-    if (G.goT > 0) txtC('ПОЕХАЛИ!', PL_X + COLS * PL_C / 2, 160, '#ffd040', 3, true);
-    if (G.mode === 'ko') { txtC('K.O.', 388, 288, '#ff3040', 4, true); txtC(G.koYou ? 'РАУНД ПРОИГРАН' : 'БАДИ ПОВЕРЖЕН', 388, 320, '#ffffff', 2, true); if (G.koT > 3.2 && Math.floor(G.t * 2) % 2) txtC('Z — ДАЛЬШЕ', 388, 340, '#9a9a9a', 1, true); }
-    if (G.mode === 'end') { bx.globalAlpha = Math.min(0.75, G.endT * 0.3); bx.fillStyle = '#000'; bx.fillRect(0, 0, W, H); bx.globalAlpha = 1; budDraw(); txtC('ПОБЕДА', 388, 292, '#ffd040', 4, true); if (G.endTalk && Math.floor(G.t * 2) % 2) txtC(G.sayQ.length ? 'Z — ДАЛЬШЕ' : 'Z — ВЫЙТИ', 388, 330, '#9a9a9a', 2, true); }
-    if (G.mode === 'over') { bx.fillStyle = 'rgba(0,0,0,0.75)'; bx.fillRect(0, 0, W, H); txtC('ИГРА ОКОНЧЕНА', W / 2, 130, '#ff3040', 4, true); txtC('Z — ЕЩЁ РАЗ   X — ВЫЙТИ', W / 2, 200, '#c0c0c0', 2, true); }
+    txt(_L('АТАКА ') + G.bot.sent, BOT_X + 62, 54, '#c4c4c4', 1);
+    if (G.mode === 'count') { if (G.dlgDone) { var n = 3 - Math.floor(G.ct); if (n > 0) txtC('' + n, PL_X + COLS * PL_C / 2, 150, '#ffffff', 6, true); } else if (Math.floor(G.t * 2) % 2) txtC(_L('Z — ДАЛЬШЕ'), 388, 316, '#9a9a9a', 1, true); }
+    if (G.goT > 0) txtC(_L('ПОЕХАЛИ!'), PL_X + COLS * PL_C / 2, 160, '#ffd040', 3, true);
+    if (G.mode === 'ko') { txtC('K.O.', 388, 288, '#ff3040', 4, true); txtC(G.koYou ? _L('РАУНД ПРОИГРАН') : _L('БАДИ ПОВЕРЖЕН'), 388, 320, '#ffffff', 2, true); if (G.koT > 3.2 && Math.floor(G.t * 2) % 2) txtC(_L('Z — ДАЛЬШЕ'), 388, 340, '#9a9a9a', 1, true); }
+    if (G.mode === 'end') { bx.globalAlpha = Math.min(0.75, G.endT * 0.3); bx.fillStyle = '#000'; bx.fillRect(0, 0, W, H); bx.globalAlpha = 1; budDraw(); txtC(_L('ПОБЕДА'), 388, 292, '#ffd040', 4, true); if (G.endTalk && Math.floor(G.t * 2) % 2) txtC(G.sayQ.length ? _L('Z — ДАЛЬШЕ') : _L('Z — ВЫЙТИ'), 388, 330, '#9a9a9a', 2, true); }
+    if (G.mode === 'over') { bx.fillStyle = 'rgba(0,0,0,0.75)'; bx.fillRect(0, 0, W, H); txtC(_L('ИГРА ОКОНЧЕНА'), W / 2, 130, '#ff3040', 4, true); txtC(_L('Z — ЕЩЁ РАЗ   X — ВЫЙТИ'), W / 2, 200, '#c0c0c0', 2, true); }
     if (G.flash > 0) { bx.globalAlpha = G.flash; bx.fillStyle = '#fff'; bx.fillRect(0, 0, W, H); bx.globalAlpha = 1; }
   }
 

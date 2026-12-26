@@ -7079,7 +7079,7 @@ function onKeyUp(e) {
     var idx = -1, t = 0, chars = [], typed = 0, state = 'idle', holdT = 0, finT = 0, ended = false;
     function start(i) {
       idx = i; t = 0; typed = 0; holdT = 0;
-      chars = parseBillLine(BILL_LINES[i]);
+      chars = parseBillLine(window.BHL ? BHL.T(BILL_LINES[i]) : BILL_LINES[i]);
       state = 'type';
       lineEl.classList.toggle('final', i === last);
       lineEl.innerHTML = billRender(chars, 0, true);

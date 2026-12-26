@@ -6,7 +6,7 @@
   var KEY = 'bh2_unlocked_v1', NEXT = '../buddy_horror_2/index.html';
   var T_CRACK = 5, T_GAS = 6.05, T_SUCK = 8.75, T_BOOM = 9.05, T_LOGO = 10.75, T_OUT = 15.2, T_GO = 15.75;
   var cv = null, ctx = null, W = 320, H = 240, src = null, t = 0, last = 0, on = false, done = {}, shards = [], gas = [], fire = [], sparks = [], cracks = [], snap = null, logo = new Image(), told = {};
-  logo.src = 'bh2_logo.png';
+  logo.src = (window.BHL && BHL.en ? 'bh2_logo_en.png' : 'bh2_logo.png');
   var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
   function rr(a, b) { return a + (b - a) * rnd(); }
   function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -110,6 +110,7 @@
     var i, u; for (i = 0; i < fire.length; i++) { var f = fire[i]; f.t += dt; if (f.t < 0 || f.t > f.l) continue; f.vx *= 1 - 2.6 * dt; f.vy = f.vy * (1 - 2.6 * dt) - 26 * dt; f.x += f.vx * dt; f.y += f.vy * dt; u = f.t / f.l; var r = f.r + f.g * Math.sqrt(u), k = Math.min(7, u * 8 | 0); smoke(f.x, f.y, r * 1.05, f.v, FC[Math.max(0, k - 2)], FC[k], FC[Math.min(7, k + 1)], u < 0.6 ? 2 : u < 0.8 ? 0.8 : 0.38); }
     for (i = 0; i < sparks.length; i++) { var s = sparks[i]; s.t += dt; if (s.t > s.l) continue; var ox = s.x, oy = s.y; s.vy += 230 * dt; s.x += s.vx * dt; s.y += s.vy * dt; ctx.fillStyle = FC[Math.min(5, 1 + s.t / s.l * 5 | 0)]; var n = 4; for (u = 0; u < n; u++) ctx.fillRect(ox + (s.x - ox) * u / n | 0, oy + (s.y - oy) * u / n | 0, 1, 1); }
   }
+  function tr(s) { return window.BHL ? BHL.T(s) : s; }
   function text(s, sc, col, y, sh, jx) { if (window.GLEB_SEAL) window.GLEB_SEAL.text(ctx, W, s, sc, col, y, sh, jx); }
 
   /* ---------- табличка: надувается полосами ---------- */
@@ -168,7 +169,7 @@
     if (u < 0.5) { ctx.strokeStyle = u < 0.2 ? '#fff6d0' : '#ff9a3a'; ctx.lineWidth = Math.max(1, 7 * (1 - u * 2)); ctx.beginPath(); ctx.ellipse(W / 2, H / 2, u * W * 1.5, u * W, 0, 0, 7); ctx.stroke(); }
     if (t >= T_LOGO) {
       var v = t - T_LOGO; if (v >= 0.14 && once('logo')) { snd('logo', 1); snd('slam', 1); }
-      drawLogo(v); var bs = Math.max(1, Math.round(Math.min(W, H) / 240)), m = 'КЛИЕНТ СНОВА ОТВЕЧАЕТ', m2 = 'ПОЕЗД ДАЛЬШЕ ИДЁТ';
+      drawLogo(v); var bs = Math.max(1, Math.round(Math.min(W, H) / 240)), m = tr('КЛИЕНТ СНОВА ОТВЕЧАЕТ'), m2 = tr('ПОЕЗД ДАЛЬШЕ ИДЁТ');
       if (v > 1.1) text(m.slice(0, (v - 1.1) * 24 | 0), bs, '#e8dcc0', H * 0.44 + 92 * bs * Math.min(1, W / 346), '#1a0504'); if (v > 2.3) text(m2.slice(0, (v - 2.3) * 24 | 0), bs, '#ff4a30', H * 0.44 + 108 * bs * Math.min(1, W / 346), '#1a0504');
       if (v > 0.14 && v < 0.45) sk = 9 * (0.45 - v) / 0.31;
     }

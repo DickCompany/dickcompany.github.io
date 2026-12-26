@@ -64,9 +64,9 @@
   var WALLN = ['files', 'winerr', 'code', 'trash', 'rack', 'pipes', 'hazard', 'door', 'paper', 'paperbad', 'window', 'tilegl', 'truss', 'curtain', 'core', 'flesh', 'sewer'];
   var WI = {}; WALLN.forEach(function (n, i) { WI[n] = i + 1; });
   var ZONES = [
-    { n: 'КОРЗИНА', f: 'f_papers', c: 'f_tile', l: 0.85, fog: 0.16 }, { n: 'СЕРВЕРНЫЕ', f: 'f_grate', c: 'f_pipes', l: 0.7, fog: 0.2 },
-    { n: 'АРХИВ ПАМЯТИ', f: 'f_conc', c: 'f_lamp', l: 1.0, fog: 0.14 }, { n: 'ПАВИЛЬОН', f: 'f_tape', c: 'f_truss', l: 0.78, fog: 0.17 }, { n: 'ЯДРО', f: 'f_circuit', c: 'f_void', l: 0.95, fog: 0.12 },
-    { n: 'ОТСТОЙНИК', f: 'f_catwalk', c: 'f_pipes', l: 0.62, fog: 0.22 }];   // 6-я зона (индекс 5): кислотный слив за Архивом, там синяя карта
+    { n: _L('КОРЗИНА'), f: 'f_papers', c: 'f_tile', l: 0.85, fog: 0.16 }, { n: _L('СЕРВЕРНЫЕ'), f: 'f_grate', c: 'f_pipes', l: 0.7, fog: 0.2 },
+    { n: _L('АРХИВ ПАМЯТИ'), f: 'f_conc', c: 'f_lamp', l: 1.0, fog: 0.14 }, { n: _L('ПАВИЛЬОН'), f: 'f_tape', c: 'f_truss', l: 0.78, fog: 0.17 }, { n: _L('ЯДРО'), f: 'f_circuit', c: 'f_void', l: 0.95, fog: 0.12 },
+    { n: _L('ОТСТОЙНИК'), f: 'f_catwalk', c: 'f_pipes', l: 0.62, fog: 0.22 }];   // 6-я зона (индекс 5): кислотный слив за Архивом, там синяя карта
   var MW = 84, MH = 48, M, Z, DOOR, HZ, TRAPS;   // HZ: кислота на полу (урон), TRAPS: засады — стены, которые открываются по триггеру   // M: 0 пол, 1..16 стена, 40+ дверь (40 обычная, 41 синяя, 42 жёлтая); Z — зона клетки
   var ET = {   // враги: hp, скорость, урон, дальность атаки, рост (в стенах), летает, очки боли
     pismi: { hp: 16, sp: 3.3, dmg: 7, rng: 0.9, hgt: 0.42, pain: 0.7, melee: 1 },
@@ -181,7 +181,7 @@
     });
     G.secTotal = G.P.filter(function (o) { return o.k === 'floppy'; }).length; G.hzT = 0;
     G.mode = 'play'; G.t = 0; G.flash = 0; G.dmgFlash = 0; G.dlg = null; G.paused = false; G.fightT = 0; G.musP = null; G.bossOn = false; G.mus = null; G.oofT = -9; G.shake = 0;   /* «ЕЩЁ РАЗ»: без хвоста боевого трека и с живым боссом */
-    dialog([{ who: 'b', f: 0, t: 'ПРИВЕТ, ГЛЕБ! ЭТО МОЯ ПОСЛЕДНЯЯ ИГРА. Я ОСТАВИЛ ЕЁ ДЛЯ ТЕБЯ.' }, { who: 'b', f: 0, t: 'ДОЙДИ ДО ЯДРА. ТАМ ТЕБЯ КОЕ-КТО ЖДЁТ. ЧЕСТНО-ЧЕСТНО.' }, { who: 'g', f: 1, t: 'БАДДИ?.. ТЫ ЖЕ... ЛАДНО. ПОИГРАЕМ.' }]);
+    dialog([{ who: 'b', f: 0, t: _L('ПРИВЕТ, ГЛЕБ! ЭТО МОЯ ПОСЛЕДНЯЯ ИГРА. Я ОСТАВИЛ ЕЁ ДЛЯ ТЕБЯ.') }, { who: 'b', f: 0, t: _L('ДОЙДИ ДО ЯДРА. ТАМ ТЕБЯ КОЕ-КТО ЖДЁТ. ЧЕСТНО-ЧЕСТНО.') }, { who: 'g', f: 1, t: _L('БАДДИ?.. ТЫ ЖЕ... ЛАДНО. ПОИГРАЕМ.') }]);
   }
   function dialog(L, cb) { G.dlg = { L: L, i: 0, t: 0, cb: cb }; music('dialog'); }
   function dlgNext() { var D = G.dlg; if (!D) return; var full = D.L[D.i].t.length; if (D.t * 45 < full) { D.t = 99; return; } D.i++; D.t = 0; snd('bhdMenu', 0.4); if (D.i >= D.L.length) { G.dlg = null; G.mus = null; if (D.cb) D.cb(); } }
@@ -256,7 +256,7 @@
   // ----- босс: фаза 1 — заражённый Бадди, фаза 2 — оболочка Глеба
   function bossStart() {
     var D = DOOR[35 * MW + 37]; D.st = -1; D.lock = true; G.bossOn = true;
-    dialog([{ who: 'b', f: 2, t: 'ГЛЕБ... Я... ЗАРАЖЁН. ОН ВНУТРИ МЕНЯ.' }, { who: 'b', f: 1, t: 'СТРЕЛЯЙ. ПОЖАЛУЙСТА. ПОКА Я ЕЩЁ Я.' }], function () {
+    dialog([{ who: 'b', f: 2, t: _L('ГЛЕБ... Я... ЗАРАЖЁН. ОН ВНУТРИ МЕНЯ.') }, { who: 'b', f: 1, t: _L('СТРЕЛЯЙ. ПОЖАЛУЙСТА. ПОКА Я ЕЩЁ Я.') }], function () {
       G.boss = { boss: 1, ph: 1, x: 52.5, y: 41.5, hp: 900, max: 900, st: 'idle', t: 1.2, f: 0, cd: 1.5, a: 0, sum: 0 }; snd('bhdBossRoar', 1); music('boss'); });
   }
   function hurtBoss(b, d) {
@@ -268,7 +268,7 @@
     var b = G.boss, p = G.p; if (!b) return; b.t -= dt; b.hit = Math.max(0, (b.hit || 0) - dt); var dx = p.x - b.x, dy = p.y - b.y, d = Math.hypot(dx, dy);
     if (b.ph === 1) {
       if (b.st === 'burst') { b.t2 = (b.t2 || 0) + dt; b.f = b.t2 < 0.7 ? 9 : b.t2 < 1.6 ? 10 : 11; G.shake = 0.3;
-        if (b.t2 > 3.2 && !b.next) { b.next = 1; dialog([{ who: 'g', f: 2, t: 'ЭТО... Я?' }, { who: 's', f: 0, t: 'ПРИВЕТ, ГЛЕБ.' }, { who: 's', f: 1, t: 'ЭТО ЖЕ Я. НЕ СТРЕЛЯЙ.' }, { who: 'g', f: 3, t: 'ТЫ НЕ Я.' }, { who: 's', f: 2, t: 'ПОКА ЧТО.' }, { who: 's', f: 3, t: 'ЗНАЧИТ, ПО-ПЛОХОМУ.' }], function () {
+        if (b.t2 > 3.2 && !b.next) { b.next = 1; dialog([{ who: 'g', f: 2, t: _L('ЭТО... Я?') }, { who: 's', f: 0, t: _L('ПРИВЕТ, ГЛЕБ.') }, { who: 's', f: 1, t: _L('ЭТО ЖЕ Я. НЕ СТРЕЛЯЙ.') }, { who: 'g', f: 3, t: _L('ТЫ НЕ Я.') }, { who: 's', f: 2, t: _L('ПОКА ЧТО.') }, { who: 's', f: 3, t: _L('ЗНАЧИТ, ПО-ПЛОХОМУ.') }], function () {
           G.boss = { boss: 1, ph: 2, x: b.x, y: b.y, hp: 650, max: 650, st: 'rise', t: 1.0, f: 9, cd: 1.0, shell: 1 }; G.D.push({ k: 'shellcorpse', x: b.x + 0.01, y: b.y, spr: 'b_bud11' }); snd('bhdShellVoice1', 1); music('boss'); }); }
         return; }
       if (b.st === 'idle') { b.f = Math.floor(G.t * 3) % 2; if (b.t <= 0) b.st = 'walk'; }
@@ -285,7 +285,7 @@
     // фаза 2 — оболочка: быстрее, прыгает по арене, говорит голосом Глеба
     if (b.st === 'die') { b.t2 = (b.t2 || 0) + dt; b.f = b.t2 < 0.8 ? 8 : b.t2 < 1.6 ? 9 : b.t2 < 2.6 ? 10 : 11; if (b.t2 > 3.6 && !b.won) { b.won = 1; G.mode = 'win'; G.t = 0; G.sel = 0; mdown = false; music('win'); if (document.pointerLockElement === cv) try { document.exitPointerLock(); } catch (e) {} } return; }
     if (b.st === 'rise') { b.f = b.t > 0.5 ? 9 : 3; if (b.t <= 0) { b.st = 'run'; b.t = 0; } return; }
-    b.cd -= dt; b.vT = (b.vT || 6) - dt; if (b.vT <= 0) { b.vT = 7 + Math.random() * 4; var v = ['ЭТО ЖЕ Я', 'НЕ СТРЕЛЯЙ', 'НАСТЯ ЖДЁТ', 'МЫ ОДНО И ТО ЖЕ'][Math.floor(Math.random() * 4)]; say('« ' + v + ' »', 2); snd('bhdShellVoice' + (1 + Math.floor(Math.random() * 3)), 0.9); }
+    b.cd -= dt; b.vT = (b.vT || 6) - dt; if (b.vT <= 0) { b.vT = 7 + Math.random() * 4; var v = [_L('ЭТО ЖЕ Я'), _L('НЕ СТРЕЛЯЙ'), _L('НАСТЯ ЖДЁТ'), _L('МЫ ОДНО И ТО ЖЕ')][Math.floor(Math.random() * 4)]; say('« ' + v + ' »', 2); snd('bhdShellVoice' + (1 + Math.floor(Math.random() * 3)), 0.9); }
     if (b.st === 'run' || b.st === 'leap') b.a = b.st === 'leap' ? Math.atan2(b.ty - b.sy, b.tx - b.sx) : Math.atan2(dy, dx) + Math.sin(G.t * 1.3) * 1.2;
     if (b.st === 'run') { b.f = Math.floor(G.t * 7) % 3; var sp = 3.4; if (d > 1.0) moveC(b, Math.cos(b.a) * sp * dt, Math.sin(b.a) * sp * dt, 0.45); if (d < 1.2) { b.st = 'reach'; b.t = 0.45; b.done = 0; }
       if (b.cd <= 0) { b.cd = 1.4 + b.hp / b.max * 1.6; var r2 = Math.random(); if (r2 < 0.45) { b.st = 'leap'; b.t = 0.9; b.sx = b.x; b.sy = b.y; var a2 = Math.random() * 6.28, tx = p.x + Math.cos(a2) * 3, ty = p.y + Math.sin(a2) * 3; if (solid(tx, ty)) { tx = p.x; ty = p.y; } b.tx = tx; b.ty = ty; snd('bhdShellLeap', 0.9); } else if (r2 < 0.75) { b.st = 'scream'; b.t = 1.0; b.done = 0; snd('bhdShellScream', 0.9); } } }
@@ -348,28 +348,28 @@
     G.E.forEach(function (e) { if (e.st === 'dead' || e.st === 'wait' || e === own) return; var de = Math.hypot(e.x - x, e.y - y); if (de < r) hurtE(e, dmg * (1 - de / r * 0.6), { x: x, y: y }, atk || own); }); }
   function pick(o) {
     var p = G.p, k = o.k; setTimeout(function () { trapFire(k); }, 0);
-    if (k === 'medkit') { if (p.hp >= 100) return false; p.hp = Math.min(100, p.hp + 25); say('АПТЕЧКА +25'); snd('bhdHealth', 0.7); }
-    else if (k === 'food') { if (p.hp >= 100) return false; p.hp = Math.min(100, p.hp + 10); say('КОНСЕРВЫ +10'); snd('bhdHealth', 0.6); }
-    else if (k === 'battery') { if (p.ar >= 100) return false; p.ar = Math.min(100, p.ar + 25); if (!p.arT) p.arT = 1; say('ЗАРЯД ЩИТА +25'); snd('bhdPickup', 0.7); }
-    else if (k === 'cell') { if (p.ar >= 200) return false; p.ar = 200; p.arT = 2; say('УСИЛЕННЫЙ ЩИТ!'); snd('bhdPower', 0.9); }   /* как синяя броня: 200, гасит половину */
-    else if (k === 'coffee') { if (p.hp >= 200) return false; p.hp = Math.min(200, p.hp + 2); say(ART && ART.p_hbonus ? 'ЭНЕРГЕТИК +2' : 'КОФЕ +2'); snd('bhdBonus', 0.5); }   /* мелкие бонусы — выше 100 */
-    else if (k === 'badge') { if (p.ar >= 200) return false; p.ar = Math.min(200, p.ar + 2); if (!p.arT) p.arT = 1; say(ART && ART.p_abonus ? 'ПРЕДОХРАНИТЕЛЬ +2 ЩИТА' : 'ЗНАЧОК +2 ЩИТА'); snd('bhdBonus', 0.5); }
-    else if (k === 'crystal') { if (p.hp >= 200) return false; p.hp = Math.min(200, p.hp + 100); p.grin = 1; say('КРИСТАЛЛ ДУШИ +100!'); snd('bhdPower', 0.9); }
-    else if (k === 'ammo') { p.ammo[1] += 8; say('ЛАМПЫ-ВСПЫШКИ +8'); snd('bhdPickup', 0.7); }
-    else if (k === 'staples') { p.ammo[2] += 50; say('СКОБЫ +50'); snd('bhdPickup', 0.7); }
-    else if (k === 'flashgun') { p.has[1] = 1; p.ammo[1] += 10; setWpn(1); p.grin = 1; say('ФОТОВСПЫШКА! (2)'); snd('bhdWeapon', 0.9); }
-    else if (k === 'stapler') { p.has[2] = 1; p.ammo[2] += 60; setWpn(2); p.grin = 1; say('СТЕПЛЕР! (3)'); snd('bhdWeapon', 0.9); }
-    else if (k === 'keyb') { p.keys[0] = 1; say('СИНЯЯ КАРТА'); snd('bhdKey', 0.8); }
-    else if (k === 'keyy') { p.keys[1] = 1; say('ЖЁЛТАЯ КАРТА'); snd('bhdKey', 0.8); }
-    else if (k === 'floppy') { G.secrets++; say('ДИСКЕТА: ' + G.secrets + ' ИЗ ' + G.secTotal); snd('bhdSecret', 0.8); }
+    if (k === 'medkit') { if (p.hp >= 100) return false; p.hp = Math.min(100, p.hp + 25); say(_L('АПТЕЧКА +25')); snd('bhdHealth', 0.7); }
+    else if (k === 'food') { if (p.hp >= 100) return false; p.hp = Math.min(100, p.hp + 10); say(_L('КОНСЕРВЫ +10')); snd('bhdHealth', 0.6); }
+    else if (k === 'battery') { if (p.ar >= 100) return false; p.ar = Math.min(100, p.ar + 25); if (!p.arT) p.arT = 1; say(_L('ЗАРЯД ЩИТА +25')); snd('bhdPickup', 0.7); }
+    else if (k === 'cell') { if (p.ar >= 200) return false; p.ar = 200; p.arT = 2; say(_L('УСИЛЕННЫЙ ЩИТ!')); snd('bhdPower', 0.9); }   /* как синяя броня: 200, гасит половину */
+    else if (k === 'coffee') { if (p.hp >= 200) return false; p.hp = Math.min(200, p.hp + 2); say(ART && ART.p_hbonus ? _L('ЭНЕРГЕТИК +2') : _L('КОФЕ +2')); snd('bhdBonus', 0.5); }   /* мелкие бонусы — выше 100 */
+    else if (k === 'badge') { if (p.ar >= 200) return false; p.ar = Math.min(200, p.ar + 2); if (!p.arT) p.arT = 1; say(ART && ART.p_abonus ? _L('ПРЕДОХРАНИТЕЛЬ +2 ЩИТА') : _L('ЗНАЧОК +2 ЩИТА')); snd('bhdBonus', 0.5); }
+    else if (k === 'crystal') { if (p.hp >= 200) return false; p.hp = Math.min(200, p.hp + 100); p.grin = 1; say(_L('КРИСТАЛЛ ДУШИ +100!')); snd('bhdPower', 0.9); }
+    else if (k === 'ammo') { p.ammo[1] += 8; say(_L('ЛАМПЫ-ВСПЫШКИ +8')); snd('bhdPickup', 0.7); }
+    else if (k === 'staples') { p.ammo[2] += 50; say(_L('СКОБЫ +50')); snd('bhdPickup', 0.7); }
+    else if (k === 'flashgun') { p.has[1] = 1; p.ammo[1] += 10; setWpn(1); p.grin = 1; say(_L('ФОТОВСПЫШКА! (2)')); snd('bhdWeapon', 0.9); }
+    else if (k === 'stapler') { p.has[2] = 1; p.ammo[2] += 60; setWpn(2); p.grin = 1; say(_L('СТЕПЛЕР! (3)')); snd('bhdWeapon', 0.9); }
+    else if (k === 'keyb') { p.keys[0] = 1; say(_L('СИНЯЯ КАРТА')); snd('bhdKey', 0.8); }
+    else if (k === 'keyy') { p.keys[1] = 1; say(_L('ЖЁЛТАЯ КАРТА')); snd('bhdKey', 0.8); }
+    else if (k === 'floppy') { G.secrets++; say(_L('ДИСКЕТА: ') + G.secrets + _L(' ИЗ ') + G.secTotal); snd('bhdSecret', 0.8); }
     return true;
   }
   function use() {
     var p = G.p, tx = Math.floor(p.x + Math.cos(p.a) * 1.0), ty = Math.floor(p.y + Math.sin(p.a) * 1.0), D = DOOR[ty * MW + tx];
     if (!D) { if (G.t - (G.oofT || -9) > 0.45 && [0.5, 0.8, 1.0].some(function (r) { return solid(p.x + Math.cos(p.a) * r, p.y + Math.sin(p.a) * r); })) { G.oofT = G.t; snd('bhdOof', 0.7); } return; }   /* упёрся в стену — «уф» */
-    if (D.lock) { say('ЗАПЕРТО'); snd('bhdLocked', 0.6); return; }
-    if (D.k === 1 && !p.keys[0]) { say('НУЖНА СИНЯЯ КАРТА'); snd('bhdLocked', 0.6); return; }
-    if (D.k === 2 && !p.keys[1]) { say('НУЖНА ЖЁЛТАЯ КАРТА'); snd('bhdLocked', 0.6); return; }
+    if (D.lock) { say(_L('ЗАПЕРТО')); snd('bhdLocked', 0.6); return; }
+    if (D.k === 1 && !p.keys[0]) { say(_L('НУЖНА СИНЯЯ КАРТА')); snd('bhdLocked', 0.6); return; }
+    if (D.k === 2 && !p.keys[1]) { say(_L('НУЖНА ЖЁЛТАЯ КАРТА')); snd('bhdLocked', 0.6); return; }
     if (D.st <= 0 && D.o < 1) { D.st = 1; D.t = 0; snd('bhdDoor', 0.6); }
   }
   function enemyTick(e, dt) {
@@ -531,16 +531,16 @@
       cx.restore();
       if (lab) { txt(lab, R[0] + R[2] / 2 + 1, R[1] - 10, 1, '#000', true); txt(lab, R[0] + R[2] / 2, R[1] - 11, 1, '#d8c090', true); }
     }
-    num(HW.ammo, w.ammo < 0 ? '--' : String(p.ammo[p.wpn]), '#ffd040', 'ПАТРОНЫ');
-    num(HW.hp, String(p.hp), p.hp < 30 ? '#ff4040' : '#ffd040', 'ЗДОРОВЬЕ');
-    num(HW.ar, String(p.ar), p.arT === 2 ? '#60c0ff' : '#70e090', 'ЩИТ');
+    num(HW.ammo, w.ammo < 0 ? '--' : String(p.ammo[p.wpn]), '#ffd040', _L('ПАТРОНЫ'));
+    num(HW.hp, String(p.hp), p.hp < 30 ? '#ff4040' : '#ffd040', _L('ЗДОРОВЬЕ'));
+    num(HW.ar, String(p.ar), p.arT === 2 ? '#60c0ff' : '#70e090', _L('ЩИТ'));
     function icon(r, name, on) {   // иконка предмета в маленьком окошке; не найден — тёмный силуэт
       var R = win(r), m = ART[name]; if (!m) return; var s2 = Math.min((R[2] - 1) / m[2], (R[3] - 1) / m[3]);
       cx.globalAlpha = on ? 1 : 0.18; cx.drawImage(artImg, m[0], m[1], m[2], m[3], Math.round(R[0] + R[2] / 2 - m[2] * s2 / 2), Math.round(R[1] + R[3] / 2 - m[3] * s2 / 2), Math.round(m[2] * s2), Math.round(m[3] * s2)); cx.globalAlpha = 1;
     }
     icon(HW.k0, 'p_keyb', p.keys[0]); icon(HW.k1, 'p_keyy', p.keys[1]); icon(HW.k2, 'p_floppy', G.secrets > 0);
     var kR = win(HW.k0), k1 = win(HW.k1), kE = win(HW.k2), kc = (kR[0] + k1[0] + k1[2]) / 2 - 3;   // «КЛЮЧИ» над синим и жёлтым, счёт дискет — над дискетой
-    txt('КЛЮЧИ', kc + 1, kR[1] - 10, 1, '#000', true); txt('КЛЮЧИ', kc, kR[1] - 11, 1, '#d8c090', true);
+    txt(_L('КЛЮЧИ'), kc + 1, kR[1] - 10, 1, '#000', true); txt(_L('КЛЮЧИ'), kc, kR[1] - 11, 1, '#d8c090', true);
     txt(G.secrets + '/' + G.secTotal, kE[0] + 2, kE[1] - 10, 1, '#000'); txt(G.secrets + '/' + G.secTotal, kE[0] + 1, kE[1] - 11, 1, '#a0e0a0');
     // лицо — вписано в центральное окошко
     var col = Math.max(0, Math.min(4, Math.floor((100 - p.hp) / 20))), row = 0, fc = col, fx = null;   /* здоровье выше 100 — как полное (раньше уходило в минус и лицо пропадало) */
@@ -550,8 +550,8 @@
     // сообщения
     if (G.msg) txt(G.msg.s, 6, 6, 1, '#f0e0a0');
     /* надпись «ЗОНА N: …» убрана — мешала на экране (зона по-прежнему считается для босса и музыки) */
-    if (G.boss) { var b = G.boss; var ub = ART.ui_boss; if (ub) { cx.drawImage(artImg, ub[0], ub[1], ub[2], ub[3], 56, 2, ub[2], ub[3]); cx.fillStyle = b.shell ? '#c0c0d0' : '#40ff70'; cx.fillRect(93, 15, Math.max(0, 221 * b.hp / b.max), 7); cx.fillStyle = 'rgba(255,255,255,0.35)'; cx.fillRect(93, 15, Math.max(0, 221 * b.hp / b.max), 1); txt(b.shell ? 'ОБОЛОЧКА' : 'БАДДИ', W / 2, 39, 1, b.shell ? '#e0e0f0' : '#80ff90', true); }   /* рамка полосы (prompts_v2/ui_frames) */
-      else { cx.fillStyle = '#200000'; cx.fillRect(60, 18, 264, 8); cx.fillStyle = b.shell ? '#c0c0d0' : '#40ff70'; cx.fillRect(61, 19, Math.max(0, 262 * b.hp / b.max), 6); txt(b.shell ? 'ОБОЛОЧКА' : 'БАДДИ', W / 2, 6, 1, b.shell ? '#e0e0f0' : '#80ff90', true); } }
+    if (G.boss) { var b = G.boss; var ub = ART.ui_boss; if (ub) { cx.drawImage(artImg, ub[0], ub[1], ub[2], ub[3], 56, 2, ub[2], ub[3]); cx.fillStyle = b.shell ? '#c0c0d0' : '#40ff70'; cx.fillRect(93, 15, Math.max(0, 221 * b.hp / b.max), 7); cx.fillStyle = 'rgba(255,255,255,0.35)'; cx.fillRect(93, 15, Math.max(0, 221 * b.hp / b.max), 1); txt(b.shell ? _L('ОБОЛОЧКА') : _L('БАДДИ'), W / 2, 39, 1, b.shell ? '#e0e0f0' : '#80ff90', true); }   /* рамка полосы (prompts_v2/ui_frames) */
+      else { cx.fillStyle = '#200000'; cx.fillRect(60, 18, 264, 8); cx.fillStyle = b.shell ? '#c0c0d0' : '#40ff70'; cx.fillRect(61, 19, Math.max(0, 262 * b.hp / b.max), 6); txt(b.shell ? _L('ОБОЛОЧКА') : _L('БАДДИ'), W / 2, 6, 1, b.shell ? '#e0e0f0' : '#80ff90', true); } }
     if (!locked && G.mode === 'play' && !G.dlg) { cx.fillStyle = '#ffffff'; cx.fillRect(W / 2 - 1, HALF, 3, 1); cx.fillRect(W / 2, HALF - 1, 1, 3); }
   }
   function drawDlg() {
@@ -561,7 +561,7 @@
     else { cx.fillStyle = 'rgba(0,0,0,0.82)'; cx.fillRect(8, 120, W - 16, 84); cx.fillStyle = L.who === 'g' ? '#80e0a0' : L.who === 's' ? '#d0d0e0' : '#80ffa0'; cx.fillRect(8, 120, W - 16, 1); }
     var pn = L.who === 'g' ? 'dg' + L.f : L.who === 's' ? (ART['ds' + L.f] ? 'ds' + L.f : 'b_shell6') : 'db' + L.f, pm = ART[pn];
     if (pm) { var s = Math.min(PB[2] / pm[2], PB[3] / pm[3]), pw = Math.round(pm[2] * s), ph = Math.round(pm[3] * s); cx.save(); cx.beginPath(); cx.rect(PB[0], PB[1], PB[2], PB[3]); cx.clip(); cx.drawImage(artImg, pm[0], pm[1], pm[2], pm[3], PB[0] + Math.round((PB[2] - pw) / 2), PB[1] + PB[3] - ph, pw, ph); cx.restore(); }
-    txt(L.who === 'g' ? 'ГЛЕБ' : L.who === 's' ? 'ОБОЛОЧКА' : 'БАДДИ', FX0, FY0, 1, L.who === 'g' ? '#90f0b0' : L.who === 's' ? '#d8d8f0' : '#a0ffb0');
+    txt(L.who === 'g' ? _L('ГЛЕБ') : L.who === 's' ? _L('ОБОЛОЧКА') : _L('БАДДИ'), FX0, FY0, 1, L.who === 'g' ? '#90f0b0' : L.who === 's' ? '#d8d8f0' : '#a0ffb0');
     var words = L.t.slice(0, n).split(' '), line = '', ly = FY0 + 16; words.forEach(function (wd) { if (txtW(line + wd + ' ', 1) > TW0) { txt(line, FX0, ly, 1, '#f0f0f0'); line = ''; ly += 12; } line += wd + ' '; }); txt(line, FX0, ly, 1, '#f0f0f0');
     if (n >= L.t.length && Math.floor(G.t * 3) % 2) txt('>', ud ? FX0 + TW0 - 4 : W - 20, ud ? FY0 + 52 : 192, 1, '#80ffa0');
   }
@@ -572,16 +572,16 @@
   function arrow(x, cy, col) { for (var pass = 0; pass < 2; pass++) { bx.fillStyle = pass ? col : '#000'; for (var q = -7; q <= 7; q++) { var len = 8 - Math.abs(q); if (pass) bx.fillRect(x - 9, cy + q, len, 1); else bx.fillRect(x - 10, cy + q, len + 2, 1); } } }
   function logo(y) {   // «БАДДИ:» белым, «БЕЗДНА» кислотно-зелёным со стекающими каплями, глитч изредка
     var gx = Math.random() < 0.03 ? Math.round((Math.random() - 0.5) * 6) : 0;
-    T('БАДДИ:', OW / 2 + gx, y, 4, '#ffffff', true);
-    var b = opts.text('БЕЗДНА', 8, Math.random() < 0.03 ? '#ffffff' : '#40ff70'), k = opts.text('БЕЗДНА', 8, '#000'), X = Math.round(OW / 2 - b.width / 2) + gx, Y = y + 42;
+    T(_L('БАДДИ:'), OW / 2 + gx, y, 4, '#ffffff', true);
+    var b = opts.text(_L('БЕЗДНА'), 8, Math.random() < 0.03 ? '#ffffff' : '#40ff70'), k = opts.text(_L('БЕЗДНА'), 8, '#000'), X = Math.round(OW / 2 - b.width / 2) + gx, Y = y + 42;
     for (var i = 0; i < 16; i++) { var dx = X + 10 + ((i * 53) % Math.max(1, b.width - 20)), len = 8 + ((i * 37) % 24) + Math.round(Math.sin(G.t * 1.1 + i * 1.7) * 3); bx.fillStyle = '#000'; bx.fillRect(dx - 2, Y + b.height - 14, 10, len + 6); bx.fillStyle = '#2ec85a'; bx.fillRect(dx, Y + b.height - 14, 6, len); bx.fillRect(dx + 1, Y + b.height - 14 + len, 4, 3); }
     for (var ox = -3; ox <= 3; ox += 3) for (var oy = -3; oy <= 3; oy += 3) if (ox || oy) bx.drawImage(k, X + ox, Y + oy);
     bx.drawImage(b, X, Y);
   }
   function menu(items, y0) { G.btns = []; for (var k = 0; k < items.length; k++) { var y = y0 + k * 30, on = G.sel === k, w = TW(items[k], 3); if (on) arrow(Math.round(OW / 2 - w / 2 - 14), y + 10, '#ffd040'); T(items[k], OW / 2, y, 3, on ? '#ffd040' : '#ffffff', true); G.btns.push([OW / 2 - w / 2 - 34, y - 4, w + 68, 30]); } }
-  var MENU = { title: ['НОВАЯ ИГРА', 'ВЫКЛЮЧИТЬ'], over: ['ЕЩЁ РАЗ', 'ВЫКЛЮЧИТЬ'], win: ['ВЫКЛЮЧИТЬ'] };
+  var MENU = { title: [_L('НОВАЯ ИГРА'), _L('ВЫКЛЮЧИТЬ')], over: [_L('ЕЩЁ РАЗ'), _L('ВЫКЛЮЧИТЬ')], win: [_L('ВЫКЛЮЧИТЬ')] };
   function drawBoot() {
-    bx.fillStyle = '#000'; bx.fillRect(0, 0, OW, OH); var t = G.mt, L = ['BADDY-OS 3.0', 'ЗАГРУЗКА: БЕЗДНА.EXE', 'ЯДРО . . . . . ПОВРЕЖДЕНО', 'ЗОН: 5   ДИСКЕТ: 5   БОССОВ: 2', 'ЧТО-ТО ЗОВЁТ ТЕБЯ ИЗНУТРИ'];
+    bx.fillStyle = '#000'; bx.fillRect(0, 0, OW, OH); var t = G.mt, L = ['BADDY-OS 3.0', _L('ЗАГРУЗКА: БЕЗДНА.EXE'), _L('ЯДРО . . . . . ПОВРЕЖДЕНО'), _L('ЗОН: 5   ДИСКЕТ: 5   БОССОВ: 2'), _L('ЧТО-ТО ЗОВЁТ ТЕБЯ ИЗНУТРИ')];
     for (var i = 0; i < L.length; i++) if (t > 0.25 * i) T(L[i], 30, 30 + i * 22, 2, i === 4 ? '#40ff70' : '#9a9a9a');
     if (Math.floor(t * 3) % 2) { bx.fillStyle = '#9a9a9a'; bx.fillRect(30, 30 + L.length * 22, 10, 14); }
   }
@@ -596,20 +596,20 @@
     if (TTL && imgOk(TTL.bgI) && imgOk(TTL.loI)) {
       titleBg(); for (var s = 0; s < 12; s++) { bx.fillStyle = 'rgba(0,0,0,' + (s * 0.065).toFixed(3) + ')'; bx.fillRect(0, 252 + s * 4, OW, 4); } bx.fillStyle = 'rgba(0,0,0,0.78)'; bx.fillRect(0, 300, OW, 60);
       titleLogo(); menu(MENU.title, 274);
-      T('5 ЗОН  ·  2 БОССА  ·  5 ДИСКЕТ', OW / 2, 333, 1, '#9a9a9a', true);
-      T('WASD — ХОД  ·  МЫШЬ — ВЗГЛЯД  ·  ЛКМ — ОГОНЬ  ·  1-3 — ОРУЖИЕ  ·  E — ДВЕРЬ  ·  SHIFT — БЕГ', OW / 2, 346, 1, '#9a9a9a', true);
+      T(_L('5 ЗОН  ·  2 БОССА  ·  5 ДИСКЕТ'), OW / 2, 333, 1, '#9a9a9a', true);
+      T(_L('WASD — ХОД  ·  МЫШЬ — ВЗГЛЯД  ·  ЛКМ — ОГОНЬ  ·  1-3 — ОРУЖИЕ  ·  E — ДВЕРЬ  ·  SHIFT — БЕГ'), OW / 2, 346, 1, '#9a9a9a', true);
       return; }
     bgFull('bg_title', 0.18); bx.fillStyle = 'rgba(0,0,0,0.55)'; bx.fillRect(0, 196, OW, 140);
     logo(14);
-    T('5 ЗОН  ·  2 БОССА  ·  5 ДИСКЕТ', OW / 2, 202, 1, '#9a9a9a', true);
-    T('WASD — ХОД  ·  МЫШЬ — ВЗГЛЯД  ·  ЛКМ — ОГОНЬ  ·  1-3 — ОРУЖИЕ  ·  E — ДВЕРЬ  ·  SHIFT — БЕГ', OW / 2, 216, 1, '#9a9a9a', true);
+    T(_L('5 ЗОН  ·  2 БОССА  ·  5 ДИСКЕТ'), OW / 2, 202, 1, '#9a9a9a', true);
+    T(_L('WASD — ХОД  ·  МЫШЬ — ВЗГЛЯД  ·  ЛКМ — ОГОНЬ  ·  1-3 — ОРУЖИЕ  ·  E — ДВЕРЬ  ·  SHIFT — БЕГ'), OW / 2, 216, 1, '#9a9a9a', true);
     menu(MENU.title, 250);
   }
-  function drawOver() { bgFull('bg_over', 0.35); var k = Math.min(1, G.t * 2); bx.globalAlpha = k; T('ГИБЕЛЬ', OW / 2, 40, 6, '#ff3040', true); bx.globalAlpha = 1; if (G.t > 0.5) T('УБИТО: ' + G.kills + ' ИЗ ' + G.total, OW / 2, 104, 2, '#f0f0f0', true); if (G.t > 0.8) menu(MENU.over, 250); }
+  function drawOver() { bgFull('bg_over', 0.35); var k = Math.min(1, G.t * 2); bx.globalAlpha = k; T(_L('ГИБЕЛЬ'), OW / 2, 40, 6, '#ff3040', true); bx.globalAlpha = 1; if (G.t > 0.5) T(_L('УБИТО: ') + G.kills + _L(' ИЗ ') + G.total, OW / 2, 104, 2, '#f0f0f0', true); if (G.t > 0.8) menu(MENU.over, 250); }
   function drawWin() { bgFull('bg_win', 0.3); bx.fillStyle = 'rgba(0,0,0,0.55)'; bx.fillRect(0, 226, OW, 134);   /* текст — сверху и снизу, персонаж в центре кадра открыт */
-    var k = Math.min(1, G.t * 2); bx.globalAlpha = k; T('ЯДРО ЧИСТО', OW / 2, 14, 5, '#40ff70', true); bx.globalAlpha = 1;
-    if (G.t > 0.6) T('УБИТО: ' + G.kills + ' ИЗ ' + G.total + '   ·   ДИСКЕТЫ: ' + G.secrets + ' ИЗ ' + G.secTotal, OW / 2, 236, 1, '#c8c8c8', true);
-    if (G.t > 1.4) T('ТЫ ДОШЁЛ. Я ВСЁ ЕЩЁ ТУТ, ГЛЕБ. — Б.', OW / 2, 254, 2, '#a0ffb0', true);
+    var k = Math.min(1, G.t * 2); bx.globalAlpha = k; T(_L('ЯДРО ЧИСТО'), OW / 2, 14, 5, '#40ff70', true); bx.globalAlpha = 1;
+    if (G.t > 0.6) T(_L('УБИТО: ') + G.kills + _L(' ИЗ ') + G.total + _L('   ·   ДИСКЕТЫ: ') + G.secrets + _L(' ИЗ ') + G.secTotal, OW / 2, 236, 1, '#c8c8c8', true);
+    if (G.t > 1.4) T(_L('ТЫ ДОШЁЛ. Я ВСЁ ЕЩЁ ТУТ, ГЛЕБ. — Б.'), OW / 2, 254, 2, '#a0ffb0', true);
     if (G.t > 2.5) menu(MENU.win, 296); }
   // ЭЛТ: включение (полоска -> кадр) и выключение (кадр -> полоска -> точка), как у арены / слэшера
   function compose() {
@@ -675,10 +675,10 @@
   function frameBox(x, y, w, h, col) { bx.fillStyle = '#000'; bx.fillRect(x, y, w, h); bx.fillStyle = col || '#fff'; bx.fillRect(x + 2, y, w - 4, 2); bx.fillRect(x + 2, y + h - 2, w - 4, 2); bx.fillRect(x, y + 2, 2, h - 4); bx.fillRect(x + w - 2, y + 2, 2, h - 4); bx.fillStyle = '#303030'; bx.fillRect(x + 5, y + 5, w - 10, 1); }
   function drawPause() {   // пауза — как в арене и других мини-играх: тёмный кадр, рамка, подсказки
     bx.fillStyle = 'rgba(0,0,0,0.7)'; bx.fillRect(0, 0, OW, OH); if (ART && ART.ui_pause) { var up = ART.ui_pause; bx.drawImage(artImg, up[0], up[1], up[2], up[3], 170, 117, up[2], up[3]); } else frameBox(170, 130, 300, 96);
-    T('ПАУЗА', OW / 2, 146, 3, '#ffffff', true); T('ЛКМ / ENTER — ДАЛЬШЕ', OW / 2, 184, 1, '#9a9a9a', true); T('ДЕРЖИ ESC — ВЫКЛЮЧИТЬ', OW / 2, 200, 1, '#9a9a9a', true); }
+    T(_L('ПАУЗА'), OW / 2, 146, 3, '#ffffff', true); T(_L('ЛКМ / ENTER — ДАЛЬШЕ'), OW / 2, 184, 1, '#9a9a9a', true); T(_L('ДЕРЖИ ESC — ВЫКЛЮЧИТЬ'), OW / 2, 200, 1, '#9a9a9a', true); }
   var ESC_HOLD = 1.2;
   function escBar() {   // «держи Esc» — та же рамка в левом верхнем углу, что в арене, тетрисе и бою с Бадихоррором
-    if (!(G.escT > 0.08) || (G.crt && G.crt.mode === 'off')) return; var k = Math.min(1, G.escT / ESC_HOLD), t = 'ВЫХОД: ДЕРЖИ ESC', bw = TW(t, 1) + 20;
+    if (!(G.escT > 0.08) || (G.crt && G.crt.mode === 'off')) return; var k = Math.min(1, G.escT / ESC_HOLD), t = _L('ВЫХОД: ДЕРЖИ ESC'), bw = TW(t, 1) + 20;
     frameBox(8, 8, bw, 40); T(t, 18, 15, 1, '#ffffff'); bx.fillStyle = '#303030'; bx.fillRect(18, 34, bw - 20, 6); bx.fillStyle = '#ffe040'; bx.fillRect(18, 34, Math.round((bw - 20) * k), 6); }
   function overBtn() { if (!G.btns) return -1; for (var i = 0; i < G.btns.length; i++) { var q = G.btns[i]; if (G.mx >= q[0] && G.mx < q[0] + q[2] && G.my >= q[1] && G.my < q[1] + q[3]) return i; } return -1; }
   function click() {

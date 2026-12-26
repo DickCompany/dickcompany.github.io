@@ -301,7 +301,7 @@
   function inject(url, fallback, cb) {
     var s = document.createElement('script'); s.src = url; s.async = false;
     s.onload = function () { cb(null); };
-    s.onerror = function () { if (fallback) inject(fallback, null, cb); else cb(new Error('не загрузился ' + url)); };
+    s.onerror = function () { if (fallback) inject(fallback, null, cb); else cb(new Error(_L('не загрузился ') + url)); };
     document.body.appendChild(s);
   }
   // Окно могут свернуть посреди загрузки: у него нет кадров, таймеры редкие, а время идёт. Поэтому: шаг не ждёт кадра вечно, ожидания считают только «живое» время, а 3D собирается, когда окно видно.
@@ -344,7 +344,7 @@
       (function poll() { var m = B.menuT(); prog(Math.min(1, m / 0.3)); if (m >= 0.3 || late(0)) { done(); return; } setTimeout(poll, 30); })();
     } }
   ];
-  function failLoad(err) { S.failed = true; console.error(err); alert('Ошибка загрузки: ' + (err && err.message ? err.message : err)); }
+  function failLoad(err) { S.failed = true; console.error(err); alert(_L('Ошибка загрузки: ') + (err && err.message ? err.message : err)); }
   function runStep(i, base) {
     if (S.failed) return;
     if (i >= steps.length) { S.ok = true; S.target = 1; return; }
@@ -370,7 +370,7 @@
       if (S.shown < S.target) { S.shown += Math.min((S.target - S.shown) * 0.2, MAX_RATE * dt); if (S.target - S.shown < 0.002) S.shown = S.target; }
       if (S.target >= 1 && S.shown >= 0.999) { if (S.holdAt < 0) S.holdAt = now; if (now - S.holdAt >= HOLD_MS) { draw(now); finish(); return; } }
       if (S.target !== S.tg0) { S.tg0 = S.target; S.idle = 0; } else if (!S.ok) S.idle = (S.idle || 0) + dt;   // сторож: минута ВИДИМОГО окна без единого шага (свёрнутое время не в счёт)
-      if (S.idle * 1000 > FAILSAFE_MS && !S.failed && !S.ok) { if (window.__bhBoot) { S.ok = true; S.target = 1; } else failLoad(new Error('загрузка остановилась, обнови страницу')); }
+      if (S.idle * 1000 > FAILSAFE_MS && !S.failed && !S.ok) { if (window.__bhBoot) { S.ok = true; S.target = 1; } else failLoad(new Error(_L('загрузка остановилась, обнови страницу'))); }
     }
     draw(now);
   }

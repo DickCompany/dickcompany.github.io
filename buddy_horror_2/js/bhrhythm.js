@@ -22,7 +22,7 @@
   var G = { on: false }, god = false;
   var LANE_COL = ['#60b0ff', '#ffffff', '#ffd040', '#ff7a30'];   // ← ↓ ↑ →
   var LANE_KEYS = [['ArrowLeft', 'KeyA'], ['ArrowDown', 'KeyS'], ['ArrowUp', 'KeyW'], ['ArrowRight', 'KeyD']];
-  var JUDGE = [[0.045, 'ИДЕАЛЬНО', '#ffd040', 350, 0.024], [0.09, 'ХОРОШО', '#ffffff', 200, 0.018], [0.14, 'ПЛОХО', '#a0a0a0', 50, 0.006]], MISS_WIN = 0.16;
+  var JUDGE = [[0.045, _L('ИДЕАЛЬНО'), '#ffd040', 350, 0.024], [0.09, _L('ХОРОШО'), '#ffffff', 200, 0.018], [0.14, _L('ПЛОХО'), '#a0a0a0', 50, 0.006]], MISS_WIN = 0.16;
   var PROG_KEY = 'bhr_prog_v1', GHOST_KEY = 'bhr_ghost_v1';
   function ghostOn() { try { return localStorage.getItem(GHOST_KEY) === '1'; } catch (e) { return false; } }   /* гост-таппинг: по умолчанию ВЫКЛ — лишнее нажатие = промах */
   function ghostSet(v) { try { localStorage.setItem(GHOST_KEY, v ? '1' : '0'); } catch (e) {} }
@@ -40,10 +40,10 @@
   function glyph(ch, col) { var key = ch + col; if (gcache[key] !== undefined) return gcache[key]; var g = GLF[ch]; if (!g) return (gcache[key] = null);
     var c = document.createElement('canvas'); c.width = 5; c.height = 7; var x = c.getContext('2d'); x.fillStyle = col;
     for (var r = 0; r < 7; r++) for (var q = 0; q < 5; q++) if (g[r].charAt(q) === '1') x.fillRect(q, r, 1, 1); return (gcache[key] = c); }
-  function txt(s, x, y, col, sc) { sc = sc || 2; x = Math.round(x); y = Math.round(y);
+  function txt(s, x, y, col, sc) { if (BHL.en) s = BHL.T(s); sc = sc || 2; x = Math.round(x); y = Math.round(y);
     for (var i = 0; i < s.length; i++) { var ch = s.charAt(i); if (ch !== 'x') ch = ch.toUpperCase(); ch = GA[ch] || ch; if (ch === ' ') continue; var g = glyph(ch, col || '#fff'); if (g) bx.drawImage(g, x + i * 6 * sc, y, 5 * sc, 7 * sc); } }
   function txtO(s, x, y, col, sc) { sc = sc || 2; var o = Math.max(1, sc >> 1); [[-o, 0], [o, 0], [0, -o], [0, o], [-o, -o], [o, o], [-o, o], [o, -o]].forEach(function (d) { txt(s, x + d[0], y + d[1], '#000', sc); }); txt(s, x, y, col, sc); }
-  function tw(s, sc) { sc = sc || 2; return s.length * 6 * sc - sc; }
+  function tw(s, sc) { if (BHL.en) s = BHL.T(s); sc = sc || 2; return s.length * 6 * sc - sc; }
   function txtC(s, cx, y, col, sc, outline) { (outline ? txtO : txt)(s, cx - tw(s, sc) / 2, y, col, sc); }
   function wrap(s, n) { var w = s.split(' '), out = [], cur = ''; w.forEach(function (x) { if ((cur + ' ' + x).trim().length > n) { out.push(cur.trim()); cur = x; } else cur += ' ' + x; }); if (cur.trim()) out.push(cur.trim()); return out; }
 
@@ -145,17 +145,17 @@
   // ---------------------------------------------------------------- тексты
   var TXT = {
     pre: [
-      ['#n Опять ты. Хорошо. Сегодня без кулаков.', '#y Сегодня — голос. Я пою, ты повторяешь. Нота в ноту.', '@s Петь? Я? Я на смене даже кашлять боюсь.',
-        '#n Ночью всё решает ритм. Свет, пауза, свет. Сбился — и тебя слышно.', '@n Ладно. Стрелки — как его ноты. Понял.'],
-      ['#h Неплохо. Для охранника.', '#n Вторая — про старое крыло. Ритм там рваный. Как удары в дверь.', '@a Можно без двери? Мне её хватило.', '#y Нельзя. Пой.'],
-      ['#n Третья. Холодная.', '#w Пой ровно, Глеб. Он слушает.', '@s Кто — он?', '#k ...Пой.'],
-      ['#a Стой. В проводе что-то шуршит...', '#w Глеб, не смотри на экран. Не смотри н—', '%v', '@m ...Он что, в игре?!']
+      [_L('#n Опять ты. Хорошо. Сегодня без кулаков.'), _L('#y Сегодня — голос. Я пою, ты повторяешь. Нота в ноту.'), _L('@s Петь? Я? Я на смене даже кашлять боюсь.'),
+        _L('#n Ночью всё решает ритм. Свет, пауза, свет. Сбился — и тебя слышно.'), _L('@n Ладно. Стрелки — как его ноты. Понял.')],
+      [_L('#h Неплохо. Для охранника.'), _L('#n Вторая — про старое крыло. Ритм там рваный. Как удары в дверь.'), _L('@a Можно без двери? Мне её хватило.'), _L('#y Нельзя. Пой.')],
+      [_L('#n Третья. Холодная.'), _L('#w Пой ровно, Глеб. Он слушает.'), _L('@s Кто — он?'), _L('#k ...Пой.')],
+      [_L('#a Стой. В проводе что-то шуршит...'), _L('#w Глеб, не смотри на экран. Не смотри н—'), '%v', _L('@m ...Он что, в игре?!')]
     ],
-    voke: ['Голос — есть.', 'Дыхание — есть.', 'Спой мне, сорок седьмой. Своим голосом. Пока он ещё твой.'],
-    endV: ['Голос... не отдал...', 'Ничего. Я подожду. Я умею ждать за шторой.'],
-    end: ['#y Ты выпел его из провода. Слышал? Он злится.', '#n Запомни ритм. Ночью он тебе пригодится.', '@s Ночью? Четвёртой?..', '#k ...Иди, Глеб. Он видел, куда ты смотришь.'],
-    overB: ['Сбился. Ещё раз — с начала фразы.', 'Не слушай себя. Слушай меня.', 'Пауза — тоже нота, Глеб.'],
-    overV: ['Твой голос теперь мой.', 'Ещё раз? Давай. Мне нравится, как ты фальшивишь.']
+    voke: [_L('Голос — есть.'), _L('Дыхание — есть.'), _L('Спой мне, сорок седьмой. Своим голосом. Пока он ещё твой.')],
+    endV: [_L('Голос... не отдал...'), _L('Ничего. Я подожду. Я умею ждать за шторой.')],
+    end: [_L('#y Ты выпел его из провода. Слышал? Он злится.'), _L('#n Запомни ритм. Ночью он тебе пригодится.'), _L('@s Ночью? Четвёртой?..'), _L('#k ...Иди, Глеб. Он видел, куда ты смотришь.')],
+    overB: [_L('Сбился. Ещё раз — с начала фразы.'), _L('Не слушай себя. Слушай меня.'), _L('Пауза — тоже нота, Глеб.')],
+    overV: [_L('Твой голос теперь мой.'), _L('Ещё раз? Давай. Мне нравится, как ты фальшивишь.')]
   };
 
   // ---------------------------------------------------------------- прогресс
@@ -192,7 +192,7 @@
     var bn = vk ? 'ui_box_v' : 'ui_box', art = imgOk(artImg) && ART[bn], talking = D.n < (D.lines[D.i] || '').length, mouth = talking && Math.floor(G.t * 7) % 2 ? 1 : 0;
     var pn = 'p' + who + '_' + emo + mouth; if (!(imgOk(artImg) && ART[pn])) pn = 'p' + who + '_n' + mouth;   /* свои портреты: p<g|b|v>_<эмоция><0 рот закрыт|1 говорит> */
     if (vk && imgOk(artImg) && Math.random() < 0.06 && ART.pv_x0) pn = 'pv_x0';
-    var nameCol = gl2 ? '#50e8ff' : vk ? '#ff3040' : '#ffd040', name = gl2 ? 'ГЛЕБ' : vk ? 'ВОУК' : 'БАДИХОРРОР', s = (D.lines[D.i] || '').slice(0, Math.floor(D.n));
+    var nameCol = gl2 ? '#50e8ff' : vk ? '#ff3040' : '#ffd040', name = gl2 ? _L('ГЛЕБ') : vk ? _L('ВОУК') : _L('БАДИХОРРОР'), s = (D.lines[D.i] || '').slice(0, Math.floor(D.n));
     var age = G.t - (D.ts || 0), e = Math.max(0, 1 - age / 0.18), pop = e * e;
     if (art && ART[pn]) {
       var B = BOX_IN[bn], R = ART[bn]; bx.drawImage(artImg, R[0], R[1], R[2], R[3], x, y, w, h);
@@ -298,7 +298,7 @@
   }
   function badHit(n) {
     n.hit = true; n.done = true; G.misses++; if (G.combo >= 10) S.combo(); G.combo = 0; G.health -= BAD_HURT; G.badHits = (G.badHits || 0) + 1;
-    G.judge = { s: 'ПОМЕХА!', c: '#ff3040', t: 0 }; G.glPose = { p: 'miss', t: 0.7 }; G.glitch = Math.max(G.glitch, 0.55); G.shake = 0.4; G.recFx[4 + n.lane] = 0; G.badFx = { lane: n.lane, t: 0 }; S.bad(); voxCut();
+    G.judge = { s: _L('ПОМЕХА!'), c: '#ff3040', t: 0 }; G.glPose = { p: 'miss', t: 0.7 }; G.glitch = Math.max(G.glitch, 0.55); G.shake = 0.4; G.recFx[4 + n.lane] = 0; G.badFx = { lane: n.lane, t: 0 }; S.bad(); voxCut();
     if (G.health <= 0 && !god) songLose();
   }
   function hitLane(l) {
@@ -309,7 +309,7 @@
       if (d <= MISS_WIN && d < bd) { bd = d; best = n; } });
     G.recFx[4 + l] = 1;
     if (!best && bad) { badHit(bad); return; }
-    if (!best) { if (!ghostOn()) { G.misses++; if (G.combo >= 10) S.combo(); G.combo = 0; G.health -= 0.035; G.judge = { s: 'МИМО', c: '#a0a0a0', t: 0 }; G.glPose = { p: 'miss_' + 'ldur'.charAt(l), t: 0.3 }; S.miss(); voxCut(); if (G.health <= 0 && !god) songLose(); } return; }   /* гост-таппинг ВЫКЛ (по умолчанию): нажатие мимо нот — промах; ВКЛ в меню — не наказывается */
+    if (!best) { if (!ghostOn()) { G.misses++; if (G.combo >= 10) S.combo(); G.combo = 0; G.health -= 0.035; G.judge = { s: _L('МИМО'), c: '#a0a0a0', t: 0 }; G.glPose = { p: 'miss_' + 'ldur'.charAt(l), t: 0.3 }; S.miss(); voxCut(); if (G.health <= 0 && !god) songLose(); } return; }   /* гост-таппинг ВЫКЛ (по умолчанию): нажатие мимо нот — промах; ВКЛ в меню — не наказывается */
     var J = JUDGE[2]; for (var k = 0; k < JUDGE.length; k++) if (bd <= JUDGE[k][0]) { J = JUDGE[k]; break; }
     best.hit = true; G.score += J[3]; G.health = Math.min(1, G.health + J[4]); G.combo++; if (G.combo % 50 === 0) S.comboUp(); G.maxCombo = Math.max(G.maxCombo, G.combo); G.hits++; G.acc += J === JUDGE[0] ? 1 : J === JUDGE[1] ? 0.75 : 0.35;
     G.judge = { s: J[1], c: J[2], t: 0 }; G.glPose = { p: POSE[l], t: Math.max(0.3, best.hold), lane: l }; G.recFx[4 + l] = 2;
@@ -320,7 +320,7 @@
   function voxOn() { if (G.vox && G.voxOff) { G.voxOff = false; G.voxMute = 0; try { var t = A.currentTime; G.vox.g.gain.cancelScheduledValues(t); G.vox.g.gain.setTargetAtTime(G.voxLv || 1, t, 0.03); } catch (e) {} } }   /* был баг: ждал voxMute > 0, а он к этому времени уже 0 — голос не возвращался */
   function voxCut() { if (!G.vox) return; G.voxOff = true; G.voxMute = 0.45; try { var t = A.currentTime; G.vox.g.gain.cancelScheduledValues(t); G.vox.g.gain.setTargetAtTime(0, t, 0.015); } catch (e) {} }
   function missNote(n, soft) {
-    n.miss = true; n.done = true; G.misses++; if (G.combo >= 10) S.combo(); G.combo = 0; G.health -= soft ? 0.02 : 0.045; G.judge = { s: 'ПРОМАХ', c: '#ff3040', t: 0 }; G.glPose = { p: 'miss_' + 'ldur'.charAt(n.lane), t: 0.45 };   /* промах — своя поза на каждую стрелку (лист gleb_miss.png); старая gl_miss — на красную «помеху» */ S.miss();
+    n.miss = true; n.done = true; G.misses++; if (G.combo >= 10) S.combo(); G.combo = 0; G.health -= soft ? 0.02 : 0.045; G.judge = { s: _L('ПРОМАХ'), c: '#ff3040', t: 0 }; G.glPose = { p: 'miss_' + 'ldur'.charAt(n.lane), t: 0.45 };   /* промах — своя поза на каждую стрелку (лист gleb_miss.png); старая gl_miss — на красную «помеху» */ S.miss();
     voxCut();
     if (G.health <= 0 && !god) songLose();
   }
@@ -346,7 +346,7 @@
       if (n.bad) { if (!n.done && t > n.t + MISS_WIN) n.done = true; return; }   // «помеху» пропустили — так и надо
       if (n.holding) {
         if (t >= n.t + n.hold) { n.holding = false; n.done = true; }
-        else if (!G.recHeld[n.lane]) { n.holding = false; n.done = true; if (n.t + n.hold - t > 0.15) { G.combo = 0; G.health -= 0.02; G.judge = { s: 'ОТПУСТИЛ', c: '#a0a0a0', t: 0 }; S.holdDrop(); } }
+        else if (!G.recHeld[n.lane]) { n.holding = false; n.done = true; if (n.t + n.hold - t > 0.15) { G.combo = 0; G.health -= 0.02; G.judge = { s: _L('ОТПУСТИЛ'), c: '#a0a0a0', t: 0 }; S.holdDrop(); } }
         else { G.health = Math.min(1, G.health + 0.05 * dt); G.score += Math.round(120 * dt); G.recFx[4 + n.lane] = 2; if (G.glPose && G.glPose.lane === n.lane) G.glPose.t = Math.max(G.glPose.t, 0.12); }
         return;
       }
@@ -414,10 +414,10 @@
   }
 
   function menuItems() {
-    if (G.menu === 'free') { var C = charts(), L = []; for (var i = 0; i < 4; i++) L.push({ id: i, s: (i + 1) + '. ' + (C[i] ? C[i].title : '???') }); L.push({ id: 'back', s: 'НАЗАД' }); return L; }
+    if (G.menu === 'free') { var C = charts(), L = []; for (var i = 0; i < 4; i++) L.push({ id: i, s: (i + 1) + '. ' + (C[i] ? C[i].title : '???') }); L.push({ id: 'back', s: _L('НАЗАД') }); return L; }
     var done = progGet() >= 4;
-    var gh = { id: 'ghost', s: 'ГОСТ-ТАППИНГ: ' + (ghostOn() ? 'ВКЛ' : 'ВЫКЛ') };
-    return done ? [{ id: 'story', s: 'ИСТОРИЯ' }, { id: 'free', s: 'ВЫБОР ПЕСНИ' }, gh, { id: 'quit', s: 'ВЫЙТИ' }] : [{ id: 'story', s: 'НАЧАТЬ' }, gh, { id: 'quit', s: 'ВЫЙТИ' }];
+    var gh = { id: 'ghost', s: _L('ГОСТ-ТАППИНГ: ') + (ghostOn() ? _L('ВКЛ') : _L('ВЫКЛ')) };
+    return done ? [{ id: 'story', s: _L('ИСТОРИЯ') }, { id: 'free', s: _L('ВЫБОР ПЕСНИ') }, gh, { id: 'quit', s: _L('ВЫЙТИ') }] : [{ id: 'story', s: _L('НАЧАТЬ') }, gh, { id: 'quit', s: _L('ВЫЙТИ') }];
   }
   function toMenu() { songStop(); music('stop'); G.mode = 'title'; G.menu = 'free'; G.sel = Math.max(0, G.si || 0); G.notes = []; G.dlg = null; menuMusic(true); }
 
@@ -559,7 +559,7 @@
       artC(ic1, split - iw1 / 2 + 3, y + 3, ih1); artC(ic2, split + iw2 / 2 - 3, y + 3, ih2); P1 = P2 = null; }
     if (P1) bx.drawImage(P1[0], P1[1][0], P1[1][1], P1[1][2], P1[1][3], split - 40 - bump, y - 18 - bump / 2, 36 + bump, 40 + bump);
     if (P2) { bx.save(); bx.translate(split + 40 + bump, y - 18 - bump / 2); bx.scale(-1, 1); bx.drawImage(P2[0], P2[1][0], P2[1][1], P2[1][2], P2[1][3], 0, 0, 36 + bump, 40 + bump); bx.restore(); }
-    txt('ОЧКИ ' + (G.score || 0) + '   ПРОМАХИ ' + (G.misses || 0) + '   КОМБО ' + (G.combo || 0), 170, 349, '#d0d0d0', 1);
+    txt(_L('ОЧКИ ') + (G.score || 0) + _L('   ПРОМАХИ ') + (G.misses || 0) + _L('   КОМБО ') + (G.combo || 0), 170, 349, '#d0d0d0', 1);
     if (G.judge && G.judge.t < 0.6) { var k = Math.min(1, G.judge.t * 8), yy = 128 - G.judge.t * 20; bx.globalAlpha = Math.min(1, (0.6 - G.judge.t) * 4); txtC(G.judge.s, W / 2, yy, G.judge.c, 3, true); if (G.combo >= 10) txtC('x' + G.combo, W / 2, yy + 26, '#ffffff', 2, true); bx.globalAlpha = 1; }
     if (G.chart && (G.beatF || 0) < 20) { bx.globalAlpha = Math.max(0, Math.min(1, (20 - (G.beatF || 0)) / 4)); txt(G.chart.title, 10, 349, '#c4c4d0', 1); bx.globalAlpha = 1; }   /* название — в начале песни, дальше по этому месту идут ноты */
   }
@@ -569,13 +569,13 @@
     if (mf && imgOk(mf[mi])) bx.drawImage(mf[mi], 0, 0, W, H);
     if (imgOk(artImg) && ART.ui_logo) {   /* логотип-картинка (свои стрелки внутри): в такт чуть «подпрыгивает» */
       var r = ART.ui_logo, k = 0.9 * (1 + pulse * 0.035), lw = Math.round(r[2] * k), lh = Math.round(r[3] * k); bx.drawImage(artImg, r[0], r[1], r[2], r[3], (W - lw) >> 1, 94 - (lh >> 1), lw, lh);
-    } else { for (var i = 0; i < 4; i++) drawArrow(i, 220 + i * 66, 52 + (Math.floor(bt + i) % 2) * 3, LANE_COL[i], true, 1.1); txtC('БАДДИ БИТ', W / 2, 96 - pulse * 2, '#ffffff', 6, true); txtC('РИТМ-БАТТЛ С БАДИХОРРОРОМ', W / 2, 150, '#ffd040', 2); }
+    } else { for (var i = 0; i < 4; i++) drawArrow(i, 220 + i * 66, 52 + (Math.floor(bt + i) % 2) * 3, LANE_COL[i], true, 1.1); txtC(_L('БАДДИ БИТ'), W / 2, 96 - pulse * 2, '#ffffff', 6, true); txtC(_L('РИТМ-БАТТЛ С БАДИХОРРОРОМ'), W / 2, 150, '#ffd040', 2); }
     var items = menuItems(), fr = G.menu === 'free', y0 = fr ? 182 : 194;
-    if (fr) txtC('ВЫБОР ПЕСНИ', W / 2, y0 - 18, '#50e8ff', 1, true);
+    if (fr) txtC(_L('ВЫБОР ПЕСНИ'), W / 2, y0 - 18, '#50e8ff', 1, true);
     items.forEach(function (it, s) { var on = s === G.sel, y = y0 + s * 22, red = fr && it.id === 3;
       if (on) { bx.fillStyle = '#000'; bx.fillRect(189, y - 6, 262, 24); bx.fillStyle = red ? '#ff3040' : '#ffffff'; bx.fillRect(190, y - 5, 260, 22); }
       txtC(it.s, W / 2, y, on ? '#000000' : red ? '#ff3040' : '#ffffff', 2, !on); });
-    var l1 = !fr && progGet() < 4 ? (progGet() ? 'ЧЕТЫРЕ ПЕСНИ ПОДРЯД. ПРОИГРАЛ — ПОВТОРИ ПЕСНЮ' : 'ЧЕТЫРЕ ПЕСНИ ПОДРЯД') : '', l2 = 'НОТЫ: СТРЕЛКИ ИЛИ A S W D.  КРАСНЫЕ ПОМЕХИ НЕ ЖАТЬ';
+    var l1 = !fr && progGet() < 4 ? (progGet() ? _L('ЧЕТЫРЕ ПЕСНИ ПОДРЯД. ПРОИГРАЛ — ПОВТОРИ ПЕСНЮ') : _L('ЧЕТЫРЕ ПЕСНИ ПОДРЯД')) : '', l2 = _L('НОТЫ: СТРЕЛКИ ИЛИ A S W D.  КРАСНЫЕ ПОМЕХИ НЕ ЖАТЬ');
     bx.globalAlpha = 0.72; bx.fillStyle = '#000';
     if (l1) bx.fillRect((W - tw(l1, 1)) / 2 - 8, 312, tw(l1, 1) + 16, 15);
     bx.fillRect((W - tw(l2, 1)) / 2 - 8, 336, tw(l2, 1) + 16, 15); bx.globalAlpha = 1;
@@ -584,32 +584,32 @@
   }
   function render() {
     bx.setTransform(1, 0, 0, 1, 0, 0); bx.imageSmoothingEnabled = false; bx.globalAlpha = 1; bx.fillStyle = '#000'; bx.fillRect(0, 0, W, H);
-    if (G.mode === 'boot') { var a = Math.min(1, G.bt / 0.5); bx.globalAlpha = a; txtC('BUDDY OS', W / 2, 150, '#ffffff', 3); txtC('ЗАГРУЗКА МУЗЫКАЛЬНОГО МОДУЛЯ...', W / 2, 190, '#a0a0a0', 1); bx.globalAlpha = 1; output(); return; }
+    if (G.mode === 'boot') { var a = Math.min(1, G.bt / 0.5); bx.globalAlpha = a; txtC('BUDDY OS', W / 2, 150, '#ffffff', 3); txtC(_L('ЗАГРУЗКА МУЗЫКАЛЬНОГО МОДУЛЯ...'), W / 2, 190, '#a0a0a0', 1); bx.globalAlpha = 1; output(); return; }
     if (G.mode === 'title') { drawTitle(); output(); return; }
-    if (G.mode === 'load') { txtC(G.loadErr ? 'ПЕСНЯ НЕ ЗАГРУЗИЛАСЬ' : 'ЗАГРУЗКА' + '...'.slice(0, 1 + Math.floor(G.loadT * 3) % 3), W / 2, 160, G.loadErr ? '#ff3040' : '#ffffff', 3); if (G.loadErr) txtC('НЕТ ФАЙЛА assets/bhrhythm_songs.js — ENTER', W / 2, 200, '#a0a0a0', 1); output(); return; }
+    if (G.mode === 'load') { txtC(G.loadErr ? _L('ПЕСНЯ НЕ ЗАГРУЗИЛАСЬ') : _L('ЗАГРУЗКА') + '...'.slice(0, 1 + Math.floor(G.loadT * 3) % 3), W / 2, 160, G.loadErr ? '#ff3040' : '#ffffff', 3); if (G.loadErr) txtC(_L('НЕТ ФАЙЛА assets/bhrhythm_songs.js — ENTER'), W / 2, 200, '#a0a0a0', 1); output(); return; }
     var sh = G.shake > 0 ? Math.round((Math.random() - 0.5) * 6) : 0;
     bx.save(); bx.translate(sh, 0);
     drawStage(); drawChars(); bx.restore();
     if (G.mode === 'play' || G.mode === 'count' || G.mode === 'over' || G.mode === 'clear' || G.mode === 'pre' || G.mode === 'pause' || G.mode === 'resume') { if (!G.dlg) { drawLanes(); drawHud(); } }
-    if (G.mode === 'pause') { bx.globalAlpha = 0.6; bx.fillStyle = '#000'; bx.fillRect(0, 0, W, H); bx.globalAlpha = 1; txtC('ПАУЗА', W / 2, 120, '#ffffff', 5, true);
-      ['ДАЛЬШЕ', 'ЗАНОВО'].forEach(function (s, i) { var on = G.pSel === i, xx = W / 2 + (i ? 80 : -80); if (on) { bx.fillStyle = '#fff'; bx.fillRect(xx - 64, 196, 128, 22); } txtC(s, xx, 200, on ? '#000' : '#a0a0a0', 2); }); }
+    if (G.mode === 'pause') { bx.globalAlpha = 0.6; bx.fillStyle = '#000'; bx.fillRect(0, 0, W, H); bx.globalAlpha = 1; txtC(_L('ПАУЗА'), W / 2, 120, '#ffffff', 5, true);
+      [_L('ДАЛЬШЕ'), _L('ЗАНОВО')].forEach(function (s, i) { var on = G.pSel === i, xx = W / 2 + (i ? 80 : -80); if (on) { bx.fillStyle = '#fff'; bx.fillRect(xx - 64, 196, 128, 22); } txtC(s, xx, 200, on ? '#000' : '#a0a0a0', 2); }); }
     if (G.mode === 'resume') { var rs2 = 3 - Math.floor(G.rT / (60 / G.chart.bpm)); if (rs2 >= 1 && !countDraw(rs2, G.rT / (60 / G.chart.bpm) % 1)) txtC(String(rs2), W / 2, 140, '#ffffff', 6, true); }
-    if (G.mode === 'count' && !(G.vokeIn > 0) && G.cT >= 0) { var st = 3 - Math.floor(G.cT / (60 / G.chart.bpm)); if (st >= 0 && st <= 3 && !(st > 0 && countDraw(st, G.cT / (60 / G.chart.bpm) % 1))) txtC(st === 0 ? 'ПОЁМ!' : String(st), W / 2, 140, st === 0 ? '#ffd040' : '#ffffff', 6, true); }
-    if (G.vokeIn > 0) { bx.fillStyle = 'rgba(255,48,64,0.25)'; bx.fillRect(0, 0, W, H); txtC('ВОУК В ПРОВОДЕ', W / 2, 150, '#ff3040', 4, true); }
+    if (G.mode === 'count' && !(G.vokeIn > 0) && G.cT >= 0) { var st = 3 - Math.floor(G.cT / (60 / G.chart.bpm)); if (st >= 0 && st <= 3 && !(st > 0 && countDraw(st, G.cT / (60 / G.chart.bpm) % 1))) txtC(st === 0 ? _L('ПОЁМ!') : String(st), W / 2, 140, st === 0 ? '#ffd040' : '#ffffff', 6, true); }
+    if (G.vokeIn > 0) { bx.fillStyle = 'rgba(255,48,64,0.25)'; bx.fillRect(0, 0, W, H); txtC(_L('ВОУК В ПРОВОДЕ'), W / 2, 150, '#ff3040', 4, true); }
     if (G.mode === 'over') { bx.globalAlpha = Math.min(0.75, G.ot * 0.6); bx.fillStyle = '#000'; bx.fillRect(0, 0, W, H); bx.globalAlpha = 1; sprite('gl_dead', W / 2, 252, 1, true);   /* ниже строки-реплики: спрайт 99 px не залезает в текст */
-      txtC(G.voke ? 'ГОЛОС ОТНЯТ' : 'СБИЛСЯ', W / 2, 62, '#ff3040', 5, true); txtC(G.overLine || '', W / 2, 112, G.voke ? '#ff3040' : '#ffffff', 2, true);
-      if (G.ot > 1.2) { ['ЕЩЁ РАЗ', G.free ? 'В МЕНЮ' : 'ВЫЙТИ'].forEach(function (s, i) { var on = G.oSel === i, xx = W / 2 + (i ? 80 : -80); if (on) { bx.fillStyle = '#fff'; bx.fillRect(xx - 64, 266, 128, 22); } txtC(s, xx, 270, on ? '#000' : '#a0a0a0', 2); }); } }
+      txtC(G.voke ? _L('ГОЛОС ОТНЯТ') : _L('СБИЛСЯ'), W / 2, 62, '#ff3040', 5, true); txtC(G.overLine || '', W / 2, 112, G.voke ? '#ff3040' : '#ffffff', 2, true);
+      if (G.ot > 1.2) { [_L('ЕЩЁ РАЗ'), G.free ? _L('В МЕНЮ') : _L('ВЫЙТИ')].forEach(function (s, i) { var on = G.oSel === i, xx = W / 2 + (i ? 80 : -80); if (on) { bx.fillStyle = '#fff'; bx.fillRect(xx - 64, 266, 128, 22); } txtC(s, xx, 270, on ? '#000' : '#a0a0a0', 2); }); } }
     if (G.mode === 'clear') { bx.globalAlpha = Math.min(0.7, G.ct); bx.fillStyle = '#000'; bx.fillRect(0, 0, W, H); bx.globalAlpha = 1;
-      txtC('ПЕСНЯ ПРОЙДЕНА', W / 2, 80, '#ffd040', 4, true); txtC(G.chart.title, W / 2, 124, '#ffffff', 2);
-      txtC('ОЧКИ ' + G.score + '    ТОЧНОСТЬ ' + G.accPct + '%    КОМБО ' + G.maxCombo, W / 2, 160, '#ffffff', 2); if (imgOk(artImg) && ART['ui_rank_' + G.rank]) { txtC('ОЦЕНКА', W / 2 - 46, 196, '#ffffff', 4, true);   /* буква-штамп (лист rank.png): выскакивает вместе со звуком ранга */
+      txtC(_L('ПЕСНЯ ПРОЙДЕНА'), W / 2, 80, '#ffd040', 4, true); txtC(G.chart.title, W / 2, 124, '#ffffff', 2);
+      txtC(_L('ОЧКИ ') + G.score + _L('    ТОЧНОСТЬ ') + G.accPct + _L('%    КОМБО ') + G.maxCombo, W / 2, 160, '#ffffff', 2); if (imgOk(artImg) && ART['ui_rank_' + G.rank]) { txtC(_L('ОЦЕНКА'), W / 2 - 46, 196, '#ffffff', 4, true);   /* буква-штамп (лист rank.png): выскакивает вместе со звуком ранга */
         if (G.ct > 0.5) { var rk = Math.max(0, 1 - (G.ct - 0.5) / 0.14); artC('ui_rank_' + G.rank, W / 2 + 82, 208, 64 * (1 + rk * 0.7), Math.min(1, (G.ct - 0.5) * 8)); } }
-      else txtC('ОЦЕНКА ' + G.rank, W / 2, 196, G.rank === 'S' ? '#ffd040' : '#50e8ff', 4, true);
-      if (G.ct > 1 && Math.floor(G.t * 2) % 2) txtC(G.free ? 'ENTER — В МЕНЮ' : G.si >= 3 ? 'ENTER' : 'ENTER — ПЕСНЯ ' + (G.si + 2) + ' ИЗ 4', W / 2, 290, '#a0a0a0', 2); }
+      else txtC(_L('ОЦЕНКА ') + G.rank, W / 2, 196, G.rank === 'S' ? '#ffd040' : '#50e8ff', 4, true);
+      if (G.ct > 1 && Math.floor(G.t * 2) % 2) txtC(G.free ? _L('ENTER — В МЕНЮ') : G.si >= 3 ? 'ENTER' : _L('ENTER — ПЕСНЯ ') + (G.si + 2) + _L(' ИЗ 4'), W / 2, 290, '#a0a0a0', 2); }
     if (G.mode === 'fin') { bx.globalAlpha = Math.min(0.6, G.ft * 0.6); bx.fillStyle = '#000'; bx.fillRect(0, 0, W, H); bx.globalAlpha = 1;   /* финал: на сцене Глеб победил, соперник выдохся */
-      if (G.ft > 0.3) txtC('ВСЕ ПЕСНИ СПЕТЫ', W / 2, 64, '#ffd040', 4, true); if (G.ft > 0.9) txtC('ГОЛОС ОСТАЛСЯ ТВОИМ', W / 2, 108, '#50e8ff', 2, true);
-      if (G.ft > 1.5) txtC('ИТОГО ОЧКОВ ' + (G.storyScore || 0), W / 2, 136, '#ffffff', 2, true);
-      if (G.unlockNew && G.ft > 2.2 && Math.floor(G.t * 3) % 3) txtC('ОТКРЫТ ВЫБОР ПЕСЕН', W / 2, 166, '#ffffff', 2, true);
-      if (G.ft > 1.2 && Math.floor(G.t * 2) % 2) txtC('ENTER — ВЫЙТИ', W / 2, 330, '#a0a0a0', 2, true); }
+      if (G.ft > 0.3) txtC(_L('ВСЕ ПЕСНИ СПЕТЫ'), W / 2, 64, '#ffd040', 4, true); if (G.ft > 0.9) txtC(_L('ГОЛОС ОСТАЛСЯ ТВОИМ'), W / 2, 108, '#50e8ff', 2, true);
+      if (G.ft > 1.5) txtC(_L('ИТОГО ОЧКОВ ') + (G.storyScore || 0), W / 2, 136, '#ffffff', 2, true);
+      if (G.unlockNew && G.ft > 2.2 && Math.floor(G.t * 3) % 3) txtC(_L('ОТКРЫТ ВЫБОР ПЕСЕН'), W / 2, 166, '#ffffff', 2, true);
+      if (G.ft > 1.2 && Math.floor(G.t * 2) % 2) txtC(_L('ENTER — ВЫЙТИ'), W / 2, 330, '#a0a0a0', 2, true); }
     if (G.dlg) drawDlg();
     output();
   }
@@ -649,7 +649,7 @@
     octx.putImageData(id, 0, 0);
   }
   function escHoldDraw() {
-    if (!(G.escT > 0.08)) return; var k = Math.min(1, G.escT / ESC_HOLD), t = 'ВЫХОД: ДЕРЖИ ESC', bw = tw(t) + 20;
+    if (!(G.escT > 0.08)) return; var k = Math.min(1, G.escT / ESC_HOLD), t = _L('ВЫХОД: ДЕРЖИ ESC'), bw = tw(t) + 20;
     bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalAlpha = 1;
     bx.fillStyle = '#000'; bx.fillRect(8, 8, bw, 40); bx.fillStyle = '#fff'; bx.fillRect(8, 8, bw, 2); bx.fillRect(8, 46, bw, 2); bx.fillRect(8, 8, 2, 40); bx.fillRect(6 + bw, 8, 2, 40);
     txt(t, 18, 15, '#ffffff'); bx.fillStyle = '#303030'; bx.fillRect(18, 34, bw - 20, 6); bx.fillStyle = '#ffe040'; bx.fillRect(18, 34, Math.round((bw - 20) * k), 6);
