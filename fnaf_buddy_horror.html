@@ -37,6 +37,7 @@
   else apply();
 })();
 </script>
+<script>try{if(localStorage.getItem('psx_gfx')!=='0'&&/^http/.test(location.protocol)){var l=document.createElement('link');l.rel='preload';l.as='script';l.href='ps1_audio.js';document.head.appendChild(l)}}catch(e){}</script>
 <style id="bbhBootCritical">
   /* До JS: чёрный экран, меню скрыто — иначе flash mainMenu до Dick Company */
   html, body { background:#050505 !important; }
@@ -10483,15 +10484,17 @@
   function ctxOf() { try { return (typeof audioCtx !== 'undefined') ? audioCtx : null; } catch (e) { return null; } }
   function active() { return !!S.fx && PSX.audioFx.samples !== false && !!A.items; }
   function loadPack() {
-    if (A.tried || !S.fx) return; A.tried = true;
+    if (A.tried || !S.on) return; A.tried = true; A.t0 = Date.now();
     if (window.PSX_AUDIO && window.PSX_AUDIO.items) { A.items = window.PSX_AUDIO.items; A.sites = window.PSX_AUDIO.sites || null; return; }
     try {
       var sc = document.createElement('script'); sc.src = 'ps1_audio.js';
       sc.onload = function () { if (window.PSX_AUDIO && window.PSX_AUDIO.items) { A.items = window.PSX_AUDIO.items; A.sites = window.PSX_AUDIO.sites || null; } };
-      sc.onerror = function () {};
+      sc.onerror = function () { A.failed = true; };
       document.head.appendChild(sc);
-    } catch (e) {}
+    } catch (e) { A.failed = true; }
   }
+  loadPack();   // не ждём первого клика: иначе начало игры звучит синтезом
+  PSX.packWait = function () { loadPack(); return !!S.on && !A.items && !A.failed && Date.now() - A.t0 < 30000; };
   /* trim the silence, make a loop seamless (the tail is cross-faded into the head), work out the gain for the wanted level */
   function prep(c, buf, it) {
     var ch = buf.numberOfChannels, sr = buf.sampleRate, L = buf.length, d0 = buf.getChannelData(0), a = 0, b = L, i, k, th = 0.004;
@@ -53310,11 +53313,12 @@ function bbhShowBootPreloader(then) {
   }
   const img = ov.querySelector('img');
   setTimeout(function() { if (img) img.style.opacity = '1'; }, 80);
-  let pct = 0;
+  let pct = 0, hold = 82;
   const bar = document.getElementById('bbhBootBar');
   const pctEl = document.getElementById('bbhBootPct');
   const iv = setInterval(function() {
     pct += 3 + Math.random() * 7;
+    if (pct > 82 && window.PSX && PSX.packWait && PSX.packWait()) { hold += (99 - hold) * 0.012; pct = hold; }   // звуки ещё качаются
     if (pct >= 100) {
       pct = 100;
       clearInterval(iv);
