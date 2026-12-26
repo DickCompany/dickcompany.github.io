@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<title>GLEB RUN — Buddy Horror</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="psx_font.css">
+<link rel="stylesheet" href="psx_ui.css?v=metro3">
+</head>
+<body>
+<script>/* sealed archive: show the sealed screen from the very first paint (no menu flash while scripts load) */
+try{if(localStorage.getItem('gleb_run_archive_sealed_v1')==='1')document.body.classList.add('game-sealed');}catch(e){}</script>
+<script>/* disable right-click context menu (and long-press menu / drag) */
+document.addEventListener('contextmenu',function(e){e.preventDefault();return false;},true);
+document.addEventListener('dragstart',function(e){e.preventDefault();},true);
+document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;if(k==='f12'||(c&&(k==='u'||k==='s'||k==='p'))||(c&&(e.shiftKey||e.altKey)&&/^Key[IJCK]$/.test(e.code))){e.preventDefault();e.stopPropagation();}},true);</script>
+<div id="ui">
+  <header id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="ledbox"><div id="score">0</div><div id="combo">x1</div></div>
+      <div class="level-track"><div id="levelProg" class="level-prog"></div></div>
+    </div>
+    <div class="hud-mid"><div id="levelNum">1</div></div>
+    <div class="hud-right"><div id="dist">0 м</div></div>
+  </header>
+  <button type="button" id="btnPause" class="btn-pause" tabindex="-1" aria-label="Пауза">❚❚</button>
+  <div id="levelBanner" class="level-banner hidden" aria-hidden="true">
+    <div class="level-banner-inner">
+      <div class="level-banner-stamp">СЛЕДУЮЩАЯ СТАНЦИЯ</div>
+      <div id="levelBannerText">УРОВЕНЬ 2</div>
+      <div id="levelBannerSub">150 BPM</div>
+    </div>
+  </div>
+  <div id="powers" class="powers hidden"></div>
+  <div id="meterWrap" class="meter-wrap hidden">
+    <div class="meter-label">ОБЕЗЬЯНА</div>
+    <div class="meter-bar"><div id="coinMeter" class="meter-fill"></div></div>
+    <button type="button" id="btnMonkey" class="btn-monkey" disabled>БЕЗОПАСНЫЙ РЕЖИМ (E)</button>
+  </div>
+
+  <section id="title" class="panel">
+    <div class="sign">
+      <h1>GLEB RUN</h1>
+      <p class="lead">Два уровня.<br>У каждого свой саундтрек.</p>
+      <p id="loadErr" class="err hidden"></p>
+      <div class="menu-levels metro">
+        <button type="button" id="btnStart130" class="btn">Уровень 1<small>130 BPM</small></button>
+        <button type="button" id="btnStart150" class="btn btn-level2 locked" disabled>Уровень 2<small>за 12 000 очков на первом</small></button>
+        <button type="button" id="btnSecret" class="btn btn-secret hidden" disabled>Узнать тайну<small>конечная, поезд дальше не идёт</small></button>
+        <p class="unlock-hint">Тайна<small>за 18 000 очков на втором</small></p>
+      </div>
+    </div>
+    <ul class="controls">
+      <li><span class="k"><kbd>←</kbd><kbd>→</kbd></span><span class="t">свайп вбок </span>полоса</li>
+      <li><span class="k"><kbd>↑</kbd></span><span class="t">вверх </span>прыжок</li>
+      <li><span class="k"><kbd>↓</kbd></span><span class="t">вниз </span>подкат</li>
+      <li class="nokb"><kbd>E</kbd>обезьяна</li>
+      <li class="nokb"><kbd>X</kbd>пауза</li>
+    </ul>
+  </section>
+
+  <section id="pause" class="panel hidden">
+    <div class="sign">
+      <h2 class="stop">ПАУЗА</h2>
+      <div class="metro">
+        <button type="button" id="btnResume" class="btn">Продолжить<small>или клавиша X</small></button>
+        <button type="button" id="btnExit" class="btn btn-ghost">В меню<small>забег не сохранится</small></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="over" class="panel hidden">
+    <div class="ticket">
+      <div class="carrier"><span>Билет на одну поездку</span><span>GLEB RUN</span></div>
+      <div class="stamp danger">ПОЙМАН</div>
+      <h2>ГЛЕБА СХВАТИЛИ</h2>
+      <div id="overStats"></div>
+      <div class="acts">
+        <button type="button" id="btnRetry" class="btn">Ещё раз</button>
+        <button type="button" id="btnExitOver" class="btn btn-ghost">В меню</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="touch" class="hidden" aria-hidden="true"></div>
+  <div id="warn" class="hidden">ОН БЛИЗКО</div>
+  <div id="beatFx" aria-hidden="true">В РИТМ!</div>
+</div>
+
+<!-- Bill Cipher secret scene -->
+<section id="billScene" class="bill-scene hidden" aria-hidden="true">
+  <canvas id="billCanvas"></canvas>
+  <div class="bill-fx bill-scan"></div>
+  <div class="bill-fx bill-noise"></div>
+  <div class="bill-fx bill-vig"></div>
+  <div id="billFlash" class="bill-fx bill-flash"></div>
+  <div class="bill-ui">
+    <div id="billStamp" class="bill-stamp">???</div>
+    <div id="billLine" class="bill-line">…</div>
+  </div>
+</section>
+
+<!-- Permanent break -->
+<section id="broken" class="broken-screen hidden" aria-hidden="true">
+  <div class="broken-glitch">FATAL EXCEPTION</div>
+  <h2>АРХИВ ЗАПЕЧАТАН</h2>
+  <p id="brokenMsg">Клиент больше не отвечает.<br>Протокол GLEB RUN завершён.<br>Повторный запуск невозможен.</p>
+  <div class="broken-code">ERR_SECRET_CONSUMED // 0xB1LL</div>
+</section>
+
+
+<!-- system buttons: fullscreen + master volume (menus / pause / game over) -->
+<div id="sysBtns" class="sys-btns" aria-hidden="true">
+  <div id="volPanel" class="vol-panel hidden">
+    <div class="vol-label">ГРОМК.</div>
+    <div id="volTrack" class="vol-track"><div id="volFill" class="vol-fill"></div><div id="volKnob" class="vol-knob"></div></div>
+    <div id="volVal" class="vol-val">80</div>
+  </div>
+  <button type="button" id="btnFull" class="sys-btn" tabindex="-1" aria-label="Полный экран">
+    <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path class="ic-open" d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/><path class="ic-close" d="M4 1h2v5H1V4h3zM10 1h2v3h3v2h-5zM1 10h5v5H4v-3H1zM10 10h5v2h-3v3h-2z"/></svg>
+  </button>
+  <button type="button" id="btnVol" class="sys-btn" tabindex="-1" aria-label="Громкость">
+    <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M1 6h3l4-4h1v12H8l-4-4H1z"/><path class="ic-wave" d="M11 5h1v1h1v4h-1v1h-1zM13 3h1v1h1v8h-1v1h-1z"/><g class="ic-mute"><rect x="10" y="5" width="2" height="2"/><rect x="14" y="5" width="2" height="2"/><rect x="12" y="7" width="2" height="2"/><rect x="10" y="9" width="2" height="2"/><rect x="14" y="9" width="2" height="2"/></g></svg>
+  </button>
+</div>
+<script src="sealed_psx.js?v=p2"></script>
+<script src="breakout_sfx.js" onerror="this.remove()"></script>
+<script src="breakout.js?v=p2"></script>
+<canvas id="c"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="psx.js"></script>
+<script src="audio_embed.js"></script>
+<script src="sfx_embed.js"></script>
+<script src="rare_poster.js"></script>
+<script src="game.js?v=p2"></script>
+<script>
+/* игра открыта внутри сайта: стрелки и пробел не должны листать страницу вокруг неё */
+(function () {
+  if (window.parent === window) return;
+  var K = { ArrowUp: 1, ArrowDown: 1, ArrowLeft: 1, ArrowRight: 1, ' ': 1, Spacebar: 1, PageUp: 1, PageDown: 1, Home: 1, End: 1 };
+  window.addEventListener('keydown', function (e) {
+    var t = e.target; if (!K[e.key] || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (t && t.closest && (t.closest('input,textarea,select') || (/^( |Spacebar)$/.test(e.key) && t.closest('button,a[href]')))) return;
+    e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
